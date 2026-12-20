@@ -1,17 +1,34 @@
 /* B1 Prova · Deneme 1 — eigene Übungsinhalte im Format des Zertifikats B1 (kein Originalmaterial). */
 window.PROVA_SETS = window.PROVA_SETS || [];
 window.PROVA_SETS.push({
-  id: "b1-1",
+  id: "de-b1-1",
+  lang: "de",
   level: "B1",
   title: "Deneme 1",
+  exam: "Goethe-Zertifikat B1",
   note: "Metinler resmi sınavdaki uzunlukta ve aynı soru tipleriyle yazıldı.",
+  ui: { part: "Teil", rf: [["R", "Richtig"], ["F", "Falsch"]], jn: [["J", "Ja"], ["N", "Nein"]] },
+  order: ["lesen", "hoeren", "schreiben", "sprechen"],
+  voiceTest: "Guten Tag! So klingt der Hörtext. Viel Erfolg bei der Prüfung.",
+  links: [
+    { t: "Übungssatz Erwachsene (PDF)", url: "https://www.goethe.de/pro/relaunch/prf/materialien/B1/B1_Uebungssatz_Erwachsene.pdf" },
+    { t: "Modellsatz Jugendliche (PDF)", url: "https://www.goethe.de/pro/relaunch/prf/materialien/B1/b1_modellsatz_jugend.pdf" },
+    { t: "Modellsatz Erwachsene (PDF)", url: "https://www.goethe.de/pro/relaunch/prf/materialien/B1/b1_modellsatz_erwachsene.pdf" }
+  ],
+  scoring: { type: "perModule", pass: 60, rule: "Her modülde en az 60/100. Modüller ayrı belgelenir." },
+  mods: {
+    lesen: { name: "Lesen", tr: "Okuma", kind: "obj", max: 100, info: "65 dakika, 5 Teil, 30 soru. Sözlük yok." },
+    hoeren: { name: "Hören", tr: "Dinleme", kind: "obj", max: 100, info: "Yaklaşık 40 dakika, 4 Teil, 30 soru. Teil 1 ve 4 iki kez, Teil 2 ve 3 bir kez dinlenir." },
+    schreiben: { name: "Schreiben", tr: "Yazma", kind: "write", max: 100, info: "60 dakika, 3 görev: yaklaşık 80, 80 ve 40 kelime." },
+    sprechen: { name: "Sprechen", tr: "Konuşma", kind: "speak", max: 100, info: "15 dakika hazırlık, sonra partnerle yaklaşık 15 dakika: plan, sunum, geri bildirim." }
+  },
 
   /* ======================= LESEN ======================= */
   lesen: {
     minutes: 65,
     parts: [
       {
-        n: 1, minutes: 10, type: "rf",
+        n: 1, minutes: 10, type: "rf", layout: "split",
         intro: "Lesen Sie den Text und die Aufgaben 1 bis 6 dazu. Wählen Sie: Sind die Aussagen richtig oder falsch?",
         texts: [{
           kind: "blog",
@@ -50,7 +67,7 @@ window.PROVA_SETS.push({
         vocab: [["eigentlich", "aslında"], ["sich etwas leisten", "bir şeye parası yetmek"], ["anstrengend", "yorucu"], ["glatt", "kaygan (buzlu)"], ["umsteigen", "aktarma yapmak"], ["leihen", "ödünç almak / kiralamak"], ["sich beschweren", "şikâyet etmek"], ["seltener", "daha seyrek"]]
       },
       {
-        n: 2, minutes: 20, type: "abc",
+        n: 2, minutes: 20, type: "abc", layout: "perText",
         intro: "Lesen Sie die Texte aus der Presse und die Aufgaben 7 bis 12 dazu. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
         texts: [
           {
@@ -95,7 +112,7 @@ window.PROVA_SETS.push({
         vocab: [["kaputt", "bozuk"], ["Freiwillige", "gönüllüler"], ["Ersatzteil", "yedek parça"], ["besorgen", "temin etmek"], ["sich ärgern", "sinirlenmek"], ["Hersteller", "üretici"], ["Fahrgast", "yolcu"], ["weiterhin", "eskisi gibi, hâlâ"], ["umsteigen (auf)", "(başka araca) geçmek"], ["zusätzlich", "ek, ilave"]]
       },
       {
-        n: 3, minutes: 10, type: "match",
+        n: 3, minutes: 10, type: "match", layout: "ads", zero: true,
         intro: "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Wählen Sie: Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Die Anzeige aus dem Beispiel können Sie nicht mehr verwenden. Für eine Situation gibt es keine passende Anzeige. In diesem Fall wählen Sie 0.",
         context: "Verschiedene Personen suchen nach Kursen und Angeboten in ihrer Stadt.",
         ads: [
@@ -137,7 +154,7 @@ window.PROVA_SETS.push({
         vocab: [["Angehörige", "hasta yakınları"], ["nachholen", "sonradan tamamlamak"], ["Voraussetzung", "şart"], ["Lebenslauf", "özgeçmiş"], ["Bescheinigung", "belge"], ["anerkennen", "tanımak, kabul etmek"], ["erhältlich", "temin edilebilir"], ["einrichten", "kurmak, ayarlamak"], ["schneiden (Video)", "kurgulamak"]]
       },
       {
-        n: 4, minutes: 15, type: "jn",
+        n: 4, minutes: 15, type: "jn", layout: "comments",
         intro: "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für die Öffnung der Geschäfte am Sonntag?",
         question: "Ist die Person für die Öffnung der Geschäfte am Sonntag?",
         context: "In einer Zeitschrift lesen Sie Kommentare zu einem Artikel über verkaufsoffene Sonntage.",
@@ -168,7 +185,7 @@ window.PROVA_SETS.push({
         vocab: [["Einzelhandel", "perakende"], ["Schichtdienst", "vardiyalı çalışma"], ["mithalten", "ayak uydurmak, rekabet etmek"], ["trotzdem", "yine de"], ["bummeln", "gezinmek, vitrin gezmek"], ["Zuschlag", "ek ücret"], ["reichen", "yetmek"], ["Konsum", "tüketim"]]
       },
       {
-        n: 5, minutes: 10, type: "abc",
+        n: 5, minutes: 10, type: "abc", layout: "itemsText",
         intro: "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
         context: "Sie möchten die Stadtbibliothek in Bergheim benutzen und informieren sich über die Regeln.",
         itemsFirst: true,
@@ -222,7 +239,7 @@ window.PROVA_SETS.push({
     },
     parts: [
       {
-        n: 1, plays: 2, type: "mixed",
+        n: 1, plays: 2, type: "mixed", layout: "clips",
         intro: "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
         clips: [
           { title: "Text 1", lines: [{ s: "werk", t: "Guten Tag, Frau Demir, hier ist die Werkstatt vom Autohaus Becker. Ihr Wagen ist so weit fertig – bis auf die Bremsen. Die vorderen Bremsen sind ziemlich abgefahren, die sollten Sie bald machen lassen. Heute schaffen wir das leider nicht mehr, weil das Ersatzteil erst morgen kommt. Sie können das Auto heute bis 18 Uhr abholen und nächste Woche noch einmal wiederkommen, oder es bleibt bis Donnerstag bei uns. Bitte rufen Sie uns kurz zurück, damit wir wissen, was Ihnen lieber ist. Vielen Dank!" }],
@@ -253,7 +270,7 @@ window.PROVA_SETS.push({
         ]
       },
       {
-        n: 2, plays: 1, type: "abc",
+        n: 2, plays: 1, type: "abc", layout: "clip",
         intro: "Sie hören nun einen Text. Sie hören den Text einmal. Dazu lösen Sie fünf Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
         context: "Sie sind neu bei einer Firma und nehmen an einer Begrüßung für neue Mitarbeiter teil.",
         clips: [{ title: "Begrüßung", lines: [
@@ -273,7 +290,7 @@ window.PROVA_SETS.push({
         ]
       },
       {
-        n: 3, plays: 1, type: "rf",
+        n: 3, plays: 1, type: "rf", layout: "clip",
         intro: "Sie hören nun ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen richtig oder falsch?",
         context: "Sie sitzen im Zug und hören, wie sich eine Frau und ein Mann unterhalten.",
         clips: [{ title: "Gespräch", lines: [
@@ -306,7 +323,7 @@ window.PROVA_SETS.push({
         ]
       },
       {
-        n: 4, plays: 2, type: "who",
+        n: 4, plays: 2, type: "who", layout: "clip",
         intro: "Sie hören nun eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was?",
         context: "Die Moderatorin der Radiosendung „Arbeitswelt aktuell“ diskutiert mit Frank Hoffmann, Abteilungsleiter bei einer Versicherung, und der Arbeitspsychologin Dr. Leyla Aksoy über das Thema „Homeoffice: Zukunft oder Auslaufmodell?“.",
         who: { a: "Moderatorin", b: "Frank Hoffmann", c: "Leyla Aksoy" },
@@ -347,58 +364,61 @@ window.PROVA_SETS.push({
   schreiben: {
     minutes: 60,
     tasks: [
-      { n: 1, minutes: 20, words: 80, points: 40, register: "informell",
+      { n: 1, kind: "text", minutes: 20, words: 80, points: 40, register: "informell", rubric: [{ k: "erfuellung", name: "Erfüllung", tr: "Görev: tüm içerik noktaları, metin türü, hitap, uzunluk", steps: [10, 7.5, 5, 2.5, 0] }, { k: "kohaerenz", name: "Kohärenz", tr: "Bağlantı: düzen ve bağlaçlar", steps: [10, 7.5, 5, 2.5, 0] }, { k: "wortschatz", name: "Wortschatz", tr: "Kelime çeşitliliği ve doğruluğu", steps: [10, 7.5, 5, 2.5, 0] }, { k: "strukturen", name: "Strukturen", tr: "Gramer: cümle yapısı, fiil yeri, çekimler", steps: [10, 7.5, 5, 2.5, 0] }], zeroIf: "erfuellung", labels: ["A", "B", "C", "D", "E"], 
         situation: "Sie sind vor zwei Wochen in eine neue Wohnung umgezogen. Ihre Freundin Lena hat Ihnen beim Umzug geholfen.",
         prompt: "Schreiben Sie Lena eine E-Mail.",
         points_list: ["Bedanken Sie sich und beschreiben Sie: Wie gefällt Ihnen die neue Wohnung?", "Begründen Sie: Was gefällt Ihnen in der neuen Nachbarschaft nicht so gut?", "Machen Sie einen Vorschlag für ein Treffen."],
-        hint: "Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss)." },
-      { n: 2, minutes: 25, words: 80, points: 40, register: "Meinung",
+        hint: "Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss).",
+        checks: [{ re: "^\\s*(liebe|lieber|hallo|hi)\\b", t: "Samimi hitap (Liebe Lena / Hallo)" }, { re: "(grüße|grüß|bis bald|tschüss)", t: "Kapanış (Viele Grüße / Bis bald)" }, { re: "\\b(weil|dass|wenn|obwohl|deshalb|deswegen|trotzdem|außerdem|denn)\\b", t: "Bağlaç (weil, dass, deshalb, trotzdem…)" }, { re: "\\b(könnten|würde|wäre|hätte|wollen wir|lass uns|vielleicht)\\b", t: "Öneri ifadesi (Wollen wir …? / Könnten wir …?)" }] },
+      { n: 2, kind: "text", minutes: 25, words: 80, points: 40, register: "Meinung", rubric: [{ k: "erfuellung", name: "Erfüllung", tr: "Görev: tüm içerik noktaları, metin türü, hitap, uzunluk", steps: [10, 7.5, 5, 2.5, 0] }, { k: "kohaerenz", name: "Kohärenz", tr: "Bağlantı: düzen ve bağlaçlar", steps: [10, 7.5, 5, 2.5, 0] }, { k: "wortschatz", name: "Wortschatz", tr: "Kelime çeşitliliği ve doğruluğu", steps: [10, 7.5, 5, 2.5, 0] }, { k: "strukturen", name: "Strukturen", tr: "Gramer: cümle yapısı, fiil yeri, çekimler", steps: [10, 7.5, 5, 2.5, 0] }], zeroIf: "erfuellung", labels: ["A", "B", "C", "D", "E"], 
         situation: "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Arbeiten bis 70?“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:",
         quote: { who: "Ute", text: "Wir leben heute viel länger und bleiben auch länger gesund. Deshalb finde ich es richtig, dass man bis 70 arbeitet. Ich selbst bin 66 und gehe immer noch gern in mein Büro." },
         prompt: "Schreiben Sie nun Ihre Meinung (circa 80 Wörter).",
-        points_list: [] },
-      { n: 3, minutes: 15, words: 40, points: 20, register: "formell",
+        points_list: [],
+        checks: [{ re: "(meiner meinung|ich finde|ich glaube|ich denke)", t: "Görüş ifadesi (Meiner Meinung nach / Ich finde)" }, { re: "\\b(weil|dass|wenn|obwohl|deshalb|deswegen|trotzdem|außerdem|denn)\\b", t: "Bağlaç (weil, dass, deshalb, trotzdem…)" }] },
+      { n: 3, kind: "text", minutes: 15, words: 40, points: 20, register: "formell", rubric: [{ k: "erfuellung", name: "Erfüllung", tr: "Görev: tüm içerik noktaları, metin türü, hitap, uzunluk", steps: [5, 3.75, 2.5, 1.25, 0] }, { k: "kohaerenz", name: "Kohärenz", tr: "Bağlantı: düzen ve bağlaçlar", steps: [5, 3.75, 2.5, 1.25, 0] }, { k: "wortschatz", name: "Wortschatz", tr: "Kelime çeşitliliği ve doğruluğu", steps: [5, 3.75, 2.5, 1.25, 0] }, { k: "strukturen", name: "Strukturen", tr: "Gramer: cümle yapısı, fiil yeri, çekimler", steps: [5, 3.75, 2.5, 1.25, 0] }], zeroIf: "erfuellung", labels: ["A", "B", "C", "D", "E"], 
         situation: "Sie haben morgen einen Termin bei Ihrer Kursleiterin, Frau Bauer, um über Ihre Prüfungsanmeldung zu sprechen. Sie können den Termin nicht wahrnehmen.",
         prompt: "Schreiben Sie Frau Bauer eine E-Mail. Entschuldigen Sie sich höflich und berichten Sie, warum Sie nicht kommen können. Schlagen Sie einen neuen Termin vor.",
         points_list: [],
-        hint: "Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss." }
+        hint: "Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss.",
+        checks: [{ re: "(sehr geehrte|guten tag)", t: "Resmî hitap (Sehr geehrte Frau Bauer)" }, { re: "(mit freundlichen grüßen|freundliche grüße)", t: "Resmî kapanış (Mit freundlichen Grüßen)" }, { re: "\\b(könnten|würde|wäre|hätte|wollen wir|lass uns|vielleicht)\\b", t: "Öneri ifadesi (Wollen wir …? / Könnten wir …?)" }] }
     ]
   },
 
   /* ======================= SPRECHEN ======================= */
   sprechen: {
     prepMinutes: 15,
-    teil1: {
-      title: "Gemeinsam etwas planen",
-      minutes: 3,
-      situation: "Ihr Nachbar, Herr Schulze, ist 80 Jahre alt und wurde vor kurzem am Knie operiert. Er kann im Moment nicht gut laufen und hat einen kleinen Hund. Sie möchten ihm zusammen mit Ihrem Gesprächspartner / Ihrer Gesprächspartnerin eine Woche lang helfen.",
-      task: "Sprechen Sie über die Punkte unten, machen Sie Vorschläge und reagieren Sie auf die Vorschläge Ihres Gesprächspartners / Ihrer Gesprächspartnerin. Planen und entscheiden Sie gemeinsam, was Sie tun möchten.",
-      points: ["Was braucht Herr Schulze?", "Wann helfen?", "Einkaufen?", "Hund?", "Andere Nachbarn fragen?", "Wer macht was?"]
-    },
-    teil2: {
-      title: "Ein Thema präsentieren",
-      minutes: 3,
-      topic: "Taschengeld: Sollen Kinder eigenes Geld bekommen?",
-      slides: [
-        { h: "Taschengeld: Sollen Kinder eigenes Geld bekommen?", d: "Stellen Sie Ihr Thema vor. Erklären Sie den Inhalt und die Struktur Ihrer Präsentation." },
-        { h: "Meine persönlichen Erfahrungen", d: "Berichten Sie von Ihrer Situation oder einem Erlebnis im Zusammenhang mit dem Thema." },
-        { h: "Taschengeld in meinem Heimatland", d: "Berichten Sie von der Situation in Ihrem Heimatland und geben Sie Beispiele." },
-        { h: "Vor- und Nachteile & meine Meinung", d: "Nennen Sie die Vor- und Nachteile und sagen Sie dazu Ihre Meinung. Geben Sie auch Beispiele." },
-        { h: "Abschluss & Dank", d: "Beenden Sie Ihre Präsentation und bedanken Sie sich bei den Zuhörern." }
-      ]
-    },
-    teil3: {
-      title: "Über ein Thema sprechen",
-      minutes: 2,
-      partnerTopic: "Online einkaufen: praktisch oder gefährlich?",
-      partnerTalk: [
-        "Ich möchte heute über das Thema „Online einkaufen“ sprechen. Zuerst erzähle ich von meinen Erfahrungen, dann von der Situation in meinem Heimatland, und am Ende sage ich meine Meinung.",
-        "Ich kaufe fast alle Bücher und viel Kleidung im Internet. Das spart Zeit, weil ich nach der Arbeit keine Lust mehr habe, in volle Geschäfte zu gehen. Einmal habe ich aber Schuhe bestellt, die viel zu klein waren, und die Rücksendung hat drei Wochen gedauert.",
-        "In meinem Heimatland bestellen besonders junge Leute online, ältere Menschen gehen lieber in den Laden, weil sie die Ware anfassen möchten.",
-        "Der größte Vorteil ist natürlich, dass man Preise leicht vergleichen kann. Ein Nachteil ist, dass kleine Geschäfte in der Innenstadt schließen müssen. Außerdem gibt es viel Verpackungsmüll. Meiner Meinung nach sollte man online kaufen, was man im Ort nicht bekommt, aber die Läden in der Nähe nicht vergessen.",
-        "Vielen Dank fürs Zuhören!"
-      ],
-      task: "Nach der Präsentation Ihres Partners: Geben Sie eine Rückmeldung zur Präsentation (z. B. wie Ihnen die Präsentation gefallen hat, was für Sie neu oder besonders interessant war) und stellen Sie eine Frage. Nach Ihrer Präsentation: Reagieren Sie auf die Rückmeldung und die Frage Ihres Partners."
-    }
+    note: "Telaffuz değerlendirilemez. Gerçek sınavda puanın bir kısmı telaffuzdan gelir.",
+    teile: [
+      { n: 1, title: "Gemeinsam etwas planen", minutes: 3, mode: "chat",
+        situation: "Ihr Nachbar, Herr Schulze, ist 80 Jahre alt und wurde vor kurzem am Knie operiert. Er kann im Moment nicht gut laufen und hat einen kleinen Hund. Sie möchten ihm zusammen mit Ihrem Gesprächspartner / Ihrer Gesprächspartnerin eine Woche lang helfen.",
+        task: "Sprechen Sie über die Punkte unten, machen Sie Vorschläge und reagieren Sie auf die Vorschläge Ihres Gesprächspartners / Ihrer Gesprächspartnerin. Planen und entscheiden Sie gemeinsam, was Sie tun möchten.",
+        list: ["Was braucht Herr Schulze?", "Wann helfen?", "Einkaufen?", "Hund?", "Andere Nachbarn fragen?", "Wer macht was?"],
+        hint: "Wollen wir …? Ich schlage vor, … Das ist eine gute Idee, aber …",
+        rubric: [{ k: "erfuellung", name: "Erfüllung", steps: [4, 3, 2, 1, 0] }, { k: "interaktion", name: "Interaktion", steps: [8, 6, 4, 2, 0] }, { k: "wortschatz", name: "Wortschatz", steps: [8, 6, 4, 2, 0] }, { k: "strukturen", name: "Strukturen", steps: [8, 6, 4, 2, 0] }] },
+      { n: 2, title: "Ein Thema präsentieren", minutes: 3, mode: "solo",
+        task: "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren. Dazu finden Sie hier fünf Folien. Folgen Sie den Anweisungen.",
+        slides: [
+          { h: "Taschengeld: Sollen Kinder eigenes Geld bekommen?", d: "Stellen Sie Ihr Thema vor. Erklären Sie den Inhalt und die Struktur Ihrer Präsentation." },
+          { h: "Meine persönlichen Erfahrungen", d: "Berichten Sie von Ihrer Situation oder einem Erlebnis im Zusammenhang mit dem Thema." },
+          { h: "Taschengeld in meinem Heimatland", d: "Berichten Sie von der Situation in Ihrem Heimatland und geben Sie Beispiele." },
+          { h: "Vor- und Nachteile & meine Meinung", d: "Nennen Sie die Vor- und Nachteile und sagen Sie dazu Ihre Meinung. Geben Sie auch Beispiele." },
+          { h: "Abschluss & Dank", d: "Beenden Sie Ihre Präsentation und bedanken Sie sich bei den Zuhörern." }
+        ],
+        words: "3 dakikalık sunum yaklaşık 250–350 kelimedir.",
+        rubric: [{ k: "erfuellung", name: "Erfüllung", steps: [16, 12, 8, 4, 0] }, { k: "kohaerenz", name: "Kohärenz", steps: [8, 6, 4, 2, 0] }, { k: "wortschatz", name: "Wortschatz", steps: [8, 6, 4, 2, 0] }, { k: "strukturen", name: "Strukturen", steps: [8, 6, 4, 2, 0] }] },
+      { n: 3, title: "Über ein Thema sprechen", minutes: 2, mode: "feedback", askAbout: 2,
+        task: "Nach der Präsentation Ihres Partners: Geben Sie eine Rückmeldung zur Präsentation (z. B. wie Ihnen die Präsentation gefallen hat, was für Sie neu oder besonders interessant war) und stellen Sie eine Frage. Nach Ihrer Präsentation: Reagieren Sie auf die Rückmeldung und die Frage Ihres Partners.",
+        partnerTopic: "Online einkaufen: praktisch oder gefährlich?",
+        partnerTalk: [
+          "Ich möchte heute über das Thema „Online einkaufen“ sprechen. Zuerst erzähle ich von meinen Erfahrungen, dann von der Situation in meinem Heimatland, und am Ende sage ich meine Meinung.",
+          "Ich kaufe fast alle Bücher und viel Kleidung im Internet. Das spart Zeit, weil ich nach der Arbeit keine Lust mehr habe, in volle Geschäfte zu gehen. Einmal habe ich aber Schuhe bestellt, die viel zu klein waren, und die Rücksendung hat drei Wochen gedauert.",
+          "In meinem Heimatland bestellen besonders junge Leute online, ältere Menschen gehen lieber in den Laden, weil sie die Ware anfassen möchten.",
+          "Der größte Vorteil ist natürlich, dass man Preise leicht vergleichen kann. Ein Nachteil ist, dass kleine Geschäfte in der Innenstadt schließen müssen. Außerdem gibt es viel Verpackungsmüll. Meiner Meinung nach sollte man online kaufen, was man im Ort nicht bekommt, aber die Läden in der Nähe nicht vergessen.",
+          "Vielen Dank fürs Zuhören!"
+        ],
+        hint: "Vielen Dank für Ihre Präsentation. Besonders interessant fand ich … Ich habe eine Frage: …",
+        rubric: [{ k: "erfuellung", name: "Erfüllung", steps: [4, 3, 2, 1, 0] }, { k: "wortschatz", name: "Wortschatz", steps: [4, 3, 2, 1, 0] }, { k: "strukturen", name: "Strukturen", steps: [4, 3, 2, 1, 0] }] }
+    ]
   }
 });
