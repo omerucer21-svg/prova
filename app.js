@@ -2,6 +2,7 @@
    Setler sets/ klasöründen gelir (window.PROVA_SETS). Her set kendi sınavının formatını taşır:
    modüller (mods), bölümler (parts), puanlama (scoring). Bu dosya formattan bağımsızdır. */
 {
+if (/[?&]shot\b/.test(location.search)) document.documentElement.classList.add("shot");
 const SETS = Object.fromEntries((window.PROVA_SETS || []).map(s => [s.id, s]));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -16,8 +17,9 @@ const IC = {
   clock: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-  pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="currentColor"/><path d="M3 22h10" stroke="#ffe14d" stroke-width="3"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="currentColor"/><path d="M3 22h10" stroke="#9b5f2e" stroke-width="3"/></svg>',
   left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ne: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   spk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 };
@@ -228,7 +230,8 @@ function route() {
   else view = "start";
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
   $$("nav.main a").forEach(a => { const t = a.getAttribute("href").slice(1); const cur = t === view || (t === "start" && ["lvl", "set", "ara", "mod"].includes(view)); cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
-  loadVoices(); render(); window.scrollTo(0, 0);
+  loadVoices(); render();
+  if (pendingScroll && view === "start") { const el = document.getElementById(pendingScroll); pendingScroll = null; requestAnimationFrame(() => el && el.scrollIntoView({ block: "start" })); } else window.scrollTo(0, 0);
 }
 function render() {
   if (view === "lvl") renderLvl();
@@ -238,6 +241,7 @@ function render() {
   else if (view === "sonuc") renderSonuc();
   else if (view === "gecmis") renderGecmis();
 }
+let pendingScroll = null;
 const crumb = parts => `<nav class="crumb" aria-label="Konum"><a href="#start">Diller</a>${parts.map(([t, h]) => ` › ${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join("")}</nav>`;
 const setCrumb = (s, extra) => crumb([[LANGS[s.lang].name, "#" + s.lang], [s.level + " · " + s.title, "#s-" + s.id], ...(extra || [])]);
 
@@ -254,7 +258,21 @@ function renderLvl() {
 }
 function langCards() {
   const host = $("#langcards"); if (!host) return;
-  host.innerHTML = Object.entries(LANGS).map(([k, L]) => { const lv = [...new Set(setsFor(k).map(s => s.level))]; return `<a class="lv${lv.length ? " on" : ""}" href="#${k}"><b>${esc(L.native)}</b><span>${esc(L.name)} · ${esc(L.exam)}</span><span class="tag">${lv.length ? lv.join(", ") + " hazır" : "Yakında"}</span></a>`; }).join("");
+  host.innerHTML = Object.entries(LANGS).map(([k, L]) => { const lv = new Set(setsFor(k).map(s => s.level)), n = setsFor(k).length;
+    return `<a class="lang${lv.size ? "" : " soon"}" role="listitem" href="#${k}"><span class="nm">${esc(L.native)}</span><span class="ex">${esc(L.name)} · ${esc(L.exam)}</span>
+      <span class="lv" aria-label="Seviyeler">${Object.keys(L.levels).map(x => `<i class="${lv.has(x) ? "on" : ""}" title="${lv.has(x) ? x + " hazır" : x + " yakında"}">${x}</i>`).join("")}</span>
+      <span class="bt"><span>${n ? n + " deneme hazır" : "Yakında"}</span><span class="rnd ${n ? "dk" : "lt"}" aria-hidden="true">${IC.ne}</span></span></a>`; }).join("");
+}
+let featIdx = 0;
+function heroPanels() {
+  const all = Object.values(SETS), f = $("#feat"), st2 = $("#stats"); if (!f || !all.length) return;
+  const s = all[(featIdx % all.length + all.length) % all.length], two = n => String(n).padStart(2, "0");
+  f.innerHTML = `<div class="th"><img src="img/set-${esc(s.id)}.jpg" alt="${esc(LANGS[s.lang].name)} ${s.level} denemesinin okuma ekranı" onerror="this.parentElement.style.visibility='hidden'"></div>
+    <div class="tx"><div class="tp"><span class="eb">Hazır deneme</span><span class="eb" style="letter-spacing:.08em">${two(featIdx % all.length + 1)} / ${two(all.length)}</span></div>
+    <h3>${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}</h3><span class="mut" style="font-size:15px">${esc(s.exam)} formatı · ${s.order.length} modül · tam sınav</span>
+    <div class="ft"><a class="lk" href="#s-${esc(s.id)}">Denemeyi aç ${IC.right.replace("<svg", '<svg width="16" height="16"')}</a>${all.length > 1 ? `<button class="rnd" type="button" data-act="feat" data-d="-1" aria-label="Önceki deneme">${IC.left}</button><button class="rnd dk" type="button" data-act="feat" data-d="1" aria-label="Sonraki deneme">${IC.right}</button>` : ""}</div></div>`;
+  const items = all.reduce((t, x) => t + x.order.filter(m => x.mods[m].kind === "obj").reduce((u, m) => u + allItems(m, x).length, 0), 0);
+  st2.innerHTML = `<div><b>${all.length}</b><span>deneme hazır</span></div><div><b>${items}</b><span>okuma ve dinleme sorusu</span></div><div><b>4</b><span>modül, gerçek sürelerle</span></div>`;
 }
 
 /* ---------- set page ---------- */
@@ -280,7 +298,7 @@ function renderSet() {
     </div>
     <section class="full"><div><h2>${full ? "Tam sınav devam ediyor" : "Tam sınav"}</h2><p>${full ? `Sıradaki modül: ${MOD(s.order[SS().full.idx]).name}. Puanlar sonda birlikte gösterilir.` : `Bütün modüller gerçek sırasıyla arka arkaya: ${esc(mins)}. Her zaman sınav modunda çalışır. Sonunda tek bir rapor alırsın.`}</p></div>
       ${full ? `<a class="btn" href="#ara">Devam et</a>` : `<button class="btn" type="button" data-act="fullstart">Tam sınavı başlat</button>`}</section>
-    <h2 style="font-size:30px;margin-bottom:12px">Ya da tek modül çalış</h2>
+    <h2 class="setsub">Ya da tek modül çalış</h2>
     <div class="mods">${s.order.map(m => { const M = MOD(m), St = status(m), r = runOf(m), answered = M.kind === "obj" && r ? Object.keys(r.ans).length : 0, tot = M.kind === "obj" ? allItems(m).length : 0;
       return `<article class="mod"><h2>${esc(M.name)} <small>${esc(M.tr)}</small></h2><p class="mut">${esc(M.info || "")}</p>
         <p class="st">${St.k === "run" ? `<span class="pill run">${IC.clock}${St.t}${answered ? " · " + answered + "/" + tot : ""}</span>` : St.k === "new" ? `<span class="pill">${St.t}</span>` : pillFor(St.k) + " " + esc(St.t)}${r && r.mode === "practice" && r.start ? ' <span class="pill">pratik</span>' : ""}</p>
@@ -381,7 +399,7 @@ function partHtml(m, p, r) {
         <div class="qs">${p.example ? exHtml(p.example.q, [[p.example.a, ""]], p.example.a) : ""}${its.map(i => qHtml(i, p, r, m)).join("")}</div>`;
     }
     case "comments": return h + `<p class="qbanner">${esc(p.question)}</p>${p.example ? `<div class="cm"><p class="who">${esc(p.example.who)} <span class="mut">Beispiel 0 · ${esc((s.ui.jn.find(x => x[0] === p.example.a) || [])[1] || "")}</span></p><p>${esc(p.example.text)}</p></div>` : ""}`
-      + its.map(i => `<div class="cm"><p class="who"><span class="qn" style="width:32px;height:32px;border-radius:8px;background:var(--blue);color:light-dark(#fff,#0e1220);display:grid;place-items:center">${i.n}</span>${esc(i.who)}</p><p>${esc(i.text)}</p>${qHtml(i, p, r, m, { noQ: true })}</div>`).join("");
+      + its.map(i => `<div class="cm"><p class="who"><span class="qn">${i.n}</span>${esc(i.who)}</p><p>${esc(i.text)}</p>${qHtml(i, p, r, m, { noQ: true })}</div>`).join("");
     case "itemsText": return h + `<div class="split">${Q(its)}${paperHtml(p.texts[0])}</div>`;
     case "clips": return h + (ex ? `<div class="qs">${ex}</div>` : "") + p.clips.map((c, ci) => playerHtml(p, ci, c, r) + `<div class="qs">${c.items.map(i => qHtml({ ...i, ptype: i.type || p.type, part: p.n }, p, r, m)).join("")}</div>`).join("");
     case "clip": return h + (ex ? `<div class="qs">${ex}</div>` : "") + playerHtml(p, 0, p.clips[0], r) + Q(its);
@@ -661,7 +679,7 @@ function renderSonuc() {
   if (!s || !s.order.some(m => runOf(m) && runOf(m).done)) { host.innerHTML = `<div class="w page"><h1>Henüz sonuç yok</h1><p class="lead">Bir bölümü teslim ettiğinde puanın ve analizin burada görünür.</p><p style="margin-top:14px"><a class="btn" href="#start">Dillere git</a></p></div>`; return; }
   if (fullOn()) { host.innerHTML = `<div class="w page"><h1>Tam sınav devam ediyor</h1><p class="lead">Puanlar bütün bölümler bitince birlikte gösterilir.</p><p style="margin-top:14px"><a class="btn" href="#ara">Sıradaki bölüme dön</a></p></div>`; return; }
   const f = SS().full, [head, sub] = verdict(s), anyPractice = s.order.some(m => runOf(m) && runOf(m).done && runOf(m).mode === "practice");
-  host.innerHTML = `<div class="verdict"><div class="w"><p style="margin:0 0 8px;font-weight:700;color:var(--hl)">${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}${f && f.done ? ` · tam sınav · ${Math.round((f.end - f.start) / 60000)} dakika` : ""}</p><h1>${esc(head)}</h1><p>${sub ? esc(sub.replace(/\.$/, "")) + ". " : ""}${anyPractice ? "Bazı bölümler pratik modunda çözüldü, o puanlar gerçek sınav koşullarını yansıtmaz. " : ""}Bu deneme tek bir ölçüm, seviyeni resmi örnek setle de doğrula.</p></div></div>
+  host.innerHTML = `<div class="verdict"><div class="w"><p class="eb">${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}${f && f.done ? ` · tam sınav${Math.round((f.end - f.start) / 60000) >= 1 ? " · " + Math.round((f.end - f.start) / 60000) + " dakika" : ""}` : ""}</p><h1>${esc(head)}</h1><p>${sub ? esc(sub.replace(/\.$/, "")) + ". " : ""}${anyPractice ? "Bazı bölümler pratik modunda çözüldü, o puanlar gerçek sınav koşullarını yansıtmaz. " : ""}Bu deneme tek bir ölçüm, seviyeni resmi örnek setle de doğrula.</p></div></div>
   <div class="w">
     <div class="tiles" style="grid-template-columns:repeat(${Math.min(4, s.order.length)},minmax(0,1fr))">${s.order.map(m => { const p = modPts(m), r = runOf(m), mx = MOD(m).max, k = modStatus(m); return `<div class="tile"><b>${esc(MOD(m).name)}</b><span class="n">${p == null ? "–" : p}<small>/${mx}</small></span>${p == null ? `<span class="pill">${r && r.done ? "Puanlanmadı" : "Ölçülmedi"}</span>` : s.scoring.type === "perModule" ? pillFor(k) : ""}<div class="meter" role="img" aria-label="${esc(MOD(m).name)} ${p ?? 0} / ${mx}"><i class="${k || ""}" style="width:${p == null ? 0 : p / mx * 100}%"></i><u></u></div><small class="mut">${r && r.mode === "practice" ? "pratik modu" : r && r.done ? "sınav modu" : ""}${MOD(m).kind === "obj" && r && r.done ? " · " + score(m).c + "/" + score(m).total + " doğru" : ""}</small></div>`; }).join("")}</div>
     ${s.order.filter(m => MOD(m).kind === "obj" && runOf(m) && runOf(m).done).map(m => { const sc = score(m), pat = patterns(m), tc = tagCards(m); return `
@@ -701,9 +719,11 @@ function renderGecmis() {
 /* ---------- events ---------- */
 const sure = (b, txt) => { if (b.dataset.sure) return true; b.dataset.sure = "1"; b.textContent = txt; b.style.background = "var(--no)"; b.style.borderColor = "var(--no)"; b.style.color = "#fff"; return false; };
 document.addEventListener("click", e => {
-  if (e.target.closest("#inst") && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; const b = $("#inst"); if (b) b.hidden = true; }); return; }
+  if (e.target.closest("#inst, #inst2") && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; ["#inst", "#inst2"].forEach(q => { const b = $(q); if (b) b.hidden = true; }); }); return; }
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act, m = b.dataset.m;
+  if (a === "goto") { const id = b.dataset.to; if (view !== "start") { pendingScroll = id; location.hash = "#start"; } else { const el = document.getElementById(id); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
+  if (a === "feat") { featIdx += +b.dataset.d; heroPanels(); return; }
   if (a === "mode") { st.mode = b.dataset.v; save(); renderSet(); }
   else if (a === "fullstart") startFull(b);
   else if (a === "fullnext") fullNext();
@@ -763,8 +783,8 @@ setInterval(() => {
 
 /* ---------- install / offline ---------- */
 let installEvt = null;
-addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; const b = $("#inst"); if (b) b.hidden = false; });
-addEventListener("appinstalled", () => { const b = $("#inst"); if (b) b.hidden = true; installEvt = null; });
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; ["#inst", "#inst2"].forEach(q => { const b = $(q); if (b) b.hidden = false; }); });
+addEventListener("appinstalled", () => { ["#inst", "#inst2"].forEach(q => { const b = $(q); if (b) b.hidden = true; }); installEvt = null; });
 try { if ("serviceWorker" in navigator && location.protocol === "https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
 
 /* ---------- boot ---------- */
@@ -772,7 +792,7 @@ function boot(d) {
   st = migrate(d && (d.v === 2 || d.run) ? d : null) || load() || blank();
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (view === "mod" && st.curMod === "hoeren") render(); }; }
   window.claude?.hot?.snapshot?.(() => st);
-  langCards();
+  langCards(); heroPanels();
   addEventListener("hashchange", route);
   route(); caps();
 }
