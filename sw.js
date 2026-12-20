@@ -1,12 +1,15 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v9";
+const CACHE = "prova-v10";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./app.js",
   "./i18n.js",
+  "./config.js",
+  "./account.js",
+  "./profile.js",
   "./fonts/barlow-latin-400-normal.woff2",
   "./fonts/barlow-latin-500-normal.woff2",
   "./fonts/barlow-latin-600-normal.woff2",
@@ -43,7 +46,8 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return; /* yazı tipleri vb. tarayıcıya kalsın */
+  if (url.origin !== location.origin) return; /* yazı tipleri, hesap servisi vb. tarayıcıya kalsın */
+  if (url.search) return; /* giriş dönüşündeki ?code= gibi adresler önbelleğe girmesin */
   e.respondWith(
     fetch(req)
       .then(res => {

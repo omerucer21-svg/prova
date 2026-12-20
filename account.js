@@ -1,0 +1,170 @@
+/* Prova · hesap ve eşitleme (Supabase).
+   Giriş Google ile yapılır. Giriş yapılınca cihazdaki ilerleme hesaptakiyle birleştirilir, sonra her kayıtta
+   (kısa bir gecikmeyle) hesaba yazılır. İnternet yoksa site cihazda çalışmaya devam eder, bağlantı gelince yeniden dener.
+   Dışarıya açılan nesne: window.PROVA_ACC */
+(function () {
+  var CFG = window.PROVA_SUPABASE || {};
+  var ACC = window.PROVA_ACC = {
+    enabled: !!(CFG.url && CFG.anonKey) || !!window.PROVA_SB_MOCK,
+    providers: CFG.providers || ["google"],
+    status: "off", user: null, error: null, lastSync: null, dirty: false
+  };
+  var sb = null, timer = null, busy = false, lastProfile = "", listeners = [];
+  function emit() { listeners.forEach(function (f) { try { f(ACC); } catch (e) {} }); }
+  function msg(e) { return String((e && (e.message || e.error_description || e.code)) || e || "error").slice(0, 160); }
+  ACC.on = function (f) { listeners.push(f); };
+
+  function loadLib() {
+    if (window.supabase && window.supabase.createClient) return Promise.resolve();
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = "vendor/supabase.js"; s.async = true;
+      s.onload = function () { res(); }; s.onerror = function () { rej(new Error("library")); };
+      document.head.appendChild(s);
+    });
+  }
+  function cleanUrl() {
+    if (/[?&](code|error)=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
+  }
+
+  ACC.init = function () {
+    if (!ACC.enabled || sb) return Promise.resolve();
+    ACC.status = "loading"; emit();
+    return (window.PROVA_SB_MOCK ? Promise.resolve() : loadLib()).then(function () {
+      sb = window.PROVA_SB_MOCK || window.supabase.createClient(CFG.url, CFG.anonKey, {
+        auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "prova.auth" }
+      });
+      sb.auth.onAuthStateChange(function (ev, session) { setTimeout(function () { onSession(session); }, 0); });
+      return sb.auth.getSession();
+    }).then(function (r) {
+      return onSession(r && r.data && r.data.session);
+    }).catch(function (e) {
+      ACC.status = "error"; ACC.error = msg(e); emit();
+    });
+  };
+
+  function onSession(session) {
+    var u = (session && session.user) || null;
+    var same = (u && u.id) === (ACC.user && ACC.user.id);
+    if (same && ACC.status !== "loading") return Promise.resolve();
+    ACC.user = u;
+    if (!u) { ACC.status = "out"; lastProfile = ""; cleanUrl(); emit(); return Promise.resolve(); }
+    ACC.status = "syncing"; emit();
+    return pullAndMerge().then(function () {
+      ACC.status = "in"; ACC.error = null;
+    }).catch(function (e) {
+      ACC.status = "in"; ACC.error = msg(e); ACC.dirty = true;
+    }).then(function () {
+      cleanUrl(); emit();
+      var next = null; try { next = sessionStorage.getItem("prova.afterLogin"); sessionStorage.removeItem("prova.afterLogin"); } catch (e) {}
+      if (next && location.hash !== next) location.hash = next;
+      return push();
+    });
+  }
+
+  /* İki kopyayı birleştir: geçmiş birleşir (aynı kayıt bir kez), her deneme seti için en son dokunulan kopya kalır,
+     profil ayarlarında en son değiştirilen kalır. */
+  function touch(s) {
+    if (!s) return 0;
+    var t = s.touched || 0;
+    Object.keys(s.run || {}).forEach(function (k) { var r = s.run[k] || {}; t = Math.max(t, r.start || 0, r.end || 0); });
+    if (s.full) t = Math.max(t, s.full.start || 0, s.full.end || 0);
+    return t;
+  }
+  function hkey(h) { return h.ts + "|" + h.set + "|" + h.m; }
+  ACC.merge = function (local, remote) {
+    if (!remote || !remote.v) return local;
+    var out = JSON.parse(JSON.stringify(local));
+    var map = new Map();
+    (remote.hist || []).forEach(function (h) { map.set(hkey(h), h); });
+    (local.hist || []).forEach(function (h) { var k = hkey(h); map.set(k, Object.assign({}, map.get(k) || {}, h)); });
+    out.hist = Array.from(map.values()).sort(function (a, b) { return a.ts - b.ts; });
+    out.sets = Object.assign({}, remote.sets || {});
+    Object.keys(local.sets || {}).forEach(function (k) { if (!out.sets[k] || touch(local.sets[k]) >= touch(out.sets[k])) out.sets[k] = local.sets[k]; });
+    var lp = local.profile || {}, rp = remote.profile || {};
+    out.profile = (rp.updatedAt || 0) > (lp.updatedAt || 0) ? rp : lp;
+    if (!out.cur && remote.cur) out.cur = remote.cur;
+    return out;
+  };
+
+  function pullAndMerge() {
+    var P = window.PROVA, uid = ACC.user.id;
+    return Promise.all([
+      sb.from("profiles").select("*").eq("id", uid).maybeSingle(),
+      sb.from("user_state").select("data").eq("user_id", uid).maybeSingle()
+    ]).then(function (res) {
+      if (res[0].error) throw res[0].error;
+      if (res[1].error) throw res[1].error;
+      var prof = res[0].data || {}, remote = res[1].data && res[1].data.data;
+      var merged = ACC.merge(P.getState(), remote);
+      var p = merged.profile || {};
+      if (!p.name) {
+        var meta = ACC.user.user_metadata || {};
+        p.name = prof.display_name || meta.full_name || meta.name || "";
+      }
+      if (!p.lang && prof.target_lang) { p.lang = prof.target_lang; p.level = prof.target_level; }
+      if (!p.examDate && prof.exam_date) p.examDate = prof.exam_date;
+      merged.profile = p;
+      P.setState(merged);
+    });
+  }
+
+  function toRow(h) {
+    var d = {}; ["c", "total", "per", "wrong", "tags", "mods", "dur"].forEach(function (k) { if (h[k] != null) d[k] = h[k]; });
+    return {
+      user_id: ACC.user.id, client_id: String(hkey(h)).slice(0, 80), ts: new Date(h.ts).toISOString(),
+      set_id: h.set || null, lang: h.lang || null, level: h.level || null, module: h.m || null, mode: h.mode || null,
+      pts: h.pts == null ? null : h.pts, max_pts: h.max == null ? null : h.max, detail: d
+    };
+  }
+  function push() {
+    if (!sb || !ACC.user || busy) { if (busy) ACC.dirty = true; return Promise.resolve(); }
+    busy = true; ACC.dirty = false;
+    var s = window.PROVA.getState(), uid = ACC.user.id, p = s.profile || {};
+    var prof = { id: uid, display_name: (p.name || "").slice(0, 60) || null, target_lang: p.lang || null, target_level: p.level || null,
+      exam_date: p.examDate || null, weekly_goal: p.weeklyGoal == null ? 3 : p.weeklyGoal, ui_lang: window.PROVA_UI || null };
+    var pj = JSON.stringify(prof);
+    return sb.from("user_state").upsert({ user_id: uid, data: s }).then(function (r) {
+      if (r.error) throw r.error;
+      var rows = (s.hist || []).slice(-30).map(toRow);
+      return rows.length ? sb.from("attempts").upsert(rows, { onConflict: "user_id,client_id" }) : { error: null };
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      return pj === lastProfile ? { error: null } : sb.from("profiles").upsert(prof);
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      lastProfile = pj; ACC.lastSync = Date.now(); ACC.error = null;
+    }).catch(function (e) {
+      ACC.error = msg(e); ACC.dirty = true;
+    }).then(function () {
+      busy = false; emit();
+      if (ACC.dirty && !ACC.error) ACC.schedule();
+    });
+  }
+  ACC.schedule = function () {
+    if (!sb || !ACC.user || ACC.status === "syncing") return;
+    clearTimeout(timer); timer = setTimeout(push, 1500);
+  };
+  ACC.syncNow = function () { clearTimeout(timer); return push(); };
+  addEventListener("online", function () { if (ACC.dirty) ACC.schedule(); });
+
+  ACC.signIn = function (provider) {
+    if (!sb) return Promise.resolve();
+    try { sessionStorage.setItem("prova.afterLogin", "#profil"); } catch (e) {}
+    return sb.auth.signInWithOAuth({ provider: provider || "google", options: { redirectTo: location.origin + location.pathname } })
+      .then(function (r) { if (r && r.error) { ACC.error = msg(r.error); emit(); } });
+  };
+  ACC.signOut = function () {
+    if (!sb) return Promise.resolve();
+    clearTimeout(timer);
+    return push().then(function () { return sb.auth.signOut(); }).then(function () { ACC.user = null; ACC.status = "out"; emit(); });
+  };
+  ACC.deleteAccount = function () {
+    if (!sb || !ACC.user) return Promise.resolve(false);
+    clearTimeout(timer);
+    return sb.rpc("delete_my_account").then(function (r) {
+      if (r.error) throw r.error;
+      return sb.auth.signOut();
+    }).then(function () { ACC.user = null; ACC.status = "out"; lastProfile = ""; emit(); return true; })
+      .catch(function (e) { ACC.error = msg(e); emit(); return false; });
+  };
+})();

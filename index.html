@@ -318,6 +318,21 @@ textarea{width:100%;min-height:200px;border:1px solid var(--edge);border-radius:
 select{min-height:44px;border:1px solid var(--edge);border-radius:999px;padding:0 14px;background:var(--field)}
 @media(max-width:760px){.slides{grid-template-columns:1fr 1fr}}
 
+/* profil */
+.pband{margin:0 14px;background:var(--band);color:#fff;border-radius:28px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.pav{width:96px;height:96px;border-radius:50%;background:var(--hl);color:#141824;display:grid;place-items:center;font:700 40px var(--fh);flex:none}
+.pmeta{flex:999 1 360px;display:grid;gap:8px}.pmeta h1{font-size:clamp(40px,5vw,64px)}.pmeta .eb{color:var(--hl)}.pmeta .sub{color:rgba(255,255,255,.86)}
+.pchips{display:flex;gap:8px;flex-wrap:wrap}.pchips .pill{background:rgba(255,255,255,.16);color:#fff}
+.pcount{flex:1 1 260px;background:var(--hl);color:#141824;border-radius:22px;padding:20px 22px;display:grid;gap:4px;align-content:start}.pcount .eb{color:#141824}.pcount b{font:700 60px/1 var(--fh)}
+.pgrid{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;align-items:flex-start}.pmain{flex:999 1 560px;min-width:0;display:grid;gap:44px}.paside{flex:1 1 300px;display:grid;gap:12px}
+.pmods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chart{position:relative;height:220px;display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid var(--edge)}.chart .line{position:absolute;left:0;right:0;bottom:60%;border-top:2px dashed var(--ink)}
+.chart .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}.chart .bar{width:100%;max-width:56px;border-radius:10px 10px 0 0;color:#fff;font-weight:700;font-size:15px;text-align:center;padding-top:6px;box-sizing:border-box;min-height:28px}
+.chart-x{display:flex;gap:12px;padding-top:8px}.chart-x span{flex:1;text-align:center;font-size:14px;color:var(--mut)}
+.pform label{display:grid;gap:4px;font-weight:600;font-size:15px}.pform input,.pform select{min-height:44px;border:1px solid var(--edge);border-radius:12px;padding:0 12px;background:var(--field);font-size:16px;font-weight:400}
+.card .btn.gh,.card .seg{background:var(--win)}.card .btn.gh:hover{background:var(--fill2)}
+nav.main a[data-in="1"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);margin-inline-start:6px}
+@media(max-width:700px){.pmods{grid-template-columns:1fr}.pband{margin:0 8px}.pav{width:72px;height:72px;font-size:30px}}
 /* sonuç */
 .verdict{margin:0 14px;background:var(--band);color:#fff;border-radius:28px;padding:clamp(28px,4.5vw,56px) 0}
 .verdict h1{font-size:clamp(40px,5.4vw,72px);font-weight:700;font-family:var(--fh);letter-spacing:-.005em;max-width:20ch}
@@ -364,7 +379,7 @@ footer p{font-size:15px}
 <div class="win">
 <header class="top">
   <a class="brand" href="#start" aria-label="Prova, ana sayfa">Prova<span class="ac">.</span></a>
-  <nav class="main" aria-label="Ana menü"><a href="#start">Diller</a><a href="#sonuc">Sonuç</a><a href="#gecmis">Geçmiş</a></nav>
+  <nav class="main" aria-label="Ana menü"><a href="#start">Diller</a><a href="#sonuc">Sonuç</a><a href="#gecmis">Geçmiş</a><a href="#profil">Profil</a></nav>
   <div class="tright">
     <button class="btn gh" id="inst" type="button" hidden>Uygulamayı yükle</button>
     <button class="rnd" id="themebtn" type="button" data-act="theme" aria-label="Koyu temaya geç" title="Koyu temaya geç"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -425,16 +440,21 @@ footer p{font-size:15px}
 <section class="view" data-view="mod"><div id="modv"></div></section>
 <section class="view" data-view="sonuc"><div id="sonucv"></div></section>
 <section class="view" data-view="gecmis"><div class="w page" id="gecmisv"></div></section>
+<section class="view" data-view="profil"><div id="profilv"></div></section>
+<section class="view" data-view="gizlilik"><div class="w page" id="gizliv"></div></section>
 </main>
 
 <footer><div class="w">
   <a class="brand" href="#start" style="font-size:22px">Prova<span class="ac">.</span></a>
-  <p class="mut">Bağımsız alıştırma sitesi, sınav kurumlarıyla bağlantısı yok. İlerlemen sadece bu cihazda saklanır.</p>
-  <p class="mut">Üst fotoğraf: Paris, Unsplash.</p>
+  <p class="mut">Bağımsız alıştırma sitesi, sınav kurumlarıyla bağlantısı yok. Hesap açmazsan ilerlemen sadece bu cihazda saklanır.</p>
+  <p class="mut"><a href="#gizlilik">Gizlilik</a> · <span>Üst fotoğraf: Paris, Unsplash.</span></p>
 </div></footer>
 </div>
 
 <script src="i18n.js"></script>
+<script src="config.js"></script>
+<script src="account.js"></script>
+<script src="profile.js"></script>
 <script src="sets/de-a1-1.js"></script>
 <script src="sets/de-b1-1.js"></script>
 <script src="app.js"></script>

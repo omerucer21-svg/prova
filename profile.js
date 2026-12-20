@@ -1,0 +1,239 @@
+/* Prova · profil ve gizlilik sayfaları.
+   Profil, cihazdaki geçmişten hesaplanır; giriş yapılmışsa aynı veri hesaba da kaydedilir (account.js).
+   Dışarıya açılan nesne: window.PROVA_PROFILE */
+(function () {
+  var DAY = 86400000, trendMod = null, flash = "";
+  var P = function () { return window.PROVA; }, A = function () { return window.PROVA_ACC || { enabled: false, status: "off" }; };
+  function esc(s) { return P().esc(s); }
+  function dayKey(ts) { var d = new Date(ts); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
+  function streak(hist) {
+    var days = new Set(hist.map(function (h) { return dayKey(h.ts); })), n = 0, t = Date.now();
+    if (!days.has(dayKey(t))) t -= DAY;
+    while (days.has(dayKey(t))) { n++; t -= DAY; }
+    return n;
+  }
+  function weekStart() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() - ((d.getDay() + 6) % 7) * DAY; }
+  function daysLeft(iso) {
+    if (!iso) return null; var t = new Date(iso + "T00:00:00").getTime(); if (isNaN(t)) return null;
+    var d = new Date(); d.setHours(0, 0, 0, 0); return Math.round((t - d.getTime()) / DAY);
+  }
+  function fmtDate(ts, opt) { try { return new Date(ts).toLocaleDateString(window.PROVA_LOCALE || "tr-TR", opt || { day: "numeric", month: "short" }); } catch (e) { return ""; } }
+  function initials(name) { var w = String(name || "").trim().split(/\s+/).filter(Boolean); return w.length ? (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase() : "?"; }
+  function levelSet(lang, level) { var S = P().SETS; for (var k in S) if (S[k].lang === lang && S[k].level === level) return S[k]; return null; }
+  function target(st) {
+    var p = st.profile || {};
+    if (p.lang && p.level) return { lang: p.lang, level: p.level, chosen: true };
+    var h = (st.hist || []).slice().reverse().find(function (x) { return x.lang && x.level; });
+    return h ? { lang: h.lang, level: h.level, chosen: false } : null;
+  }
+  function status(s, pct) {
+    var pass = (s && s.scoring && s.scoring.pass) || 60;
+    if (s && s.scoring && s.scoring.type === "total") return pct >= 60 ? "ok" : pct >= 50 ? "warn" : "no";
+    return pct >= pass ? "ok" : pct >= pass - 10 ? "warn" : "no";
+  }
+  function color(k) { return k === "ok" ? "var(--ok)" : k === "warn" ? "#a07a1c" : "var(--no)"; }
+
+  function accountBox(st) {
+    var acc = A(), mail = acc.user && acc.user.email;
+    var h = '<div class="card"><h3>' + _("Hesap") + '</h3>';
+    if (!acc.enabled) h += '<p class="mut">' + _("Hesaplar şu an kapalı. İlerlemen bu cihazda saklanıyor.") + '</p>';
+    else if (acc.status === "loading" || acc.status === "syncing") h += '<p class="mut">' + _("Hesabına bağlanılıyor…") + '</p>';
+    else if (acc.status === "error") h += '<p class="alert no">' + _("Hesap servisine şu an ulaşılamıyor. İlerlemen bu cihazda saklanmaya devam ediyor.") + '</p><p><button class="btn gh" type="button" data-pact="retry">' + _("Tekrar dene") + '</button></p>';
+    else if (acc.status === "in") {
+      h += '<p>' + _("Giriş yapıldı:") + ' <b>' + esc(mail || "") + '</b></p>';
+      h += '<p class="mut">' + (acc.error ? _("Son eşitleme başarısız oldu, bağlantı gelince tekrar denenecek.") : acc.lastSync ? _("Son eşitleme: {t}", { t: new Date(acc.lastSync).toLocaleTimeString(window.PROVA_LOCALE || "tr-TR", { hour: "2-digit", minute: "2-digit" }) }) : _("Eşitleniyor…")) + '</p>';
+      h += '<div class="row"><button class="btn gh" type="button" data-pact="sync">' + _("Şimdi eşitle") + '</button><button class="btn gh" type="button" data-pact="signout">' + _("Çıkış yap") + '</button></div>';
+    } else if (!(acc.providers || []).length) {
+      h += '<p>' + _("Hesap açma çok yakında: giriş yapınca ilerlemen hesabına kaydedilecek ve telefonda, bilgisayarda aynı yerden devam edeceksin.") + '</p><p class="mut" style="font-size:15px">' + _("Şimdilik ilerlemen bu cihazda saklanıyor.") + '</p>';
+    } else {
+      h += '<p>' + _("Giriş yaparsan ilerlemen hesabına kaydedilir; telefonda ve bilgisayarda aynı yerden devam edersin.") + '</p>';
+      h += '<p><button class="btn" type="button" data-pact="signin">' + _("Google ile giriş yap") + '</button></p>';
+      h += '<p class="mut" style="font-size:15px">' + _("Giriş yapmadan da her şeyi kullanabilirsin; o zaman ilerlemen sadece bu cihazda kalır.") + ' <a href="#gizlilik">' + _("Gizlilik") + '</a></p>';
+    }
+    if (acc.error && acc.status !== "error") h += '<p class="mut" style="font-size:13px">' + esc(acc.error) + '</p>';
+    h += '<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">';
+    h += '<div class="row"><button class="btn gh" type="button" data-pact="export">' + _("Verilerimi indir") + '</button></div>';
+    if (acc.status === "in") h += '<p style="margin-top:6px"><button class="btn gh" type="button" data-pact="delete" style="color:var(--no)">' + _("Hesabımı sil") + '</button></p><p class="mut" style="font-size:14px">' + _("Hesabın ve hesaptaki bütün verilerin kalıcı olarak silinir. Bu cihazdaki ilerleme kalır.") + '</p>';
+    return h + '</div>';
+  }
+
+  function settingsBox(st, tg) {
+    var p = st.profile || {}, L = P().LANGS, opts = '<option value="">' + _("Seç") + '</option>';
+    Object.keys(L).forEach(function (k) {
+      Object.keys(L[k].levels).forEach(function (lv) {
+        var v = k + ":" + lv, sel = tg && tg.chosen && tg.lang === k && tg.level === lv ? " selected" : "";
+        opts += '<option value="' + v + '"' + sel + '>' + esc(L[k].name + " " + lv + " · " + L[k].levels[lv]) + '</option>';
+      });
+    });
+    return '<form class="card pform" id="pform"><h3>' + _("Hedefin ve ayarlar") + '</h3>'
+      + '<label>' + _("Adın") + '<input name="name" maxlength="60" autocomplete="name" value="' + esc(p.name || "") + '"></label>'
+      + '<label>' + _("Hedef sınav") + '<select name="target">' + opts + '</select></label>'
+      + '<label>' + _("Sınav tarihi") + '<input name="examDate" id="pdate" type="date" value="' + esc(p.examDate || "") + '"></label>'
+      + '<label>' + _("Haftalık hedef (deneme sayısı)") + '<input name="weeklyGoal" type="number" min="0" max="20" inputmode="numeric" value="' + esc(p.weeklyGoal == null ? 3 : p.weeklyGoal) + '"></label>'
+      + '<p><button class="btn" type="submit">' + _("Kaydet") + '</button> <span class="mut" id="psaved" role="status">' + esc(flash) + '</span></p></form>';
+  }
+
+  function render() {
+    var host = document.getElementById("profilv"); if (!host) return;
+    var st = P().getState(), hist = st.hist || [], p = st.profile || {}, acc = A(), L = P().LANGS, TAGS = P().TAGS;
+    var tg = target(st), set = tg && levelSet(tg.lang, tg.level);
+    var name = p.name || (acc.user && acc.user.user_metadata && (acc.user.user_metadata.full_name || acc.user.user_metadata.name)) || "";
+    var dl = daysLeft(p.examDate);
+    var mine = hist.filter(function (h) { return tg && h.lang === tg.lang && h.level === tg.level && h.m !== "full" && h.pts != null; });
+    var full = hist.filter(function (h) { return h.m === "full"; }).length;
+    var week = hist.filter(function (h) { return h.ts >= weekStart() && h.m !== "full"; }).length, goal = p.weeklyGoal == null ? 3 : p.weeklyGoal;
+    var h = '<section class="pband"><div class="pav" aria-hidden="true">' + esc(initials(name)) + '</div><div class="pmeta">'
+      + '<p class="eb">' + (acc.status === "in" ? _("Hesabına kayıtlı") : _("Bu cihazda")) + '</p>'
+      + '<h1>' + esc(name || _("Profilin")) + '</h1>'
+      + '<p class="sub">' + (acc.status === "in" ? esc(acc.user.email || "") : _("Giriş yapmadın · ilerlemen sadece bu cihazda")) + '</p>'
+      + '<p class="pchips">' + (tg ? '<span class="pill">' + _("Hedef: {e}", { e: (L[tg.lang] ? L[tg.lang].name : tg.lang) + " " + tg.level + (L[tg.lang] && L[tg.lang].levels[tg.level] ? " · " + L[tg.lang].levels[tg.level] : "") }) + '</span>' : '<span class="pill">' + _("Hedef seçilmedi") + '</span>') + '</p></div>'
+      + '<div class="pcount">' + (dl != null && dl >= 0 ? '<p class="eb">' + _("Sınava kalan") + '</p><b>' + _("{n} gün", { n: dl }) + '</b><span>' + esc(fmtDate(p.examDate + "T00:00:00", { day: "numeric", month: "long", year: "numeric" })) + '</span>'
+        : '<p class="eb">' + _("Sınav tarihi") + '</p><b style="font-size:32px">' + (dl != null ? _("Tarih geçti") : _("Eklenmedi")) + '</b><button class="btn" type="button" data-pact="focusdate" style="background:#141824;color:var(--hl);justify-self:start">' + _("Tarih ekle") + '</button>') + '</div></section>';
+    h += '<div class="w"><div class="tiles" style="margin-top:14px">'
+      + '<div class="tile"><b>' + _("Teslim edilen bölüm") + '</b><span class="n">' + hist.filter(function (x) { return x.m !== "full"; }).length + '</span><span class="mut">' + _("{n} tam sınav", { n: full }) + '</span></div>'
+      + '<div class="tile"><b>' + _("Bu hafta") + '</b><span class="n">' + week + '<small>/' + goal + '</small></span><div class="meter"><i style="width:' + Math.min(100, goal ? Math.round(week / goal * 100) : 0) + '%"></i></div></div>'
+      + '<div class="tile"><b>' + _("Seri") + '</b><span class="n">' + streak(hist) + '</span><span class="mut">' + _("gün üst üste") + '</span></div>'
+      + '<div class="tile"><b>' + _("Son deneme") + '</b><span class="n" style="font-size:40px">' + (hist.length ? esc(fmtDate(hist[hist.length - 1].ts)) : "–") + '</span><span class="mut">' + (hist.length ? esc((L[hist[hist.length - 1].lang] || {}).name || "") + " " + esc(hist[hist.length - 1].level || "") : _("Henüz yok")) + '</span></div></div>';
+
+    h += '<div class="pgrid"><div class="pmain">';
+    /* modüller */
+    h += '<section><h2 class="big" style="font-size:clamp(32px,3.6vw,44px)">' + _("Modüllere göre hazırlık") + '</h2>';
+    if (!set) h += '<p class="lead">' + _("Hedef sınavını seç ya da bir deneme çöz; hazırlık burada görünür.") + '</p>';
+    else {
+      h += '<p class="mut" style="margin:6px 0 14px">' + _("Her modülde son puanın. Çizgi geçme sınırını gösterir.") + '</p><div class="pmods">';
+      set.order.forEach(function (m) {
+        var last = mine.filter(function (x) { return x.m === m; }).pop(), M = set.mods[m];
+        if (!last) { h += '<div class="tile"><b>' + esc(M.name) + (M.tr ? ' · ' + esc(M.tr) : '') + '</b><span class="n" style="color:var(--mut)">–</span><span class="mut">' + _("Henüz çözülmedi") + '</span></div>'; return; }
+        var pct = Math.round(last.pts / (last.max || M.max) * 100), k = status(set, pct);
+        h += '<div class="tile"><b>' + esc(M.name) + (M.tr ? ' · ' + esc(M.tr) : '') + '</b><span class="n">' + last.pts + '<small>/' + (last.max || M.max) + '</small></span>' + P().pillFor(k)
+          + '<div class="meter"><i style="width:' + pct + '%;background:' + color(k) + '"></i><u style="left:' + ((set.scoring && set.scoring.type === "total") ? 60 : (set.scoring.pass || 60)) + '%"></u></div>'
+          + '<span class="mut">' + esc(fmtDate(last.ts)) + ' · ' + (last.mode === "practice" ? _("pratik") : _("sınav modu")) + '</span></div>';
+      });
+      h += '</div>';
+    }
+    h += '</section>';
+    /* grafik */
+    if (set) {
+      if (!trendMod || set.order.indexOf(trendMod) < 0) trendMod = set.order[0];
+      var series = mine.filter(function (x) { return x.m === trendMod; }).slice(-6);
+      h += '<section><div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="font-size:clamp(32px,3.6vw,44px)">' + _("Puan gelişimi") + '</h2><div class="seg" role="group" aria-label="' + _("Modül seç") + '" style="background:var(--fill)">'
+        + set.order.map(function (m) { return '<button type="button" data-pact="trend" data-m="' + m + '" aria-pressed="' + (m === trendMod) + '">' + esc(set.mods[m].name) + '</button>'; }).join("") + '</div></div>';
+      if (!series.length) h += '<p class="lead" style="margin-top:12px">' + _("Bu modülde henüz deneme yok. Bir deneme çözünce grafik burada çizilir.") + '</p>';
+      else {
+        h += '<div class="card" style="margin-top:12px"><div class="chart" role="img" aria-label="' + esc(_("{m} puanları: {v}", { m: set.mods[trendMod].name, v: series.map(function (x) { return Math.round(x.pts / (x.max || 100) * 100); }).join(", ") })) + '"><div class="line" aria-hidden="true"></div>'
+          + series.map(function (x) { var v = Math.round(x.pts / (x.max || set.mods[trendMod].max) * 100); return '<div class="col"><div class="bar" style="height:' + Math.max(v, 4) + '%;background:' + color(status(set, v)) + '">' + v + '</div></div>'; }).join("")
+          + '</div><div class="chart-x">' + series.map(function (x) { return '<span>' + esc(fmtDate(x.ts)) + '</span>'; }).join("") + '</div></div>'
+          + '<p class="mut" style="margin-top:8px">' + _("Puanlar 100 üzerinden. Kesikli çizgi: 60.") + '</p>';
+      }
+      h += '</section>';
+    }
+    /* zayıf noktalar */
+    var cnt = {};
+    hist.slice(-12).forEach(function (x) { (x.tags || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
+    var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 3);
+    h += '<section><h2 style="font-size:clamp(32px,3.6vw,44px)">' + _("Zayıf noktaların") + '</h2>';
+    if (!top.length) h += '<p class="lead">' + _("Henüz yeterli veri yok. Okuma ya da dinleme bölümü teslim edince en çok zorlandığın soru tipleri burada görünür.") + '</p>';
+    else {
+      h += '<p class="mut" style="margin:6px 0 14px">' + _("Son denemelerinde en çok hata yaptığın soru tipleri.") + '</p><div class="cards">';
+      top.forEach(function (t) { var T = TAGS[t] || [t, ""]; h += '<div class="card"><h3>' + esc(T[0]) + '</h3><p><b>' + _("{n} denemede öne çıktı", { n: cnt[t] }) + '</b></p><p class="mut">' + esc(T[1]) + '</p></div>'; });
+      h += '</div>';
+    }
+    h += '</section>';
+    /* son denemeler */
+    var last = hist.slice(-6).reverse();
+    h += '<section><div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="font-size:clamp(32px,3.6vw,44px)">' + _("Son denemeler") + '</h2><a href="#gecmis">' + _("Tüm geçmiş") + '</a></div>';
+    if (!last.length) h += '<p class="lead">' + _("Henüz kayıt yok.") + ' <a href="#start">' + _("Dillere git") + '</a></p>';
+    else h += '<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>' + _("Tarih") + '</th><th>' + _("Deneme") + '</th><th>' + _("Bölüm") + '</th><th>' + _("Mod") + '</th><th>' + _("Puan") + '</th></tr></thead><tbody>'
+      + last.map(function (x) {
+        var s = P().SETS[x.set], mod = x.m === "full" ? _("Tam sınav") : (s && s.mods[x.m] ? s.mods[x.m].name : x.m);
+        var sc = x.m === "full" ? (x.mods ? Object.values(x.mods).filter(function (v) { return v != null; }).length + "/" + Object.keys(x.mods).length + " " + _("modül") : "") : (x.pts == null ? "–" : x.pts + "/" + (x.max || ""));
+        return '<tr><td data-l="' + _("Tarih") + '">' + esc(fmtDate(x.ts)) + '</td><td data-l="' + _("Deneme") + '">' + esc(((L[x.lang] || {}).name || "") + " " + (x.level || "") + (s ? " · " + s.title : "")) + '</td><td data-l="' + _("Bölüm") + '">' + esc(mod) + '</td><td data-l="' + _("Mod") + '">' + (x.mode === "practice" ? _("Pratik") : _("Sınav")) + '</td><td data-l="' + _("Puan") + '"><b>' + esc(sc) + '</b></td></tr>';
+      }).join("") + '</tbody></table></div>';
+    h += '</section></div><aside class="paside">' + accountBox(st) + settingsBox(st, tg) + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a></p></aside></div></div>';
+    host.innerHTML = h;
+  }
+
+  function download(st) {
+    var acc = A(), data = { exportedAt: new Date().toISOString(), account: acc.user ? { id: acc.user.id, email: acc.user.email } : null, profile: st.profile || {}, history: st.hist || [], state: st };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "prova-verilerim.json"; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pact]"); if (!b) return;
+    var a = b.dataset.pact, acc = A(), st = P().getState();
+    if (a === "trend") { trendMod = b.dataset.m; render(); }
+    else if (a === "signin") { b.disabled = true; acc.signIn("google"); }
+    else if (a === "signout") { b.disabled = true; acc.signOut().then(render); }
+    else if (a === "sync") { b.disabled = true; acc.syncNow().then(render); }
+    else if (a === "retry") { acc.status = "off"; window.PROVA_ACC_RETRY && window.PROVA_ACC_RETRY(); }
+    else if (a === "export") download(st);
+    else if (a === "focusdate") { var d = document.getElementById("pdate"); if (d) { d.scrollIntoView({ block: "center" }); d.focus(); } }
+    else if (a === "delete") {
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = _("Emin misin? Hesabın kalıcı olarak silinir"); b.style.background = "var(--no)"; b.style.color = "var(--win)"; return; }
+      b.disabled = true; acc.deleteAccount().then(function (ok) { flash = ok ? _("Hesabın silindi.") : ""; render(); });
+    }
+  });
+  document.addEventListener("submit", function (e) {
+    if (!e.target || e.target.id !== "pform") return;
+    e.preventDefault();
+    var f = e.target, st = P().getState(), t = (f.target.value || "").split(":");
+    var g = parseInt(f.weeklyGoal.value, 10);
+    st.profile = Object.assign({}, st.profile || {}, {
+      name: f.name.value.trim().slice(0, 60), lang: t[0] || null, level: t[1] || null,
+      examDate: f.examDate.value || null, weeklyGoal: isNaN(g) ? 3 : Math.max(0, Math.min(20, g)), updatedAt: Date.now()
+    });
+    flash = _("Kaydedildi.");
+    P().save(); render();
+    setTimeout(function () { flash = ""; var el = document.getElementById("psaved"); if (el) el.textContent = ""; }, 2500);
+  });
+
+  function renderPrivacy() {
+    var host = document.getElementById("gizliv"); if (!host) return;
+    var sec = function (t, ps) { return '<section class="sec"><h2>' + t + '</h2>' + ps.map(function (x) { return '<p class="lead">' + x + '</p>'; }).join("") + '</section>'; };
+    host.innerHTML = '<h1>' + _("Gizlilik") + '</h1><p class="lead">' + _("Prova'yı hesap açmadan kullanabilirsin. Hesap açarsan aşağıdaki veriler saklanır.") + '</p>'
+      + sec(_("Hesap açmadan"), [_("İlerlemen, cevapların ve geçmişin sadece bu cihazın tarayıcısında saklanır. Bize hiçbir şey gelmez.")])
+      + sec(_("Google ile giriş yaparsan"), [_("Saklananlar: Google hesabındaki adın ve e-posta adresin; profil ayarların (hedef sınav, sınav tarihi, haftalık hedef, site dili); denemelerdeki cevapların, yazdığın metinler, puanların ve geçmişin."), _("Neden: Telefonda ve bilgisayarda aynı yerden devam edebilmen ve ilerlemeni profilinde görebilmen için. Verilerini satmıyoruz, reklam için kullanmıyoruz, başkasıyla paylaşmıyoruz.")])
+      + sec(_("Nerede"), [_("Veriler Supabase'in Frankfurt (Almanya) sunucularında tutulur. Her kullanıcı sadece kendi verisine erişebilir; bu, veritabanı kurallarıyla sağlanır.")])
+      + sec(_("Senin hakların"), [_("Profil sayfasından verilerinin bir kopyasını indirebilir ve hesabını silebilirsin. Hesabını silince hesaptaki bütün verilerin kalıcı olarak silinir.")])
+      + sec(_("Claude ile puanlama"), [_("Site claude.ai içinde açıldığında yazma ve konuşma cevapların puanlanmak için Claude'a gönderilebilir. Bu sadece sen \"Claude ile puanla\" ya da partnerle konuşma düğmelerini kullanınca olur.")])
+      + '<p class="note">' + _("Bu metin bilgilendirme amaçlıdır ve hukuki danışmanlık yerine geçmez.") + '</p>';
+  }
+
+  window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy };
+
+  if (window._add) window._add("en", {
+    "Hesap": "Account", "Hesap açma çok yakında: giriş yapınca ilerlemen hesabına kaydedilecek ve telefonda, bilgisayarda aynı yerden devam edeceksin.": "Accounts are coming very soon: once you sign in, your progress will be saved to your account so you can continue on your phone or computer.", "Şimdilik ilerlemen bu cihazda saklanıyor.": "For now your progress is stored on this device.", "Hesaplar şu an kapalı. İlerlemen bu cihazda saklanıyor.": "Accounts are off right now. Your progress is stored on this device.",
+    "Hesabına bağlanılıyor…": "Connecting to your account…", "Hesap servisine şu an ulaşılamıyor. İlerlemen bu cihazda saklanmaya devam ediyor.": "The account service can't be reached right now. Your progress is still stored on this device.",
+    "Tekrar dene": "Try again", "Giriş yapıldı:": "Signed in:", "Son eşitleme başarısız oldu, bağlantı gelince tekrar denenecek.": "The last sync failed; it will retry when you're back online.",
+    "Son eşitleme: {t}": "Last synced: {t}", "Eşitleniyor…": "Syncing…", "Şimdi eşitle": "Sync now", "Çıkış yap": "Sign out",
+    "Giriş yaparsan ilerlemen hesabına kaydedilir; telefonda ve bilgisayarda aynı yerden devam edersin.": "Sign in and your progress is saved to your account, so you can pick up where you left off on your phone or computer.",
+    "Google ile giriş yap": "Sign in with Google", "Giriş yapmadan da her şeyi kullanabilirsin; o zaman ilerlemen sadece bu cihazda kalır.": "You can use everything without signing in; your progress then stays on this device only.",
+    "Gizlilik": "Privacy", "Verilerimi indir": "Download my data", "Hesabımı sil": "Delete my account",
+    "Hesabın ve hesaptaki bütün verilerin kalıcı olarak silinir. Bu cihazdaki ilerleme kalır.": "Your account and all data in it are permanently deleted. Progress on this device stays.",
+    "Hedefin ve ayarlar": "Your goal and settings", "Adın": "Your name", "Hedef sınav": "Target exam", "Sınav tarihi": "Exam date",
+    "Haftalık hedef (deneme sayısı)": "Weekly goal (number of tests)", "Kaydet": "Save", "Hesabına kayıtlı": "Saved to your account", "Bu cihazda": "On this device",
+    "Profilin": "Your profile", "Giriş yapmadın · ilerlemen sadece bu cihazda": "Not signed in · progress on this device only", "Hedef: {e}": "Goal: {e}",
+    "Hedef seçilmedi": "No goal chosen", "Sınava kalan": "Until your exam", "{n} gün": "{n} days", "Tarih geçti": "Date passed", "Eklenmedi": "Not set", "Tarih ekle": "Add date",
+    "Teslim edilen bölüm": "Sections submitted", "{n} tam sınav": "{n} full exams", "Bu hafta": "This week", "Seri": "Streak", "gün üst üste": "days in a row",
+    "Son deneme": "Last test", "Henüz yok": "None yet", "Modüllere göre hazırlık": "Readiness by module",
+    "Hedef sınavını seç ya da bir deneme çöz; hazırlık burada görünür.": "Choose your target exam or take a test; your readiness shows up here.",
+    "Her modülde son puanın. Çizgi geçme sınırını gösterir.": "Your latest score in each module. The line marks the pass mark.", "Henüz çözülmedi": "Not taken yet",
+    "Puan gelişimi": "Score trend", "Modül seç": "Choose module", "Bu modülde henüz deneme yok. Bir deneme çözünce grafik burada çizilir.": "No tests in this module yet. The chart appears once you take one.",
+    "{m} puanları: {v}": "{m} scores: {v}", "Puanlar 100 üzerinden. Kesikli çizgi: 60.": "Scores out of 100. Dashed line: 60.", "Zayıf noktaların": "Your weak spots",
+    "Henüz yeterli veri yok. Okuma ya da dinleme bölümü teslim edince en çok zorlandığın soru tipleri burada görünür.": "Not enough data yet. Once you submit a reading or listening section, the question types you struggle with most appear here.",
+    "Son denemelerinde en çok hata yaptığın soru tipleri.": "The question types you got wrong most in recent tests.", "{n} denemede öne çıktı": "Came up in {n} tests",
+    "Son denemeler": "Recent tests", "Tüm geçmiş": "Full history", "modül": "modules", "Sınav": "Exam", "Gizlilik: hangi verileri saklıyoruz?": "Privacy: what data do we keep?",
+    "Emin misin? Hesabın kalıcı olarak silinir": "Are you sure? Your account will be permanently deleted", "Hesabın silindi.": "Your account has been deleted.", "Kaydedildi.": "Saved.",
+    "Prova'yı hesap açmadan kullanabilirsin. Hesap açarsan aşağıdaki veriler saklanır.": "You can use Prova without an account. If you create one, the data below is stored.",
+    "Hesap açmadan": "Without an account", "İlerlemen, cevapların ve geçmişin sadece bu cihazın tarayıcısında saklanır. Bize hiçbir şey gelmez.": "Your progress, answers and history are stored only in this device's browser. Nothing is sent to us.",
+    "Google ile giriş yaparsan": "If you sign in with Google",
+    "Saklananlar: Google hesabındaki adın ve e-posta adresin; profil ayarların (hedef sınav, sınav tarihi, haftalık hedef, site dili); denemelerdeki cevapların, yazdığın metinler, puanların ve geçmişin.": "What is stored: the name and email address of your Google account; your profile settings (target exam, exam date, weekly goal, site language); your answers in tests, the texts you write, your scores and your history.",
+    "Neden: Telefonda ve bilgisayarda aynı yerden devam edebilmen ve ilerlemeni profilinde görebilmen için. Verilerini satmıyoruz, reklam için kullanmıyoruz, başkasıyla paylaşmıyoruz.": "Why: so you can continue where you left off on your phone or computer and see your progress in your profile. We don't sell your data, use it for advertising or share it with anyone.",
+    "Nerede": "Where", "Veriler Supabase'in Frankfurt (Almanya) sunucularında tutulur. Her kullanıcı sadece kendi verisine erişebilir; bu, veritabanı kurallarıyla sağlanır.": "Data is kept on Supabase servers in Frankfurt, Germany. Each user can access only their own data; database rules enforce this.",
+    "Senin hakların": "Your rights", "Profil sayfasından verilerinin bir kopyasını indirebilir ve hesabını silebilirsin. Hesabını silince hesaptaki bütün verilerin kalıcı olarak silinir.": "From your profile page you can download a copy of your data and delete your account. Deleting your account permanently deletes all data in it.",
+    "Claude ile puanlama": "Scoring with Claude", "Site claude.ai içinde açıldığında yazma ve konuşma cevapların puanlanmak için Claude'a gönderilebilir. Bu sadece sen \"Claude ile puanla\" ya da partnerle konuşma düğmelerini kullanınca olur.": "When the site is opened inside claude.ai, your writing and speaking answers can be sent to Claude for scoring. This only happens when you use the \"Score with Claude\" or partner buttons.",
+    "Bu metin bilgilendirme amaçlıdır ve hukuki danışmanlık yerine geçmez.": "This text is for information and is not legal advice."
+  });
+})();

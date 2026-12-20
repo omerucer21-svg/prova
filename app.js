@@ -67,7 +67,7 @@ function migrate(x) {
   n.hist = (x.hist || []).map(h => ({ ...h, set: h.set === "b1-1" ? "de-b1-1" : h.set, lang: h.lang || "de", level: h.level || "B1" }));
   return n;
 }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const save = () => { st.updatedAt = Date.now(); if (st.cur && st.sets[st.cur]) st.sets[st.cur].touched = st.updatedAt; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} if (window.PROVA_ACC && window.PROVA_ACC.schedule) window.PROVA_ACC.schedule(); };
 const load = () => { try { return migrate(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } };
 const S = () => SETS[st.cur] || null;
 const SS = (id = st.cur) => st.sets[id] || (st.sets[id] = { run: {}, full: null });
@@ -226,7 +226,7 @@ function route() {
   else if (h.startsWith("s-") && SETS[h.slice(2)]) { st.cur = h.slice(2); curLang = SETS[st.cur].lang; view = "set"; save(); }
   else if (MODVIEW.test(h) && S()) { st.curMod = h.slice(2); view = "mod"; }
   else if (["lesen", "hoeren", "schreiben", "sprechen"].includes(h) && S()) { st.curMod = h; view = "mod"; }
-  else if (["ara", "sonuc", "gecmis"].includes(h)) view = h;
+  else if (["ara", "sonuc", "gecmis", "profil", "gizlilik"].includes(h)) view = h;
   else view = "start";
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
   $$("nav.main a").forEach(a => { const t = a.getAttribute("href").slice(1); const cur = t === view || (t === "start" && ["lvl", "set", "ara", "mod"].includes(view)); cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
@@ -240,8 +240,11 @@ function render() {
   else if (view === "mod") renderMod();
   else if (view === "sonuc") renderSonuc();
   else if (view === "gecmis") renderGecmis();
+  else if (view === "profil") window.PROVA_PROFILE && window.PROVA_PROFILE.render();
+  else if (view === "gizlilik") window.PROVA_PROFILE && window.PROVA_PROFILE.renderPrivacy();
 }
 let pendingScroll = null;
+function acctUi() { const a = window.PROVA_ACC, l = $('nav.main a[href="#profil"]'); if (!l || !a) return; const u = a.status === "in" && a.user, m = u && u.user_metadata || {}, nm = (st.profile && st.profile.name) || m.full_name || m.name || ""; l.dataset.in = u ? "1" : ""; l.title = u ? (u.email || "") : ""; }
 function themeUi() { const dark = document.documentElement.dataset.theme === "dark", b = $("#themebtn"), t = dark ? _("Açık temaya geç") : _("Koyu temaya geç"); if (b) { b.setAttribute("aria-label", t); b.title = t; } const mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", dark ? "#080b14" : "#e6eaf3"); }
 const crumb = parts => `<nav class="crumb" aria-label="${_("Konum")}"><a href="#start">${_("Diller")}</a>${parts.map(([t, h]) => ` › ${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join("")}</nav>`;
 const setCrumb = (s, extra) => crumb([[LANGS[s.lang].name, "#" + s.lang], [s.level + " · " + s.title, "#s-" + s.id], ...(extra || [])]);
@@ -713,7 +716,7 @@ function renderGecmis() {
   const nm = x => { const s = SETS[x.set]; return x.m === "full" ? _("Tam sınav") : s && s.mods[x.m] ? s.mods[x.m].name : x.m; };
   const ptsTxt = x => { const s = SETS[x.set]; if (x.m === "full") return (s ? s.order : Object.keys(x.mods || {})).map(m => `${s && s.mods[m] ? s.mods[m].name : m} ${x.mods && x.mods[m] != null ? x.mods[m] : "–"}`).join(" · "); return `<b>${x.pts ?? "–"}</b>${x.max ? `<span class="mut">/${x.max}</span>` : ""}${x.c != null ? ` <span class="mut">(${x.c}/${x.total || 30})</span>` : ""}`; };
   const det = x => x.per ? `<details><summary>${_("Analiz")}</summary><p>${x.per.map(([n, c, t]) => `${n}: ${c}/${t}`).join(" · ")}</p>${x.wrong && x.wrong.length ? `<p class="mut">${_("Yanlış ya da boş:")} ${x.wrong.join(", ")}</p>` : ""}${x.tags && x.tags.length ? `<p class="mut">${_("En çok zorlandığın:")} ${x.tags.map(t => (TAGS[t] || [t])[0]).join(", ")}</p>` : ""}</details>` : x.m === "full" && x.dur ? `<span class="mut">${Math.round(x.dur / 60)} ${_("dk")}</span>` : "";
-  $("#gecmisv").innerHTML = `<h1>${_("Geçmiş")}</h1><p class="lead">${_("Teslim ettiğin her bölüm ve her tam sınav burada. Sadece bu cihazda saklanır.")}</p>
+  $("#gecmisv").innerHTML = `<h1>${_("Geçmiş")}</h1><p class="lead">${window.PROVA_ACC && window.PROVA_ACC.status === "in" ? _("Teslim ettiğin her bölüm ve her tam sınav burada. Hesabına da kaydedilir.") : _("Teslim ettiğin her bölüm ve her tam sınav burada. Sadece bu cihazda saklanır.")}</p>
     ${h.length ? `<div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>${_("Tarih")}</th><th>${_("Dil")}</th><th>${_("Seviye")}</th><th>${_("Deneme")}</th><th>${_("Bölüm")}</th><th>${_("Mod")}</th><th>${_("Puan")}</th><th>${_("Ayrıntı")}</th></tr></thead><tbody>${h.map(x => `<tr><td>${new Date(x.ts).toLocaleString(window.PROVA_LOCALE || "tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td><td>${esc((LANGS[x.lang] || {}).name || "")}</td><td>${esc(x.level || "")}</td><td>${esc(SETS[x.set] ? SETS[x.set].title : x.set)}</td><td>${esc(nm(x))}</td><td>${x.mode === "exam" ? _("sınav") : _("pratik")}</td><td>${ptsTxt(x)}</td><td>${det(x)}</td></tr>`).join("")}</tbody></table></div>
     <p style="margin-top:18px"><button class="btn gh" type="button" data-act="clearhist">${_("Geçmişi sil")}</button></p>` : `<p class="lead" style="margin-top:14px">${_("Henüz kayıt yok.")}</p>`}`;
 }
@@ -796,8 +799,11 @@ function boot(d) {
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (view === "mod" && st.curMod === "hoeren") render(); }; }
   window.claude?.hot?.snapshot?.(() => st);
   langCards(); heroPanels(); themeUi();
+  window.PROVA = { getState: () => st, setState: n => { st = migrate(n) || st; save(); render(); }, save, rerender: () => render(), esc, IC, LANGS, SETS, TAGS, pillFor };
   addEventListener("hashchange", route);
   route(); caps();
+  const A = window.PROVA_ACC;
+  if (A) { A.on(() => { if (view === "profil" || view === "gecmis") render(); acctUi(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
 }
