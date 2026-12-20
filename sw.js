@@ -1,11 +1,12 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v8";
+const CACHE = "prova-v9";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./app.js",
+  "./i18n.js",
   "./fonts/barlow-latin-400-normal.woff2",
   "./fonts/barlow-latin-500-normal.woff2",
   "./fonts/barlow-latin-600-normal.woff2",

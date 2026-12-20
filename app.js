@@ -25,34 +25,34 @@ const IC = {
 };
 const ico = k => IC[k].replace("<svg", '<svg class="ico"');
 const TAGS = {
-  para: ["Eş anlamlı ifade", "Soru, metindeki kelimeleri tekrar etmez. Önce sorunun anlamını kendi kelimelerinle söyle, sonra metinde aynı anlamı taşıyan cümleyi ara."],
-  trap: ["Tuzak kelime", "Bir kelime hem şıkta hem metinde geçiyor diye o şık doğru olmaz. Kelimenin geçtiği cümlenin tamamını ve bir sonraki cümleyi oku."],
-  neg: ["Olumsuzluk ve sınır kelimeleri", "Olumsuzluk ve sınır bildiren kelimeleri (değil, yok, sadece, henüz, artık, hariç) görünce dur ve anlamı tekrar kontrol et."],
-  detail: ["Sayı, saat ve detay", "Bir sayıyı not ederken neye ait olduğunu da yaz: saat, gün, fiyat, oda numarası, peron."],
-  gist: ["Ana fikir", "Sadece ilk cümleye bakma. Metnin tamamının neyi anlattığını tek bir cümleyle söyle."],
-  opinion: ["Örtük görüş", "Kişiler ‘lehindeyim’ ya da ‘karşıyım’ demez. Verdikleri örneklerden ve son cümleden görüşlerini çıkar."],
-  change: ["Görüş değişikliği", "Eskiden, o zaman, artık, şimdi farklı düşünüyorum gibi ifadeler görürsen geçerli olan şimdiki görüştür."],
-  match: ["İki şartlı eşleştirme", "Her kişinin en az iki şartı var. Bir ilan iki şartı birden karşılamıyorsa doğru cevap o değildir."],
-  zero: ["Uyan ilan yok seçeneği", "Bu bölümde bir kişiye uyan ilan yoktur. Hiçbir ilan şartları birden karşılamıyorsa o seçeneği işaretle."],
-  who: ["Kim söyledi", "Kişisel ifadeleri yakala (bizde, kendimden, benim işimde). Sunucu da bir cevap olabilir."],
-  time: ["Saat ve gün", "Saatler ve günler tuzaklıdır: önce söylenen bilgi sonradan düzeltilebilir. Son söyleneni dinle."],
-  place: ["Yer ve yön", "Kat, oda, peron, sokak gibi yer bilgilerini dinlerken not al. Önce söylenen yer değişebilir."],
-  sign: ["Tabela ve duyuru", "Kısa yazılarda tek kelime anlamı değiştirir: sadece, her gün, kapalı, ücretsiz, yasak."]
+  para: [_("Eş anlamlı ifade"), _("Soru, metindeki kelimeleri tekrar etmez. Önce sorunun anlamını kendi kelimelerinle söyle, sonra metinde aynı anlamı taşıyan cümleyi ara.")],
+  trap: [_("Tuzak kelime"), _("Bir kelime hem şıkta hem metinde geçiyor diye o şık doğru olmaz. Kelimenin geçtiği cümlenin tamamını ve bir sonraki cümleyi oku.")],
+  neg: [_("Olumsuzluk ve sınır kelimeleri"), _("Olumsuzluk ve sınır bildiren kelimeleri (değil, yok, sadece, henüz, artık, hariç) görünce dur ve anlamı tekrar kontrol et.")],
+  detail: [_("Sayı, saat ve detay"), _("Bir sayıyı not ederken neye ait olduğunu da yaz: saat, gün, fiyat, oda numarası, peron.")],
+  gist: [_("Ana fikir"), _("Sadece ilk cümleye bakma. Metnin tamamının neyi anlattığını tek bir cümleyle söyle.")],
+  opinion: [_("Örtük görüş"), _("Kişiler ‘lehindeyim’ ya da ‘karşıyım’ demez. Verdikleri örneklerden ve son cümleden görüşlerini çıkar.")],
+  change: [_("Görüş değişikliği"), _("Eskiden, o zaman, artık, şimdi farklı düşünüyorum gibi ifadeler görürsen geçerli olan şimdiki görüştür.")],
+  match: [_("İki şartlı eşleştirme"), _("Her kişinin en az iki şartı var. Bir ilan iki şartı birden karşılamıyorsa doğru cevap o değildir.")],
+  zero: [_("Uyan ilan yok seçeneği"), _("Bu bölümde bir kişiye uyan ilan yoktur. Hiçbir ilan şartları birden karşılamıyorsa o seçeneği işaretle.")],
+  who: [_("Kim söyledi"), _("Kişisel ifadeleri yakala (bizde, kendimden, benim işimde). Sunucu da bir cevap olabilir.")],
+  time: [_("Saat ve gün"), _("Saatler ve günler tuzaklıdır: önce söylenen bilgi sonradan düzeltilebilir. Son söyleneni dinle.")],
+  place: [_("Yer ve yön"), _("Kat, oda, peron, sokak gibi yer bilgilerini dinlerken not al. Önce söylenen yer değişebilir.")],
+  sign: [_("Tabela ve duyuru"), _("Kısa yazılarda tek kelime anlamı değiştirir: sadece, her gün, kapalı, ücretsiz, yasak.")]
 };
-const LVL_TR = { A1: "Başlangıç", A2: "Temel", B1: "Orta", B2: "İleri orta", C1: "İleri", C2: "Ustalık" };
+const LVL_TR = { A1: _("Başlangıç"), A2: _("Temel"), B1: _("Orta"), B2: _("İleri orta"), C1: _("İleri"), C2: _("Ustalık") };
 const LANGS = {
-  de: { name: "Almanca", native: "Deutsch", exam: "Goethe-Zertifikat", org: "Goethe-Institut (B1 ve üstünde ÖSD ile ortak)", tts: "de",
+  de: { name: _("Almanca"), native: "Deutsch", exam: "Goethe-Zertifikat", org: _("Goethe-Institut (B1 ve üstünde ÖSD ile ortak)"), tts: "de",
     levels: { A1: "Start Deutsch 1", A2: "Goethe-Zertifikat A2", B1: "Goethe-Zertifikat B1", B2: "Goethe-Zertifikat B2", C1: "Goethe-Zertifikat C1", C2: "Goethe-Zertifikat C2" },
-    mods: ["Hören · dinleme", "Lesen · okuma", "Schreiben · yazma", "Sprechen · konuşma"], rule: "A1'de toplam en az 60/100. B1 ve üstünde her modülde en az 60/100, modüller ayrı belgelenir." },
-  it: { name: "İtalyanca", native: "Italiano", exam: "CILS ya da CELI", org: "Siena ya da Perugia Yabancılar Üniversitesi (karar verilmedi)", tts: "it",
+    mods: [_("Hören · dinleme"), _("Lesen · okuma"), _("Schreiben · yazma"), _("Sprechen · konuşma")], rule: _("A1'de toplam en az 60/100. B1 ve üstünde her modülde en az 60/100, modüller ayrı belgelenir.") },
+  it: { name: _("İtalyanca"), native: "Italiano", exam: _("CILS ya da CELI"), org: _("Siena ya da Perugia Yabancılar Üniversitesi (karar verilmedi)"), tts: "it",
     levels: { A1: "CILS A1", A2: "CILS A2", B1: "CILS UNO-B1", B2: "CILS DUE-B2", C1: "CILS TRE-C1", C2: "CILS QUATTRO-C2" },
-    mods: ["Ascolto · dinleme", "Lettura · okuma", "Strutture · dil yapıları", "Scrittura · yazma", "Orale · konuşma"], rule: "CILS'te her beceri ayrı geçilir ve geçilen beceri saklanır. CELI'de yazılı ve sözlü ayrı geçilir." },
-  fr: { name: "Fransızca", native: "Français", exam: "DELF / DALF", org: "France Éducation international", tts: "fr",
+    mods: [_("Ascolto · dinleme"), _("Lettura · okuma"), _("Strutture · dil yapıları"), _("Scrittura · yazma"), _("Orale · konuşma")], rule: _("CILS'te her beceri ayrı geçilir ve geçilen beceri saklanır. CELI'de yazılı ve sözlü ayrı geçilir.") },
+  fr: { name: _("Fransızca"), native: "Français", exam: "DELF / DALF", org: "France Éducation international", tts: "fr",
     levels: { A1: "DELF A1", A2: "DELF A2", B1: "DELF B1", B2: "DELF B2", C1: "DALF C1", C2: "DALF C2" },
-    mods: ["Compréhension de l’oral · dinleme", "Compréhension des écrits · okuma", "Production écrite · yazma", "Production orale · konuşma"], rule: "Toplam en az 50/100 ve her bölümde en az 5/25." },
-  es: { name: "İspanyolca", native: "Español", exam: "DELE", org: "Instituto Cervantes", tts: "es",
+    mods: [_("Compréhension de l’oral · dinleme"), _("Compréhension des écrits · okuma"), _("Production écrite · yazma"), _("Production orale · konuşma")], rule: _("Toplam en az 50/100 ve her bölümde en az 5/25.") },
+  es: { name: _("İspanyolca"), native: "Español", exam: "DELE", org: "Instituto Cervantes", tts: "es",
     levels: { A1: "DELE A1", A2: "DELE A2", B1: "DELE B1", B2: "DELE B2", C1: "DELE C1", C2: "DELE C2" },
-    mods: ["Comprensión de lectura · okuma", "Comprensión auditiva · dinleme", "Expresión escrita · yazma", "Expresión oral · konuşma"], rule: "İki grupta da en az 30/50: okuma + yazma, dinleme + konuşma." }
+    mods: [_("Comprensión de lectura · okuma"), _("Comprensión auditiva · dinleme"), _("Expresión escrita · yazma"), _("Expresión oral · konuşma")], rule: _("İki grupta da en az 30/50: okuma + yazma, dinleme + konuşma.") }
 };
 const setsFor = (lang, lvl) => Object.values(SETS).filter(s => s.lang === lang && (!lvl || s.level === lvl));
 
@@ -90,7 +90,7 @@ function optsOf(it, p, s = S()) {
   if (t === "who") return Object.entries(p.who);
   return Object.entries(it.o);
 }
-const label = (it, p, v) => { if (v == null || v === "") return "boş"; const o = optsOf(it, p).find(x => x[0] === v); return o && o[1] ? v + ") " + o[1] : v; };
+const label = (it, p, v) => { if (v == null || v === "") return _("boş"); const o = optsOf(it, p).find(x => x[0] === v); return o && o[1] ? v + ") " + o[1] : v; };
 function score(m, id = st.cur) {
   const s = SETS[id], r = runOf(m, id) || { ans: {} }, items = allItems(m, s), tag = {};
   let c = 0, blanks = 0; const wrong = [];
@@ -190,14 +190,14 @@ const CV = { f: "airy", m: "buttery", f2: "glassy", m2: "rounded" };
 async function speak(lines, rate) {
   if (useClaude()) {
     try { await AU.tts.speak(lines.map(l => ({ text: l.t, voice: CV[l.g] || "airy", language: lang(), rate }))); return; }
-    catch (e) { if (e && (e.code === "viewer_stopped" || e.code === "busy")) throw e; AU.src = "browser"; flash("Claude sesi şu an kullanılamıyor (" + (e && e.code || "hata") + "). Tarayıcı sesine geçildi."); }
+    catch (e) { if (e && (e.code === "viewer_stopped" || e.code === "busy")) throw e; AU.src = "browser"; flash(_("Claude sesi şu an kullanılamıyor (") + (e && e.code || "hata") + _("). Tarayıcı sesine geçildi.")); }
   }
   await speakBrowser(lines, rate);
 }
 function stopAudio() { AU.stop = true; try { AU.tts && AU.tts.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} }
 function audioSource() {
-  if (useClaude()) return "Claude sesi";
-  if (AU.voices.length) return "Tarayıcı sesi: " + AU.voices.slice(0, 2).map(v => v.name).join(", ");
+  if (useClaude()) return _("Claude sesi");
+  if (AU.voices.length) return _("Tarayıcı sesi: ") + AU.voices.slice(0, 2).map(v => v.name).join(", ");
   return "";
 }
 function flash(t) { const el = $("#flash"); if (el) { el.textContent = t; el.hidden = false; } }
@@ -215,7 +215,7 @@ function caps() {
     render();
   }).catch(() => {});
 }
-const micBtn = id => DICT ? `<button class="mic" type="button" data-act="mic" data-t="${id}" aria-pressed="false" aria-label="Konuşarak yaz">${IC.mic}</button>` : "";
+const micBtn = id => DICT ? `<button class="mic" type="button" data-act="mic" data-t="${id}" aria-pressed="false" aria-label="${_("Konuşarak yaz")}">${IC.mic}</button>` : "";
 
 /* ---------- routing ---------- */
 const MODVIEW = /^m-(lesen|hoeren|schreiben|sprechen)$/;
@@ -242,75 +242,75 @@ function render() {
   else if (view === "gecmis") renderGecmis();
 }
 let pendingScroll = null;
-function themeUi() { const dark = document.documentElement.dataset.theme === "dark", b = $("#themebtn"), t = dark ? "Açık temaya geç" : "Koyu temaya geç"; if (b) { b.setAttribute("aria-label", t); b.title = t; } const mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", dark ? "#080b14" : "#e6eaf3"); }
-const crumb = parts => `<nav class="crumb" aria-label="Konum"><a href="#start">Diller</a>${parts.map(([t, h]) => ` › ${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join("")}</nav>`;
+function themeUi() { const dark = document.documentElement.dataset.theme === "dark", b = $("#themebtn"), t = dark ? _("Açık temaya geç") : _("Koyu temaya geç"); if (b) { b.setAttribute("aria-label", t); b.title = t; } const mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", dark ? "#080b14" : "#e6eaf3"); }
+const crumb = parts => `<nav class="crumb" aria-label="${_("Konum")}"><a href="#start">${_("Diller")}</a>${parts.map(([t, h]) => ` › ${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join("")}</nav>`;
 const setCrumb = (s, extra) => crumb([[LANGS[s.lang].name, "#" + s.lang], [s.level + " · " + s.title, "#s-" + s.id], ...(extra || [])]);
 
 /* ---------- language + level pages ---------- */
 function renderLvl() {
   const L = LANGS[curLang], any = setsFor(curLang).length;
   $("#lvlv").innerHTML = crumb([[L.name]]) + `<h1>${esc(L.native)} <span class="mut" style="font-size:.55em">${esc(L.name)}</span></h1>
-    <p class="lead">${any ? "Seviyeni seç. Hazır olan seviyelerde tek modül ya da tam sınav çözebilirsin." : "Bu dil hazırlanıyor. Seviyeler ve sınav formatı aşağıda, denemeler eklendikçe açılacak."}</p>
+    <p class="lead">${any ? _("Seviyeni seç. Hazır olan seviyelerde tek modül ya da tam sınav çözebilirsin.") : _("Bu dil hazırlanıyor. Seviyeler ve sınav formatı aşağıda, denemeler eklendikçe açılacak.")}</p>
     <div class="lvls">${Object.entries(L.levels).map(([lv, ex]) => { const ss = setsFor(curLang, lv); return ss.length
-      ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span><span class="pill ok">${IC.ok}${ss.length} deneme hazır</span><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
-      : `<div class="lvc off" aria-disabled="true"><b>${lv}</b><span class="mut">${LVL_TR[lv]} · ${esc(ex)}</span><span class="pill">Yakında</span></div>`; }).join("")}</div>
-    <div class="fmt"><div class="card"><h3>Sınavın bölümleri</h3><div class="chips">${L.mods.map(m => `<span>${esc(m)}</span>`).join("")}</div></div>
-    <div class="card"><h3>Geçme kuralı</h3><p>${esc(L.rule)}</p><p class="mut">Sınavı yapan kurum: ${esc(L.org)}</p></div></div>`;
+      ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span><span class="pill ok">${IC.ok}${_("{n} deneme hazır", { n: ss.length })}</span><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
+      : `<div class="lvc off" aria-disabled="true"><b>${lv}</b><span class="mut">${LVL_TR[lv]} · ${esc(ex)}</span><span class="pill">${_("Yakında")}</span></div>`; }).join("")}</div>
+    <div class="fmt"><div class="card"><h3>${_("Sınavın bölümleri")}</h3><div class="chips">${L.mods.map(m => `<span>${esc(m)}</span>`).join("")}</div></div>
+    <div class="card"><h3>${_("Geçme kuralı")}</h3><p>${esc(L.rule)}</p><p class="mut">${_("Sınavı yapan kurum:")} ${esc(L.org)}</p></div></div>`;
 }
 function langCards() {
   const host = $("#langcards"); if (!host) return;
   host.innerHTML = Object.entries(LANGS).map(([k, L]) => { const lv = new Set(setsFor(k).map(s => s.level)), n = setsFor(k).length;
     return `<a class="lang${lv.size ? "" : " soon"}" role="listitem" href="#${k}"><span class="nm">${esc(L.native)}</span><span class="ex">${esc(L.name)} · ${esc(L.exam)}</span>
-      <span class="lv" aria-label="Seviyeler">${Object.keys(L.levels).map(x => `<i class="${lv.has(x) ? "on" : ""}" title="${lv.has(x) ? x + " hazır" : x + " yakında"}">${x}</i>`).join("")}</span>
-      <span class="bt"><span>${n ? n + " deneme hazır" : "Yakında"}</span><span class="rnd ${n ? "dk" : "lt"}" aria-hidden="true">${IC.ne}</span></span></a>`; }).join("");
+      <span class="lv" aria-label="Seviyeler">${Object.keys(L.levels).map(x => `<i class="${lv.has(x) ? "on" : ""}" title="${lv.has(x) ? x + _(" hazır") : x + _(" yakında")}">${x}</i>`).join("")}</span>
+      <span class="bt"><span>${n ? _("{n} deneme hazır", { n }) : _("Yakında")}</span><span class="rnd ${n ? "dk" : "lt"}" aria-hidden="true">${IC.ne}</span></span></a>`; }).join("");
 }
 let featIdx = 0;
 function heroPanels() {
   const all = Object.values(SETS), f = $("#feat"), st2 = $("#stats"); if (!all.length) return;
   const items = all.reduce((t, x) => t + x.order.filter(m => x.mods[m].kind === "obj").reduce((u, m) => u + allItems(m, x).length, 0), 0);
-  if (st2) st2.innerHTML = `<div><b>${all.length}</b><span>deneme hazır</span></div><div><b>${items}</b><span>okuma ve dinleme sorusu</span></div><div><b>4</b><span>modül, gerçek sürelerle</span></div>`;
+  if (st2) st2.innerHTML = `<div><b>${all.length}</b><span>${_("hazır deneme sayısı")}</span></div><div><b>${items}</b><span>${_("okuma ve dinleme sorusu")}</span></div><div><b>4</b><span>${_("modül, gerçek sürelerle")}</span></div>`;
   if (!f) return;
   const s = all[(featIdx % all.length + all.length) % all.length], two = n => String(n).padStart(2, "0");
-  f.innerHTML = `<div class="th"><img src="img/set-${esc(s.id)}.jpg" alt="${esc(LANGS[s.lang].name)} ${s.level} denemesinin okuma ekranı" onerror="this.parentElement.style.visibility='hidden'"></div>
-    <div class="tx"><div class="tp"><span class="eb">Hazır deneme</span><span class="eb" style="letter-spacing:.08em">${two(featIdx % all.length + 1)} / ${two(all.length)}</span></div>
-    <h3>${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}</h3><span class="mut" style="font-size:15px">${esc(s.exam)} formatı · ${s.order.length} modül · tam sınav</span>
-    <div class="ft"><a class="lk" href="#s-${esc(s.id)}">Denemeyi aç ${IC.right.replace("<svg", '<svg width="16" height="16"')}</a>${all.length > 1 ? `<button class="rnd" type="button" data-act="feat" data-d="-1" aria-label="Önceki deneme">${IC.left}</button><button class="rnd dk" type="button" data-act="feat" data-d="1" aria-label="Sonraki deneme">${IC.right}</button>` : ""}</div></div>`;
+  f.innerHTML = `<div class="th"><img src="img/set-${esc(s.id)}.jpg" alt="" onerror="this.parentElement.style.visibility='hidden'"></div>
+    <div class="tx"><div class="tp"><span class="eb">${_("Hazır deneme")}</span><span class="eb" style="letter-spacing:.08em">${two(featIdx % all.length + 1)} / ${two(all.length)}</span></div>
+    <h3>${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}</h3><span class="mut" style="font-size:15px">${esc(s.exam)} ${_("formatı ·")} ${s.order.length} ${_("modül · tam sınav")}</span>
+    <div class="ft"><a class="lk" href="#s-${esc(s.id)}">${_("Denemeyi aç")} ${IC.right.replace("<svg", '<svg width="16" height="16"')}</a>${all.length > 1 ? `<button class="rnd" type="button" data-act="feat" data-d="-1" aria-label="${_("Önceki deneme")}">${IC.left}</button><button class="rnd dk" type="button" data-act="feat" data-d="1" aria-label="${_("Sonraki deneme")}">${IC.right}</button>` : ""}</div></div>`;
 }
 
 /* ---------- set page ---------- */
 const fullOn = (id = st.cur) => { const f = st.sets[id] && st.sets[id].full; return !!(f && !f.done); };
 function status(m) {
   const r = runOf(m);
-  if (!r || !r.start) return { k: "new", t: "Başlamadı" };
-  if (!r.done) return { k: "run", t: "Devam ediyor" };
+  if (!r || !r.start) return { k: "new", t: _("Başlamadı") };
+  if (!r.done) return { k: "run", t: _("Devam ediyor") };
   const p = modPts(m);
-  if (p == null) return { k: "done", t: "Teslim edildi, değerlendirme bekliyor" };
-  return { k: modStatus(m) || "done", t: p + " / " + MOD(m).max + " puan" };
+  if (p == null) return { k: "done", t: _("Teslim edildi, değerlendirme bekliyor") };
+  return { k: modStatus(m) || "done", t: p + " / " + MOD(m).max + _(" puan") };
 }
-const pillFor = k => k === "ok" ? `<span class="pill ok">${IC.ok}Geçer</span>` : k === "warn" ? `<span class="pill warn">${IC.warn}Sınırda</span>` : k === "no" ? `<span class="pill no">${IC.no}Geçmez</span>` : "";
+const pillFor = k => k === "ok" ? `<span class="pill ok">${IC.ok}${_("Geçer")}</span>` : k === "warn" ? `<span class="pill warn">${IC.warn}${_("Sınırda")}</span>` : k === "no" ? `<span class="pill no">${IC.no}${_("Geçmez")}</span>` : "";
 function renderSet() {
   const s = S(); if (!s) { location.hash = "#start"; return; }
-  const full = fullOn(), mins = s.order.map(m => MOD(m).kind === "speak" ? `${MOD(m).name} ${s.sprechen.prepMinutes} dk hazırlık` : `${MOD(m).name} ${s[m].minutes} dk`).join(", ");
+  const full = fullOn(), mins = s.order.map(m => MOD(m).kind === "speak" ? `${MOD(m).name} ${s.sprechen.prepMinutes} ${_("dk hazırlık")}` : `${MOD(m).name} ${s[m].minutes} ${_("dk")}`).join(", ");
   $("#setv").innerHTML = crumb([[LANGS[s.lang].name, "#" + s.lang], [s.level + " · " + s.title]]) + `
     <h1>${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}</h1>
-    <p class="lead">${esc(s.exam)} formatında. ${esc(s.note || "")} ${esc(s.scoring.rule || "")}</p>
-    <div class="modes" role="radiogroup" aria-label="Çözme modu">
-      <button class="mode" role="radio" aria-checked="${st.mode === "exam"}" data-act="mode" data-v="exam" type="button"><b>Sınav modu</b><span class="mut">Süre durmaz ve bitince teslim edilir. Dinleme metinleri gerçek sınavdaki kadar çalınır, metinler gizlidir. Gerçek seviyeni bu mod ölçer.</span></button>
-      <button class="mode" role="radio" aria-checked="${st.mode === "practice"}" data-act="mode" data-v="practice" type="button"><b>Pratik modu</b><span class="mut">Süre sınırı ve dinleme sınırı yok, metni gösterebilirsin. Puan geçmişe ‘pratik’ olarak yazılır.</span></button>
+    <p class="lead">${esc(s.exam)} ${_("formatında.")} ${esc(s.note || "")} ${esc(s.scoring.rule || "")}</p>
+    <div class="modes" role="radiogroup" aria-label="${_("Çözme modu")}">
+      <button class="mode" role="radio" aria-checked="${st.mode === "exam"}" data-act="mode" data-v="exam" type="button"><b>${_("Sınav modu")}</b><span class="mut">${_("Süre durmaz ve bitince teslim edilir. Dinleme metinleri gerçek sınavdaki kadar çalınır, metinler gizlidir. Gerçek seviyeni bu mod ölçer.")}</span></button>
+      <button class="mode" role="radio" aria-checked="${st.mode === "practice"}" data-act="mode" data-v="practice" type="button"><b>${_("Pratik modu")}</b><span class="mut">${_("Süre sınırı ve dinleme sınırı yok, metni gösterebilirsin. Puan geçmişe ‘pratik’ olarak yazılır.")}</span></button>
     </div>
-    <section class="full"><div><h2>${full ? "Tam sınav devam ediyor" : "Tam sınav"}</h2><p>${full ? `Sıradaki modül: ${MOD(s.order[SS().full.idx]).name}. Puanlar sonda birlikte gösterilir.` : `Bütün modüller gerçek sırasıyla arka arkaya: ${esc(mins)}. Her zaman sınav modunda çalışır. Sonunda tek bir rapor alırsın.`}</p></div>
-      ${full ? `<a class="btn" href="#ara">Devam et</a>` : `<button class="btn" type="button" data-act="fullstart">Tam sınavı başlat</button>`}</section>
-    <h2 class="setsub">Ya da tek modül çalış</h2>
+    <section class="full"><div><h2>${full ? _("Tam sınav devam ediyor") : _("Tam sınav")}</h2><p>${full ? `${_("Sıradaki modül:")} ${MOD(s.order[SS().full.idx]).name}${_(". Puanlar sonda birlikte gösterilir.")}` : `${_("Bütün modüller gerçek sırasıyla arka arkaya:")} ${esc(mins)}${_(". Her zaman sınav modunda çalışır. Sonunda tek bir rapor alırsın.")}`}</p></div>
+      ${full ? `<a class="btn" href="#ara">${_("Devam et")}</a>` : `<button class="btn" type="button" data-act="fullstart">${_("Tam sınavı başlat")}</button>`}</section>
+    <h2 class="setsub">${_("Ya da tek modül çalış")}</h2>
     <div class="mods">${s.order.map(m => { const M = MOD(m), St = status(m), r = runOf(m), answered = M.kind === "obj" && r ? Object.keys(r.ans).length : 0, tot = M.kind === "obj" ? allItems(m).length : 0;
       return `<article class="mod"><h2>${esc(M.name)} <small>${esc(M.tr)}</small></h2><p class="mut">${esc(M.info || "")}</p>
-        <p class="st">${St.k === "run" ? `<span class="pill run">${IC.clock}${St.t}${answered ? " · " + answered + "/" + tot : ""}</span>` : St.k === "new" ? `<span class="pill">${St.t}</span>` : pillFor(St.k) + " " + esc(St.t)}${r && r.mode === "practice" && r.start ? ' <span class="pill">pratik</span>' : ""}</p>
-        <div class="row"><a class="btn" href="#m-${m}">${St.k === "new" ? "Başlat" : St.k === "run" ? "Devam et" : "İncele"}</a>${r && r.done ? `<button class="btn gh" type="button" data-act="reset" data-m="${m}">Yeniden çöz</button>` : ""}</div></article>`; }).join("")}</div>
-    ${s.order.some(m => runOf(m) && runOf(m).done) ? `<p style="margin-top:22px"><a class="btn hl" href="#sonuc">Sonuç ve analiz</a></p>` : ""}
-    ${s.links ? `<div class="note" style="margin-top:24px"><b>Resmi örnek setler:</b> ${s.links.map(l => `<a href="${esc(l.url)}">${esc(l.t)}</a>`).join(" · ")}</div>` : ""}`;
+        <p class="st">${St.k === "run" ? `<span class="pill run">${IC.clock}${St.t}${answered ? " · " + answered + "/" + tot : ""}</span>` : St.k === "new" ? `<span class="pill">${St.t}</span>` : pillFor(St.k) + " " + esc(St.t)}${r && r.mode === "practice" && r.start ? _(" <span class=\"pill\">pratik</span>") : ""}</p>
+        <div class="row"><a class="btn" href="#m-${m}">${St.k === "new" ? _("Başlat") : St.k === "run" ? _("Devam et") : _("İncele")}</a>${r && r.done ? `<button class="btn gh" type="button" data-act="reset" data-m="${m}">${_("Yeniden çöz")}</button>` : ""}</div></article>`; }).join("")}</div>
+    ${s.order.some(m => runOf(m) && runOf(m).done) ? `<p style="margin-top:22px"><a class="btn hl" href="#sonuc">${_("Sonuç ve analiz")}</a></p>` : ""}
+    ${s.links ? `<div class="note" style="margin-top:24px"><b>${_("Resmi örnek setler:")}</b> ${s.links.map(l => `<a href="${esc(l.url)}">${esc(l.t)}</a>`).join(" · ")}</div>` : ""}`;
 }
 function startFull(b) {
   const s = S(), any = s.order.some(m => runOf(m) && runOf(m).start);
-  if (any && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Emin misin? Bu denemedeki cevapların silinir"; b.style.background = "var(--no)"; b.style.borderColor = "var(--no)"; b.style.color = "var(--win)"; return; }
+  if (any && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = _("Emin misin? Bu denemedeki cevapların silinir"); b.style.background = "var(--no)"; b.style.borderColor = "var(--no)"; b.style.color = "var(--win)"; return; }
   stopAudio(); SS().run = {}; st.mode = "exam"; SS().full = { start: Date.now(), idx: 0, done: false };
   const m = s.order[0], r = R(m); r.start = Date.now(); r.mode = "exam"; r.full = true; part = {};
   save(); location.hash = "#m-" + m;
@@ -318,13 +318,13 @@ function startFull(b) {
 function fullNext() { const s = S(), m = s.order[SS().full.idx], r = R(m); if (!r.start) { r.start = Date.now(); r.mode = "exam"; r.full = true; save(); } location.hash = "#m-" + m; }
 function renderAra() {
   const host = $("#arav"), s = S(), f = s && SS().full;
-  if (!f) { host.innerHTML = `<h1>Tam sınav başlamadı</h1><p class="lead"><a href="#start">Dillere dön</a></p>`; return; }
+  if (!f) { host.innerHTML = `<h1>${_("Tam sınav başlamadı")}</h1><p class="lead"><a href="#start">${_("Dillere dön")}</a></p>`; return; }
   const i = f.idx, next = s.order[i];
-  host.innerHTML = setCrumb(s, [["Tam sınav"]]) + `<h1>${f.done ? "Tam sınav bitti" : MOD(s.order[i - 1]).name + " teslim edildi"}</h1>
-    <div class="track" style="grid-template-columns:repeat(${s.order.length},minmax(0,1fr))">${s.order.map((m, k) => `<div class="${k < i || f.done ? "ok" : k === i ? "cur" : ""}">${esc(MOD(m).name)}<small>${k < i || f.done ? "teslim edildi" : k === i ? "sıradaki" : "bekliyor"}</small></div>`).join("")}</div>
-    ${f.done ? `<p><a class="btn hl" href="#sonuc">Raporu gör</a></p>` : `<p class="lead">Sıradaki modül <b>${esc(MOD(next).name)}</b> (${MOD(next).kind === "speak" ? s.sprechen.prepMinutes + " dakika hazırlık, sonra konuşma" : s[next].minutes + " dakika"}). Gerçek sınavda konuşma bölümü çoğu zaman aynı gün ya da başka bir gün yapılır. Hazır olduğunda başla, süre başlattığın an işler.</p>
-    <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-act="fullnext">${esc(MOD(next).name)} bölümünü başlat</button><button class="btn gh" type="button" data-act="fullquit">Tam sınavı bırak</button></p>
-    <p class="mut" style="margin-top:10px">Puanlar tam sınav bitince birlikte gösterilir.</p>`}`;
+  host.innerHTML = setCrumb(s, [[_("Tam sınav")]]) + `<h1>${f.done ? _("Tam sınav bitti") : MOD(s.order[i - 1]).name + _(" teslim edildi")}</h1>
+    <div class="track" style="grid-template-columns:repeat(${s.order.length},minmax(0,1fr))">${s.order.map((m, k) => `<div class="${k < i || f.done ? "ok" : k === i ? "cur" : ""}">${esc(MOD(m).name)}<small>${k < i || f.done ? _("teslim edildi") : k === i ? _("sıradaki") : _("bekliyor")}</small></div>`).join("")}</div>
+    ${f.done ? `<p><a class="btn hl" href="#sonuc">${_("Raporu gör")}</a></p>` : `<p class="lead">${_("Sıradaki modül")} <b>${esc(MOD(next).name)}</b> (${MOD(next).kind === "speak" ? s.sprechen.prepMinutes + _(" dakika hazırlık, sonra konuşma") : s[next].minutes + _(" dakika")}${_("). Gerçek sınavda konuşma bölümü çoğu zaman aynı gün ya da başka bir gün yapılır. Hazır olduğunda başla, süre başlattığın an işler.")}</p>
+    <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-act="fullnext">${_("{m} bölümünü başlat", { m: esc(MOD(next).name) })}</button><button class="btn gh" type="button" data-act="fullquit">${_("Tam sınavı bırak")}</button></p>
+    <p class="mut" style="margin-top:10px">${_("Puanlar tam sınav bitince birlikte gösterilir.")}</p>`}`;
 }
 
 /* ---------- module view ---------- */
@@ -336,28 +336,28 @@ function renderMod() {
 function bar(m, extra) {
   const r = R(m), M = MOD(m), exam = r.mode === "exam" && !!limitOf(m);
   const t = exam && !r.done ? remain(m) : elapsed(m), tot = M.kind === "obj" ? allItems(m).length : 0;
-  const nextBtn = r.done ? (r.full && fullOn() ? `<a class="btn hl" href="#ara">Sıradaki bölüm</a>` : `<a class="btn hl" href="#sonuc">Analizi gör</a>`) : `<button class="btn" type="button" data-act="submit" data-m="${m}">${M.kind === "speak" ? "Bitir" : "Teslim et"}</button>`;
+  const nextBtn = r.done ? (r.full && fullOn() ? `<a class="btn hl" href="#ara">${_("Sıradaki bölüm")}</a>` : `<a class="btn hl" href="#sonuc">${_("Analizi gör")}</a>`) : `<button class="btn" type="button" data-act="submit" data-m="${m}">${M.kind === "speak" ? _("Bitir") : _("Teslim et")}</button>`;
   return `<div class="bar"><div class="w"><span class="nm">${esc(M.name)}</span>
-    <span class="tm${exam && !r.done && t < 300 && M.kind !== "speak" ? " low" : ""}" id="tm" title="${r.done ? "Kullanılan süre" : exam ? "Kalan süre" : "Geçen süre"}">${IC.clock}<span>${mmss(t)}</span></span>
-    <span class="pr">${r.done ? "Teslim edildi" : M.kind === "obj" ? `Cevaplanan <b>${Object.keys(r.ans).length}</b>/${tot}` : M.kind === "speak" ? (exam ? "Hazırlık süresi" : r.mode === "exam" ? "Hazırlık yok, hemen başla" : "Pratik") : ""}${r.mode === "exam" || r.done ? "" : " · pratik"}</span>
+    <span class="tm${exam && !r.done && t < 300 && M.kind !== "speak" ? " low" : ""}" id="tm" title="${r.done ? _("Kullanılan süre") : exam ? _("Kalan süre") : _("Geçen süre")}">${IC.clock}<span>${mmss(t)}</span></span>
+    <span class="pr">${r.done ? _("Teslim edildi") : M.kind === "obj" ? `Cevaplanan <b>${Object.keys(r.ans).length}</b>/${tot}` : M.kind === "speak" ? (exam ? _("Hazırlık süresi") : r.mode === "exam" ? _("Hazırlık yok, hemen başla") : _("Pratik")) : ""}${r.mode === "exam" || r.done ? "" : _(" · pratik")}</span>
     ${extra || ""}${nextBtn}</div></div>`;
 }
 function introHtml(m) {
   const s = S(), M = MOD(m);
-  const claudeNote = M.kind === "write" ? (SAMPLE ? "Teslim ettikten sonra metinlerini <b>Claude</b> sınavın ölçütleriyle puanlar." : "Teslim ettikten sonra metinlerini kontrol listesiyle kendin puanlarsın. Site claude.ai içinde açıldığında Claude da puanlayabilir.")
-    : M.kind === "speak" ? (SAMPLE ? "Partnerin <b>Claude</b>. Konuşarak ya da yazarak cevap verirsin, sonunda Claude puanlar. Telaffuz puanlanamaz." : "Partner yok: görevleri süreyle ve kontrol listesiyle kendi başına çalışırsın. Site claude.ai içinde açıldığında Claude partner olur.") : "";
+  const claudeNote = M.kind === "write" ? (SAMPLE ? _("Teslim ettikten sonra metinlerini <b>Claude</b> sınavın ölçütleriyle puanlar.") : _("Teslim ettikten sonra metinlerini kontrol listesiyle kendin puanlarsın. Site claude.ai içinde açıldığında Claude da puanlayabilir."))
+    : M.kind === "speak" ? (SAMPLE ? _("Partnerin <b>Claude</b>. Konuşarak ya da yazarak cevap verirsin, sonunda Claude puanlar. Telaffuz puanlanamaz.") : _("Partner yok: görevleri süreyle ve kontrol listesiyle kendi başına çalışırsın. Site claude.ai içinde açıldığında Claude partner olur.")) : "";
   return setCrumb(s, [[M.name]]) + `<h1>${esc(M.name)} · ${esc(M.tr)}</h1><p class="lead">${esc(M.info || "")}</p>
     ${m === "hoeren" ? audioBox(true) : ""}
     ${claudeNote ? `<div class="note">${claudeNote}</div>` : ""}
-    <div class="note">${st.mode === "exam" ? "<b>Sınav modu.</b> Başlattığında süre işlemeye başlar ve durmaz. Sayfayı kapatsan da süre devam eder." : "<b>Pratik modu.</b> Süre sınırı yok, istediğin zaman teslim edersin."}</div>
-    <p><button class="btn" type="button" data-act="start" data-m="${m}">${M.kind === "speak" ? "Hazırlığı başlat" : "Başlat"}</button> <a class="btn gh" href="#s-${s.id}">Geri</a></p>`;
+    <div class="note">${st.mode === "exam" ? _("<b>Sınav modu.</b> Başlattığında süre işlemeye başlar ve durmaz. Sayfayı kapatsan da süre devam eder.") : _("<b>Pratik modu.</b> Süre sınırı yok, istediğin zaman teslim edersin.")}</div>
+    <p><button class="btn" type="button" data-act="start" data-m="${m}">${M.kind === "speak" ? _("Hazırlığı başlat") : _("Başlat")}</button> <a class="btn gh" href="#s-${s.id}">${_("Geri")}</a></p>`;
 }
 function audioBox(test) {
   const src = audioSource();
-  const both = AU.tts ? `<div class="seg" role="group" aria-label="Ses kaynağı"><button type="button" data-act="src" data-v="claude" aria-pressed="${AU.src !== "browser"}">Claude sesi</button><button type="button" data-act="src" data-v="browser" aria-pressed="${AU.src === "browser"}">Tarayıcı sesi</button></div>` : "";
-  return `<div class="aud"><div class="row">${ico("spk")}<b>Ses</b> <span class="mut">${src ? esc(src) : "Bu cihazda " + esc(LANGS[lang()].name) + " ses bulunamadı."}</span></div>
-    <div class="row">${both}${test ? `<button class="btn gh" type="button" data-act="testvoice">Sesi dene</button>` : ""}</div>
-    ${!src ? `<p class="alert">Cihazına ${esc(LANGS[lang()].name)} ses ekleyebilirsin: Windows'ta Ayarlar › Saat ve dil › Konuşma bölümünden, Android'de Google Konuşma Hizmetleri'nden. Chrome ve Edge'de çoğu dil hazır gelir.</p>` : ""}
+  const both = AU.tts ? `<div class="seg" role="group" aria-label="${_("Ses kaynağı")}"><button type="button" data-act="src" data-v="claude" aria-pressed="${AU.src !== "browser"}">${_("Claude sesi")}</button><button type="button" data-act="src" data-v="browser" aria-pressed="${AU.src === "browser"}">${_("Tarayıcı sesi")}</button></div>` : "";
+  return `<div class="aud"><div class="row">${ico("spk")}<b>${_("Ses")}</b> <span class="mut">${src ? esc(src) : _("Bu cihazda ") + esc(LANGS[lang()].name) + _(" ses bulunamadı.")}</span></div>
+    <div class="row">${both}${test ? `<button class="btn gh" type="button" data-act="testvoice">${_("Sesi dene")}</button>` : ""}</div>
+    ${!src ? `<p class="alert">${_("Cihazına")} ${esc(LANGS[lang()].name)} ${_("ses ekleyebilirsin: Windows'ta Ayarlar › Saat ve dil › Konuşma bölümünden, Android'de Google Konuşma Hizmetleri'nden. Chrome ve Edge'de çoğu dil hazır gelir.")}</p>` : ""}
     <p class="alert" id="flash" hidden></p></div>`;
 }
 function renderObj(m) {
@@ -365,12 +365,12 @@ function renderObj(m) {
   if (!r.start) { host.innerHTML = `<div class="w page">${introHtml(m)}</div>`; return; }
   const ps = partsOf(m), cur = ps.find(p => p.n === part[m]) || ps[0];
   const steps = ps.map(p => { const its = itemsOfPart(m, p), a = its.filter(i => r.ans[i.n] != null).length; return `<button type="button" data-act="part" data-m="${m}" data-p="${p.n}" ${p.n === cur.n ? 'aria-current="step"' : ""}>${esc(s.ui.part)} ${p.n}<small>${a}/${its.length}</small></button>`; }).join("");
-  const pen = m === "lesen" && !r.done ? `<button class="btn gh" type="button" data-act="pen" aria-pressed="${hlOn}" aria-label="Fosforlu kalem" title="Metinde bir yer seçip işaretle">${IC.pen}<span>${hlOn ? "Kalem açık" : "Fosforlu kalem"}</span></button>` : "";
-  host.innerHTML = bar(m, pen) + `<div class="w"><nav class="steps" aria-label="Bölümler">${steps}</nav>
+  const pen = m === "lesen" && !r.done ? `<button class="btn gh" type="button" data-act="pen" aria-pressed="${hlOn}" aria-label="${_("Fosforlu kalem")}" title="${_("Metinde bir yer seçip işaretle")}">${IC.pen}<span>${hlOn ? _("Kalem açık") : _("Fosforlu kalem")}</span></button>` : "";
+  host.innerHTML = bar(m, pen) + `<div class="w"><nav class="steps" aria-label="${_("Bölümler")}">${steps}</nav>
     ${m === "hoeren" ? audioBox(false) : ""}
     ${partHtml(m, cur, r)}
     <div class="nav2">${cur.n > ps[0].n ? `<button class="btn gh" type="button" data-act="part" data-m="${m}" data-p="${cur.n - 1}">${IC.left}${esc(s.ui.part)} ${cur.n - 1}</button>` : "<span></span>"}
-    ${cur.n < ps[ps.length - 1].n ? `<button class="btn" type="button" data-act="part" data-m="${m}" data-p="${cur.n + 1}">${esc(s.ui.part)} ${cur.n + 1}${IC.right}</button>` : (r.done ? "" : `<button class="btn" type="button" data-act="submit" data-m="${m}">Teslim et</button>`)}</div>
+    ${cur.n < ps[ps.length - 1].n ? `<button class="btn" type="button" data-act="part" data-m="${m}" data-p="${cur.n + 1}">${esc(s.ui.part)} ${cur.n + 1}${IC.right}</button>` : (r.done ? "" : `<button class="btn" type="button" data-act="submit" data-m="${m}">${_("Teslim et")}</button>`)}</div>
     <div id="confirm"></div></div>`;
 }
 function qHtml(it, p, r, m, opts2) {
@@ -383,12 +383,12 @@ function qHtml(it, p, r, m, opts2) {
     }).join("")}</div></div>`;
 }
 function exHtml(q, opts, a, pre) {
-  return `<div class="q ex">${pre ? `<div class="pre">${esc(pre)}</div>` : ""}<div class="qt"><span class="qn">0</span><span>${esc(q)} <span class="mut">(Beispiel / örnek)</span></span></div><div class="opts">${opts.map(([k, t]) => `<span class="bub" aria-hidden="true" style="cursor:default${k === a ? ";border-color:var(--mut)" : ""}"><span class="d" style="${k === a ? "background:var(--mut);color:var(--bg);border-color:var(--mut)" : "border-color:var(--mut);color:var(--mut)"}">${k}</span>${t ? `<span>${esc(t)}</span>` : ""}</span>`).join("")}</div></div>`;
+  return `<div class="q ex">${pre ? `<div class="pre">${esc(pre)}</div>` : ""}<div class="qt"><span class="qn">0</span><span>${esc(q)} <span class="mut">${_("(Beispiel / örnek)")}</span></span></div><div class="opts">${opts.map(([k, t]) => `<span class="bub" aria-hidden="true" style="cursor:default${k === a ? ";border-color:var(--mut)" : ""}"><span class="d" style="${k === a ? "background:var(--mut);color:var(--bg);border-color:var(--mut)" : "border-color:var(--mut);color:var(--mut)"}">${k}</span>${t ? `<span>${esc(t)}</span>` : ""}</span>`).join("")}</div></div>`;
 }
 const paperHtml = tx => `<article class="paper" data-paper>${tx.title ? `<h3>${esc(tx.title)}</h3>` : ""}${tx.body.map(b => /^§/.test(b) ? `<p class="par">${esc(b)}</p>` : `<p>${esc(b)}</p>`).join("")}${tx.source ? `<p class="src">${esc(tx.source)}</p>` : ""}</article>`;
 function partHtml(m, p, r) {
   const s = S(), its = itemsOfPart(m, p);
-  let h = `<div class="ph"><h2>${esc(s.ui.part)} ${p.n}</h2>${p.minutes ? `<p class="mut">Önerilen süre: ${p.minutes} dakika</p>` : p.plays ? `<p class="mut">${p.plays === 2 ? "Her metni iki kez dinlersin" : "Her metni bir kez dinlersin"}</p>` : ""}<p class="instr">${esc(p.intro)}</p>${p.context ? `<p class="ctx">${esc(p.context)}</p>` : ""}</div>`;
+  let h = `<div class="ph"><h2>${esc(s.ui.part)} ${p.n}</h2>${p.minutes ? `<p class="mut">${_("Önerilen süre:")} ${p.minutes} ${_("dakika")}</p>` : p.plays ? `<p class="mut">${p.plays === 2 ? _("Her metni iki kez dinlersin") : _("Her metni bir kez dinlersin")}</p>` : ""}<p class="instr">${esc(p.intro)}</p>${p.context ? `<p class="ctx">${esc(p.context)}</p>` : ""}</div>`;
   const ex = p.example && p.layout !== "comments" && p.layout !== "ads" ? exHtml(p.example.q, p.example.opts || (p.type === "rf" ? s.ui.rf : p.who ? Object.entries(p.who) : [[p.example.a, ""]]), p.example.a, p.example.pre) : "";
   const Q = list => `<div class="qs">${list.map(i => qHtml(i, p, r, m)).join("")}</div>`;
   switch (p.layout) {
@@ -415,12 +415,12 @@ function playerHtml(p, ci, clip, r) {
   const left = exam ? Math.max(0, max - used) : Infinity, on = AU.playing === key;
   const canPlay = !on && left > 0 && !(AU.playing && AU.playing !== key);
   return `<div class="player${on ? " on" : ""}">
-    <button class="play" type="button" data-act="${on ? "stop" : "play"}" data-p="${p.n}" data-c="${ci}" ${on ? (exam ? "disabled" : "") : (canPlay ? "" : "disabled")} aria-label="${on ? "Durdur" : "Dinle"}: ${esc(clip.title)}">${on ? IC.stop : IC.play}</button>
-    <div class="pi"><b>${esc(clip.title)}</b><span class="mut">${on ? "Çalıyor…" : exam ? (left > 0 ? `${max === 2 ? "İki kez" : "Bir kez"} dinlersin · ${left} hakkın kaldı` : "Dinleme hakkın bitti") : `Pratik · ${used} kez dinledin`}</span></div>
+    <button class="play" type="button" data-act="${on ? "stop" : "play"}" data-p="${p.n}" data-c="${ci}" ${on ? (exam ? "disabled" : "") : (canPlay ? "" : "disabled")} aria-label="${on ? _("Durdur") : _("Dinle")}: ${esc(clip.title)}">${on ? IC.stop : IC.play}</button>
+    <div class="pi"><b>${esc(clip.title)}</b><span class="mut">${on ? _("Çalıyor…") : exam ? (left > 0 ? `${max === 2 ? _("İki kez") : _("Bir kez")} ${_("dinlersin ·")} ${left} ${_("hakkın kaldı")}` : _("Dinleme hakkın bitti")) : `${_("Pratik ·")} ${used} ${_("kez dinledin")}`}</span></div>
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-    ${exam ? `<span class="plays" aria-label="${used} kez dinlendi">${Array.from({ length: max }, (_, i) => `<i class="${i < used ? "u" : ""}"></i>`).join("")}</span>` : ""}
-    ${!exam && !r.done ? `<div class="seg" role="group" aria-label="Hız">${[[.8, "Yavaş"], [1, "Normal"], [1.15, "Hızlı"]].map(([v, t]) => `<button type="button" data-act="rate" data-v="${v}" aria-pressed="${AU.rate === v}">${t}</button>`).join("")}</div>` : ""}
-  </div>${r.done || !exam ? `<details class="tr"><summary>Metni göster</summary>${clip.lines.map(l => `<p class="line"><b>${esc(spk(s, l.s).name)}:</b> ${esc(l.t)}</p>`).join("")}</details>` : ""}`;
+    ${exam ? `<span class="plays" aria-label="${_("{n} kez dinlendi", { n: used })}">${Array.from({ length: max }, (_, i) => `<i class="${i < used ? "u" : ""}"></i>`).join("")}</span>` : ""}
+    ${!exam && !r.done ? `<div class="seg" role="group" aria-label="${_("Hız")}">${[[.8, _("Yavaş")], [1, _("Normal")], [1.15, _("Hızlı")]].map(([v, t]) => `<button type="button" data-act="rate" data-v="${v}" aria-pressed="${AU.rate === v}">${t}</button>`).join("")}</div>` : ""}
+  </div>${r.done || !exam ? `<details class="tr"><summary>${_("Metni göster")}</summary>${clip.lines.map(l => `<p class="line"><b>${esc(spk(s, l.s).name)}:</b> ${esc(l.t)}</p>`).join("")}</details>` : ""}`;
 }
 async function playClip(pn, ci) {
   const r = R("hoeren"), p = partsOf("hoeren").find(x => x.n === pn), clip = p.clips[ci], key = pn + "-" + ci;
@@ -428,7 +428,7 @@ async function playClip(pn, ci) {
   r.plays[key] = (r.plays[key] || 0) + 1; save();
   AU.playing = key; renderObj("hoeren");
   try { await speak(linesOf(clip), r.mode === "exam" ? (S().ttsRate || 1) : AU.rate); }
-  catch (e) { if (e && e.code === "rate_limited") flash("Ses servisi yoğun, birkaç saniye sonra tekrar dene."); }
+  catch (e) { if (e && e.code === "rate_limited") flash(_("Ses servisi yoğun, birkaç saniye sonra tekrar dene.")); }
   AU.playing = null; if (view === "mod" && st.curMod === "hoeren") renderObj("hoeren");
 }
 function refreshProg(m) {
@@ -444,7 +444,7 @@ function submit(m, auto) {
     const blanks = allItems(m).length - Object.keys(r.ans).length, c = $("#confirm");
     if (blanks > 0 && c && !c.dataset.ok) {
       c.dataset.ok = "1";
-      c.innerHTML = `<div class="alert" role="alert">${blanks} soru boş. Yanlış cevap puan götürmez, boş bırakmak yerine tahmin et. Yine de teslim etmek istiyor musun? <p style="margin-top:10px"><button class="btn" type="button" data-act="submit" data-m="${m}">Evet, teslim et</button></p></div>`;
+      c.innerHTML = `<div class="alert" role="alert">${blanks} ${_("soru boş. Yanlış cevap puan götürmez, boş bırakmak yerine tahmin et. Yine de teslim etmek istiyor musun?")} <p style="margin-top:10px"><button class="btn" type="button" data-act="submit" data-m="${m}">${_("Evet, teslim et")}</button></p></div>`;
       c.scrollIntoView({ block: "center" }); return;
     }
   }
@@ -478,20 +478,20 @@ function renderWrite() {
     ${r.done && s.schreiben.tasks.some(k => k.kind !== "form") ? gradeBox(m) : ""}<div id="confirm"></div></div>`;
 }
 function formTask(k, r) {
-  return `<section class="task"><div class="ph"><h2>${esc(S().ui.part)} ${k.n}</h2>${k.minutes ? `<p class="mut">yaklaşık ${k.minutes} dakika</p>` : ""}</div>
+  return `<section class="task"><div class="ph"><h2>${esc(S().ui.part)} ${k.n}</h2>${k.minutes ? `<p class="mut">${_("yaklaşık")} ${k.minutes} ${_("dakika")}</p>` : ""}</div>
     <p class="instr">${esc(k.situation)}</p>${k.source ? paperHtml(k.source) : ""}
     <div class="form"><p class="ft">${esc(k.formTitle || "")}</p>${k.fixed ? k.fixed.map(([a, b]) => `<div class="fr"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("") : ""}
-    ${k.fields.map((f, i) => { const v = r.text[k.n + "-" + i] || "", ok = r.done ? formOk(f, v) : null; return `<label class="fr"><span>${i + 1}. ${esc(f.label)}</span><input type="text" id="f${k.n}-${i}" data-act="form" data-k="${k.n}-${i}" value="${esc(v)}" ${r.done ? "readonly" : ""} autocomplete="off" spellcheck="false" class="${ok === true ? "fok" : ok === false ? "fno" : ""}">${r.done && !ok ? `<small>Doğrusu: ${esc(f.accept[0])}${f.why ? " · " + esc(f.why) : ""}</small>` : ""}</label>`; }).join("")}</div></section>`;
+    ${k.fields.map((f, i) => { const v = r.text[k.n + "-" + i] || "", ok = r.done ? formOk(f, v) : null; return `<label class="fr"><span>${i + 1}. ${esc(f.label)}</span><input type="text" id="f${k.n}-${i}" data-act="form" data-k="${k.n}-${i}" value="${esc(v)}" ${r.done ? "readonly" : ""} autocomplete="off" spellcheck="false" class="${ok === true ? "fok" : ok === false ? "fno" : ""}">${r.done && !ok ? `<small>${_("Doğrusu:")} ${esc(f.accept[0])}${f.why ? " · " + esc(f.why) : ""}</small>` : ""}</label>`; }).join("")}</div></section>`;
 }
 function textTask(k, r) {
   const n = words(r.text[k.n] || "");
-  return `<section class="task"><div class="ph"><h2>${esc(S().ui.part)} ${k.n}</h2><p class="mut">${k.minutes ? `yaklaşık ${k.minutes} dakika · ` : ""}yaklaşık ${k.words} kelime</p></div>
+  return `<section class="task"><div class="ph"><h2>${esc(S().ui.part)} ${k.n}</h2><p class="mut">${k.minutes ? `${_("yaklaşık")} ${k.minutes} ${_("dakika ·")} ` : ""}${_("yaklaşık")} ${k.words} ${_("kelime")}</p></div>
     <p class="instr">${esc(k.situation)}</p>${k.quote ? `<div class="quote"><b>${esc(k.quote.who)}</b><br>${esc(k.quote.text)}</div>` : ""}<p class="instr" style="margin-top:8px">${esc(k.prompt)}</p>
     ${k.points_list && k.points_list.length ? `<ul>${k.points_list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${k.hint ? `<p class="mut">${esc(k.hint)}</p>` : ""}
     <div class="grid2" style="margin-top:10px"><label class="sr" for="sch${k.n}">Metin ${k.n}</label><textarea id="sch${k.n}" data-act="text" data-k="${k.n}" ${r.done ? "readonly" : ""} spellcheck="false" autocomplete="off">${esc(r.text[k.n] || "")}</textarea>${r.done ? "" : micBtn("sch" + k.n)}</div>
-    <p class="wc"><span><b id="wc${k.n}">${n}</b> kelime · hedef yaklaşık ${k.words}</span><span>${wcHint(n, k.words)}</span></p></section>`;
+    <p class="wc"><span><b id="wc${k.n}">${n}</b> ${_("kelime · hedef yaklaşık")} ${k.words}</span><span>${wcHint(n, k.words)}</span></p></section>`;
 }
-function wcHint(n, target) { if (!n) return ""; if (n < target * .5) return "Çok kısa: hedefin yarısından az."; if (n < target * .8) return "Biraz kısa."; if (n > target * 1.6) return "Uzun: hata riski artar."; return "Uzunluk iyi."; }
+function wcHint(n, target) { if (!n) return ""; if (n < target * .5) return _("Çok kısa: hedefin yarısından az."); if (n < target * .8) return _("Biraz kısa."); if (n > target * 1.6) return _("Uzun: hata riski artar."); return _("Uzunluk iyi."); }
 function rubricBlocks(m) {
   const s = S();
   if (m === "schreiben") return s.schreiben.tasks.filter(k => k.kind !== "form").map(k => ({ id: k.n, name: s.ui.part + " " + k.n, rubric: k.rubric, labels: k.labels }));
@@ -499,21 +499,21 @@ function rubricBlocks(m) {
 }
 function gradeBox(m) {
   const r = R(m);
-  if (r.grade && r.grade.by === "claude") return `<div class="note">Claude puanladı: <b>${modPts(m)} / ${MOD(m).max}</b> (tahmin). <a href="#sonuc">Ayrıntılı analiz</a></div>`;
+  if (r.grade && r.grade.by === "claude") return `<div class="note">${_("Claude puanladı:")} <b>${modPts(m)} / ${MOD(m).max}</b> ${_("(tahmin).")} <a href="#sonuc">${_("Ayrıntılı analiz")}</a></div>`;
   const self = r.self || {};
-  return `<section class="sec"><h2>Değerlendirme</h2>
-    ${SAMPLE ? `<p class="lead">Claude cevaplarını sınavın ölçütleriyle sıkı biçimde puanlasın. Sonuç bir tahmindir, resmi puan değildir.</p><p style="margin:12px 0"><button class="btn" type="button" data-act="grade" data-m="${m}">Claude ile puanla</button></p><p class="mut" id="gstat"></p>` : `<p class="lead">Claude burada kullanılamıyor. Her ölçüt için kendine dürüstçe puan ver. En yüksek puan = tam yerinde, en düşük = yok ya da anlaşılmıyor.</p>`}
-    <details ${SAMPLE ? "" : "open"} style="margin-top:12px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer">Kendi değerlendirmem</summary>
+  return `<section class="sec"><h2>${_("Değerlendirme")}</h2>
+    ${SAMPLE ? `<p class="lead">${_("Claude cevaplarını sınavın ölçütleriyle sıkı biçimde puanlasın. Sonuç bir tahmindir, resmi puan değildir.")}</p><p style="margin:12px 0"><button class="btn" type="button" data-act="grade" data-m="${m}">${_("Claude ile puanla")}</button></p><p class="mut" id="gstat"></p>` : `<p class="lead">${_("Claude burada kullanılamıyor. Her ölçüt için kendine dürüstçe puan ver. En yüksek puan = tam yerinde, en düşük = yok ya da anlaşılmıyor.")}</p>`}
+    <details ${SAMPLE ? "" : "open"} style="margin-top:12px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer">${_("Kendi değerlendirmem")}</summary>
     ${m === "schreiben" ? checklist() : ""}
-    ${rubricBlocks(m).map(b => `<div class="rate"><b>${esc(b.name)}</b>${b.rubric.map(c => `<label><span>${esc(c.name)}${c.tr ? `<br><small class="mut">${esc(c.tr)}</small>` : ""}</span><select data-act="self" data-m="${m}" data-t="${b.id}" data-c="${c.k}"><option value="">Seç</option>${c.steps.map((v, i) => `<option value="${v}" ${self[b.id] && String(self[b.id][c.k]) === String(v) ? "selected" : ""}>${b.labels ? b.labels[i] + " · " : ""}${v} puan</option>`).join("")}</select></label>`).join("")}</div>`).join("")}
-    <p style="margin:12px 0"><button class="btn gh" type="button" data-act="selfsave" data-m="${m}">Öz değerlendirmeyi kaydet</button> <button class="btn gh" type="button" data-act="copyprompt" data-m="${m}">${IC.copy}Claude'a göndermek için kopyala</button></p><p class="mut" id="cpstat"></p></details></section>`;
+    ${rubricBlocks(m).map(b => `<div class="rate"><b>${esc(b.name)}</b>${b.rubric.map(c => `<label><span>${esc(c.name)}${c.tr ? `<br><small class="mut">${esc(c.tr)}</small>` : ""}</span><select data-act="self" data-m="${m}" data-t="${b.id}" data-c="${c.k}"><option value="">${_("Seç")}</option>${c.steps.map((v, i) => `<option value="${v}" ${self[b.id] && String(self[b.id][c.k]) === String(v) ? "selected" : ""}>${b.labels ? b.labels[i] + " · " : ""}${v} ${_("puan")}</option>`).join("")}</select></label>`).join("")}</div>`).join("")}
+    <p style="margin:12px 0"><button class="btn gh" type="button" data-act="selfsave" data-m="${m}">${_("Öz değerlendirmeyi kaydet")}</button> <button class="btn gh" type="button" data-act="copyprompt" data-m="${m}">${IC.copy}${_("Claude'a göndermek için kopyala")}</button></p><p class="mut" id="cpstat"></p></details></section>`;
 }
 function checklist() {
   const s = S(), r = R("schreiben");
   return s.schreiben.tasks.filter(k => k.kind !== "form").map(k => {
-    const t = r.text[k.n] || "", n = words(t), chk = [[n >= k.words * .8, `Uzunluk: ${n} kelime (hedef yaklaşık ${k.words})`]];
+    const t = r.text[k.n] || "", n = words(t), chk = [[n >= k.words * .8, `${_("Uzunluk:")} ${n} ${_("kelime (hedef yaklaşık")} ${k.words})`]];
     (k.checks || []).forEach(c => chk.push([new RegExp(c.re, "im").test(t), c.t]));
-    return `<div class="card" style="margin:10px 0"><b>${esc(s.ui.part)} ${k.n}</b>${chk.map(([ok, txt]) => `<span style="display:flex;gap:8px;align-items:center;color:${ok ? "var(--ok)" : "var(--no)"}">${ico(ok ? "ok" : "no")}<span style="color:var(--ink)">${esc(txt)}</span></span>`).join("")}<small class="mut">Otomatik kontrol sadece biçime bakar, içerik ve grameri değerlendirmez.</small></div>`;
+    return `<div class="card" style="margin:10px 0"><b>${esc(s.ui.part)} ${k.n}</b>${chk.map(([ok, txt]) => `<span style="display:flex;gap:8px;align-items:center;color:${ok ? "var(--ok)" : "var(--no)"}">${ico(ok ? "ok" : "no")}<span style="color:var(--ink)">${esc(txt)}</span></span>`).join("")}<small class="mut">${_("Otomatik kontrol sadece biçime bakar, içerik ve grameri değerlendirmez.")}</small></div>`;
   }).join("");
 }
 const rubricText = rb => rb.map(c => `${c.k} (${c.name}; allowed values: ${c.steps.join(", ")})`).join("; ");
@@ -522,7 +522,7 @@ function writePrompt() {
   return `You are an experienced, strict examiner for the ${s.exam} exam (CEFR ${s.level}), writing section. Score each candidate text realistically by the official criteria. Be strict, not generous: errors in word order, endings and articles lower the language criteria. For each criterion choose exactly one of the allowed values.
 ${s.schreiben.tasks.filter(k => k.kind !== "form").map(k => `\nTask ${k.n} (about ${k.words} words): ${k.situation} ${k.quote ? "Opinion by " + k.quote.who + ": " + k.quote.text + " " : ""}${k.prompt} ${(k.points_list || []).join(" ")}\nCriteria: ${rubricText(k.rubric)}\nCandidate text:\n«${(r.text[k.n] || "").trim() || "(empty)"}»`).join("\n")}
 
-Answer only with JSON: {"tasks":[{"n":<task number>,"points":{"<criterion key>":<value>},"kommentar_tr":"2–3 sentences in Turkish, honest and direct","fehler":[{"falsch":"…","richtig":"…","grund_tr":"short explanation in Turkish"}]}],"gesamt_tr":"2 sentences in Turkish on what costs the most points"}. At most 4 most important errors per text.`;
+Answer only with JSON: {"tasks":[{"n":<task number>,"points":{"<criterion key>":<value>},"kommentar_tr":"2–3 sentences in ${window.PROVA_UI_NAME || "Turkish"}, honest and direct","fehler":[{"falsch":"…","richtig":"…","grund_tr":"short explanation in ${window.PROVA_UI_NAME || "Turkish"}"}]}],"gesamt_tr":"2 sentences in ${window.PROVA_UI_NAME || "Turkish"} on what costs the most points"}. At most 4 most important errors per text.`;
 }
 
 /* ---------- speaking ---------- */
@@ -530,40 +530,40 @@ function renderSpeak() {
   const s = S(), m = "sprechen", host = $("#modv"), r = R(m);
   if (!r.start) { host.innerHTML = `<div class="w page">${introHtml(m)}</div>`; return; }
   host.innerHTML = bar(m) + `<div class="w">${s.sprechen.note ? `<p class="note">${esc(s.sprechen.note)}</p>` : ""}${s.sprechen.teile.map(t => teilHtml(t, r)).join("")}
-    <section class="task"><h2 style="font-size:28px">Hazırlık notlarım</h2><label class="sr" for="spn">Notlar</label><textarea id="spn" data-act="spk" style="min-height:100px" placeholder="Anahtar kelimeler, kalıplar…">${esc(r.text.spn || "")}</textarea></section>
+    <section class="task"><h2 style="font-size:28px">${_("Hazırlık notlarım")}</h2><label class="sr" for="spn">${_("Notlar")}</label><textarea id="spn" data-act="spk" style="min-height:100px" placeholder="${_("Anahtar kelimeler, kalıplar…")}">${esc(r.text.spn || "")}</textarea></section>
     ${r.done ? gradeBox(m) : ""}<div id="confirm"></div></div>`;
   const ch = $("#chat1"); if (ch) ch.scrollTop = ch.scrollHeight;
 }
 const ta = (id, r, ph, h) => `<div class="grid2"><label class="sr" for="${id}">${esc(ph)}</label><textarea id="${id}" data-act="spk" style="min-height:${h || 110}px" ${r.done ? "readonly" : ""} placeholder="${esc(ph)}">${esc(r.text[id] || "")}</textarea>${r.done ? "" : micBtn(id)}</div>`;
 function teilHtml(t, r) {
   const s = S(), id = "sp" + t.n;
-  let h = `<section class="task"><div class="ph"><h2>${esc(s.ui.part)} ${t.n} · ${esc(t.title)}</h2>${t.minutes ? `<p class="mut">yaklaşık ${t.minutes} dakika</p>` : ""}</div>
+  let h = `<section class="task"><div class="ph"><h2>${esc(s.ui.part)} ${t.n} · ${esc(t.title)}</h2>${t.minutes ? `<p class="mut">${_("yaklaşık")} ${t.minutes} ${_("dakika")}</p>` : ""}</div>
     ${t.situation ? `<p class="instr">${esc(t.situation)}</p>` : ""}${t.task ? `<p style="margin-top:8px">${esc(t.task)}</p>` : ""}
     ${t.list ? `<ul>${t.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     ${t.slides ? `<div class="slides">${t.slides.map((x, i) => `<div class="slide"><b>${i + 1}. ${esc(x.h)}</b>${esc(x.d)}</div>`).join("")}</div>` : ""}
     ${t.cards ? `<p class="ctx">${esc(t.cardsTitle || "")}</p><div class="chips cards">${t.cards.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}`;
   if (t.mode === "chat") {
     const chat = r.chat[t.n] || [];
-    h += SAMPLE ? `<div class="chat" id="chat${t.n}">${chat.map(c => `<p class="msg ${c.r === "k" ? "me" : "pt"}"><small>${c.r === "k" ? "Sen" : "Partner (Claude)"}</small>${esc(c.t)}</p>`).join("")}</div>
-      ${r.done ? "" : `${ta(id, r, t.hint || "Yaz ya da konuş…", 90)}<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" data-act="say" data-t="${t.n}">Gönder</button>${chat.length ? "" : `<button class="btn gh" type="button" data-act="pturn" data-t="${t.n}">Partner başlasın</button>`}${AU.tts ? `<button class="btn gh" type="button" data-act="voicepartner" aria-pressed="${!!r.voice}">${IC.spk}${r.voice ? "Partner sesli" : "Partner sessiz"}</button>` : ""}</p><p class="mut" id="pstat${t.n}"></p>`}`
-      : ta(id, r, t.hint || "Önerilerini ve kullanacağın kalıpları yaz.");
+    h += SAMPLE ? `<div class="chat" id="chat${t.n}">${chat.map(c => `<p class="msg ${c.r === "k" ? "me" : "pt"}"><small>${c.r === "k" ? _("Sen") : "Partner (Claude)"}</small>${esc(c.t)}</p>`).join("")}</div>
+      ${r.done ? "" : `${ta(id, r, t.hint || _("Yaz ya da konuş…"), 90)}<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" data-act="say" data-t="${t.n}">${_("Gönder")}</button>${chat.length ? "" : `<button class="btn gh" type="button" data-act="pturn" data-t="${t.n}">${_("Partner başlasın")}</button>`}${AU.tts ? `<button class="btn gh" type="button" data-act="voicepartner" aria-pressed="${!!r.voice}">${IC.spk}${r.voice ? _("Partner sesli") : _("Partner sessiz")}</button>` : ""}</p><p class="mut" id="pstat${t.n}"></p>`}`
+      : ta(id, r, t.hint || _("Önerilerini ve kullanacağın kalıpları yaz."));
   } else if (t.mode === "feedback") {
-    h += `<h3 style="font-size:24px;margin-top:14px">Partnerinin sunumu: ${esc(t.partnerTopic)}</h3>
-      ${audioSource() ? `<p style="margin:10px 0"><button class="btn" type="button" data-act="playtalk" data-t="${t.n}">${IC.spk}Sunumu dinle</button></p><p class="mut">Gerçek sınavda sunumu sadece dinlersin. Metne takılırsan bak.</p>` : ""}
-      <details class="tr" ${audioSource() ? "" : "open"}><summary>Sunumun metni</summary><div class="paper">${t.partnerTalk.map(x => `<p>${esc(x)}</p>`).join("")}</div></details>
-      ${ta(id + "a", r, t.hint || "Geri bildirim ve bir soru")}
-      ${SAMPLE ? `${r.partner[t.n] ? `<p class="msg pt" style="margin-top:12px"><small>Partner (Claude) senin sunumun hakkında</small>${esc(r.partner[t.n])}</p>` : ""}${r.done ? "" : `<p style="margin:10px 0"><button class="btn gh" type="button" data-act="pask" data-t="${t.n}">Partner sunumum hakkında soru sorsun</button></p>`}<p class="mut" id="pstat${t.n}"></p>${r.partner[t.n] ? ta(id + "b", r, "Partnerin sorusuna cevabın", 90) : ""}` : ""}`;
+    h += `<h3 style="font-size:24px;margin-top:14px">${_("Partnerinin sunumu:")} ${esc(t.partnerTopic)}</h3>
+      ${audioSource() ? `<p style="margin:10px 0"><button class="btn" type="button" data-act="playtalk" data-t="${t.n}">${IC.spk}${_("Sunumu dinle")}</button></p><p class="mut">${_("Gerçek sınavda sunumu sadece dinlersin. Metne takılırsan bak.")}</p>` : ""}
+      <details class="tr" ${audioSource() ? "" : "open"}><summary>${_("Sunumun metni")}</summary><div class="paper">${t.partnerTalk.map(x => `<p>${esc(x)}</p>`).join("")}</div></details>
+      ${ta(id + "a", r, t.hint || _("Geri bildirim ve bir soru"))}
+      ${SAMPLE ? `${r.partner[t.n] ? `<p class="msg pt" style="margin-top:12px"><small>${_("Partner (Claude) senin sunumun hakkında")}</small>${esc(r.partner[t.n])}</p>` : ""}${r.done ? "" : `<p style="margin:10px 0"><button class="btn gh" type="button" data-act="pask" data-t="${t.n}">${_("Partner sunumum hakkında soru sorsun")}</button></p>`}<p class="mut" id="pstat${t.n}"></p>${r.partner[t.n] ? ta(id + "b", r, _("Partnerin sorusuna cevabın"), 90) : ""}` : ""}`;
   } else if (t.mode === "cards") {
-    h += `<p class="mut" style="margin-top:8px">${esc(t.youDo || "")}</p>${ta(id + "a", r, t.hintA || "Senin cümlelerin")}
-      ${SAMPLE ? `${r.partner[t.n] ? `<p class="msg pt" style="margin-top:12px"><small>Partner (Claude)</small>${esc(r.partner[t.n])}</p>` : ""}${r.done ? "" : `<p style="margin:10px 0"><button class="btn gh" type="button" data-act="pask" data-t="${t.n}">Partner bana sorsun</button></p>`}<p class="mut" id="pstat${t.n}"></p>${r.partner[t.n] ? ta(id + "b", r, "Partnere cevabın", 80) : ""}` : (t.partnerSample ? `<p class="mut" style="margin-top:8px">Partnerin örneğin şunu sorabilir: <i>${esc(t.partnerSample)}</i></p>${ta(id + "b", r, "Cevabın", 80)}` : "")}`;
+    h += `<p class="mut" style="margin-top:8px">${esc(t.youDo || "")}</p>${ta(id + "a", r, t.hintA || _("Senin cümlelerin"))}
+      ${SAMPLE ? `${r.partner[t.n] ? `<p class="msg pt" style="margin-top:12px"><small>Partner (Claude)</small>${esc(r.partner[t.n])}</p>` : ""}${r.done ? "" : `<p style="margin:10px 0"><button class="btn gh" type="button" data-act="pask" data-t="${t.n}">${_("Partner bana sorsun")}</button></p>`}<p class="mut" id="pstat${t.n}"></p>${r.partner[t.n] ? ta(id + "b", r, _("Partnere cevabın"), 80) : ""}` : (t.partnerSample ? `<p class="mut" style="margin-top:8px">${_("Partnerin örneğin şunu sorabilir:")} <i>${esc(t.partnerSample)}</i></p>${ta(id + "b", r, _("Cevabın"), 80)}` : "")}`;
   } else {
-    h += `${ta(id, r, t.hint || "Konuş ya da yaz.", t.slides ? 200 : 140)}${t.words ? `<p class="wc"><span><b>${words(r.text[id] || "")}</b> kelime</span><span>${esc(t.words)}</span></p>` : ""}`;
+    h += `${ta(id, r, t.hint || _("Konuş ya da yaz."), t.slides ? 200 : 140)}${t.words ? `<p class="wc"><span><b>${words(r.text[id] || "")}</b> ${_("kelime")}</span><span>${esc(t.words)}</span></p>` : ""}`;
   }
   return h + `</section>`;
 }
 async function partnerChat(n) {
   const s = S(), t = s.sprechen.teile.find(x => x.n === n), r = R("sprechen"), chat = r.chat[n] || (r.chat[n] = []), stat = $("#pstat" + n);
-  if (!SAMPLE) return; if (stat) stat.textContent = "Partner düşünüyor…";
+  if (!SAMPLE) return; if (stat) stat.textContent = _("Partner düşünüyor…");
   const prompt = `You are the candidate's partner in the speaking test of ${s.exam} (CEFR ${s.level}), part "${t.title}". Speak only ${LANGS[s.lang].native} at level ${s.level}.
 Situation: ${t.situation || ""} Points: ${(t.list || []).join(" / ")}
 Rules: reply with 1 to 3 short sentences, react to what your partner said, make your own suggestions, do not always agree, ask for their opinion, work through all points, and when all points are covered summarise the plan in one sentence. Never correct your partner. Output only your turn, no names, no quotes.
@@ -574,7 +574,7 @@ Your next turn:`;
     const line = (out.text || "").trim().replace(/^["„“«]|["“”»]$/g, "");
     chat.push({ r: "p", t: line }); save(); renderSpeak();
     if (r.voice && AU.tts) speak([{ t: line, g: "f" }], 1).catch(() => {});
-  } catch (e) { if (stat) stat.textContent = e && e.code === "not_granted" ? "Claude'a izin verilmedi. Notlarınla devam edebilirsin." : "Partner cevap veremedi (" + (e && e.code || "hata") + ")."; }
+  } catch (e) { if (stat) stat.textContent = e && e.code === "not_granted" ? _("Claude'a izin verilmedi. Notlarınla devam edebilirsin.") : _("Partner cevap veremedi (") + (e && e.code || "hata") + ")."; }
 }
 async function partnerAsk(n) {
   const s = S(), t = s.sprechen.teile.find(x => x.n === n), r = R("sprechen"), stat = $("#pstat" + n);
@@ -582,17 +582,17 @@ async function partnerAsk(n) {
   let prompt;
   if (t.mode === "feedback") {
     const pres = (r.text["sp" + t.askAbout] || "").trim();
-    if (!pres) { if (stat) stat.textContent = "Önce " + s.ui.part + " " + t.askAbout + " sunumunu yaz ya da konuş."; return; }
+    if (!pres) { if (stat) stat.textContent = _("Önce ") + s.ui.part + " " + t.askAbout + _(" sunumunu yaz ya da konuş."); return; }
     prompt = `You are the candidate's partner in the speaking test of ${s.exam} (CEFR ${s.level}). The candidate just gave this presentation:\n«${pres}»\nGive a short friendly feedback (1–2 sentences, level ${s.level}, mention something concrete from it) and ask exactly one question about it. Speak only ${LANGS[s.lang].native}. Output only your turn.`;
   } else {
     prompt = `You are the candidate's partner in the speaking test of ${s.exam} (CEFR ${s.level}), part "${t.title}". ${t.cardsTitle || ""} Your card is: "${t.partnerCard}". ${t.partnerDo || "Ask the candidate one short question using your card."} Speak only ${LANGS[s.lang].native}, very simple, level ${s.level}. Output only your one sentence.`;
   }
-  if (stat) stat.textContent = "Partner düşünüyor…";
+  if (stat) stat.textContent = _("Partner düşünüyor…");
   try {
     const out = await SAMPLE(prompt, { modelTier: "default", cache: false });
     r.partner[n] = (out.text || "").trim(); save(); renderSpeak();
     if (r.voice && AU.tts) speak([{ t: r.partner[n], g: "f" }], 1).catch(() => {});
-  } catch (e) { if (stat) stat.textContent = "Partner cevap veremedi (" + (e && e.code || "hata") + ")."; }
+  } catch (e) { if (stat) stat.textContent = _("Partner cevap veremedi (") + (e && e.code || "hata") + ")."; }
 }
 function speakPrompt() {
   const s = S(), r = R("sprechen");
@@ -606,18 +606,18 @@ ${s.sprechen.teile.map(t => {
     return `\nPart ${t.n} "${t.title}". ${t.situation || ""} ${t.task || ""} ${(t.list || []).join(" / ")}\nCriteria: ${rubricText(t.rubric)}\n${parts.join("\n")}`;
   }).join("\n")}
 
-Answer only with JSON: {"teile":[{"n":<part number>,"points":{"<criterion key>":<value>},"kommentar_tr":"2 sentences in Turkish"}],"fehler":[{"falsch":"…","richtig":"…","grund_tr":"…"}],"gesamt_tr":"2 honest sentences in Turkish"}. At most 5 most important errors.`;
+Answer only with JSON: {"teile":[{"n":<part number>,"points":{"<criterion key>":<value>},"kommentar_tr":"2 sentences in ${window.PROVA_UI_NAME || "Turkish"}"}],"fehler":[{"falsch":"…","richtig":"…","grund_tr":"…"}],"gesamt_tr":"2 honest sentences in ${window.PROVA_UI_NAME || "Turkish"}"}. At most 5 most important errors.`;
 }
 function snapTo(steps, v) { v = +v; if (!isFinite(v)) return null; return steps.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a, steps[0]); }
 async function gradeWithClaude(m) {
   const stat = $("#gstat"); if (!SAMPLE) return;
-  if (stat) stat.textContent = "Claude puanlıyor, bu 20–40 saniye sürebilir…";
+  if (stat) stat.textContent = _("Claude puanlıyor, bu 20–40 saniye sürebilir…");
   try {
     const out = await SAMPLE.json(m === "schreiben" ? writePrompt() : speakPrompt(), { modelTier: "complex" });
     const r = R(m), grades = {}, list = m === "schreiben" ? out.tasks : out.teile;
     rubricBlocks(m).forEach(b => { const x = (list || []).find(t => +t.n === +b.id) || {}; grades[b.id] = Object.fromEntries(b.rubric.map(c => [c.k, snapTo(c.steps, (x.points || {})[c.k] ?? c.steps[c.steps.length - 1])])); });
     r.grade = { by: "claude", grades, raw: out }; addHist(m, modPts(m)); save(); location.hash = "#sonuc";
-  } catch (e) { if (stat) stat.textContent = e && e.code === "not_granted" ? "Claude'a izin verilmedi. Öz değerlendirmeyi kullanabilirsin." : e && e.code === "rate_limited" ? "Şu an çok istek var, bir dakika sonra tekrar dene." : "Puan alınamadı (" + (e && e.code || "hata") + "). Tekrar dene."; }
+  } catch (e) { if (stat) stat.textContent = e && e.code === "not_granted" ? _("Claude'a izin verilmedi. Öz değerlendirmeyi kullanabilirsin.") : e && e.code === "rate_limited" ? _("Şu an çok istek var, bir dakika sonra tekrar dene.") : _("Puan alınamadı (") + (e && e.code || "hata") + _("). Tekrar dene."); }
 }
 
 /* ---------- results ---------- */
@@ -625,97 +625,97 @@ function patterns(m) {
   const s = S(), sc = score(m), r = R(m), out = [];
   partsOf(m).forEach(p => {
     const its = itemsOfPart(m, p);
-    if (p.type === "jn" && p.question) { const inv = its.filter(i => r.ans[i.n] && r.ans[i.n] !== i.a).length; if (inv >= Math.ceil(its.length * .7)) out.push([`${s.ui.part} ${p.n}'te soruyu ters okumuş olabilirsin`, `${its.length} yorumdan ${inv} tanesini tam tersi işaretledin. Bu genelde metni değil, soruyu yanlış okumaktan olur. Soru: „${p.question}“. Önce örneğin cevabına bak, sonra soruyu Türkçeye çevirip kâğıdın üstüne yaz.`, true]); }
-    if (p.zero) { const z = its.filter(i => r.ans[i.n] === "0").length, needs = its.filter(i => i.a === "0").length; if (needs && !z) out.push([`${s.ui.part} ${p.n}'te 0'ı hiç kullanmadın`, "Bir kişiye uyan ilan yoktur, onun cevabı 0'dır. Her kişiye zorla bir ilan bulmaya çalışma.", true]); else if (z > needs) out.push([`${s.ui.part} ${p.n}'te 0'ı fazla kullandın`, `${z} kişiye 0 verdin, oysa ${needs} kişinin cevabı 0.`, true]); }
+    if (p.type === "jn" && p.question) { const inv = its.filter(i => r.ans[i.n] && r.ans[i.n] !== i.a).length; if (inv >= Math.ceil(its.length * .7)) out.push([_("{p} {n}'te soruyu ters okumuş olabilirsin", { p: s.ui.part, n: p.n }), _("{t} yorumdan {i} tanesini tam tersi işaretledin. Bu genelde metni değil, soruyu yanlış okumaktan olur. Soru: „{q}“. Önce örneğin cevabına bak, sonra soruyu Türkçeye çevirip kâğıdın üstüne yaz.", { t: its.length, i: inv, q: p.question }), true]); }
+    if (p.zero) { const z = its.filter(i => r.ans[i.n] === "0").length, needs = its.filter(i => i.a === "0").length; if (needs && !z) out.push([_("{p} {n}'te 0'ı hiç kullanmadın", { p: s.ui.part, n: p.n }), _("Bir kişiye uyan ilan yoktur, onun cevabı 0'dır. Her kişiye zorla bir ilan bulmaya çalışma."), true]); else if (z > needs) out.push([_("{p} {n}'te 0'ı fazla kullandın", { p: s.ui.part, n: p.n }), _("{z} kişiye 0 verdin, oysa {k} kişinin cevabı 0.", { z, k: needs }), true]); }
   });
   const rf = allItems(m).filter(i => i.ptype === "rf"), R1 = s.ui.rf[0][0], F1 = s.ui.rf[1][0];
   const saidR = rf.filter(i => r.ans[i.n] === R1 && i.a === F1).length, saidF = rf.filter(i => r.ans[i.n] === F1 && i.a === R1).length;
-  if (saidR >= 2 && saidR > saidF) out.push([`Doğru/yanlış sorularında ‘${s.ui.rf[0][1]}’e kayıyorsun`, `${saidR} soruda cevap ${s.ui.rf[1][1]} iken ${s.ui.rf[0][1]} dedin. Metinde aynı kelimeyi görünce ‘doğru’ demek yaygın bir tuzaktır. Olumsuzluk ve sayıları kontrol et.`, false]);
-  if (saidF >= 2 && saidF > saidR) out.push([`Doğru/yanlış sorularında ‘${s.ui.rf[1][1]}’a kayıyorsun`, `${saidF} soruda cevap ${s.ui.rf[0][1]} iken ${s.ui.rf[1][1]} dedin. Soru metindeki kelimeleri kullanmaz; anlam aynıysa cevap ${s.ui.rf[0][1]}.`, false]);
-  if (sc.blanks) out.push(["Boş bıraktığın sorular var", `${sc.blanks} soru boş. Yanlış cevap puan götürmez, her soruyu işaretle.`, true]);
-  if (r.auto) out.push(["Süre yetmedi", "Süre bittiği için otomatik teslim edildi. Bölüm başına önerilen süreye uy.", true]);
+  if (saidR >= 2 && saidR > saidF) out.push([_("Doğru/yanlış sorularında ‘{a}’e kayıyorsun", { a: s.ui.rf[0][1] }), _("{n} soruda cevap {b} iken {a} dedin. Metinde aynı kelimeyi görünce ‘doğru’ demek yaygın bir tuzaktır. Olumsuzluk ve sayıları kontrol et.", { n: saidR, a: s.ui.rf[0][1], b: s.ui.rf[1][1] }), false]);
+  if (saidF >= 2 && saidF > saidR) out.push([_("Doğru/yanlış sorularında ‘{b}’a kayıyorsun", { b: s.ui.rf[1][1] }), _("{n} soruda cevap {a} iken {b} dedin. Soru metindeki kelimeleri kullanmaz; anlam aynıysa cevap {a}.", { n: saidF, a: s.ui.rf[0][1], b: s.ui.rf[1][1] }), false]);
+  if (sc.blanks) out.push([_("Boş bıraktığın sorular var"), `${sc.blanks} ${_("soru boş. Yanlış cevap puan götürmez, her soruyu işaretle.")}`, true]);
+  if (r.auto) out.push([_("Süre yetmedi"), _("Süre bittiği için otomatik teslim edildi. Bölüm başına önerilen süreye uy."), true]);
   return out;
 }
 function tagCards(m) {
   return Object.entries(score(m).tag).filter(([, v]) => v.w > 0).sort((a, b) => b[1].w / b[1].t - a[1].w / a[1].t || b[1].w - a[1].w).slice(0, 4)
-    .map(([k, v]) => `<div class="card"><h3>${esc((TAGS[k] || [k])[0])}</h3><p><b>${v.w}/${v.t}</b> yanlış</p><div class="meter"><i class="no" style="width:${Math.round(v.w / v.t * 100)}%"></i></div><p class="mut">${esc((TAGS[k] || ["", ""])[1])}</p></div>`).join("");
+    .map(([k, v]) => `<div class="card"><h3>${esc((TAGS[k] || [k])[0])}</h3><p><b>${v.w}/${v.t}</b> ${_("yanlış")}</p><div class="meter"><i class="no" style="width:${Math.round(v.w / v.t * 100)}%"></i></div><p class="mut">${esc((TAGS[k] || ["", ""])[1])}</p></div>`).join("");
 }
 function reviewObj(m) {
   const s = S(), r = R(m);
   return partsOf(m).map(p => {
     const its = itemsOfPart(m, p), c = its.filter(i => r.ans[i.n] === i.a).length;
     const sorted = [...its].sort((a, b) => (r.ans[a.n] === a.a) - (r.ans[b.n] === b.a) || a.n - b.n);
-    return `<details ${c < its.length ? "open" : ""}><summary>${esc(s.ui.part)} ${p.n} · ${c}/${its.length} doğru</summary>
-      ${sorted.map(i => { const ok = r.ans[i.n] === i.a; return `<div class="ri"><div class="h">${ok ? `<span class="pill ok">${IC.ok}doğru</span>` : `<span class="pill no">${IC.no}yanlış</span>`}<b>${i.n}.</b> <span>${esc(i.q || i.who || i.pre || "")}</span></div>
-        ${ok ? "" : `<p>Senin cevabın: <b>${esc(label(i, p, r.ans[i.n]))}</b> · Doğru: <b>${esc(label(i, p, i.a))}</b></p>`}
+    return `<details ${c < its.length ? "open" : ""}><summary>${esc(s.ui.part)} ${p.n} · ${c}/${its.length} ${_("doğru")}</summary>
+      ${sorted.map(i => { const ok = r.ans[i.n] === i.a; return `<div class="ri"><div class="h">${ok ? `<span class="pill ok">${IC.ok}${_("doğru")}</span>` : `<span class="pill no">${IC.no}${_("yanlış")}</span>`}<b>${i.n}.</b> <span>${esc(i.q || i.who || i.pre || "")}</span></div>
+        ${ok ? "" : `<p>${_("Senin cevabın:")} <b>${esc(label(i, p, r.ans[i.n]))}</b> ${_("· Doğru:")} <b>${esc(label(i, p, i.a))}</b></p>`}
         ${i.ev && i.ev !== "—" ? `<p class="ev">${esc(i.ev)}</p>` : ""}<p>${esc(i.why)}</p></div>`; }).join("")}
-      ${p.vocab ? `<p style="margin-top:10px"><b>Bu bölümün kelimeleri</b></p><div class="voc">${p.vocab.map(([d, t]) => `<span><b>${esc(d)}</b> = ${esc(t)}</span>`).join("")}</div>` : ""}</details>`;
+      ${p.vocab ? `<p style="margin-top:10px"><b>${_("Bu bölümün kelimeleri")}</b></p><div class="voc">${p.vocab.map(([d, t]) => `<span><b>${esc(d)}</b> = ${esc(_(t))}</span>`).join("")}</div>` : ""}</details>`;
   }).join("");
 }
 function reviewGrade(m) {
   const s = S(), r = R(m), g = r.grade;
-  const formPart = m === "schreiben" ? s.schreiben.tasks.filter(k => k.kind === "form").map(k => { const ok = k.fields.filter((f, i) => formOk(f, r.text[k.n + "-" + i] || "")).length; return `<p class="lead">${esc(s.ui.part)} ${k.n} (form): <b>${ok}/${k.fields.length}</b> doğru, otomatik puanlandı.</p>`; }).join("") : "";
-  if (!g || g.by === "auto") return formPart + (s[m].tasks && s[m].tasks.some(k => k.kind !== "form") || m === "sprechen" ? `<p class="lead">${r.done ? "Metin görevleri henüz puanlanmadı." : "Bu bölüm henüz çözülmedi."} <a href="#m-${m}">Bölüme git</a></p>` : "");
+  const formPart = m === "schreiben" ? s.schreiben.tasks.filter(k => k.kind === "form").map(k => { const ok = k.fields.filter((f, i) => formOk(f, r.text[k.n + "-" + i] || "")).length; return `<p class="lead">${esc(s.ui.part)} ${k.n} (form): <b>${ok}/${k.fields.length}</b> ${_("doğru, otomatik puanlandı.")}</p>`; }).join("") : "";
+  if (!g || g.by === "auto") return formPart + (s[m].tasks && s[m].tasks.some(k => k.kind !== "form") || m === "sprechen" ? `<p class="lead">${r.done ? _("Metin görevleri henüz puanlanmadı.") : _("Bu bölüm henüz çözülmedi.")} <a href="#m-${m}">${_("Bölüme git")}</a></p>` : "");
   const raw = g.raw || {}, blocks = rubricBlocks(m), list = m === "schreiben" ? raw.tasks || [] : raw.teile || [];
   const errs = m === "schreiben" ? (raw.tasks || []).flatMap(t => t.fehler || []) : (raw.fehler || []);
-  return formPart + `<p class="lead">${g.by === "claude" ? "Claude değerlendirmesi" : "Öz değerlendirme"} · ${modPts(m)} / ${MOD(m).max} puan (tahmin)${m === "sprechen" ? " · telaffuz dahil değil" : ""}</p>
+  return formPart + `<p class="lead">${g.by === "claude" ? _("Claude değerlendirmesi") : _("Öz değerlendirme")} · ${modPts(m)} / ${MOD(m).max} ${_("puan (tahmin)")}${m === "sprechen" ? _(" · telaffuz dahil değil") : ""}</p>
     ${raw.gesamt_tr ? `<p class="note">${esc(raw.gesamt_tr)}</p>` : ""}
-    <div class="scroll"><table class="stack"><thead><tr><th>Bölüm</th><th>Ölçütler</th><th>Puan</th></tr></thead><tbody>${blocks.map(b => { const gr = g.grades[b.id] || {}; const sum = b.rubric.reduce((a, c) => a + (+gr[c.k] || 0), 0), mx = b.rubric.reduce((a, c) => a + c.steps[0], 0); return `<tr><td><b>${esc(b.name)}</b></td><td>${b.rubric.map(c => `${esc(c.name)} ${gr[c.k] ?? "–"}/${c.steps[0]}`).join(" · ")}</td><td><b>${sum}/${mx}</b></td></tr>`; }).join("")}</tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>${_("Bölüm")}</th><th>${_("Ölçütler")}</th><th>${_("Puan")}</th></tr></thead><tbody>${blocks.map(b => { const gr = g.grades[b.id] || {}; const sum = b.rubric.reduce((a, c) => a + (+gr[c.k] || 0), 0), mx = b.rubric.reduce((a, c) => a + c.steps[0], 0); return `<tr><td><b>${esc(b.name)}</b></td><td>${b.rubric.map(c => `${esc(c.name)} ${gr[c.k] ?? "–"}/${c.steps[0]}`).join(" · ")}</td><td><b>${sum}/${mx}</b></td></tr>`; }).join("")}</tbody></table></div>
     ${list.filter(t => t.kommentar_tr).map(t => `<p style="margin-top:10px"><b>${esc(s.ui.part)} ${esc(t.n)}:</b> ${esc(t.kommentar_tr)}</p>`).join("")}
-    ${errs.length ? `<h3 style="font-size:24px;margin-top:18px">En önemli hatalar</h3><div class="rv">${errs.map(f => `<div class="ri"><p class="ev">${esc(f.falsch)}</p><p><b>Doğrusu:</b> <span style="font-family:'Source Serif 4',Georgia,serif">${esc(f.richtig)}</span></p><p class="mut">${esc(f.grund_tr)}</p></div>`).join("")}</div>` : ""}`;
+    ${errs.length ? `<h3 style="font-size:24px;margin-top:18px">${_("En önemli hatalar")}</h3><div class="rv">${errs.map(f => `<div class="ri"><p class="ev">${esc(f.falsch)}</p><p><b>${_("Doğrusu:")}</b> <span style="font-family:'Source Serif 4',Georgia,serif">${esc(f.richtig)}</span></p><p class="mut">${esc(f.grund_tr)}</p></div>`).join("")}</div>` : ""}`;
 }
 function verdict(s) {
   const pts = Object.fromEntries(s.order.map(m => [m, modPts(m)])), measured = s.order.filter(m => pts[m] != null);
-  if (!measured.length) return ["Teslim ettin, değerlendirme bekleniyor.", ""];
+  if (!measured.length) return [_("Teslim ettin, değerlendirme bekleniyor."), ""];
   if (s.scoring.type === "total") {
     const sum = measured.reduce((a, m) => a + pts[m], 0);
-    if (measured.length < s.order.length) return [`Şimdiye kadar ${sum} puan: ${s.order.length - measured.length} bölüm eksik.`, `Geçmek için dört bölümün toplamı en az ${s.scoring.pass}/100 olmalı.`];
-    return [sum >= s.scoring.pass ? `Toplam ${sum}/100: geçme sınırının üstündesin.` : `Toplam ${sum}/100: geçmek için ${s.scoring.pass - sum} puan eksik.`, `Bu sınavda dört bölümün toplamına bakılır, en az ${s.scoring.pass} gerekir.`];
+    if (measured.length < s.order.length) return [`${_("Şimdiye kadar")} ${sum} ${_("puan:")} ${s.order.length - measured.length} ${_("bölüm eksik.")}`, `${_("Geçmek için dört bölümün toplamı en az")} ${s.scoring.pass}${_("/100 olmalı.")}`];
+    return [sum >= s.scoring.pass ? `${_("Toplam")} ${sum}${_("/100: geçme sınırının üstündesin.")}` : `${_("Toplam")} ${sum}${_("/100: geçmek için")} ${s.scoring.pass - sum} ${_("puan eksik.")}`, `${_("Bu sınavda dört bölümün toplamına bakılır, en az")} ${s.scoring.pass}${_(" gerekir.")}`];
   }
   const passed = measured.filter(m => modStatus(m) === "ok");
-  const gaps = measured.filter(m => modStatus(m) !== "ok" && MOD(m).kind === "obj").map(m => { const sc = score(m), need = Math.ceil(s.scoring.pass / 100 * sc.total); return `${MOD(m).name} için ${need - sc.c} doğru daha lazım`; });
-  return [measured.length === s.order.length && passed.length === measured.length ? "Bütün modülleri geçtin." : `${measured.length} modülden ${passed.length} tanesi geçme puanına ulaştı.`, gaps.join(". ")];
+  const gaps = measured.filter(m => modStatus(m) !== "ok" && MOD(m).kind === "obj").map(m => { const sc = score(m), need = Math.ceil(s.scoring.pass / 100 * sc.total); return _("{m} için {k} doğru daha lazım", { m: MOD(m).name, k: need - sc.c }); });
+  return [measured.length === s.order.length && passed.length === measured.length ? _("Bütün modülleri geçtin.") : _("{n} modülden {p} tanesi geçme puanına ulaştı.", { n: measured.length, p: passed.length }), gaps.join(". ")];
 }
 function renderSonuc() {
   const host = $("#sonucv"), s = S();
-  if (!s || !s.order.some(m => runOf(m) && runOf(m).done)) { host.innerHTML = `<div class="w page"><h1>Henüz sonuç yok</h1><p class="lead">Bir bölümü teslim ettiğinde puanın ve analizin burada görünür.</p><p style="margin-top:14px"><a class="btn" href="#start">Dillere git</a></p></div>`; return; }
-  if (fullOn()) { host.innerHTML = `<div class="w page"><h1>Tam sınav devam ediyor</h1><p class="lead">Puanlar bütün bölümler bitince birlikte gösterilir.</p><p style="margin-top:14px"><a class="btn" href="#ara">Sıradaki bölüme dön</a></p></div>`; return; }
+  if (!s || !s.order.some(m => runOf(m) && runOf(m).done)) { host.innerHTML = `<div class="w page"><h1>${_("Henüz sonuç yok")}</h1><p class="lead">${_("Bir bölümü teslim ettiğinde puanın ve analizin burada görünür.")}</p><p style="margin-top:14px"><a class="btn" href="#start">${_("Dillere git")}</a></p></div>`; return; }
+  if (fullOn()) { host.innerHTML = `<div class="w page"><h1>${_("Tam sınav devam ediyor")}</h1><p class="lead">${_("Puanlar bütün bölümler bitince birlikte gösterilir.")}</p><p style="margin-top:14px"><a class="btn" href="#ara">${_("Sıradaki bölüme dön")}</a></p></div>`; return; }
   const f = SS().full, [head, sub] = verdict(s), anyPractice = s.order.some(m => runOf(m) && runOf(m).done && runOf(m).mode === "practice");
-  host.innerHTML = `<div class="verdict"><div class="w"><p class="eb">${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}${f && f.done ? ` · tam sınav${Math.round((f.end - f.start) / 60000) >= 1 ? " · " + Math.round((f.end - f.start) / 60000) + " dakika" : ""}` : ""}</p><h1>${esc(head)}</h1><p>${sub ? esc(sub.replace(/\.$/, "")) + ". " : ""}${anyPractice ? "Bazı bölümler pratik modunda çözüldü, o puanlar gerçek sınav koşullarını yansıtmaz. " : ""}Bu deneme tek bir ölçüm, seviyeni resmi örnek setle de doğrula.</p></div></div>
+  host.innerHTML = `<div class="verdict"><div class="w"><p class="eb">${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}${f && f.done ? ` ${_("· tam sınav")}${Math.round((f.end - f.start) / 60000) >= 1 ? " · " + Math.round((f.end - f.start) / 60000) + _(" dakika") : ""}` : ""}</p><h1>${esc(head)}</h1><p>${sub ? esc(sub.replace(/\.$/, "")) + ". " : ""}${anyPractice ? _("Bazı bölümler pratik modunda çözüldü, o puanlar gerçek sınav koşullarını yansıtmaz. ") : ""}${_("Bu deneme tek bir ölçüm, seviyeni resmi örnek setle de doğrula.")}</p></div></div>
   <div class="w">
-    <div class="tiles" style="grid-template-columns:repeat(${Math.min(4, s.order.length)},minmax(0,1fr))">${s.order.map(m => { const p = modPts(m), r = runOf(m), mx = MOD(m).max, k = modStatus(m); return `<div class="tile"><b>${esc(MOD(m).name)}</b><span class="n">${p == null ? "–" : p}<small>/${mx}</small></span>${p == null ? `<span class="pill">${r && r.done ? "Puanlanmadı" : "Ölçülmedi"}</span>` : s.scoring.type === "perModule" ? pillFor(k) : ""}<div class="meter" role="img" aria-label="${esc(MOD(m).name)} ${p ?? 0} / ${mx}"><i class="${k || ""}" style="width:${p == null ? 0 : p / mx * 100}%"></i><u></u></div><small class="mut">${r && r.mode === "practice" ? "pratik modu" : r && r.done ? "sınav modu" : ""}${MOD(m).kind === "obj" && r && r.done ? " · " + score(m).c + "/" + score(m).total + " doğru" : ""}</small></div>`; }).join("")}</div>
+    <div class="tiles" style="grid-template-columns:repeat(${Math.min(4, s.order.length)},minmax(0,1fr))">${s.order.map(m => { const p = modPts(m), r = runOf(m), mx = MOD(m).max, k = modStatus(m); return `<div class="tile"><b>${esc(MOD(m).name)}</b><span class="n">${p == null ? "–" : p}<small>/${mx}</small></span>${p == null ? `<span class="pill">${r && r.done ? _("Puanlanmadı") : _("Ölçülmedi")}</span>` : s.scoring.type === "perModule" ? pillFor(k) : ""}<div class="meter" role="img" aria-label="${esc(MOD(m).name)} ${p ?? 0} / ${mx}"><i class="${k || ""}" style="width:${p == null ? 0 : p / mx * 100}%"></i><u></u></div><small class="mut">${r && r.mode === "practice" ? _("pratik modu") : r && r.done ? _("sınav modu") : ""}${MOD(m).kind === "obj" && r && r.done ? " · " + score(m).c + "/" + score(m).total + _(" doğru") : ""}</small></div>`; }).join("")}</div>
     ${s.order.filter(m => MOD(m).kind === "obj" && runOf(m) && runOf(m).done).map(m => { const sc = score(m), pat = patterns(m), tc = tagCards(m); return `
-    <section class="sec"><h2>${esc(MOD(m).name)}: ${sc.c}/${sc.total} doğru, ${sc.pts}/${sc.max} puan</h2>
+    <section class="sec"><h2>${esc(MOD(m).name)}: ${sc.c}/${sc.total} ${_("doğru,")} ${sc.pts}/${sc.max} ${_("puan")}</h2>
       <div class="bars">${sc.per.map(p => `<div class="brow"><span>${esc(s.ui.part)} ${p.n}</span><div class="meter" role="img" aria-label="${p.c} / ${p.t}"><i class="${p.c / p.t >= .6 ? "ok" : p.c / p.t >= .5 ? "warn" : "no"}" style="width:${Math.round(p.c / p.t * 100)}%"></i><u></u></div><b>${p.c}/${p.t}</b></div>`).join("")}</div>
-      <p class="mut" style="margin-top:6px">Çizgi %60'ı gösterir. Kullanılan süre: ${mmss(elapsed(m))}.</p>
-      ${pat.length ? `<h3 style="font-size:26px;margin:22px 0 10px">Hata kalıpların</h3><div class="cards">${pat.map(([t, d, hot]) => `<div class="card${hot ? " hot" : ""}"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>` : ""}
-      ${tc ? `<h3 style="font-size:26px;margin:22px 0 10px">En çok zorlandığın soru tipleri</h3><div class="cards">${tc}</div>` : ""}
-      <h3 style="font-size:26px;margin:22px 0 10px">Soru soru inceleme</h3><div class="rv">${reviewObj(m)}</div></section>`; }).join("")}
+      <p class="mut" style="margin-top:6px">${_("Çizgi %60'ı gösterir. Kullanılan süre:")} ${mmss(elapsed(m))}.</p>
+      ${pat.length ? `<h3 style="font-size:26px;margin:22px 0 10px">${_("Hata kalıpların")}</h3><div class="cards">${pat.map(([t, d, hot]) => `<div class="card${hot ? " hot" : ""}"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>` : ""}
+      ${tc ? `<h3 style="font-size:26px;margin:22px 0 10px">${_("En çok zorlandığın soru tipleri")}</h3><div class="cards">${tc}</div>` : ""}
+      <h3 style="font-size:26px;margin:22px 0 10px">${_("Soru soru inceleme")}</h3><div class="rv">${reviewObj(m)}</div></section>`; }).join("")}
     ${s.order.filter(m => MOD(m).kind !== "obj" && runOf(m) && runOf(m).done).map(m => `<section class="sec"><h2>${esc(MOD(m).name)}</h2>${reviewGrade(m)}</section>`).join("")}
-    <section class="sec"><h2>Özeti paylaş</h2><p class="lead">Sonucunu kopyalayıp Claude'a ya da öğretmenine gönderebilirsin.</p><p style="margin-top:10px"><button class="btn gh" type="button" data-act="copysum">${IC.copy}Özeti kopyala</button> <span class="mut" id="sumstat"></span></p></section>
+    <section class="sec"><h2>${_("Özeti paylaş")}</h2><p class="lead">${_("Sonucunu kopyalayıp Claude'a ya da öğretmenine gönderebilirsin.")}</p><p style="margin-top:10px"><button class="btn gh" type="button" data-act="copysum">${IC.copy}${_("Özeti kopyala")}</button> <span class="mut" id="sumstat"></span></p></section>
   </div>`;
 }
 function summaryText() {
   const s = S(), lines = ["Prova · " + LANGS[s.lang].name + " " + s.level + " · " + s.title + " (" + s.exam + ")"];
   s.order.forEach(m => {
     const r = runOf(m); if (!r || !r.done) return;
-    const p = modPts(m); let l = MOD(m).name + ": " + (p == null ? "puanlanmadı" : p + "/" + MOD(m).max) + (r.mode === "practice" ? " (pratik)" : "");
-    if (MOD(m).kind === "obj") { const sc = score(m); l += " · " + sc.c + "/" + sc.total + " · " + sc.per.map(x => s.ui.part + " " + x.n + ": " + x.c + "/" + x.t).join(", ") + " · yanlışlar: " + sc.wrong.map(i => i.n + "=" + (r.ans[i.n] || "boş") + "→" + i.a).join(", "); }
+    const p = modPts(m); let l = MOD(m).name + ": " + (p == null ? _("puanlanmadı") : p + "/" + MOD(m).max) + (r.mode === "practice" ? _(" (pratik)") : "");
+    if (MOD(m).kind === "obj") { const sc = score(m); l += " · " + sc.c + "/" + sc.total + " · " + sc.per.map(x => s.ui.part + " " + x.n + ": " + x.c + "/" + x.t).join(", ") + _(" · yanlışlar: ") + sc.wrong.map(i => i.n + "=" + (r.ans[i.n] || _("boş")) + "→" + i.a).join(", "); }
     lines.push(l);
   });
   return lines.join("\n");
 }
-async function copy(text, el) { try { await navigator.clipboard.writeText(text); if (el) el.textContent = "Kopyalandı."; } catch (e) { if (el) el.textContent = "Kopyalanamadı. Metni elle seçip kopyala."; } }
+async function copy(text, el) { try { await navigator.clipboard.writeText(text); if (el) el.textContent = _("Kopyalandı."); } catch (e) { if (el) el.textContent = _("Kopyalanamadı. Metni elle seçip kopyala."); } }
 
 /* ---------- history ---------- */
 function renderGecmis() {
   const h = [...st.hist].reverse();
-  const nm = x => { const s = SETS[x.set]; return x.m === "full" ? "Tam sınav" : s && s.mods[x.m] ? s.mods[x.m].name : x.m; };
+  const nm = x => { const s = SETS[x.set]; return x.m === "full" ? _("Tam sınav") : s && s.mods[x.m] ? s.mods[x.m].name : x.m; };
   const ptsTxt = x => { const s = SETS[x.set]; if (x.m === "full") return (s ? s.order : Object.keys(x.mods || {})).map(m => `${s && s.mods[m] ? s.mods[m].name : m} ${x.mods && x.mods[m] != null ? x.mods[m] : "–"}`).join(" · "); return `<b>${x.pts ?? "–"}</b>${x.max ? `<span class="mut">/${x.max}</span>` : ""}${x.c != null ? ` <span class="mut">(${x.c}/${x.total || 30})</span>` : ""}`; };
-  const det = x => x.per ? `<details><summary>Analiz</summary><p>${x.per.map(([n, c, t]) => `${n}: ${c}/${t}`).join(" · ")}</p>${x.wrong && x.wrong.length ? `<p class="mut">Yanlış ya da boş: ${x.wrong.join(", ")}</p>` : ""}${x.tags && x.tags.length ? `<p class="mut">En çok zorlandığın: ${x.tags.map(t => (TAGS[t] || [t])[0]).join(", ")}</p>` : ""}</details>` : x.m === "full" && x.dur ? `<span class="mut">${Math.round(x.dur / 60)} dk</span>` : "";
-  $("#gecmisv").innerHTML = `<h1>Geçmiş</h1><p class="lead">Teslim ettiğin her bölüm ve her tam sınav burada. Sadece bu cihazda saklanır.</p>
-    ${h.length ? `<div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Tarih</th><th>Dil</th><th>Seviye</th><th>Deneme</th><th>Bölüm</th><th>Mod</th><th>Puan</th><th>Ayrıntı</th></tr></thead><tbody>${h.map(x => `<tr><td>${new Date(x.ts).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td><td>${esc((LANGS[x.lang] || {}).name || "")}</td><td>${esc(x.level || "")}</td><td>${esc(SETS[x.set] ? SETS[x.set].title : x.set)}</td><td>${esc(nm(x))}</td><td>${x.mode === "exam" ? "sınav" : "pratik"}</td><td>${ptsTxt(x)}</td><td>${det(x)}</td></tr>`).join("")}</tbody></table></div>
-    <p style="margin-top:18px"><button class="btn gh" type="button" data-act="clearhist">Geçmişi sil</button></p>` : `<p class="lead" style="margin-top:14px">Henüz kayıt yok.</p>`}`;
+  const det = x => x.per ? `<details><summary>${_("Analiz")}</summary><p>${x.per.map(([n, c, t]) => `${n}: ${c}/${t}`).join(" · ")}</p>${x.wrong && x.wrong.length ? `<p class="mut">${_("Yanlış ya da boş:")} ${x.wrong.join(", ")}</p>` : ""}${x.tags && x.tags.length ? `<p class="mut">${_("En çok zorlandığın:")} ${x.tags.map(t => (TAGS[t] || [t])[0]).join(", ")}</p>` : ""}</details>` : x.m === "full" && x.dur ? `<span class="mut">${Math.round(x.dur / 60)} ${_("dk")}</span>` : "";
+  $("#gecmisv").innerHTML = `<h1>${_("Geçmiş")}</h1><p class="lead">${_("Teslim ettiğin her bölüm ve her tam sınav burada. Sadece bu cihazda saklanır.")}</p>
+    ${h.length ? `<div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>${_("Tarih")}</th><th>${_("Dil")}</th><th>${_("Seviye")}</th><th>${_("Deneme")}</th><th>${_("Bölüm")}</th><th>${_("Mod")}</th><th>${_("Puan")}</th><th>${_("Ayrıntı")}</th></tr></thead><tbody>${h.map(x => `<tr><td>${new Date(x.ts).toLocaleString(window.PROVA_LOCALE || "tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td><td>${esc((LANGS[x.lang] || {}).name || "")}</td><td>${esc(x.level || "")}</td><td>${esc(SETS[x.set] ? SETS[x.set].title : x.set)}</td><td>${esc(nm(x))}</td><td>${x.mode === "exam" ? _("sınav") : _("pratik")}</td><td>${ptsTxt(x)}</td><td>${det(x)}</td></tr>`).join("")}</tbody></table></div>
+    <p style="margin-top:18px"><button class="btn gh" type="button" data-act="clearhist">${_("Geçmişi sil")}</button></p>` : `<p class="lead" style="margin-top:14px">${_("Henüz kayıt yok.")}</p>`}`;
 }
 
 /* ---------- events ---------- */
@@ -730,18 +730,18 @@ document.addEventListener("click", e => {
   if (a === "mode") { st.mode = b.dataset.v; save(); renderSet(); }
   else if (a === "fullstart") startFull(b);
   else if (a === "fullnext") fullNext();
-  else if (a === "fullquit") { if (sure(b, "Emin misin? Tam sınav iptal olur")) { SS().full = null; save(); location.hash = "#s-" + st.cur; } }
+  else if (a === "fullquit") { if (sure(b, _("Emin misin? Tam sınav iptal olur"))) { SS().full = null; save(); location.hash = "#s-" + st.cur; } }
   else if (a === "start") startMod(m);
   else if (a === "ans") { const r = R(m); if (r.done) return; r.ans[b.dataset.n] = b.dataset.v; save(); b.parentElement.querySelectorAll(".bub").forEach(x => x.setAttribute("aria-checked", String(x === b))); refreshProg(m); }
   else if (a === "part") { part[m] = +b.dataset.p; renderObj(m); const x = $(".steps"); x && x.scrollIntoView({ block: "start" }); }
   else if (a === "submit") submit(m, false);
-  else if (a === "reset") { if (sure(b, "Emin misin? Cevaplar silinir")) { stopAudio(); delete SS().run[m]; save(); renderSet(); } }
+  else if (a === "reset") { if (sure(b, _("Emin misin? Cevaplar silinir"))) { stopAudio(); delete SS().run[m]; save(); renderSet(); } }
   else if (a === "play") playClip(+b.dataset.p, +b.dataset.c);
   else if (a === "stop") stopAudio();
   else if (a === "rate") { AU.rate = +b.dataset.v; renderObj("hoeren"); }
   else if (a === "src") { AU.src = b.dataset.v; render(); }
   else if (a === "testvoice") { if (!AU.playing) speak([{ t: S().voiceTest || "Hallo!", g: "f" }], 1).catch(() => {}); }
-  else if (a === "pen") { hlOn = !hlOn; b.setAttribute("aria-pressed", String(hlOn)); b.querySelector("span").textContent = hlOn ? "Kalem açık: metinde bir yer seç" : "Fosforlu kalem"; }
+  else if (a === "pen") { hlOn = !hlOn; b.setAttribute("aria-pressed", String(hlOn)); b.querySelector("span").textContent = hlOn ? _("Kalem açık: metinde bir yer seç") : _("Fosforlu kalem"); }
   else if (a === "mic") { if (!DICT) return; if (dictState === "listening") DICT.stop().catch(() => {}); else { dictTarget = b.dataset.t; DICT.start().catch(err => { if (err && err.code === "not_granted") { DICT = null; render(); } }); } }
   else if (a === "say") { const n = +b.dataset.t, t = $("#sp" + n), v = (t && t.value || "").trim(); if (!v) return; const r = R("sprechen"); (r.chat[n] || (r.chat[n] = [])).push({ r: "k", t: v }); r.text["sp" + n] = ""; save(); renderSpeak(); partnerChat(n); }
   else if (a === "pturn") partnerChat(+b.dataset.t);
@@ -751,12 +751,12 @@ document.addEventListener("click", e => {
   else if (a === "grade") gradeWithClaude(m);
   else if (a === "selfsave") {
     const r = R(m), self = r.self || {}, ok = rubricBlocks(m).every(bk => bk.rubric.every(c => self[bk.id] && self[bk.id][c.k] != null && self[bk.id][c.k] !== ""));
-    if (!ok) { const el = $("#cpstat"); if (el) el.textContent = "Önce her ölçüte bir puan ver."; return; }
+    if (!ok) { const el = $("#cpstat"); if (el) el.textContent = _("Önce her ölçüte bir puan ver."); return; }
     r.grade = { by: "self", grades: self, raw: {} }; addHist(m, modPts(m)); save(); location.hash = "#sonuc";
   }
   else if (a === "copyprompt") copy(m === "schreiben" ? writePrompt() : speakPrompt(), $("#cpstat"));
   else if (a === "copysum") copy(summaryText(), $("#sumstat"));
-  else if (a === "clearhist") { if (sure(b, "Emin misin? Tüm geçmiş silinir")) { st.hist = []; save(); renderGecmis(); } }
+  else if (a === "clearhist") { if (sure(b, _("Emin misin? Tüm geçmiş silinir"))) { st.hist = []; save(); renderGecmis(); } }
 });
 document.addEventListener("input", e => {
   const t = e.target, r = st.curMod && S() ? R(st.curMod) : null; if (!r) return;
@@ -781,7 +781,7 @@ setInterval(() => {
   if (el) el.textContent = mmss(t);
   const tm = $("#tm"); if (tm && exam && !speakM) tm.classList.toggle("low", t < 300);
   if (exam && t <= 0 && !speakM) submit(m, true);
-  if (exam && t <= 0 && speakM) { const pr = $(".bar .pr"); if (pr && !pr.dataset.end) { pr.dataset.end = "1"; pr.textContent = "Hazırlık bitti. Şimdi konuş."; } }
+  if (exam && t <= 0 && speakM) { const pr = $(".bar .pr"); if (pr && !pr.dataset.end) { pr.dataset.end = "1"; pr.textContent = _("Hazırlık bitti. Şimdi konuş."); } }
 }, 1000);
 
 /* ---------- install / offline ---------- */

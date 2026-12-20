@@ -61,6 +61,8 @@ a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:3px}
 .rnd{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--fill);color:var(--ink);cursor:pointer;flex:none;text-decoration:none}
 .rnd:hover{background:var(--fill2)}.rnd.dk{background:var(--char);color:var(--win)}.rnd.lt{background:var(--win);color:var(--char)}
 .rnd svg{width:18px;height:18px}
+.langsel{appearance:none;-webkit-appearance:none;min-height:44px;border:0;border-radius:999px;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23566079' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;padding:0 34px 0 16px;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer}
+.langsel:hover{background-color:var(--fill2)}
 #themebtn .sun{display:none}:root[data-theme=dark] #themebtn .sun{display:block}:root[data-theme=dark] #themebtn .moon{display:none}
 
 :root[data-theme=dark] .lt-only,.dk-only{display:none}:root[data-theme=dark] .dk-only{display:block}
@@ -432,6 +434,7 @@ footer p{font-size:15px}
 </div></footer>
 </div>
 
+<script src="i18n.js"></script>
 <script src="sets/de-a1-1.js"></script>
 <script src="sets/de-b1-1.js"></script>
 <script src="app.js"></script>
