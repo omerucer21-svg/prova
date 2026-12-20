@@ -242,6 +242,7 @@ function render() {
   else if (view === "gecmis") renderGecmis();
 }
 let pendingScroll = null;
+function themeUi() { const dark = document.documentElement.dataset.theme === "dark", b = $("#themebtn"), t = dark ? "Açık temaya geç" : "Koyu temaya geç"; if (b) { b.setAttribute("aria-label", t); b.title = t; } const mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", dark ? "#12100e" : "#e4ddd2"); }
 const crumb = parts => `<nav class="crumb" aria-label="Konum"><a href="#start">Diller</a>${parts.map(([t, h]) => ` › ${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join("")}</nav>`;
 const setCrumb = (s, extra) => crumb([[LANGS[s.lang].name, "#" + s.lang], [s.level + " · " + s.title, "#s-" + s.id], ...(extra || [])]);
 
@@ -308,7 +309,7 @@ function renderSet() {
 }
 function startFull(b) {
   const s = S(), any = s.order.some(m => runOf(m) && runOf(m).start);
-  if (any && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Emin misin? Bu denemedeki cevapların silinir"; b.style.background = "var(--no)"; b.style.borderColor = "var(--no)"; b.style.color = "#fff"; return; }
+  if (any && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Emin misin? Bu denemedeki cevapların silinir"; b.style.background = "var(--no)"; b.style.borderColor = "var(--no)"; b.style.color = "var(--win)"; return; }
   stopAudio(); SS().run = {}; st.mode = "exam"; SS().full = { start: Date.now(), idx: 0, done: false };
   const m = s.order[0], r = R(m); r.start = Date.now(); r.mode = "exam"; r.full = true; part = {};
   save(); location.hash = "#m-" + m;
@@ -717,11 +718,12 @@ function renderGecmis() {
 }
 
 /* ---------- events ---------- */
-const sure = (b, txt) => { if (b.dataset.sure) return true; b.dataset.sure = "1"; b.textContent = txt; b.style.background = "var(--no)"; b.style.borderColor = "var(--no)"; b.style.color = "#fff"; return false; };
+const sure = (b, txt) => { if (b.dataset.sure) return true; b.dataset.sure = "1"; b.textContent = txt; b.style.background = "var(--no)"; b.style.borderColor = "var(--no)"; b.style.color = "var(--win)"; return false; };
 document.addEventListener("click", e => {
   if (e.target.closest("#inst, #inst2") && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; ["#inst", "#inst2"].forEach(q => { const b = $(q); if (b) b.hidden = true; }); }); return; }
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act, m = b.dataset.m;
+  if (a === "theme") { const d = document.documentElement, dark = d.dataset.theme !== "dark"; d.dataset.theme = dark ? "dark" : "light"; try { localStorage.setItem("prova.theme", d.dataset.theme); } catch (err) {} themeUi(); return; }
   if (a === "goto") { const id = b.dataset.to; if (view !== "start") { pendingScroll = id; location.hash = "#start"; } else { const el = document.getElementById(id); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
   if (a === "feat") { featIdx += +b.dataset.d; heroPanels(); return; }
   if (a === "mode") { st.mode = b.dataset.v; save(); renderSet(); }
@@ -792,7 +794,7 @@ function boot(d) {
   st = migrate(d && (d.v === 2 || d.run) ? d : null) || load() || blank();
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (view === "mod" && st.curMod === "hoeren") render(); }; }
   window.claude?.hot?.snapshot?.(() => st);
-  langCards(); heroPanels();
+  langCards(); heroPanels(); themeUi();
   addEventListener("hashchange", route);
   route(); caps();
 }
