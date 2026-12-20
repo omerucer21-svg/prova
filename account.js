@@ -147,9 +147,9 @@
   ACC.syncNow = function () { clearTimeout(timer); return push(); };
   addEventListener("online", function () { if (ACC.dirty) ACC.schedule(); });
 
-  ACC.signIn = function (provider) {
-    if (!sb) return Promise.resolve();
-    try { sessionStorage.setItem("prova.afterLogin", "#profil"); } catch (e) {}
+  ACC.signIn = function (provider, next) {
+    if (!sb) return ACC.enabled ? ACC.init().then(function () { return sb ? ACC.signIn(provider, next) : null; }) : Promise.resolve();
+    try { sessionStorage.setItem("prova.afterLogin", next || "#profil"); } catch (e) {}
     return sb.auth.signInWithOAuth({ provider: provider || "google", options: { redirectTo: location.origin + location.pathname } })
       .then(function (r) { if (r && r.error) { ACC.error = msg(r.error); emit(); } });
   };

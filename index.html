@@ -322,9 +322,52 @@ select{min-height:44px;border:1px solid var(--edge);border-radius:999px;padding:
 .pband{margin:0 14px;background:var(--band);color:#fff;border-radius:28px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:24px;align-items:center}
 .pav{width:96px;height:96px;border-radius:50%;background:var(--hl);color:#141824;display:grid;place-items:center;font:700 40px var(--fh);flex:none;border:0;padding:0;overflow:hidden;cursor:pointer}.pav img,.avopt img{width:100%;height:100%;object-fit:cover;display:block}.pav:hover{box-shadow:0 0 0 4px rgba(255,255,255,.35)}
 .avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:12px;margin:4px 0 6px}.avopt{aspect-ratio:1;width:100%;border-radius:50%;border:0;padding:0;overflow:hidden;background:var(--hl);cursor:pointer;display:grid;place-items:center;transition:box-shadow .15s}.avopt span{font:700 24px var(--fh);color:#141824}.avopt:hover{box-shadow:0 0 0 3px var(--edge)}.avopt[aria-pressed=true]{box-shadow:0 0 0 3px var(--win),0 0 0 6px var(--char)}
+
+/* giriş sayfası: hesapsız kullanım kapalı */
+.hdrlogin{display:none!important}
+body.landing .hdrlogin{display:inline-flex!important;background:var(--ink);color:var(--win)}
+body.landing .tright{margin-inline-start:auto}
+body.landing nav.main,body.landing #inst,body.landing .tright .cta,body.landing #themebtn,body.landing .pcredit{display:none!important}
+.ldhero{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(32px,5vw,64px);padding-top:clamp(12px,3vw,40px);padding-bottom:72px}
+.ldcopy{flex:1 1 420px;min-width:0}.ldcopy .eb{color:var(--char)}
+.ldh1{font-family:var(--fh);font-weight:700;font-size:clamp(52px,6.4vw,92px);line-height:.96;letter-spacing:-.01em;margin:14px 0 22px}
+.ldh1 mark{background:var(--hl);color:#141824;padding:0 .12em;border-radius:.12em}
+.ldlead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--mut);max-width:36ch;margin:0}
+.ldacts{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:32px}
+.btn.ldgo{min-height:60px;font-size:19px;padding:0 26px}.btn.ldgo .arr{width:40px;height:40px;margin-inline-end:-16px}
+.ldchk{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;color:var(--mut);font-size:16px}
+.ldchk li{display:inline-flex;align-items:center;gap:8px}.ldchk svg{width:18px;height:18px;color:var(--char);flex:none}
+.ldvis{flex:1 1 520px;min-width:0;position:relative;padding-bottom:100px}
+.ldwin{margin:0;border-radius:18px;overflow:hidden;background:var(--win);box-shadow:0 0 0 1px var(--line),0 30px 60px -24px rgba(20,24,36,.28)}
+.ldq{width:90%}.ldr{position:absolute;right:0;bottom:0;width:60%}
+.ldwin img{display:block;width:100%;height:auto;background:var(--fill)}
+.ldbar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:var(--fill);font-size:13px;color:var(--mut)}
+.ldbar i{width:11px;height:11px;border-radius:50%;background:var(--edge)}.ldbar span{margin-left:8px}
+.ldsteps{display:flex;flex-wrap:wrap;gap:20px;padding-bottom:64px}.ldsteps>h2{flex:1 0 100%;margin:0;color:var(--char)}
+.ldstep{flex:1 1 260px;min-width:0;padding:28px;border-radius:22px;background:var(--fill)}
+.ldstep .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--hl);color:#141824;font:700 22px var(--fh)}
+.ldstep h3{font-family:var(--fh);font-weight:700;font-size:30px;line-height:1.05;margin:18px 0 8px}.ldstep p{margin:0;font-size:17px;color:var(--mut)}
+.ldlangs{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-bottom:56px}.ldlangs h2{margin:0 6px 0 0;color:var(--char)}
+.ldchip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px 0 18px;border-radius:999px;background:var(--fill);font-weight:600}
+.ldchip b{padding:4px 10px;border-radius:999px;background:var(--fill2);color:var(--mut);font-size:13px;font-weight:600}
+.ldchip.on{background:var(--char);color:var(--win)}.ldchip.on b{background:var(--hl);color:#141824}
+.ldband{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;margin:0 clamp(8px,1.6vw,20px) 8px;padding:clamp(32px,4vw,56px) clamp(22px,3.5vw,40px);border-radius:26px;background:var(--band);color:#fff}
+.ldband h2{font-family:var(--fh);font-weight:700;font-size:clamp(40px,4.4vw,62px);line-height:1;margin:0 0 12px}.ldband p{margin:0;max-width:40ch;font-size:19px;color:rgba(255,255,255,.86)}
+.ldav{display:none}
+@media(max-width:700px){
+.ldvis,.ldsteps,.ldband{display:none}
+.ldhero{min-height:calc(100svh - 190px);align-content:center;padding-bottom:36px;text-align:center}
+.ldcopy{display:flex;flex-direction:column;align-items:center}
+.ldav{display:flex;align-items:center;justify-content:center;margin:0 0 22px}
+.ldav img{position:relative;width:64px;height:64px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 4px var(--win);margin-inline-start:-14px}
+.ldav img:first-child{margin-inline-start:0}.ldav img:nth-child(2),.ldav img:nth-child(4){z-index:1;width:72px;height:72px}.ldav img:nth-child(3){z-index:2;width:88px;height:88px}
+.ldh1{font-size:clamp(50px,14vw,60px);margin:10px 0 16px}.ldlead{max-width:32ch}
+.ldacts{width:100%;margin-top:28px}.btn.ldgo{width:100%;justify-content:space-between}
+.ldchk{justify-content:center;gap:6px 16px;font-size:15px}.ldlangs{justify-content:center;padding-bottom:40px}.ldlangs h2{flex:1 0 100%;text-align:center;margin:0}
+}
 .pmeta{flex:999 1 360px;display:grid;gap:8px}.pmeta h1{font-size:clamp(40px,5vw,64px)}.pmeta .eb{color:var(--hl)}.pmeta .sub{color:rgba(255,255,255,.86)}
 .pchips{display:flex;gap:8px;flex-wrap:wrap}.pchips .pill{background:rgba(255,255,255,.16);color:#fff}
-.plogin{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}.plogin .btn{background:var(--hl);color:#141824;min-height:50px;font-size:17px}.plogin .btn:hover{background:#fff}.plogin span{color:rgba(255,255,255,.82);font-size:15px}
+.plogin{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}.plogin .btn{background:var(--hl);color:#141824;min-height:50px;font-size:17px}.plogin .btn:hover{background:#fff}.plogin span{color:rgba(255,255,255,.82);font-size:15px}.plogin .btn.pout{background:rgba(255,255,255,.16);color:#fff;min-height:44px;font-size:15px}.plogin .btn.pout:hover{background:rgba(255,255,255,.26)}
 .pcount{flex:1 1 260px;background:var(--hl);color:#141824;border-radius:22px;padding:20px 22px;display:grid;gap:4px;align-content:start}.pcount .eb{color:#141824}.pcount b{font:700 60px/1 var(--fh)}
 .pgrid{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;align-items:flex-start}.pmain{flex:999 1 560px;min-width:0;display:grid;gap:44px}.paside{flex:1 1 300px;display:grid;gap:12px}
 .pmods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -385,11 +428,37 @@ footer p{font-size:15px}
   <div class="tright">
     <button class="btn gh" id="inst" type="button" hidden>Uygulamayı yükle</button>
     <button class="rnd" id="themebtn" type="button" data-act="theme" aria-label="Koyu temaya geç" title="Koyu temaya geç"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="btn hdrlogin" type="button" data-lact="login">Giriş yap</button>
     <button class="btn cta" type="button" data-act="goto" data-to="diller"><span class="lbl">Denemeye başla</span><span class="sr">Denemeye başla</span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   </div>
 </header>
 
 <main id="app">
+<section class="view" data-view="hos">
+  <div class="w ldhero">
+    <div class="ldcopy">
+      <div class="ldav" aria-hidden="true"><img src="img/av/a3.jpg" alt="" loading="lazy" width="200" height="200"><img src="img/av/a1.jpg" alt="" loading="lazy" width="200" height="200"><img src="img/av/a2.jpg" alt="" loading="lazy" width="200" height="200"><img src="img/av/a5.jpg" alt="" loading="lazy" width="200" height="200"><img src="img/av/a4.jpg" alt="" loading="lazy" width="200" height="200"></div>
+      <p class="eb">Dil sınavı denemeleri</p>
+      <h1 class="ldh1">Sınav gününe <mark>hazır</mark> gir.</h1>
+      <p class="ldlead">Goethe formatında, süreli denemeler çöz. Her bölümden sonra puanını, geçme sınırına ne kadar uzak olduğunu ve zorlandığın soru tiplerini gör.</p>
+      <div class="ldacts"><button class="btn ldgo" type="button" data-lact="login">Google ile devam et<span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+      <ul class="ldchk"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ücretsiz</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart gerekmez</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>İlerlemen telefonda ve bilgisayarda</li></ul>
+    </div>
+    <div class="ldvis">
+      <figure class="ldwin ldq"><div class="ldbar"><i></i><i></i><i></i><span>Almanca A1 · Lesen</span></div><img data-ld="q" width="1200" height="676" alt="Prova'da bir Almanca A1 okuma sorusu: süre, cevaplanan soru sayısı ve Richtig / Falsch seçenekleri"></figure>
+      <figure class="ldwin ldr"><div class="ldbar"><i></i><i></i><i></i><span>Sonuç</span></div><img data-ld="r" width="1000" height="492" alt="Sonuç ekranı: toplam 86/100 ve dört bölümün puanları"></figure>
+    </div>
+  </div>
+  <section class="w ldsteps" aria-labelledby="ldsh">
+    <h2 class="eb" id="ldsh">Nasıl çalışır</h2>
+    <div class="ldstep"><span class="n" aria-hidden="true">1</span><h3>Sınavını seç</h3><p>Dil ve seviye. İstersen tek bir bölüm, istersen dört bölümlük tam sınav.</p></div>
+    <div class="ldstep"><span class="n" aria-hidden="true">2</span><h3>Gerçek koşullarda çöz</h3><p>Gerçek sınavdaki bölümler, süreler ve soru tipleri. Dinleme bölümü sesli.</p></div>
+    <div class="ldstep"><span class="n" aria-hidden="true">3</span><h3>Sonucunu gör</h3><p>Bölüm bölüm puanın, geçme sınırına göre durumun ve en çok zorlandığın soru tipleri.</p></div>
+  </section>
+  <div class="w ldlangs"><h2 class="eb">Diller</h2><span class="ldchip" data-lang="de">Almanca · Goethe<b>Yakında</b></span><span class="ldchip" data-lang="it">İtalyanca · CILS<b>Yakında</b></span><span class="ldchip" data-lang="fr">Fransızca · DELF<b>Yakında</b></span><span class="ldchip" data-lang="es">İspanyolca · DELE<b>Yakında</b></span></div>
+  <section class="ldband"><div><h2>İlk denemeni bugün çöz.</h2><p>Hesap ücretsiz. Kaldığın yerden telefonda ve bilgisayarda devam edersin.</p></div><button class="btn hl ldgo" type="button" data-lact="login">Google ile devam et<span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></section>
+</section>
+
 <section class="view" data-view="start">
   <div class="hero">
     <img class="hphoto" src="img/hero-1400.jpg" srcset="img/hero-900.jpg 900w, img/hero-1400.jpg 1400w, img/hero-2400.jpg 2400w" sizes="(max-width:1380px) 100vw, 1380px" alt="Gün batımında Paris: Eyfel Kulesi ve şehrin çatıları" fetchpriority="high">
@@ -448,8 +517,8 @@ footer p{font-size:15px}
 
 <footer><div class="w">
   <a class="brand" href="#start" style="font-size:22px">Prova<span class="ac">.</span></a>
-  <p class="mut">Bağımsız alıştırma sitesi, sınav kurumlarıyla bağlantısı yok. Hesap açmazsan ilerlemen sadece bu cihazda saklanır.</p>
-  <p class="mut"><a href="#gizlilik">Gizlilik</a> · <span>Üst fotoğraf: Paris, Unsplash.</span></p>
+  <p class="mut">Bağımsız alıştırma sitesi, sınav kurumlarıyla bağlantısı yok.</p>
+  <p class="mut"><a href="#gizlilik">Gizlilik</a><span class="pcredit"> · <span>Üst fotoğraf: Paris, Unsplash.</span></span></p>
 </div></footer>
 </div>
 

@@ -226,15 +226,35 @@ function route() {
   else if (h.startsWith("s-") && SETS[h.slice(2)]) { st.cur = h.slice(2); curLang = SETS[st.cur].lang; view = "set"; save(); }
   else if (MODVIEW.test(h) && S()) { st.curMod = h.slice(2); view = "mod"; }
   else if (["lesen", "hoeren", "schreiben", "sprechen"].includes(h) && S()) { st.curMod = h; view = "mod"; }
-  else if (["ara", "sonuc", "gecmis", "profil", "gizlilik"].includes(h)) view = h;
+  else if (["ara", "sonuc", "gecmis", "profil", "gizlilik", "hos"].includes(h)) view = h;
   else view = "start";
+  const lk = locked();
+  if (lk && !OPEN_VIEWS.includes(view)) view = "hos";
+  else if (!lk && view === "hos") view = "start";
+  document.body.classList.toggle("landing", view === "hos");
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
   $$("nav.main a").forEach(a => { const t = a.getAttribute("href").slice(1); const cur = t === view || (t === "start" && ["lvl", "set", "ara", "mod"].includes(view)); cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   loadVoices(); render();
   if (pendingScroll && view === "start") { const el = document.getElementById(pendingScroll); pendingScroll = null; requestAnimationFrame(() => el && el.scrollIntoView({ block: "start" })); } else window.scrollTo(0, 0);
 }
+/* Hesapsız kullanım kapalı: hesap servisi açıksa, giriş yapmamış biri sadece giriş sayfasını ve gizlilik metnini görür. */
+const OPEN_VIEWS = ["hos", "gizlilik"];
+function locked() {
+  const A = window.PROVA_ACC;
+  if (!A || !A.enabled || !(A.providers || []).length) return false;
+  if (A.status === "in" || A.status === "syncing") return false;
+  if (A.status === "out") return true;
+  if (/[?&]code=/.test(location.search)) return false; /* Google'dan dönülüyor, oturum birazdan açılır */
+  try { return !localStorage.getItem("prova.auth"); } catch (e) { return true; }
+}
+function renderHos() {
+  const L = window.PROVA_UI === "en" ? "en" : "tr";
+  $$("[data-ld]").forEach(im => { const f = `img/land/${im.dataset.ld}-desk-${L}.jpg`; if (!im.getAttribute("src")) im.src = f; });
+  $$(".ldchip[data-lang]").forEach(c => { const ok = Object.values(SETS).some(x => x.lang === c.dataset.lang); c.classList.toggle("on", ok); const b = c.querySelector("b"); if (b) b.textContent = ok ? _("Hazır") : _("Yakında"); });
+}
 function render() {
-  if (view === "lvl") renderLvl();
+  if (view === "hos") renderHos();
+  else if (view === "lvl") renderLvl();
   else if (view === "set") renderSet();
   else if (view === "ara") renderAra();
   else if (view === "mod") renderMod();
@@ -803,7 +823,15 @@ function boot(d) {
   addEventListener("hashchange", route);
   route(); caps();
   const A = window.PROVA_ACC;
-  if (A) { A.on(() => { if (view === "profil" || view === "gecmis") render(); acctUi(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
+  if (A) { A.on(() => { const lk = locked(); if ((lk && !OPEN_VIEWS.includes(view)) || (!lk && view === "hos")) route(); else if (view === "profil" || view === "gecmis") render(); acctUi(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-lact]"); if (!b || !A) return;
+    if (b.dataset.lact === "login") {
+      const h = location.hash, next = h && !["#hos", "#start", "#gizlilik"].includes(h) ? h : "#start";
+      $$("[data-lact=login]").forEach(x => x.disabled = true);
+      Promise.resolve(A.signIn("google", next)).finally(() => setTimeout(() => $$("[data-lact=login]").forEach(x => x.disabled = false), 4000));
+    }
+  });
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
 }
