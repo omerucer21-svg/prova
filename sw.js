@@ -1,6 +1,6 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v11";
+const CACHE = "prova-v12";
 const SHELL = [
   "./",
   "./index.html",
@@ -31,7 +31,7 @@ const SHELL = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
@@ -49,7 +49,7 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin) return; /* yazı tipleri, hesap servisi vb. tarayıcıya kalsın */
   if (url.search) return; /* giriş dönüşündeki ?code= gibi adresler önbelleğe girmesin */
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" }) /* tarayıcının eski kopyasını değil, sunucudaki son sürümü al */
       .then(res => {
         if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
         return res;
