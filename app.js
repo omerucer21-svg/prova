@@ -266,14 +266,15 @@ function langCards() {
 }
 let featIdx = 0;
 function heroPanels() {
-  const all = Object.values(SETS), f = $("#feat"), st2 = $("#stats"); if (!f || !all.length) return;
+  const all = Object.values(SETS), f = $("#feat"), st2 = $("#stats"); if (!all.length) return;
+  const items = all.reduce((t, x) => t + x.order.filter(m => x.mods[m].kind === "obj").reduce((u, m) => u + allItems(m, x).length, 0), 0);
+  if (st2) st2.innerHTML = `<div><b>${all.length}</b><span>deneme hazır</span></div><div><b>${items}</b><span>okuma ve dinleme sorusu</span></div><div><b>4</b><span>modül, gerçek sürelerle</span></div>`;
+  if (!f) return;
   const s = all[(featIdx % all.length + all.length) % all.length], two = n => String(n).padStart(2, "0");
   f.innerHTML = `<div class="th"><img src="img/set-${esc(s.id)}.jpg" alt="${esc(LANGS[s.lang].name)} ${s.level} denemesinin okuma ekranı" onerror="this.parentElement.style.visibility='hidden'"></div>
     <div class="tx"><div class="tp"><span class="eb">Hazır deneme</span><span class="eb" style="letter-spacing:.08em">${two(featIdx % all.length + 1)} / ${two(all.length)}</span></div>
     <h3>${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}</h3><span class="mut" style="font-size:15px">${esc(s.exam)} formatı · ${s.order.length} modül · tam sınav</span>
     <div class="ft"><a class="lk" href="#s-${esc(s.id)}">Denemeyi aç ${IC.right.replace("<svg", '<svg width="16" height="16"')}</a>${all.length > 1 ? `<button class="rnd" type="button" data-act="feat" data-d="-1" aria-label="Önceki deneme">${IC.left}</button><button class="rnd dk" type="button" data-act="feat" data-d="1" aria-label="Sonraki deneme">${IC.right}</button>` : ""}</div></div>`;
-  const items = all.reduce((t, x) => t + x.order.filter(m => x.mods[m].kind === "obj").reduce((u, m) => u + allItems(m, x).length, 0), 0);
-  st2.innerHTML = `<div><b>${all.length}</b><span>deneme hazır</span></div><div><b>${items}</b><span>okuma ve dinleme sorusu</span></div><div><b>4</b><span>modül, gerçek sürelerle</span></div>`;
 }
 
 /* ---------- set page ---------- */

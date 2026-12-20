@@ -79,9 +79,9 @@ nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .hero .lead{margin-top:20px;font-size:19px;max-width:40ch;color:var(--ink2)}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
 .hero .eb{margin-bottom:18px}
-.hpanels{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.15fr) minmax(0,.8fr);gap:12px;padding:0 14px 14px}
+.hpanels{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;padding:0 14px 14px}
 .glass{background:rgba(var(--winrgb),.86);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);border-radius:24px;padding:16px}
-.glass.dk{background:color-mix(in srgb,var(--char) 92%,transparent);color:var(--win);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.glass.dk{background:color-mix(in srgb,var(--char) 92%,transparent);color:var(--win);display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px}
 .glass.dk p{color:rgba(var(--winrgb),.72);font-size:15px}
 .feat{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:stretch}
 .feat .th{border-radius:16px;overflow:hidden;background:var(--fill2);width:100%;min-height:112px}
@@ -97,7 +97,7 @@ nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .stats div+div{border-inline-start:1px solid var(--line)}
 .stats b{font-size:44px;font-weight:400;line-height:1;letter-spacing:-.03em}
 .stats span{font-size:14px;color:var(--mut);line-height:1.3}
-@media(max-width:1020px){.hpanels{grid-template-columns:1fr 1fr}.hpanels .dk{grid-column:1/-1;flex-direction:row;align-items:center}}
+@media(max-width:1020px){.hpanels{grid-template-columns:1fr}.hpanels .dk{flex-direction:row;align-items:center}}
 @media(max-width:760px){
   .hero{min-height:0;margin:0 8px;background:none;border-radius:22px}
   .hero .hphoto{position:relative;height:280px;border-radius:22px;object-position:28% 50%}
@@ -366,11 +366,9 @@ footer p{font-size:15px}
       <p class="lead">Dilini ve seviyeni seç. Tek bir modülü ya da tam sınavı gerçek sürelerle çöz. Sonunda puanını, geçme sınırına uzaklığını ve hangi tuzaklara düştüğünü gör.</p>
       <div class="acts">
         <button class="btn" type="button" data-act="goto" data-to="diller">Dilini seç<span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <button class="btn gh" type="button" data-act="goto" data-to="ekran">Ekranları gör</button>
       </div>
     </div>
     <div class="hpanels">
-      <div class="glass feat" id="feat" aria-live="polite"></div>
       <div class="glass stats" id="stats"></div>
       <div class="glass dk"><div><h3 style="font-size:22px;font-weight:480">Telefona ve bilgisayara kur</h3><p style="margin-top:4px">Uygulama gibi açılır. Okuma ve yazma internetsiz de çalışır.</p></div><button class="rnd lt" type="button" data-act="goto" data-to="kur" aria-label="Kurulum adımlarına git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
@@ -381,16 +379,8 @@ footer p{font-size:15px}
     <div class="langs" id="langcards" role="list"></div>
   </section>
 
-  <section class="w sec0" id="ekran" aria-labelledby="eh">
-    <div class="sh"><p class="eb">2 · Ekranlar</p><h2 id="eh">Çözdüğün ekran, aldığın <span class="ac">rapor</span>.</h2><p class="lead mut">Aşağıdakiler sitenin kendi ekranları, Almanca A1 denemesinden alındı.</p></div>
-    <div class="shots">
-      <figure class="mac"><div class="chrome"><i></i><i></i><i></i><span>Okuma · Teil 2</span></div><img class="lt-only" src="img/ekran-soru.jpg" width="1280" height="860" loading="lazy" alt="Almanca A1 okuma bölümü: üstte süre sayacı, altta a ya da b seçilen sorular"><img class="dk-only" src="img/ekran-soru-koyu.jpg" width="1280" height="860" loading="lazy" alt="Almanca A1 okuma bölümü: üstte süre sayacı, altta a ya da b seçilen sorular"><figcaption><b>Soru ekranı</b><span class="mut">Süre işler, cevapladıkça sayaç ilerler. Metinde fosforlu kalemle işaret koyabilirsin.</span></figcaption></figure>
-      <figure class="mac"><div class="chrome"><i></i><i></i><i></i><span>Sonuç</span></div><img class="lt-only" src="img/ekran-sonuc.jpg" width="1280" height="860" loading="lazy" alt="Sonuç sayfası: toplam puan, dört bölümün puanı ve bölüm bölüm çubuklar"><img class="dk-only" src="img/ekran-sonuc-koyu.jpg" width="1280" height="860" loading="lazy" alt="Sonuç sayfası: toplam puan, dört bölümün puanı ve bölüm bölüm çubuklar"><figcaption><b>Sonuç sayfası</b><span class="mut">Bölüm puanları, geçme sınırına uzaklık, hata kalıpların ve soru soru inceleme.</span></figcaption></figure>
-    </div>
-  </section>
-
   <section class="w sec0" aria-labelledby="nh">
-    <div class="sh"><p class="eb">3 · Akış</p><h2 id="nh">Nasıl <span class="ac">çalışır</span>?</h2></div>
+    <div class="sh"><p class="eb">2 · Akış</p><h2 id="nh">Nasıl <span class="ac">çalışır</span>?</h2></div>
     <ol class="how">
       <li><h3>Dilini seç</h3><p class="mut">Almanca, İtalyanca, Fransızca ya da İspanyolca. Her dil kendi sınavının kurallarıyla gelir.</p></li>
       <li><h3>Seviyeni seç</h3><p class="mut">A1'den C2'ye kadar. Hazır olan seviyelerde birden fazla deneme olabilir.</p></li>
@@ -401,7 +391,7 @@ footer p{font-size:15px}
 
   <section class="w sec0" id="kur" aria-labelledby="kh">
     <div class="kur">
-      <div class="l"><p class="eb">4 · Kurulum</p><h2 id="kh">Telefona ve <span class="ac">bilgisayara</span> kur.</h2><p class="mut">Ayrı bir mağaza gerekmez. Kurduktan sonra ana ekrandan açılır, ilerlemen cihazında saklanır.</p><p><button class="btn" type="button" data-act="install" id="inst2" hidden>Şimdi yükle</button></p></div>
+      <div class="l"><p class="eb">3 · Kurulum</p><h2 id="kh">Telefona ve <span class="ac">bilgisayara</span> kur.</h2><p class="mut">Ayrı bir mağaza gerekmez. Kurduktan sonra ana ekrandan açılır, ilerlemen cihazında saklanır.</p><p><button class="btn" type="button" data-act="install" id="inst2" hidden>Şimdi yükle</button></p></div>
       <dl>
         <div><dt>Android</dt><dd>Chrome'da aç, sağ üstteki menüden <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'ye dokun.</dd></div>
         <div><dt>iPhone ve iPad</dt><dd>Safari'de aç, <b>Paylaş</b> düğmesine dokun, sonra <b>Ana Ekrana Ekle</b>'yi seç.</dd></div>
