@@ -6,5 +6,5 @@
 window.PROVA_SUPABASE = window.PROVA_SUPABASE || {
   url: "https://genxykymagiytlnckppg.supabase.co",
   anonKey: "sb_publishable__bwJW-tFT092L9Fa0nqYjg_O4Do31u-",
-  providers: [] /* Google girişi Supabase'te açılınca ["google"] yapılacak */
+  providers: ["google"]
 };
