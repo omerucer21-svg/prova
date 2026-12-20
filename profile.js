@@ -19,6 +19,22 @@
   }
   function fmtDate(ts, opt) { try { return new Date(ts).toLocaleDateString(window.PROVA_LOCALE || "tr-TR", opt || { day: "numeric", month: "short" }); } catch (e) { return ""; } }
   function initials(name) { var w = String(name || "").trim().split(/\s+/).filter(Boolean); return w.length ? (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase() : "?"; }
+  var AVATARS = ["a1", "a2", "a3", "a4", "a5"];
+  function googlePhoto(acc) { var m = acc.user && acc.user.user_metadata; return (m && (m.avatar_url || m.picture)) || ""; }
+  function avatarSrc(p, acc) {
+    if (p.avatar === "google") return googlePhoto(acc) || null;
+    return AVATARS.indexOf(p.avatar) >= 0 ? "img/av/" + p.avatar + ".jpg" : null;
+  }
+  function avatarImg(src) { return '<img src="' + esc(src) + '" alt="" referrerpolicy="no-referrer" decoding="async">'; }
+  function avatarBox(st, name) {
+    var p = st.profile || {}, acc = A(), cur = avatarSrc(p, acc) ? p.avatar : "";
+    var opt = function (id, inner, label) { return '<button type="button" class="avopt" data-pact="setav" data-av="' + id + '" aria-pressed="' + (cur === id) + '" aria-label="' + esc(label) + '">' + inner + '</button>'; };
+    var h = '<div class="card" id="pavpick"><h3>' + _("Profil resmi") + '</h3><div class="avgrid">'
+      + opt("", '<span>' + esc(initials(name)) + '</span>', _("Baş harflerim"));
+    if (googlePhoto(acc)) h += opt("google", avatarImg(googlePhoto(acc)), _("Google fotoğrafım"));
+    AVATARS.forEach(function (id, k) { h += opt(id, avatarImg("img/av/" + id + ".jpg"), _("Karakter {n}", { n: k + 1 })); });
+    return h + '</div><p class="mut" style="font-size:15px">' + _("Seçtiğin resim profilinde görünür; giriş yaptıysan diğer cihazlarında da.") + '</p></div>';
+  }
   function levelSet(lang, level) { var S = P().SETS; for (var k in S) if (S[k].lang === lang && S[k].level === level) return S[k]; return null; }
   function target(st) {
     var p = st.profile || {};
@@ -82,7 +98,8 @@
     var mine = hist.filter(function (h) { return tg && h.lang === tg.lang && h.level === tg.level && h.m !== "full" && h.pts != null; });
     var full = hist.filter(function (h) { return h.m === "full"; }).length;
     var week = hist.filter(function (h) { return h.ts >= weekStart() && h.m !== "full"; }).length, goal = p.weeklyGoal == null ? 3 : p.weeklyGoal;
-    var h = '<section class="pband"><div class="pav" aria-hidden="true">' + esc(initials(name)) + '</div><div class="pmeta">'
+    var avs = avatarSrc(p, acc);
+    var h = '<section class="pband"><button type="button" class="pav" data-pact="pickav" aria-label="' + esc(_("Profil resmini değiştir")) + '">' + (avs ? avatarImg(avs) : esc(initials(name))) + '</button><div class="pmeta">'
       + '<p class="eb">' + (acc.status === "in" ? _("Hesabına kayıtlı") : _("Bu cihazda")) + '</p>'
       + '<h1>' + esc(name || _("Profilin")) + '</h1>'
       + '<p class="sub">' + (acc.status === "in" ? esc(acc.user.email || "") : _("Giriş yapmadın · ilerlemen sadece bu cihazda")) + '</p>'
@@ -151,7 +168,7 @@
         var sc = x.m === "full" ? (x.mods ? Object.values(x.mods).filter(function (v) { return v != null; }).length + "/" + Object.keys(x.mods).length + " " + _("modül") : "") : (x.pts == null ? "–" : x.pts + "/" + (x.max || ""));
         return '<tr><td data-l="' + _("Tarih") + '">' + esc(fmtDate(x.ts)) + '</td><td data-l="' + _("Deneme") + '">' + esc(((L[x.lang] || {}).name || "") + " " + (x.level || "") + (s ? " · " + s.title : "")) + '</td><td data-l="' + _("Bölüm") + '">' + esc(mod) + '</td><td data-l="' + _("Mod") + '">' + (x.mode === "practice" ? _("Pratik") : _("Sınav")) + '</td><td data-l="' + _("Puan") + '"><b>' + esc(sc) + '</b></td></tr>';
       }).join("") + '</tbody></table></div>';
-    h += '</section></div><aside class="paside">' + accountBox(st) + settingsBox(st, tg) + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a></p></aside></div></div>';
+    h += '</section></div><aside class="paside">' + accountBox(st) + avatarBox(st, name) + settingsBox(st, tg) + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a></p></aside></div></div>';
     host.innerHTML = h;
   }
 
@@ -171,6 +188,12 @@
     else if (a === "sync") { b.disabled = true; acc.syncNow().then(render); }
     else if (a === "retry") { acc.status = "off"; window.PROVA_ACC_RETRY && window.PROVA_ACC_RETRY(); }
     else if (a === "export") download(st);
+    else if (a === "pickav") { var pk = document.getElementById("pavpick"); if (pk) { pk.scrollIntoView({ behavior: "smooth", block: "center" }); var sel = pk.querySelector('[aria-pressed="true"]') || pk.querySelector(".avopt"); if (sel) sel.focus({ preventScroll: true }); } }
+    else if (a === "setav") {
+      st.profile = Object.assign({}, st.profile || {}, { avatar: b.dataset.av || null, updatedAt: Date.now() });
+      P().save(); render();
+      var nb = document.querySelector('#pavpick [data-av="' + (b.dataset.av || "") + '"]'); if (nb) nb.focus({ preventScroll: true });
+    }
     else if (a === "focusdate") { var d = document.getElementById("pdate"); if (d) { d.scrollIntoView({ block: "center" }); d.focus(); } }
     else if (a === "delete") {
       if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = _("Emin misin? Hesabın kalıcı olarak silinir"); b.style.background = "var(--no)"; b.style.color = "var(--win)"; return; }
@@ -216,7 +239,7 @@
     "Hesabın ve hesaptaki bütün verilerin kalıcı olarak silinir. Bu cihazdaki ilerleme kalır.": "Your account and all data in it are permanently deleted. Progress on this device stays.",
     "Hedefin ve ayarlar": "Your goal and settings", "Adın": "Your name", "Hedef sınav": "Target exam", "Sınav tarihi": "Exam date",
     "Haftalık hedef (deneme sayısı)": "Weekly goal (number of tests)", "Kaydet": "Save", "Hesabına kayıtlı": "Saved to your account", "Bu cihazda": "On this device",
-    "Profilin": "Your profile", "Ücretsiz · ilerlemen telefonda ve bilgisayarda aynı yerden devam eder": "Free · pick up where you left off on your phone or computer", "Giriş yapmadın · ilerlemen sadece bu cihazda": "Not signed in · progress on this device only", "Hedef: {e}": "Goal: {e}",
+    "Profilin": "Your profile", "Profil resmi": "Profile picture", "Baş harflerim": "My initials", "Google fotoğrafım": "My Google photo", "Karakter {n}": "Character {n}", "Seçtiğin resim profilinde görünür; giriş yaptıysan diğer cihazlarında da.": "The picture you choose shows on your profile, and on your other devices if you are signed in.", "Profil resmini değiştir": "Change profile picture", "Ücretsiz · ilerlemen telefonda ve bilgisayarda aynı yerden devam eder": "Free · pick up where you left off on your phone or computer", "Giriş yapmadın · ilerlemen sadece bu cihazda": "Not signed in · progress on this device only", "Hedef: {e}": "Goal: {e}",
     "Hedef seçilmedi": "No goal chosen", "Sınava kalan": "Until your exam", "{n} gün": "{n} days", "Tarih geçti": "Date passed", "Eklenmedi": "Not set", "Tarih ekle": "Add date",
     "Teslim edilen bölüm": "Sections submitted", "{n} tam sınav": "{n} full exams", "Bu hafta": "This week", "Seri": "Streak", "gün üst üste": "days in a row",
     "Son deneme": "Last test", "Henüz yok": "None yet", "Modüllere göre hazırlık": "Readiness by module",
