@@ -1,15 +1,19 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v7";
+const CACHE = "prova-v8";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./app.js",
-  "./fonts/newsreader-latin-opsz-normal.woff2",
-  "./fonts/newsreader-latin-ext-opsz-normal.woff2",
-  "./fonts/newsreader-latin-opsz-italic.woff2",
-  "./fonts/newsreader-latin-ext-opsz-italic.woff2",
+  "./fonts/barlow-latin-400-normal.woff2",
+  "./fonts/barlow-latin-500-normal.woff2",
+  "./fonts/barlow-latin-600-normal.woff2",
+  "./fonts/barlow-latin-700-normal.woff2",
+  "./fonts/barlow-latin-ext-400-normal.woff2",
+  "./fonts/barlow-latin-ext-700-normal.woff2",
+  "./fonts/barlow-condensed-latin-700-normal.woff2",
+  "./fonts/barlow-condensed-latin-ext-700-normal.woff2",
   "./img/hero-1400.jpg",
   "./img/hero-900.jpg",
   "./img/bg.jpg",

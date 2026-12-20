@@ -17,7 +17,7 @@ const IC = {
   clock: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-  pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="currentColor"/><path d="M3 22h10" stroke="#9b5f2e" stroke-width="3"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="currentColor"/><path d="M3 22h10" stroke="#f5c400" stroke-width="3"/></svg>',
   left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   ne: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -242,7 +242,7 @@ function render() {
   else if (view === "gecmis") renderGecmis();
 }
 let pendingScroll = null;
-function themeUi() { const dark = document.documentElement.dataset.theme === "dark", b = $("#themebtn"), t = dark ? "Açık temaya geç" : "Koyu temaya geç"; if (b) { b.setAttribute("aria-label", t); b.title = t; } const mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", dark ? "#12100e" : "#e4ddd2"); }
+function themeUi() { const dark = document.documentElement.dataset.theme === "dark", b = $("#themebtn"), t = dark ? "Açık temaya geç" : "Koyu temaya geç"; if (b) { b.setAttribute("aria-label", t); b.title = t; } const mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", dark ? "#080b14" : "#e6eaf3"); }
 const crumb = parts => `<nav class="crumb" aria-label="Konum"><a href="#start">Diller</a>${parts.map(([t, h]) => ` › ${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join("")}</nav>`;
 const setCrumb = (s, extra) => crumb([[LANGS[s.lang].name, "#" + s.lang], [s.level + " · " + s.title, "#s-" + s.id], ...(extra || [])]);
 
