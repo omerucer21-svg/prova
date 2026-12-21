@@ -8,19 +8,22 @@ window.PROVA_SETS.push({
   exam: "IELTS General Training",
   levelNote: "(IELTS General Training, band scale 0–9)",
   note: _("Bölüm sayısı, soru sayısı, soru tipleri ve süreler gerçek sınavla aynı; metinler ve sorular bu site için özgün yazıldı."),
-  partial: _("Şimdilik sadece Listening hazır. Reading, Writing ve Speaking eklenince tam sınav açılır."),
   ui: { part: "Part", tfng: [["T", "TRUE"], ["F", "FALSE"], ["NG", "NOT GIVEN"]], yng: [["Y", "YES"], ["N", "NO"], ["NG", "NOT GIVEN"]], exLabel: "Example" },
-  order: ["hoeren"],
+  order: ["hoeren", "lesen", "schreiben", "sprechen"],
   voiceTest: "Hello. This is how the recording will sound. Good luck with your test.",
   scoring: {
     type: "band", target: 6.5,
     rule: _("Geçme ya da kalma yok: her bölüm 0–9 arası band alır, genel band dört bölümün ortalamasıdır. Gereken bandı başvurduğun kurum belirler; çoğu yer 6.0–7.0 ister."),
     tables: {
-      hoeren: [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [11, 4], [8, 3.5], [6, 3], [4, 2.5], [3, 2], [1, 1]]
+      hoeren: [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [11, 4], [8, 3.5], [6, 3], [4, 2.5], [3, 2], [1, 1]],
+      lesen: [[40, 9], [39, 8.5], [37, 8], [36, 7.5], [34, 7], [32, 6.5], [30, 6], [27, 5.5], [23, 5], [19, 4.5], [15, 4], [12, 3.5], [9, 3], [6, 2.5]]
     }
   },
   mods: {
-    hoeren: { name: "Listening", tr: _("Dinleme"), kind: "obj", max: 9, info: _("Yaklaşık 30 dakika, 4 part, 40 soru. Her kayıt yalnızca bir kez çalınır. Sonda cevapları kontrol etmek için 2 dakika.") }
+    hoeren: { name: "Listening", tr: _("Dinleme"), kind: "obj", max: 9, info: _("Yaklaşık 30 dakika, 4 part, 40 soru. Her kayıt yalnızca bir kez çalınır. Sonda cevapları kontrol etmek için 2 dakika.") },
+    lesen: { name: "Reading", tr: _("Okuma"), kind: "obj", max: 9, info: _("60 dakika, 3 bölüm, 40 soru. Metinler kolaydan zora: günlük yaşam, iş hayatı, genel ilgi. Cevapları aktarmak için ek süre yok.") },
+    schreiben: { name: "Writing", tr: _("Yazma"), kind: "write", max: 9, info: _("60 dakika, 2 görev: en az 150 kelimelik bir mektup (Task 1, yaklaşık 20 dakika) ve en az 250 kelimelik bir deneme (Task 2, yaklaşık 40 dakika). Task 2 iki kat ağırlıklıdır.") },
+    sprechen: { name: "Speaking", tr: _("Konuşma"), kind: "speak", max: 9, info: _("11–14 dakika, examiner ile birebir, 3 part: kendinle ilgili sorular, 1 dakika hazırlıkla 2 dakikalık konuşma, konuyla ilgili tartışma. Ayrı hazırlık süresi yok.") }
   },
 
   /* ======================= LISTENING ======================= */
@@ -286,6 +289,265 @@ window.PROVA_SETS.push({
           ]
         }]
       }
+    ]
+  },
+  /* ======================= READING (General Training) ======================= */
+  lesen: {
+    minutes: 60,
+    parts: [
+      /* ---------- SECTION 1 · everyday texts ---------- */
+      {
+        n: 1, minutes: 20, type: "tfng", layout: "perText",
+        intro: "Questions 1–14. Read the two texts below and answer the questions that follow each one.",
+        list: { title: "Questions 1–6 · Which course, A–E, matches each statement? NB You may use any letter more than once.",
+          items: [["A", "Watercolour for Beginners"], ["B", "Portuguese for Travellers"], ["C", "Bicycle Maintenance"], ["D", "Bread at Home"], ["E", "Smartphone Photography"]] },
+        texts: [
+          {
+            title: "Harbourside Adult Learning Centre · Spring evening and weekend courses",
+            forItems: [1, 2, 3, 4, 5, 6],
+            body: [
+              "A  Watercolour for Beginners. Tuesdays, 7–9 p.m., eight weeks, £96. Learn how to mix colours, paint skies and water, and build up a picture in layers. No previous experience is needed. Paints, brushes and paper are provided for the first session only; after that, you will need your own materials, which cost about £25 from the centre shop. At the end of the course, a selection of students' paintings will be hung in the centre's café for a month, where they can be seen by anyone who visits.",
+              "B  Portuguese for Travellers. Thursdays, 6.30–8 p.m., ten weeks, £110. Planning a trip to Portugal or Brazil? This lively course concentrates on the language you will need in hotels, restaurants, shops and on public transport. Please note that this is not a course for complete beginners: you should already be able to greet people, count to a hundred and ask simple questions. If you are not sure whether your level is right, our tutor can give you a short assessment by telephone. The course book (£18) is not included in the fee.",
+              "C  Bicycle Maintenance. Saturdays, 10 a.m.–12.30 p.m., four weeks, £48. Stop paying for simple repairs. You will learn how to fix a puncture, adjust your brakes and gears, and look after your chain. Sessions take place in our ground-floor workshop, so the course goes ahead whatever the weather. You must bring your own bicycle to every session, as we are not able to provide bikes for practice. Tools are provided, but you will need to buy any spare parts you use, such as inner tubes and brake pads. There are no reductions on this course.",
+              "D  Bread at Home. Mondays, 6–9 p.m., five weeks, £85. From a simple white loaf to sourdough and flatbreads, discover how easy it is to bake good bread in an ordinary kitchen. Complete beginners are welcome. The fee covers all the flour and other ingredients you will use, and you take home everything you bake. Aprons are provided. Unfortunately, this course is not suitable for anyone who needs to avoid gluten.",
+              "E  Smartphone Photography. Wednesdays, 7–8.30 p.m., six weeks, £60 (£50 for members of the Harbourside Camera Club). Your phone can take far better pictures than you think. Learn about light, composition and simple editing. Three of the six sessions are held outdoors around the harbour and the old town, so dress for the weather. Any smartphone with a camera is fine; if you don't have one, the centre can lend you one for the course. In the final session, a professional photographer will give each student individual feedback on five of their pictures."
+            ]
+          },
+          {
+            title: "Kenmore Leisure Centre · Swimming pool: information for new members",
+            forItems: [7, 8, 9, 10, 11, 12, 13, 14],
+            body: [
+              "Opening times. The main pool is open from 6.30 a.m. to 9.30 p.m. on weekdays and from 8 a.m. to 6 p.m. at weekends and on public holidays. From Monday to Friday, the pool is divided into lanes between 6.30 and 9 a.m. During this time, please use the slow, medium or fast lane according to the speed at which you swim. The learner pool is used for swimming lessons until 4 p.m. every day and is open to families after that.",
+              "Booking. Members do not need to book a swim, except on Saturday and Sunday mornings, when numbers are limited. Places for these sessions must be reserved through the members' app, no more than 48 hours in advance. If you cannot attend a session you have booked, please cancel it so that another member can use the place. Members who fail to turn up for a booked session three times in one month will not be able to book weekend sessions during the following month.",
+              "Children. Children under eight must be accompanied in the water by an adult aged 16 or over, and each adult may take a maximum of two children under eight into the water. Children aged eight and over may swim without an adult in the water, as long as a responsible adult stays in the spectators' gallery throughout the session.",
+              "What to bring. Swimming caps are not compulsory, but anyone with long hair is asked to tie it back. Lockers in the changing rooms take a £1 coin, which you get back when you open the locker again. If you forget your towel, you can hire one from reception for £2.",
+              "Lost property. Items left at the centre are kept at reception for 14 days. After that, clothing is given to a local charity shop, and valuables such as phones and jewellery are handed in to the police."
+            ]
+          }
+        ],
+        items: [
+          { n: 1, type: "list", q: "requires participants to have some knowledge of the subject before they start", a: "B", band: 5, tags: ["para", "neg"],
+            ev: "Please note that this is not a course for complete beginners: you should already be able to greet people, count to a hundred and ask simple questions.", why: "Course A says 'No previous experience is needed' and D welcomes complete beginners. Only B asks for some knowledge in advance." },
+          { n: 2, type: "list", q: "holds some of its sessions outside", a: "E", band: 5, tags: ["para"],
+            ev: "Three of the six sessions are held outdoors around the harbour and the old town, so dress for the weather.", why: "'Held outdoors' = outside. The bicycle course runs 'whatever the weather', but in a ground-floor workshop, i.e. indoors." },
+          { n: 3, type: "list", q: "includes the cost of materials in the price", a: "D", band: 5.5, tags: ["trap", "para"],
+            ev: "The fee covers all the flour and other ingredients you will use, and you take home everything you bake.", why: "Course A provides materials for the first session only, and on course C you buy your own spare parts. On D the fee covers all ingredients." },
+          { n: 4, type: "list", q: "ends with participants' work being displayed in a public place", a: "A", band: 6, tags: ["trap", "para"],
+            ev: "At the end of the course, a selection of students' paintings will be hung in the centre's café for a month, where they can be seen by anyone who visits.", why: "On course E a photographer gives individual feedback, which is private. The paintings from A are hung in the café for anyone to see." },
+          { n: 5, type: "list", q: "requires participants to bring their own item to every session, including the first", a: "C", band: 5.5, tags: ["trap"],
+            ev: "You must bring your own bicycle to every session, as we are not able to provide bikes for practice.", why: "For E you need a phone, but the centre can lend you one. On C you must bring your bicycle every time." },
+          { n: 6, type: "list", q: "charges less to people who belong to a particular organisation", a: "E", band: 6, tags: ["para", "neg"],
+            ev: "Wednesdays, 7–8.30 p.m., six weeks, £60 (£50 for members of the Harbourside Camera Club).", why: "Members of the camera club pay £10 less. Course C states 'There are no reductions on this course'." },
+          { n: 7, pre: "Questions 7–11 · Do the following statements agree with the information in the text? Choose TRUE, FALSE or NOT GIVEN.", q: "Members can use the main pool at 7 a.m. on Sundays.", a: "F", band: 5.5, tags: ["time", "detail"],
+            ev: "The main pool is open from 6.30 a.m. to 9.30 p.m. on weekdays and from 8 a.m. to 6 p.m. at weekends and on public holidays.", why: "6.30 a.m. is the weekday opening time. At weekends the pool opens at 8 a.m., so 7 a.m. on a Sunday is not possible." },
+          { n: 8, q: "On weekday mornings, swimmers should choose a lane based on how fast they swim.", a: "T", band: 5, tags: ["para"],
+            ev: "During this time, please use the slow, medium or fast lane according to the speed at which you swim.", why: "'According to the speed at which you swim' = based on how fast they swim. 'This time' refers to 6.30–9 a.m., Monday to Friday." },
+          { n: 9, q: "Swimming lessons in the learner pool are only for children.", a: "NG", band: 6.5, tags: ["trap"],
+            ev: "The learner pool is used for swimming lessons until 4 p.m. every day and is open to families after that.", why: "The text says when the lessons take place, but not who they are for. The word 'families' refers to use after 4 p.m., not to the lessons." },
+          { n: 10, q: "Weekend morning sessions can be booked up to a week in advance.", a: "F", band: 6, tags: ["detail", "neg"],
+            ev: "Places for these sessions must be reserved through the members' app, no more than 48 hours in advance.", why: "'No more than 48 hours in advance' means a week ahead is too early. The text contradicts the statement." },
+          { n: 11, q: "Members who repeatedly miss booked sessions may lose the right to book at weekends for a time.", a: "T", band: 6, tags: ["para"],
+            ev: "Members who fail to turn up for a booked session three times in one month will not be able to book weekend sessions during the following month.", why: "Missing three sessions in a month = repeatedly missing sessions. The ban lasts one month = for a time." },
+          { n: 12, type: "gap", pre: "Questions 12–14 · Answer the questions below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.", q: "What is the largest number of children under eight that one adult may take into the water?", a: "two", accept: ["two", "2"], band: 5.5, tags: ["detail"],
+            ev: "Children under eight must be accompanied in the water by an adult aged 16 or over, and each adult may take a maximum of two children under eight into the water.", why: "'A maximum of two' answers 'the largest number'. 16 is the adult's minimum age, not a number of children." },
+          { n: 13, type: "gap", q: "Where must an adult stay while a child aged eight or over swims without an adult in the water?", a: "spectators' gallery", accept: ["spectators' gallery", "spectators’ gallery", "spectators gallery", "spectator gallery", "spectator's gallery", "gallery"], band: 6, tags: ["place", "detail"],
+            ev: "Children aged eight and over may swim without an adult in the water, as long as a responsible adult stays in the spectators' gallery throughout the session.", why: "The adult does not need to be in the water, but must stay in the spectators' gallery during the whole session." },
+          { n: 14, type: "gap", q: "For how long does the centre keep lost items at reception?", a: "14 days", accept: ["14 days", "fourteen days"], band: 6, tags: ["time", "detail"],
+            ev: "Items left at the centre are kept at reception for 14 days.", why: "After 14 days, clothes go to a charity shop and valuables go to the police. The unit 'days' is needed: '14' alone is incomplete." }
+        ]
+      },
+
+      /* ---------- SECTION 2 · work-related texts ---------- */
+      {
+        n: 2, minutes: 20, type: "gap", layout: "perText",
+        intro: "Questions 15–27. Read the two texts below and answer the questions that follow each one.",
+        list: { title: "List of headings",
+          items: [["i", "Ask questions while they are still welcome"], ["ii", "Learn the unwritten rules"], ["iii", "Keep a record of what you achieve"], ["iv", "Don't try to change everything at once"], ["v", "Find out how your performance will be judged"], ["vi", "Build relationships beyond your own team"], ["vii", "Look after your health from the first day"], ["viii", "Prepare before your first day"], ["ix", "How to negotiate a higher salary"], ["x", "Agree how often you will meet your manager"]] },
+        texts: [
+          {
+            title: "Ardmore Insurance · Staff guide: applying for flexible working",
+            forItems: [15, 16, 17, 18, 19, 20],
+            body: [
+              "Who can apply. All employees can apply to change their working pattern from their first day with the company. Flexible working can mean different start and finish times, working fewer hours, compressed hours (working full-time hours over four days instead of five), or working from home for part of the week.",
+              "How to apply. Applications must be made in writing using form FW1. Paper copies are no longer kept at reception; you can download the form from the staff intranet. Send the completed form to your line manager. You do not need to send it to the Human Resources department as well, because a copy of every application goes to HR automatically. On the form, explain the change you would like and the date you would like it to start.",
+              "What happens next. Your manager will arrange a meeting with you to discuss your application, and you will normally receive a decision within two months. You may bring a colleague to this meeting if you wish. Your manager will then write to you with a decision. In some cases, managers may agree to a trial period, usually of three months, before a change is made permanent.",
+              "If your request is refused. A request can be refused only for a business reason, such as the extra cost of covering your work or a negative effect on customer service. If you disagree with the decision, you can appeal to the head of your department within 14 days.",
+              "Please note: an agreed change is normally permanent, so think carefully about how it will affect your pay and holiday entitlement before you apply. You can make up to two applications in any twelve-month period."
+            ]
+          },
+          {
+            title: "Your first three months: making a good start in a new job",
+            forItems: [21, 22, 23, 24, 25, 26, 27],
+            body: [
+              "A  Much of the stress of a first day can be avoided with a little effort beforehand. Read the organisation's website again, paying attention to any recent news, and look up the people you know you will be working with. Travel the route to work at least once at the same time of day as you will be making the journey, so that you know exactly how long it takes. And get a good night's sleep: nobody makes a strong first impression after lying awake until three in the morning.",
+              "B  In your first few weeks, nobody expects you to know how everything works, and most colleagues are happy to explain. Questions at this stage show that you are interested and want to get things right. The same questions asked three months later, however, may give the impression that you were not paying attention the first time. So make the most of this period, and write down the answers so that you don't need to ask twice.",
+              "C  Every workplace has customs that are not mentioned in any handbook. In some offices, people eat lunch together; in others, everyone eats at their desk. Some teams expect replies to emails sent late in the evening, while others would think it strange to send one at all. Nobody will tell you these things directly, so watch how experienced colleagues behave and follow their example until you understand the reasons behind it.",
+              "D  It is surprisingly common for new employees to work hard for months without really knowing what they will be assessed on. Early on, ask your manager what success in your role looks like: which targets matter most, how they will be measured and when your first formal review will take place. Don't assume that the job description tells you everything; priorities often change after a post has been advertised.",
+              "E  It is natural to spend most of your time with the people in your own team, but the colleagues who can help you most are often elsewhere in the organisation. Someone in the finance department who can explain how to submit an expense claim, or a person in IT who will look at your laptop quickly, can save you hours. Introduce yourself at social events, and say yes when people from other departments invite you to join them for coffee.",
+              "F  Coming from outside, you will probably notice things that could be done more efficiently, and you may be tempted to point them out straight away. Be patient. Systems that look strange often exist for reasons you are not yet aware of, and suggesting major changes in your first weeks can make colleagues feel that their work is being criticised. Make a note of your ideas and raise them, one at a time, once you have earned people's trust.",
+              "G  Finally, keep a simple record of what you do: tasks you have completed, problems you have solved and any positive comments you receive from colleagues or customers. It is easy to forget these details after a few months. When your first review arrives, you will have clear evidence of what you have achieved, and the same information will be useful later if you decide to ask for a pay rise."
+            ]
+          }
+        ],
+        items: [
+          { n: 15, pre: "Questions 15–20 · Complete the sentences below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.", q: "Employees can apply for flexible working from their ___ at Ardmore.", a: "first day", accept: ["first day"], band: 5.5, tags: ["detail"],
+            ev: "All employees can apply to change their working pattern from their first day with the company.", why: "There is no minimum length of service: staff can apply from their first day." },
+          { n: 16, q: "Doing a full-time job in four days rather than five is known as ___.", a: "compressed hours", accept: ["compressed hours"], band: 5.5, tags: ["para"],
+            ev: "Flexible working can mean different start and finish times, working fewer hours, compressed hours (working full-time hours over four days instead of five), or working from home for part of the week.", why: "The explanation in brackets defines compressed hours. 'Fewer hours' is a different option: the total time is shorter." },
+          { n: 17, q: "The application form can be obtained from the staff ___.", a: "intranet", accept: ["intranet"], band: 6.5, tags: ["trap", "neg", "place"],
+            ev: "Paper copies are no longer kept at reception; you can download the form from the staff intranet.", why: "Reception is a trap: paper copies are 'no longer' kept there. 'Download' = obtain." },
+          { n: 18, q: "After the line manager, a copy of each application is sent automatically to ___.", a: "Human Resources", accept: ["Human Resources", "HR"], band: 6.5, tags: ["para", "trap"],
+            ev: "You do not need to send it to the Human Resources department as well, because a copy of every application goes to HR automatically.", why: "The employee sends the form only to the line manager. 'Goes to HR automatically' = is sent automatically to Human Resources (HR)." },
+          { n: 19, q: "Before a change becomes permanent, a manager may agree to a ___, which normally lasts three months.", a: "trial period", accept: ["trial period", "trial"], band: 6, tags: ["para"],
+            ev: "In some cases, managers may agree to a trial period, usually of three months, before a change is made permanent.", why: "'Usually of three months' = normally lasts three months. 'Two months' is the time for a decision, not a trial." },
+          { n: 20, q: "Each employee may submit a maximum of ___ applications in a twelve-month period.", a: "two", accept: ["two", "2"], band: 6.5, tags: ["detail", "para"],
+            ev: "You can make up to two applications in any twelve-month period.", why: "'Up to two' = a maximum of two. 14 days is the time limit for an appeal, not a number of applications." },
+          { n: 21, type: "list", pre: "Questions 21–27 · The text 'Your first three months' has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings.", q: "Paragraph A", a: "viii", band: 6, tags: ["gist", "trap"],
+            ev: "Much of the stress of a first day can be avoided with a little effort beforehand.", why: "The whole paragraph is about what to do before starting: reading, checking the route, sleeping well. Sleep is one detail, so heading vii (health) is too narrow." },
+          { n: 22, type: "list", q: "Paragraph B", a: "i", band: 6, tags: ["gist", "time"],
+            ev: "The same questions asked three months later, however, may give the impression that you were not paying attention the first time.", why: "Questions are welcome in the first weeks but not later, so ask them while you can: heading i." },
+          { n: 23, type: "list", q: "Paragraph C", a: "ii", band: 6, tags: ["gist", "para"],
+            ev: "Every workplace has customs that are not mentioned in any handbook.", why: "Customs that are not in any handbook and that nobody tells you directly = unwritten rules." },
+          { n: 24, type: "list", q: "Paragraph D", a: "v", band: 7, tags: ["gist", "trap"],
+            ev: "Early on, ask your manager what success in your role looks like: which targets matter most, how they will be measured and when your first formal review will take place.", why: "The paragraph is about how you will be assessed. It mentions the manager, but not how often you will meet, so heading x does not fit." },
+          { n: 25, type: "list", q: "Paragraph E", a: "vi", band: 6, tags: ["gist", "para"],
+            ev: "It is natural to spend most of your time with the people in your own team, but the colleagues who can help you most are often elsewhere in the organisation.", why: "Colleagues in finance, IT and other departments = beyond your own team." },
+          { n: 26, type: "list", q: "Paragraph F", a: "iv", band: 7, tags: ["gist"],
+            ev: "Make a note of your ideas and raise them, one at a time, once you have earned people's trust.", why: "Be patient, don't suggest major changes in the first weeks, raise ideas one at a time = don't try to change everything at once." },
+          { n: 27, type: "list", q: "Paragraph G", a: "iii", band: 6.5, tags: ["gist", "trap"],
+            ev: "Finally, keep a simple record of what you do: tasks you have completed, problems you have solved and any positive comments you receive from colleagues or customers.", why: "A pay rise is mentioned only in the last sentence as an extra use of the record. The main idea is keeping a record of achievements, not negotiating salary (ix)." }
+        ]
+      },
+
+      /* ---------- SECTION 3 · general-interest text ---------- */
+      {
+        n: 3, minutes: 20, type: "abc", layout: "split",
+        intro: "Questions 28–40. Read the text below and answer Questions 28–40.",
+        texts: [{
+          title: "The fixers",
+          body: [
+            "On the first Saturday of every month, a church hall in a small English market town fills up with broken things: toasters, lamps, torn coats, a child's scooter with a wobbling wheel. Their owners queue at tables labelled 'Electrical', 'Textiles', 'Bikes' and 'Everything else', where volunteers – retired engineers, a dressmaker, a teenager who is good with phones – try to bring them back to life. There is no charge, although a donation box sits by the door. There is, however, one firm rule: nobody may simply leave an item and collect it later. Owners must sit beside the volunteer while the repair is attempted. 'That's the whole point,' says Helen Marsh, who started the group four years ago. 'People leave knowing how their kettle works. Next time, they might fix it themselves.'",
+            "Events like this are known as repair cafés, and the idea is usually traced back to Amsterdam, where the Dutch journalist Martine Postma organised the first one in 2009. It attracted so many visitors that a foundation was later set up to help people in other places start their own. Today there are thousands of repair cafés around the world, most of them run by volunteers with little more than a borrowed room and a box of tools.",
+            "Not every repair succeeds. The volunteers estimate that about six items in ten leave the hall in working order, and the failures are revealing. Many products, they say, now seem to be designed in ways that make repair difficult: cases are held together with glue rather than screws, batteries are sealed inside, and spare parts are either impossible to find or cost almost as much as a new product. 'Twenty years ago you could open almost anything with an ordinary screwdriver,' says Derek Allen, a retired television engineer. 'Now I often need a special tool just to get inside, and then I find that everything is on a single circuit board that can't be replaced on its own.'",
+            "Manufacturers reject the claim that they deliberately shorten the lives of their products. Sealed designs, they argue, make devices thinner, lighter and better at keeping out water, which is what customers want, and some repairs, particularly those involving batteries, can be dangerous if attempted by untrained people. There is some truth in this. But the same companies often earn more from selling replacements than from supporting repairs, and in many cases, as far as I can see, a small change in design – a standard screw instead of glue, say – would make repair possible without any loss of performance.",
+            "In recent years, lawmakers have begun to take an interest. In a number of countries, campaigners for what is often called the 'right to repair' have pushed for rules requiring manufacturers to make spare parts and repair manuals available for several years after a product goes on sale. Supporters argue that such rules would reduce waste and save households money. Some economists are more cautious. If repair becomes cheaper, they point out, people may simply spend the money they save on other new goods, so the overall benefit to the environment could be smaller than expected. This is a fair point, but it is hardly a reason to keep repair difficult.",
+            "For many of the volunteers, though, the environmental argument is only part of the story. Helen Marsh admits she was surprised by what she calls 'the social side' of the café. Regular visitors stay long after their item has been fixed, chatting over cups of tea, and several older residents who live alone now come every month whether or not they have anything to repair. 'We thought we were running a repair service,' she says. 'It turns out we're also running a kind of community centre.' Younger volunteers, meanwhile, say they value the chance to learn practical skills from people who spent their working lives using them – knowledge which, they fear, might otherwise be lost.",
+            "Whether repair cafés can make a real difference to the huge quantities of electronic waste produced every year is doubtful. A monthly event in a church hall might fix a few hundred items a year, a tiny fraction of what is thrown away in the same town. Yet that may be the wrong way to judge them. By showing people what is inside the objects they own, and how simple many faults are to fix, repair cafés encourage a different attitude – one in which throwing something away is the last option rather than the first. To my mind, that change is worth far more than any number of mended toasters."
+          ]
+        }],
+        items: [
+          { n: 28, pre: "Questions 28–31 · Choose the correct letter, A, B or C.", q: "What rule does the repair café described in the first paragraph have?", o: { A: "Visitors must pay a small fee for each repair.", B: "Owners have to stay with their item while it is being repaired.", C: "Owners may leave their items and collect them later." }, a: "B", band: 5.5, tags: ["para", "neg"],
+            ev: "Owners must sit beside the volunteer while the repair is attempted.", why: "There is no charge (a donation is optional). C is the opposite of the rule: nobody may leave an item and collect it later. Sitting beside the volunteer = staying with the item." },
+          { n: 29, q: "What does the writer say about most repair cafés today?", o: { A: "They usually meet in church halls.", B: "They are run by unpaid people with very limited resources.", C: "They are managed by the foundation that began in Amsterdam." }, a: "B", band: 6.5, tags: ["para", "trap"],
+            ev: "Today there are thousands of repair cafés around the world, most of them run by volunteers with little more than a borrowed room and a box of tools.", why: "Volunteers = unpaid people; 'little more than a borrowed room and a box of tools' = very limited resources. The church hall belongs to one café only, and the foundation helps people start cafés but does not manage them." },
+          { n: 30, q: "According to Derek Allen, one problem with many modern products is that", o: { A: "they cannot be opened with ordinary tools.", B: "they contain more circuit boards than older products.", C: "spare parts for them are no longer made." }, a: "A", band: 6.5, tags: ["who", "trap"],
+            ev: "Now I often need a special tool just to get inside, and then I find that everything is on a single circuit board that can't be replaced on its own.", why: "Allen contrasts the past ('an ordinary screwdriver') with today ('a special tool'). He mentions a single circuit board, not more boards. Spare parts are mentioned by the volunteers in general, and they say parts are hard to find or expensive, not that they are no longer made." },
+          { n: 31, q: "What surprised Helen Marsh about the repair café?", o: { A: "how many items could not be repaired", B: "how many young people wanted to volunteer", C: "the part it plays in people's social lives" }, a: "C", band: 6, tags: ["para", "trap"],
+            ev: "Helen Marsh admits she was surprised by what she calls 'the social side' of the café.", why: "Failed repairs and young volunteers are both mentioned, but not as things that surprised her. 'The social side' = the part it plays in people's social lives." },
+          { n: 32, type: "yng", pre: "Questions 32–36 · Do the following statements agree with the views of the writer? Choose YES, NO or NOT GIVEN.", q: "The reasons manufacturers give for sealed designs have no basis at all.", a: "N", band: 7, tags: ["opinion", "neg"],
+            ev: "There is some truth in this.", why: "The writer accepts that the manufacturers' arguments are partly right ('some truth'), so 'no basis at all' contradicts the writer's view." },
+          { n: 33, type: "yng", q: "Many products could be made easier to repair without making them work less well.", a: "Y", band: 7, tags: ["opinion", "para"],
+            ev: "But the same companies often earn more from selling replacements than from supporting repairs, and in many cases, as far as I can see, a small change in design – a standard screw instead of glue, say – would make repair possible without any loss of performance.", why: "'As far as I can see' marks the writer's own view. 'Without any loss of performance' = without making them work less well." },
+          { n: 34, type: "yng", q: "The economists' concern is a good reason to oppose right-to-repair rules.", a: "N", band: 7.5, tags: ["opinion", "trap"],
+            ev: "This is a fair point, but it is hardly a reason to keep repair difficult.", why: "The writer calls the economists' point fair, which is a trap, but then says it is 'hardly a reason to keep repair difficult'. So the writer disagrees." },
+          { n: 35, type: "yng", q: "Governments should pay for more repair cafés to be opened.", a: "NG", band: 7.5, tags: ["opinion"],
+            ev: "In recent years, lawmakers have begun to take an interest.", why: "Lawmakers are mentioned only in connection with rules for manufacturers. The writer says nothing about governments funding repair cafés." },
+          { n: 36, type: "yng", q: "The main value of repair cafés lies in changing how people think about their possessions.", a: "Y", band: 7, tags: ["opinion", "para"],
+            ev: "To my mind, that change is worth far more than any number of mended toasters.", why: "The writer doubts their effect on waste, but says the change in attitude is 'worth far more' than the repairs themselves." },
+          { n: 37, type: "gap", pre: "Questions 37–40 · Complete the summary below. Choose ONE WORD ONLY from the text for each answer. — Why many repairs fail: In the volunteers' experience, a lot of modern goods are hard to repair because of the way they are made.", q: "Instead of being screwed together, the outer cases are often fixed with ___,", a: "glue", accept: ["glue"], band: 6, tags: ["para"],
+            ev: "Many products, they say, now seem to be designed in ways that make repair difficult: cases are held together with glue rather than screws, batteries are sealed inside, and spare parts are either impossible to find or cost almost as much as a new product.", why: "'Held together with glue rather than screws' = fixed with glue instead of being screwed together." },
+          { n: 38, type: "gap", q: "and the ___ cannot be removed because they are sealed inside.", a: "batteries", accept: ["batteries"], band: 6.5, tags: ["para"],
+            ev: "Many products, they say, now seem to be designed in ways that make repair difficult: cases are held together with glue rather than screws, batteries are sealed inside, and spare parts are either impossible to find or cost almost as much as a new product.", why: "'Batteries are sealed inside' = they cannot be removed. The plural 'they are' tells you the answer is plural." },
+          { n: 39, type: "gap", q: "Replacement components are often unavailable, or so expensive that buying a whole new ___ costs little more.", a: "product", accept: ["product"], band: 7, tags: ["para"],
+            ev: "Many products, they say, now seem to be designed in ways that make repair difficult: cases are held together with glue rather than screws, batteries are sealed inside, and spare parts are either impossible to find or cost almost as much as a new product.", why: "'Spare parts … cost almost as much as a new product' is paraphrased: replacement components are so expensive that a new product costs little more." },
+          { n: 40, type: "gap", q: "A volunteer who used to work as a ___ engineer adds that the electronics are now often combined on one board that cannot be replaced separately.", a: "television", accept: ["television", "TV"], band: 7, tags: ["who", "para"],
+            ev: "'Twenty years ago you could open almost anything with an ordinary screwdriver,' says Derek Allen, a retired television engineer.", why: "'Used to work as' = retired. The word from the text is television." }
+        ]
+      }
+    ]
+  },
+
+  /* ======================= WRITING (General Training) ======================= */
+  schreiben: {
+    minutes: 60,
+    examinerNote: "Use the public IELTS Writing band descriptors and be strict, not generous. Task 1 is a General Training letter: judge Task Achievement on whether all three bullet points are covered and extended, whether the purpose is clear and whether the tone suits the reader. Task 2 is an essay: judge Task Response on whether the question is answered fully, with a clear position throughout and well-supported main ideas. A Task 1 text under 150 words or a Task 2 text under 250 words loses marks in TA/TR. Memorised phrases that are not linked to the task, and content that is off-topic, are penalised. Repeated errors in grammar, word choice or spelling limit LR and GRA even when the meaning is clear. Give whole bands only.",
+    tasks: [
+      { n: 1, kind: "text", minutes: 20, words: 150, register: "formal",
+        rubric: [
+          { k: "ta", name: "Task Achievement", tr: _("Görev: üç madde de var ve geliştirilmiş mi, amaç net mi, ton okura uygun mu"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "cc", name: "Coherence and Cohesion", tr: _("Düzen: paragraflar, mantıklı sıra, bağlaçların doğru ve doğal kullanımı"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "lr", name: "Lexical Resource", tr: _("Kelime: çeşitlilik, doğru kelime seçimi, yazım"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "gra", name: "Grammatical Range and Accuracy", tr: _("Gramer: cümle yapılarının çeşitliliği ve hatasızlığı, noktalama"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] }
+        ],
+        situation: "You recently spent a week in a holiday apartment that you booked online. After you got home, you realised that you had left something valuable in the apartment.",
+        prompt: "Write a letter to the owner of the apartment. In your letter:",
+        points_list: ["give details of your stay", "describe the item you left behind and say where you think it is", "explain how you would like the item to be returned to you"],
+        hint: "Write at least 150 words. You do NOT need to write any addresses. Begin your letter as follows: Dear Sir or Madam,",
+        checks: [
+          { re: "^\\s*dear\\b", t: _("Hitap (Dear Sir or Madam,)") },
+          { re: "yours (faithfully|sincerely)", t: _("Resmî kapanış (Yours faithfully)") },
+          { re: "\\b(stayed|stay|booked|booking)\\b", t: _("Madde 1: konaklamanın ayrıntıları") },
+          { re: "\\b(post|send|courier|deliver|parcel|collect|return)", t: _("Madde 3: eşyanın nasıl geri gönderileceği") }
+        ] },
+      { n: 2, kind: "text", minutes: 40, words: 250, weight: 2, register: "essay",
+        rubric: [
+          { k: "tr", name: "Task Response", tr: _("Görev: soruya tam cevap, baştan sona net bir görüş, desteklenmiş fikirler"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "cc", name: "Coherence and Cohesion", tr: _("Düzen: paragraflar, mantıklı sıra, bağlaçların doğru ve doğal kullanımı"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "lr", name: "Lexical Resource", tr: _("Kelime: çeşitlilik, doğru kelime seçimi, yazım"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "gra", name: "Grammatical Range and Accuracy", tr: _("Gramer: cümle yapılarının çeşitliliği ve hatasızlığı, noktalama"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] }
+        ],
+        situation: "Write about the following topic:",
+        prompt: "In many towns, local shops are closing because more and more people buy what they need online. Do the advantages of this development outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+        points_list: [],
+        hint: "Write at least 250 words.",
+        checks: [
+          { re: "\\b(in my (view|opinion)|i (believe|think|would argue)|i am convinced)\\b", t: _("Net görüş ifadesi (In my view / I believe)") },
+          { re: "\\b(however|on the other hand|although|whereas|nevertheless)\\b", t: _("Karşıtlık bağlacı (However / On the other hand)") },
+          { re: "\\b(in conclusion|to conclude|to sum up|overall)\\b", t: _("Sonuç paragrafı (In conclusion / Overall)") },
+          { re: "\\n\\s*\\n|\\n.*\\n.*\\n", t: _("Paragraflara bölünmüş") }
+        ] }
+    ]
+  },
+
+  /* ======================= SPEAKING ======================= */
+  sprechen: {
+    talkMinutes: 14,
+    note: _("Telaffuz (Pronunciation) burada puanlanamaz. Gerçek sınavda dört ölçütten biri telaffuzdur; buradaki band üç ölçütün ortalamasıdır."),
+    examinerNote: "Use the public IELTS Speaking band descriptors for Fluency and Coherence, Lexical Resource and Grammatical Range and Accuracy (Pronunciation cannot be judged here). Be strict: very short answers that are not extended, long pauses marked in the text, memorised-sounding answers and repeated basic errors keep the band low. In Part 2, a talk that does not cover the points on the card or is clearly shorter than about two minutes (roughly 200–300 words) is penalised in Fluency and Coherence. Give whole bands only.",
+    teile: [
+      { n: 1, title: "Introduction and interview", minutes: 5, mode: "chat",
+        partnerName: "Examiner (Claude)",
+        situation: "The examiner asks you questions about yourself and two familiar topics: the weather, and sending messages.",
+        task: "Answer each question in two or three sentences. Give a reason or an example; don't answer with one word.",
+        hint: "Well, … Actually, … The main reason is that … For example, …",
+        partnerPrompt: "You are an IELTS Speaking examiner conducting Part 1 of the test. Speak only English. Ask exactly ONE question per turn and nothing else: no feedback, no praise, no corrections, no comments on the answer (a brief 'Thank you.' or 'And …' is allowed). Follow this order: first say 'Good morning. My name is Claude. Can you tell me your full name, please?' Then ask whether they work or study, followed by two questions about their work or studies. Then say 'Now let's talk about the weather.' and ask 4 questions on that topic, e.g. what the weather is usually like where they live, what kind of weather they like best, whether the weather affects their mood, and whether they check the weather forecast. Then say 'Let's move on to sending messages.' and ask 4 questions, e.g. how often they send text messages, whether they prefer messages or phone calls, who they send the most messages to, and whether people send too many messages nowadays. Do not repeat a question that has already been asked. If the candidate goes off topic or gives a very long answer, simply move on to the next question. After all the questions, say exactly: 'Thank you. That is the end of Part 1.' and nothing else. Output only your turn, without names or quotation marks.",
+        rubric: [
+          { k: "fc", name: "Fluency and Coherence", tr: _("Akıcılık ve tutarlılık: cevabı uzatma, duraksamadan, mantıklı bağlantılarla konuşma"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "lr", name: "Lexical Resource", tr: _("Kelime: çeşitlilik, doğru seçim, gerekince başka sözcükle anlatma"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "gra", name: "Grammatical Range and Accuracy", tr: _("Gramer: yapı çeşitliliği ve hatasızlık"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] }
+        ] },
+      { n: 2, title: "Individual long turn", minutes: 4, mode: "solo",
+        situation: "You will have one minute to prepare and make notes. Then talk about the topic for one to two minutes. The examiner will not interrupt you.",
+        task: "Describe a time when you helped someone you did not know. You should say:",
+        list: ["when and where this happened", "who the person was", "what you did to help them", "and explain how you felt about helping this person."],
+        hint: "I'm going to talk about a time when … It happened … What I did was … Looking back, I felt …",
+        words: _("1 dakika not al, sonra 2 dakika konuş. 2 dakikalık konuşma yaklaşık 250–300 kelimedir."),
+        rubric: [
+          { k: "fc", name: "Fluency and Coherence", tr: _("Akıcılık ve tutarlılık: 2 dakika boyunca kesintisiz, düzenli anlatım"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "lr", name: "Lexical Resource", tr: _("Kelime: çeşitlilik, doğru seçim, gerekince başka sözcükle anlatma"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "gra", name: "Grammatical Range and Accuracy", tr: _("Gramer: geçmiş zamanlar dahil yapı çeşitliliği ve hatasızlık"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] }
+        ] },
+      { n: 3, title: "Discussion", minutes: 5, mode: "chat",
+        partnerName: "Examiner (Claude)",
+        situation: "The examiner asks you more general and abstract questions connected to the topic of Part 2: helping people you don't know.",
+        task: "Give your opinion, explain your reasons and compare situations. Longer, well-supported answers are expected here.",
+        hint: "It depends on … One reason is that … On the other hand, … In my country, …",
+        partnerPrompt: "You are an IELTS Speaking examiner conducting Part 3 of the test. The Part 2 topic was 'a time when you helped someone you did not know'. Speak only English. Ask exactly ONE question per turn and nothing else: no feedback, no praise, no corrections. You may ask a short follow-up such as 'Why do you think that is?' or 'Can you give an example?' when the answer is short or vague. Begin with: 'We've been talking about helping someone you didn't know. I'd like to discuss with you some more general questions related to this.' and then your first question. Cover two themes with about three questions each. Theme 1, helping strangers: why some people are more willing than others to help strangers; whether people in cities are less helpful than people in small towns; whether children should be taught to help strangers or to be careful of them. Theme 2, community and responsibility: whether it is the government's job or ordinary people's job to help those in need; how technology has changed the way people help each other; whether people will be more or less community-minded in the future. Make questions more abstract as you go. After about six main questions, say exactly: 'Thank you. That is the end of the speaking test.' and nothing else. Output only your turn, without names or quotation marks.",
+        rubric: [
+          { k: "fc", name: "Fluency and Coherence", tr: _("Akıcılık ve tutarlılık: fikri geliştirme, gerekçe ve örnekle bağlama"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "lr", name: "Lexical Resource", tr: _("Kelime: soyut konularda çeşitli ve doğru kelime"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] },
+          { k: "gra", name: "Grammatical Range and Accuracy", tr: _("Gramer: karmaşık cümleler (koşul, karşılaştırma) ve hatasızlık"), steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] }
+        ] }
     ]
   }
 });

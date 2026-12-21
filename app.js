@@ -172,7 +172,7 @@ function modStatus(m, id = st.cur) {
 }
 
 /* ---------- timer ---------- */
-const limitOf = (m, s = S()) => (s.mods[m].kind === "speak" ? s.sprechen.prepMinutes : s[m].minutes) * 60;
+const limitOf = (m, s = S()) => (s.mods[m].kind === "speak" ? (s.sprechen.prepMinutes || 0) : s[m].minutes) * 60;
 function remain(m) { const r = R(m); if (!r.start) return limitOf(m); return Math.max(0, Math.round(limitOf(m) - ((r.end || Date.now()) - r.start) / 1000)); }
 function elapsed(m, id = st.cur) { const r = runOf(m, id); if (!r || !r.start) return 0; return Math.round(((r.end || Date.now()) - r.start) / 1000); }
 const mmss = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
@@ -358,7 +358,7 @@ function status(m) {
 const pillFor = (k, band) => k === "ok" ? `<span class="pill ok">${IC.ok}${band ? _("Hedefte") : _("Geçer")}</span>` : k === "warn" ? `<span class="pill warn">${IC.warn}${band ? _("Hedefe yakın") : _("Sınırda")}</span>` : k === "no" ? `<span class="pill no">${IC.no}${band ? _("Hedefin altında") : _("Geçmez")}</span>` : "";
 function renderSet() {
   const s = S(); if (!s) { location.hash = "#start"; return; }
-  const full = fullOn(), mins = s.order.map(m => MOD(m).kind === "speak" ? `${MOD(m).name} ${s.sprechen.prepMinutes} ${_("dk hazırlık")}` : `${MOD(m).name} ${s[m].minutes} ${_("dk")}`).join(", ");
+  const full = fullOn(), mins = s.order.map(m => MOD(m).kind === "speak" ? (s.sprechen.prepMinutes ? `${MOD(m).name} ${s.sprechen.prepMinutes} ${_("dk hazırlık")}` : `${MOD(m).name} ${s.sprechen.talkMinutes} ${_("dk")}`) : `${MOD(m).name} ${s[m].minutes} ${_("dk")}`).join(", ");
   $("#setv").innerHTML = crumb([[LANGS[s.lang].name, "#" + s.lang], [s.level + " · " + s.title]]) + `
     <h1>${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}</h1>
     <p class="lead">${esc(s.exam)} ${_("formatında.")} ${esc(s.note || "")} ${esc(s.scoring.rule || "")}</p>
@@ -390,7 +390,7 @@ function renderAra() {
   const i = f.idx, next = s.order[i];
   host.innerHTML = setCrumb(s, [[_("Tam sınav")]]) + `<h1>${f.done ? _("Tam sınav bitti") : MOD(s.order[i - 1]).name + _(" teslim edildi")}</h1>
     <div class="track" style="grid-template-columns:repeat(${s.order.length},minmax(0,1fr))">${s.order.map((m, k) => `<div class="${k < i || f.done ? "ok" : k === i ? "cur" : ""}">${esc(MOD(m).name)}<small>${k < i || f.done ? _("teslim edildi") : k === i ? _("sıradaki") : _("bekliyor")}</small></div>`).join("")}</div>
-    ${f.done ? `<p><a class="btn hl" href="#sonuc">${_("Raporu gör")}</a></p>` : `<p class="lead">${_("Sıradaki modül")} <b>${esc(MOD(next).name)}</b> (${MOD(next).kind === "speak" ? s.sprechen.prepMinutes + _(" dakika hazırlık, sonra konuşma") : s[next].minutes + _(" dakika")}${_("). Gerçek sınavda konuşma bölümü çoğu zaman aynı gün ya da başka bir gün yapılır. Hazır olduğunda başla, süre başlattığın an işler.")}</p>
+    ${f.done ? `<p><a class="btn hl" href="#sonuc">${_("Raporu gör")}</a></p>` : `<p class="lead">${_("Sıradaki modül")} <b>${esc(MOD(next).name)}</b> (${MOD(next).kind === "speak" ? (s.sprechen.prepMinutes ? s.sprechen.prepMinutes + _(" dakika hazırlık, sonra konuşma") : s.sprechen.talkMinutes + _(" dakika konuşma")) : s[next].minutes + _(" dakika")}${_("). Gerçek sınavda konuşma bölümü çoğu zaman aynı gün ya da başka bir gün yapılır. Hazır olduğunda başla, süre başlattığın an işler.")}</p>
     <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-act="fullnext">${_("{m} bölümünü başlat", { m: esc(MOD(next).name) })}</button><button class="btn gh" type="button" data-act="fullquit">${_("Tam sınavı bırak")}</button></p>
     <p class="mut" style="margin-top:10px">${_("Puanlar tam sınav bitince birlikte gösterilir.")}</p>`}`;
 }
@@ -418,7 +418,7 @@ function introHtml(m) {
     ${m === "hoeren" ? audioBox(true) : ""}
     ${claudeNote ? `<div class="note">${claudeNote}</div>` : ""}
     <div class="note">${st.mode === "exam" ? _("<b>Sınav modu.</b> Başlattığında süre işlemeye başlar ve durmaz. Sayfayı kapatsan da süre devam eder.") : _("<b>Pratik modu.</b> Süre sınırı yok, istediğin zaman teslim edersin.")}</div>
-    <p><button class="btn" type="button" data-act="start" data-m="${m}">${M.kind === "speak" ? _("Hazırlığı başlat") : _("Başlat")}</button> <a class="btn gh" href="#s-${s.id}">${_("Geri")}</a></p>`;
+    <p><button class="btn" type="button" data-act="start" data-m="${m}">${M.kind === "speak" && s.sprechen.prepMinutes ? _("Hazırlığı başlat") : _("Başlat")}</button> <a class="btn gh" href="#s-${s.id}">${_("Geri")}</a></p>`;
 }
 function audioBox(test) {
   const src = audioSource();
