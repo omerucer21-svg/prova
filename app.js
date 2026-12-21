@@ -39,11 +39,16 @@ const TAGS = {
   place: [_("Yer ve yön"), _("Kat, oda, peron, sokak gibi yer bilgilerini dinlerken not al. Önce söylenen yer değişebilir.")],
   sign: [_("Tabela ve duyuru"), _("Kısa yazılarda tek kelime anlamı değiştirir: sadece, her gün, kapalı, ücretsiz, yasak.")]
 };
-const LVL_TR = { A1: _("Başlangıç"), A2: _("Temel"), B1: _("Orta"), B2: _("İleri orta"), C1: _("İleri"), C2: _("Ustalık") };
+const LVL_TR = { A1: _("Başlangıç"), A2: _("Temel"), B1: _("Orta"), B2: _("İleri orta"), C1: _("İleri"), C2: _("Ustalık"), GT: _("Genel"), AC: _("Akademik") };
 const LANGS = {
   de: { name: _("Almanca"), native: "Deutsch", exam: "Goethe-Zertifikat", org: _("Goethe-Institut (B1 ve üstünde ÖSD ile ortak)"), tts: "de",
     levels: { A1: "Start Deutsch 1", A2: "Goethe-Zertifikat A2", B1: "Goethe-Zertifikat B1", B2: "Goethe-Zertifikat B2", C1: "Goethe-Zertifikat C1", C2: "Goethe-Zertifikat C2" },
     mods: [_("Hören · dinleme"), _("Lesen · okuma"), _("Schreiben · yazma"), _("Sprechen · konuşma")], rule: _("A1'de toplam en az 60/100. B1 ve üstünde her modülde en az 60/100, modüller ayrı belgelenir.") },
+  en: { name: _("İngilizce"), native: "English", exam: "IELTS", org: _("British Council, IDP ve Cambridge University Press & Assessment"), tts: "en",
+    levels: { GT: "IELTS General Training", AC: "IELTS Academic" },
+    lvlInfo: { GT: _("İş, göç ve yurt dışında üniversite dışı eğitim için"), AC: _("Üniversite ve meslek kaydı için") },
+    modsNote: _("Listening ve Speaking iki türde de aynı; Reading ve Writing farklı."), ruleTitle: _("Puanlama"),
+    mods: [_("Listening · dinleme"), _("Reading · okuma"), _("Writing · yazma"), _("Speaking · konuşma")], rule: _("Geçme ya da kalma yok: her bölüm 0–9 arası band alır, genel band dört bölümün ortalamasıdır. Gereken bandı başvurduğun kurum belirler; çoğu yer 6.0–7.0 ister.") },
   it: { name: _("İtalyanca"), native: "Italiano", exam: _("CILS ya da CELI"), org: _("Siena ya da Perugia Yabancılar Üniversitesi (karar verilmedi)"), tts: "it",
     levels: { A1: "CILS A1", A2: "CILS A2", B1: "CILS UNO-B1", B2: "CILS DUE-B2", C1: "CILS TRE-C1", C2: "CILS QUATTRO-C2" },
     mods: [_("Ascolto · dinleme"), _("Lettura · okuma"), _("Strutture · dil yapıları"), _("Scrittura · yazma"), _("Orale · konuşma")], rule: _("CILS'te her beceri ayrı geçilir ve geçilen beceri saklanır. CELI'de yazılı ve sözlü ayrı geçilir.") },
@@ -86,22 +91,33 @@ function optsOf(it, p, s = S()) {
   const t = it.ptype;
   if (t === "rf") return s.ui.rf;
   if (t === "jn") return s.ui.jn;
+  if (t === "tfng") return s.ui.tfng;
+  if (t === "yng") return s.ui.yng;
   if (t === "match") return p.ads.map(a => [a.k, ""]).concat(p.zero ? [["0", ""]] : []);
   if (t === "who") return Object.entries(p.who);
   return Object.entries(it.o);
 }
-const label = (it, p, v) => { if (v == null || v === "") return _("boş"); const o = optsOf(it, p).find(x => x[0] === v); return o && o[1] ? v + ") " + o[1] : v; };
+const label = (it, p, v) => { if (v == null || v === "") return _("boş"); if (isGap(it)) return v; const o = optsOf(it, p).find(x => x[0] === v); return o && o[1] ? v + ") " + o[1] : v; };
+/* ---------- IELTS: typed answers and band scores ---------- */
+const isGap = it => (it.ptype || it.type) === "gap";
+const okAns = (it, v) => v != null && v !== "" && (isGap(it) ? (it.accept || [it.a]).some(a => norm(a) === norm(v)) : v === it.a);
+const isBand = (s = S()) => !!(s && s.scoring && s.scoring.type === "band");
+const bandRound = x => Math.floor(x * 2 + .5) / 2; /* IELTS: .25 yukarı .5'e, .75 yukarı tam banda */
+const bandOf = (raw, table) => { for (const [min, b] of table) if (raw >= min) return b; return 0; };
+const fmtBand = b => b == null ? "–" : (+b).toFixed(1);
+const BAND_NAMES = { 9: "Expert user", 8: "Very good user", 7: "Good user", 6: "Competent user", 5: "Modest user", 4: "Limited user", 3: "Extremely limited user", 2: "Intermittent user", 1: "Non-user", 0: "—" };
+const bandName = b => BAND_NAMES[Math.floor(b)] || "";
 function score(m, id = st.cur) {
   const s = SETS[id], r = runOf(m, id) || { ans: {} }, items = allItems(m, s), tag = {};
   let c = 0, blanks = 0; const wrong = [];
   const per = partsOf(m, s).map(p => ({ n: p.n, c: 0, t: 0 }));
   for (const it of items) {
-    const v = r.ans[it.n], good = v === it.a, pp = per.find(x => x.n === it.part);
-    pp.t++; if (good) { c++; pp.c++; } else { wrong.push(it); if (v == null) blanks++; }
+    const v = r.ans[it.n], good = okAns(it, v), pp = per.find(x => x.n === it.part);
+    pp.t++; if (good) { c++; pp.c++; } else { wrong.push(it); if (v == null || v === "") blanks++; }
     for (const t of it.tags || []) { tag[t] = tag[t] || { w: 0, t: 0 }; tag[t].t++; if (!good) tag[t].w++; }
   }
   const max = s.mods[m].max;
-  return { c, total: items.length, pts: Math.round(c / items.length * max), max, per, tag, wrong, blanks };
+  return { c, total: items.length, pts: isBand(s) ? bandOf(c, s.scoring.tables[m]) : Math.round(c / items.length * max), max, per, tag, wrong, blanks };
 }
 
 /* ---------- writing / speaking points ---------- */
@@ -114,6 +130,11 @@ function blockPts(rubric, g) {
 function writePts(id = st.cur, src) {
   const s = SETS[id], r = runOf("schreiben", id); if (!r) return null;
   const grades = src || (r.grade && r.grade.grades); if (!grades) return null;
+  if (isBand(s)) { /* IELTS: görev bandı = ölçütlerin ortalaması, Task 2 iki kat sayılır */
+    let tot = 0, w = 0;
+    for (const k of s.schreiben.tasks) { const g = grades[k.n]; if (!g) return null; const vals = k.rubric.map(c => g[c.k]); if (vals.some(v => v == null || v === "")) return null; const wt = k.weight || 1; tot += vals.reduce((a, v) => a + +v, 0) / vals.length * wt; w += wt; }
+    return bandRound(tot / w);
+  }
   let sum = 0, mx = 0;
   for (const k of s.schreiben.tasks) {
     if (k.kind === "form") { mx += k.fields.length; sum += k.fields.filter((f, i) => formOk(f, (r.text[k.n + "-" + i] || ""))).length; continue; }
@@ -126,6 +147,7 @@ function writePts(id = st.cur, src) {
 function speakPts(id = st.cur, src) {
   const s = SETS[id], r = runOf("sprechen", id); if (!r) return null;
   const grades = src || (r.grade && r.grade.grades); if (!grades) return null;
+  if (isBand(s)) { const vals = []; for (const t of s.sprechen.teile) { const g = grades[t.n]; if (!g) return null; for (const c of t.rubric) { if (g[c.k] == null || g[c.k] === "") return null; vals.push(+g[c.k]); } } return bandRound(vals.reduce((a, v) => a + v, 0) / vals.length); }
   let sum = 0, mx = 0;
   for (const t of s.sprechen.teile) { const b = blockPts(t.rubric, grades[t.n]); if (!b) return null; sum += b.sum; mx += b.mx; }
   return Math.round(sum / mx * s.mods.sprechen.max);
@@ -142,6 +164,7 @@ function modPts(m, id = st.cur) {
 function modStatus(m, id = st.cur) {
   const s = SETS[id], p = modPts(m, id); if (p == null) return null;
   const max = s.mods[m].max, f = p / max;
+  if (isBand(s)) { const tg = s.scoring.target || 6.5; return p >= tg ? "ok" : p >= tg - 1 ? "warn" : "no"; }
   if (s.scoring.type === "perModule") return f >= s.scoring.pass / 100 ? "ok" : f >= (s.scoring.pass - 10) / 100 ? "warn" : "no";
   if (s.scoring.type === "total") return f >= .6 ? "ok" : f >= .5 ? "warn" : "no";
   return null;
@@ -156,7 +179,7 @@ const mmss = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s %
 /* ---------- audio ---------- */
 const AU = { tts: null, voices: [], all: [], src: "auto", playing: null, stop: false, rate: 1 };
 const lang = () => (S() && S().lang) || "de";
-function loadVoices() { try { AU.all = speechSynthesis.getVoices(); } catch (e) { AU.all = []; } AU.voices = AU.all.filter(v => v.lang.toLowerCase().startsWith(lang())); }
+function loadVoices() { try { AU.all = speechSynthesis.getVoices(); } catch (e) { AU.all = []; } AU.voices = AU.all.filter(v => v.lang.toLowerCase().startsWith(lang())); if (lang() === "en") AU.voices.sort((a, b) => /gb/i.test(b.lang) - /gb/i.test(a.lang)); }
 const FEM = /anna|katja|hedda|marlene|vicki|petra|helena|amala|elke|klarissa|louisa|maja|tanja|gisela|ingrid|seraphina|female|frau|elsa|isabella|alice|federica|paola|denise|julie|amelie|hortense|marie|elvira|helena|laura|lucia|monica|paulina|google/i,
   MAL = /stefan|conrad|killian|hans|markus|yannick|bernd|christoph|florian|kasper|ralf|jonas|male|mann|diego|cosimo|giuseppe|luca|henri|paul|claude|thomas|alvaro|jorge|pablo|raul/i;
 function pickVoice(g) {
@@ -194,7 +217,17 @@ async function speak(lines, rate) {
   }
   await speakBrowser(lines, rate);
 }
-function stopAudio() { AU.stop = true; try { AU.tts && AU.tts.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} }
+function playFile(src, rate) {
+  return new Promise((res, rej) => {
+    const a = AU.el || (AU.el = new Audio()); AU.stop = false;
+    a.onended = () => { AU.fileStop = null; res(); }; a.onerror = () => { AU.fileStop = null; rej({ code: "audio_error" }); };
+    AU.fileStop = () => { a.pause(); AU.fileStop = null; rej({ code: "viewer_stopped" }); };
+    a.src = src; a.playbackRate = rate || 1; a.preservesPitch = true;
+    a.play().catch(() => { AU.fileStop = null; rej({ code: "audio_error" }); });
+  });
+}
+const hasRec = (s = S()) => !!(s && s.hoeren && s.hoeren.parts.some(p => (p.clips || []).some(c => c.audio)));
+function stopAudio() { if (AU.fileStop) AU.fileStop(); AU.stop = true; try { AU.tts && AU.tts.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} }
 function audioSource() {
   if (useClaude()) return _("Claude sesi");
   if (AU.voices.length) return _("Tarayıcı sesi: ") + AU.voices.slice(0, 2).map(v => v.name).join(", ");
@@ -275,10 +308,10 @@ function renderLvl() {
   $("#lvlv").innerHTML = crumb([[L.name]]) + `<h1>${esc(L.native)} <span class="mut" style="font-size:.55em">${esc(L.name)}</span></h1>
     <p class="lead">${any ? _("Seviyeni seç. Hazır olan seviyelerde tek modül ya da tam sınav çözebilirsin.") : _("Bu dil hazırlanıyor. Seviyeler ve sınav formatı aşağıda, denemeler eklendikçe açılacak.")}</p>
     <div class="lvls">${Object.entries(L.levels).map(([lv, ex]) => { const ss = setsFor(curLang, lv); return ss.length
-      ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span><span class="pill ok">${IC.ok}${_("{n} deneme hazır", { n: ss.length })}</span><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
-      : `<div class="lvc off" aria-disabled="true"><b>${lv}</b><span class="mut">${LVL_TR[lv]} · ${esc(ex)}</span><span class="pill">${_("Yakında")}</span></div>`; }).join("")}</div>
-    <div class="fmt"><div class="card"><h3>${_("Sınavın bölümleri")}</h3><div class="chips">${L.mods.map(m => `<span>${esc(m)}</span>`).join("")}</div></div>
-    <div class="card"><h3>${_("Geçme kuralı")}</h3><p>${esc(L.rule)}</p><p class="mut">${_("Sınavı yapan kurum:")} ${esc(L.org)}</p></div></div>`;
+      ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill ok">${IC.ok}${_("{n} deneme hazır", { n: ss.length })}</span><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
+      : `<div class="lvc off" aria-disabled="true"><b>${lv}</b><span class="mut">${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill">${_("Yakında")}</span></div>`; }).join("")}</div>
+    <div class="fmt"><div class="card"><h3>${_("Sınavın bölümleri")}</h3><div class="chips">${L.mods.map(m => `<span>${esc(m)}</span>`).join("")}</div>${L.modsNote ? `<p class="mut" style="margin-top:12px">${esc(L.modsNote)}</p>` : ""}</div>
+    <div class="card"><h3>${esc(L.ruleTitle || _("Geçme kuralı"))}</h3><p>${esc(L.rule)}</p><p class="mut">${_("Sınavı yapan kurum:")} ${esc(L.org)}</p></div></div>`;
 }
 function langCards() {
   const host = $("#langcards"); if (!host) return;
@@ -381,6 +414,7 @@ function audioBox(test) {
   return `<div class="aud"><div class="row">${ico("spk")}<b>${_("Ses")}</b> <span class="mut">${src ? esc(src) : _("Bu cihazda ") + esc(LANGS[lang()].name) + _(" ses bulunamadı.")}</span></div>
     <div class="row">${both}${test ? `<button class="btn gh" type="button" data-act="testvoice">${_("Sesi dene")}</button>` : ""}</div>
     ${!src ? `<p class="alert">${_("Cihazına")} ${esc(LANGS[lang()].name)} ${_("ses ekleyebilirsin: Windows'ta Ayarlar › Saat ve dil › Konuşma bölümünden, Android'de Google Konuşma Hizmetleri'nden. Chrome ve Edge'de çoğu dil hazır gelir.")}</p>` : ""}
+    ${hasRec() ? `<p class="mut" style="margin-top:8px">${_("Bu setin dinleme kayıtları ElevenLabs ile üretildi")} (<a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>).${S().hoeren.parts.some(p => (p.clips || []).some(c => !c.audio)) ? " " + _("Kaydı olmayan bölümler yukarıdaki sesle okunur.") : ""}</p>` : ""}
     <p class="alert" id="flash" hidden></p></div>`;
 }
 function renderObj(m) {
@@ -396,7 +430,15 @@ function renderObj(m) {
     ${cur.n < ps[ps.length - 1].n ? `<button class="btn" type="button" data-act="part" data-m="${m}" data-p="${cur.n + 1}">${esc(s.ui.part)} ${cur.n + 1}${IC.right}</button>` : (r.done ? "" : `<button class="btn" type="button" data-act="submit" data-m="${m}">${_("Teslim et")}</button>`)}</div>
     <div id="confirm"></div></div>`;
 }
+function gapHtml(it, r, m) {
+  const v = r.ans[it.n], lock = r.done, ok = lock && okAns(it, v);
+  const inp = `<input class="gap${lock ? (ok ? " ok" : " bad") : ""}" type="text" data-act="gap" data-m="${m}" data-n="${it.n}" value="${esc(v == null ? "" : v)}" ${lock ? "disabled" : ""} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${_("Soru")} ${it.n}">`;
+  const q = String(it.q || ""), bits = q.split(/_{3,}/);
+  const body = bits.length > 1 ? esc(bits[0]) + inp + esc(bits.slice(1).join("")) : (q ? esc(q) + " " : "") + inp;
+  return `<div class="q gapq">${it.pre ? `<div class="pre">${esc(it.pre)}</div>` : ""}<div class="qt"><span class="qn">${it.n}</span><span>${body}</span></div>${lock && !ok ? `<p class="gapa">${_("Doğru:")} <b>${esc(it.a)}</b></p>` : ""}</div>`;
+}
 function qHtml(it, p, r, m, opts2) {
+  if (isGap(it)) return gapHtml(it, r, m);
   const o = opts2 || {}, opts = optsOf(it, p), v = r.ans[it.n], lock = r.done;
   const cls = it.ptype === "match" ? "opts grid" : (it.ptype === "abc" || it.ptype === "who") ? "opts col" : "opts";
   return `<div class="q">${it.pre ? `<div class="pre">${esc(it.pre)}</div>` : ""}${o.noQ ? "" : `<div class="qt"><span class="qn">${it.n}</span><span>${esc(it.q || "")}</span></div>`}
@@ -406,7 +448,7 @@ function qHtml(it, p, r, m, opts2) {
     }).join("")}</div></div>`;
 }
 function exHtml(q, opts, a, pre) {
-  return `<div class="q ex">${pre ? `<div class="pre">${esc(pre)}</div>` : ""}<div class="qt"><span class="qn">0</span><span>${esc(q)} <span class="mut">${_("(Beispiel / örnek)")}</span></span></div><div class="opts">${opts.map(([k, t]) => `<span class="bub" aria-hidden="true" style="cursor:default${k === a ? ";border-color:var(--mut)" : ""}"><span class="d" style="${k === a ? "background:var(--mut);color:var(--bg);border-color:var(--mut)" : "border-color:var(--mut);color:var(--mut)"}">${k}</span>${t ? `<span>${esc(t)}</span>` : ""}</span>`).join("")}</div></div>`;
+  return `<div class="q ex">${pre ? `<div class="pre">${esc(pre)}</div>` : ""}<div class="qt"><span class="qn">0</span><span>${esc(q)} <span class="mut">(${esc((S() && S().ui.exLabel) || "Beispiel")} / ${_("örnek")})</span></span></div><div class="opts">${opts.map(([k, t]) => `<span class="bub" aria-hidden="true" style="cursor:default${k === a ? ";border-color:var(--mut)" : ""}"><span class="d" style="${k === a ? "background:var(--mut);color:var(--bg);border-color:var(--mut)" : "border-color:var(--mut);color:var(--mut)"}">${k}</span>${t ? `<span>${esc(t)}</span>` : ""}</span>`).join("")}</div></div>`;
 }
 const paperHtml = tx => `<article class="paper" data-paper>${tx.title ? `<h3>${esc(tx.title)}</h3>` : ""}${tx.body.map(b => /^§/.test(b) ? `<p class="par">${esc(b)}</p>` : `<p>${esc(b)}</p>`).join("")}${tx.source ? `<p class="src">${esc(tx.source)}</p>` : ""}</article>`;
 function partHtml(m, p, r) {
@@ -450,7 +492,11 @@ async function playClip(pn, ci) {
   if (AU.playing) return;
   r.plays[key] = (r.plays[key] || 0) + 1; save();
   AU.playing = key; renderObj("hoeren");
-  try { await speak(linesOf(clip), r.mode === "exam" ? (S().ttsRate || 1) : AU.rate); }
+  const rate = r.mode === "exam" ? (S().ttsRate || 1) : AU.rate;
+  try {
+    if (clip.audio) { try { await playFile(clip.audio, r.mode === "exam" ? 1 : AU.rate); } catch (e) { if (e && e.code === "viewer_stopped") throw e; await speak(linesOf(clip), rate); } }
+    else await speak(linesOf(clip), rate);
+  }
   catch (e) { if (e && e.code === "rate_limited") flash(_("Ses servisi yoğun, birkaç saniye sonra tekrar dene.")); }
   AU.playing = null; if (view === "mod" && st.curMod === "hoeren") renderObj("hoeren");
 }
@@ -539,10 +585,11 @@ function checklist() {
     return `<div class="card" style="margin:10px 0"><b>${esc(s.ui.part)} ${k.n}</b>${chk.map(([ok, txt]) => `<span style="display:flex;gap:8px;align-items:center;color:${ok ? "var(--ok)" : "var(--no)"}">${ico(ok ? "ok" : "no")}<span style="color:var(--ink)">${esc(txt)}</span></span>`).join("")}<small class="mut">${_("Otomatik kontrol sadece biçime bakar, içerik ve grameri değerlendirmez.")}</small></div>`;
   }).join("");
 }
+const lvlNote = s => s.levelNote || "(CEFR " + s.level + ")";
 const rubricText = rb => rb.map(c => `${c.k} (${c.name}; allowed values: ${c.steps.join(", ")})`).join("; ");
 function writePrompt() {
   const s = S(), r = R("schreiben");
-  return `You are an experienced, strict examiner for the ${s.exam} exam (CEFR ${s.level}), writing section. Score each candidate text realistically by the official criteria. Be strict, not generous: errors in word order, endings and articles lower the language criteria. For each criterion choose exactly one of the allowed values.
+  return `You are an experienced, strict examiner for the ${s.exam} exam ${lvlNote(s)}, writing section. Score each candidate text realistically by the official criteria. ${s.schreiben.examinerNote || "Be strict, not generous: errors in word order, endings and articles lower the language criteria."} For each criterion choose exactly one of the allowed values.
 ${s.schreiben.tasks.filter(k => k.kind !== "form").map(k => `\nTask ${k.n} (about ${k.words} words): ${k.situation} ${k.quote ? "Opinion by " + k.quote.who + ": " + k.quote.text + " " : ""}${k.prompt} ${(k.points_list || []).join(" ")}\nCriteria: ${rubricText(k.rubric)}\nCandidate text:\n«${(r.text[k.n] || "").trim() || "(empty)"}»`).join("\n")}
 
 Answer only with JSON: {"tasks":[{"n":<task number>,"points":{"<criterion key>":<value>},"kommentar_tr":"2–3 sentences in ${window.PROVA_UI_NAME || "Turkish"}, honest and direct","fehler":[{"falsch":"…","richtig":"…","grund_tr":"short explanation in ${window.PROVA_UI_NAME || "Turkish"}"}]}],"gesamt_tr":"2 sentences in ${window.PROVA_UI_NAME || "Turkish"} on what costs the most points"}. At most 4 most important errors per text.`;
@@ -567,7 +614,7 @@ function teilHtml(t, r) {
     ${t.cards ? `<p class="ctx">${esc(t.cardsTitle || "")}</p><div class="chips cards">${t.cards.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}`;
   if (t.mode === "chat") {
     const chat = r.chat[t.n] || [];
-    h += SAMPLE ? `<div class="chat" id="chat${t.n}">${chat.map(c => `<p class="msg ${c.r === "k" ? "me" : "pt"}"><small>${c.r === "k" ? _("Sen") : "Partner (Claude)"}</small>${esc(c.t)}</p>`).join("")}</div>
+    h += SAMPLE ? `<div class="chat" id="chat${t.n}">${chat.map(c => `<p class="msg ${c.r === "k" ? "me" : "pt"}"><small>${c.r === "k" ? _("Sen") : esc(t.partnerName || "Partner (Claude)")}</small>${esc(c.t)}</p>`).join("")}</div>
       ${r.done ? "" : `${ta(id, r, t.hint || _("Yaz ya da konuş…"), 90)}<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" data-act="say" data-t="${t.n}">${_("Gönder")}</button>${chat.length ? "" : `<button class="btn gh" type="button" data-act="pturn" data-t="${t.n}">${_("Partner başlasın")}</button>`}${AU.tts ? `<button class="btn gh" type="button" data-act="voicepartner" aria-pressed="${!!r.voice}">${IC.spk}${r.voice ? _("Partner sesli") : _("Partner sessiz")}</button>` : ""}</p><p class="mut" id="pstat${t.n}"></p>`}`
       : ta(id, r, t.hint || _("Önerilerini ve kullanacağın kalıpları yaz."));
   } else if (t.mode === "feedback") {
@@ -587,7 +634,9 @@ function teilHtml(t, r) {
 async function partnerChat(n) {
   const s = S(), t = s.sprechen.teile.find(x => x.n === n), r = R("sprechen"), chat = r.chat[n] || (r.chat[n] = []), stat = $("#pstat" + n);
   if (!SAMPLE) return; if (stat) stat.textContent = _("Partner düşünüyor…");
-  const prompt = `You are the candidate's partner in the speaking test of ${s.exam} (CEFR ${s.level}), part "${t.title}". Speak only ${LANGS[s.lang].native} at level ${s.level}.
+  const prompt = t.partnerPrompt ? `${t.partnerPrompt}
+${chat.length ? "Conversation so far:\n" + chat.map(c => (c.r === "k" ? "Candidate: " : "You: ") + c.t).join("\n") : "The part starts now."}
+Your next turn:` : `You are the candidate's partner in the speaking test of ${s.exam} ${lvlNote(s)}, part "${t.title}". Speak only ${LANGS[s.lang].native} at level ${s.level}.
 Situation: ${t.situation || ""} Points: ${(t.list || []).join(" / ")}
 Rules: reply with 1 to 3 short sentences, react to what your partner said, make your own suggestions, do not always agree, ask for their opinion, work through all points, and when all points are covered summarise the plan in one sentence. Never correct your partner. Output only your turn, no names, no quotes.
 ${chat.length ? "Conversation so far:\n" + chat.map(c => (c.r === "k" ? "Partner: " : "You: ") + c.t).join("\n") : "The conversation starts now. Open it in a friendly way and make a first suggestion."}
@@ -606,9 +655,9 @@ async function partnerAsk(n) {
   if (t.mode === "feedback") {
     const pres = (r.text["sp" + t.askAbout] || "").trim();
     if (!pres) { if (stat) stat.textContent = _("Önce ") + s.ui.part + " " + t.askAbout + _(" sunumunu yaz ya da konuş."); return; }
-    prompt = `You are the candidate's partner in the speaking test of ${s.exam} (CEFR ${s.level}). The candidate just gave this presentation:\n«${pres}»\nGive a short friendly feedback (1–2 sentences, level ${s.level}, mention something concrete from it) and ask exactly one question about it. Speak only ${LANGS[s.lang].native}. Output only your turn.`;
+    prompt = `You are the candidate's partner in the speaking test of ${s.exam} ${lvlNote(s)}. The candidate just gave this presentation:\n«${pres}»\nGive a short friendly feedback (1–2 sentences, level ${s.level}, mention something concrete from it) and ask exactly one question about it. Speak only ${LANGS[s.lang].native}. Output only your turn.`;
   } else {
-    prompt = `You are the candidate's partner in the speaking test of ${s.exam} (CEFR ${s.level}), part "${t.title}". ${t.cardsTitle || ""} Your card is: "${t.partnerCard}". ${t.partnerDo || "Ask the candidate one short question using your card."} Speak only ${LANGS[s.lang].native}, very simple, level ${s.level}. Output only your one sentence.`;
+    prompt = `You are the candidate's partner in the speaking test of ${s.exam} ${lvlNote(s)}, part "${t.title}". ${t.cardsTitle || ""} Your card is: "${t.partnerCard}". ${t.partnerDo || "Ask the candidate one short question using your card."} Speak only ${LANGS[s.lang].native}, very simple, level ${s.level}. Output only your one sentence.`;
   }
   if (stat) stat.textContent = _("Partner düşünüyor…");
   try {
@@ -619,7 +668,7 @@ async function partnerAsk(n) {
 }
 function speakPrompt() {
   const s = S(), r = R("sprechen");
-  return `You are an experienced, strict examiner for the ${s.exam} exam (CEFR ${s.level}), speaking section. The candidate's turns were dictated or typed, so pronunciation cannot be judged. Score realistically and strictly; for each criterion choose exactly one of the allowed values.
+  return `You are an experienced, strict examiner for the ${s.exam} exam ${lvlNote(s)}, speaking section. ${s.sprechen.examinerNote || ""} The candidate's turns were dictated or typed, so pronunciation cannot be judged. Score realistically and strictly; for each criterion choose exactly one of the allowed values.
 ${s.sprechen.teile.map(t => {
     const parts = [];
     if (t.mode === "chat") parts.push("Conversation (K = candidate, P = partner):\n" + ((r.chat[t.n] || []).length ? r.chat[t.n].map(c => (c.r === "k" ? "K: " : "P: ") + c.t).join("\n") : "K: " + (r.text["sp" + t.n] || "(nothing)")));
@@ -666,10 +715,10 @@ function tagCards(m) {
 function reviewObj(m) {
   const s = S(), r = R(m);
   return partsOf(m).map(p => {
-    const its = itemsOfPart(m, p), c = its.filter(i => r.ans[i.n] === i.a).length;
-    const sorted = [...its].sort((a, b) => (r.ans[a.n] === a.a) - (r.ans[b.n] === b.a) || a.n - b.n);
+    const its = itemsOfPart(m, p), c = its.filter(i => okAns(i, r.ans[i.n])).length;
+    const sorted = [...its].sort((a, b) => okAns(a, r.ans[a.n]) - okAns(b, r.ans[b.n]) || a.n - b.n);
     return `<details ${c < its.length ? "open" : ""}><summary>${esc(s.ui.part)} ${p.n} · ${c}/${its.length} ${_("doğru")}</summary>
-      ${sorted.map(i => { const ok = r.ans[i.n] === i.a; return `<div class="ri"><div class="h">${ok ? `<span class="pill ok">${IC.ok}${_("doğru")}</span>` : `<span class="pill no">${IC.no}${_("yanlış")}</span>`}<b>${i.n}.</b> <span>${esc(i.q || i.who || i.pre || "")}</span></div>
+      ${sorted.map(i => { const ok = okAns(i, r.ans[i.n]); return `<div class="ri"><div class="h">${ok ? `<span class="pill ok">${IC.ok}${_("doğru")}</span>` : `<span class="pill no">${IC.no}${_("yanlış")}</span>`}<b>${i.n}.</b> <span>${esc(i.q || i.who || i.pre || "")}</span></div>
         ${ok ? "" : `<p>${_("Senin cevabın:")} <b>${esc(label(i, p, r.ans[i.n]))}</b> ${_("· Doğru:")} <b>${esc(label(i, p, i.a))}</b></p>`}
         ${i.ev && i.ev !== "—" ? `<p class="ev">${esc(i.ev)}</p>` : ""}<p>${esc(i.why)}</p></div>`; }).join("")}
       ${p.vocab ? `<p style="margin-top:10px"><b>${_("Bu bölümün kelimeleri")}</b></p><div class="voc">${p.vocab.map(([d, t]) => `<span><b>${esc(d)}</b> = ${esc(_(t))}</span>`).join("")}</div>` : ""}</details>`;
@@ -690,6 +739,11 @@ function reviewGrade(m) {
 function verdict(s) {
   const pts = Object.fromEntries(s.order.map(m => [m, modPts(m)])), measured = s.order.filter(m => pts[m] != null);
   if (!measured.length) return [_("Teslim ettin, değerlendirme bekleniyor."), ""];
+  if (isBand(s)) {
+    if (measured.length < s.order.length) return [_("Şimdiye kadar: {l}", { l: measured.map(m => MOD(m).name + " " + fmtBand(pts[m])).join(" · ") }), _("{n} bölüm eksik. Genel band dört bölümün ortalamasıdır", { n: s.order.length - measured.length })];
+    const ov = bandRound(measured.reduce((a, m) => a + pts[m], 0) / measured.length);
+    return [_("Genel band {b} · {name}", { b: fmtBand(ov), name: bandName(ov) }), _("Dört bölümün ortalaması en yakın yarım banda yuvarlanır. Çoğu üniversite ve göç programı 6.0 ile 7.0 arası ister")];
+  }
   if (s.scoring.type === "total") {
     const sum = measured.reduce((a, m) => a + pts[m], 0);
     if (measured.length < s.order.length) return [`${_("Şimdiye kadar")} ${sum} ${_("puan:")} ${s.order.length - measured.length} ${_("bölüm eksik.")}`, `${_("Geçmek için dört bölümün toplamı en az")} ${s.scoring.pass}${_("/100 olmalı.")}`];
@@ -706,9 +760,9 @@ function renderSonuc() {
   const f = SS().full, [head, sub] = verdict(s), anyPractice = s.order.some(m => runOf(m) && runOf(m).done && runOf(m).mode === "practice");
   host.innerHTML = `<div class="verdict"><div class="w"><p class="eb">${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}${f && f.done ? ` ${_("· tam sınav")}${Math.round((f.end - f.start) / 60000) >= 1 ? " · " + Math.round((f.end - f.start) / 60000) + _(" dakika") : ""}` : ""}</p><h1>${esc(head)}</h1><p>${sub ? esc(sub.replace(/\.$/, "")) + ". " : ""}${anyPractice ? _("Bazı bölümler pratik modunda çözüldü, o puanlar gerçek sınav koşullarını yansıtmaz. ") : ""}${_("Bu deneme tek bir ölçüm, seviyeni resmi örnek setle de doğrula.")}</p></div></div>
   <div class="w">
-    <div class="tiles" style="grid-template-columns:repeat(${Math.min(4, s.order.length)},minmax(0,1fr))">${s.order.map(m => { const p = modPts(m), r = runOf(m), mx = MOD(m).max, k = modStatus(m); return `<div class="tile"><b>${esc(MOD(m).name)}</b><span class="n">${p == null ? "–" : p}<small>/${mx}</small></span>${p == null ? `<span class="pill">${r && r.done ? _("Puanlanmadı") : _("Ölçülmedi")}</span>` : s.scoring.type === "perModule" ? pillFor(k) : ""}<div class="meter" role="img" aria-label="${esc(MOD(m).name)} ${p ?? 0} / ${mx}"><i class="${k || ""}" style="width:${p == null ? 0 : p / mx * 100}%"></i><u></u></div><small class="mut">${r && r.mode === "practice" ? _("pratik modu") : r && r.done ? _("sınav modu") : ""}${MOD(m).kind === "obj" && r && r.done ? " · " + score(m).c + "/" + score(m).total + _(" doğru") : ""}</small></div>`; }).join("")}</div>
+    <div class="tiles" style="grid-template-columns:repeat(${Math.min(4, s.order.length)},minmax(0,1fr))">${s.order.map(m => { const p = modPts(m), r = runOf(m), mx = MOD(m).max, k = modStatus(m); return `<div class="tile"><b>${esc(MOD(m).name)}</b><span class="n">${p == null ? "–" : isBand(s) ? fmtBand(p) : p}<small>/${mx}</small></span>${p == null ? `<span class="pill">${r && r.done ? _("Puanlanmadı") : _("Ölçülmedi")}</span>` : s.scoring.type === "perModule" ? pillFor(k) : ""}<div class="meter" role="img" aria-label="${esc(MOD(m).name)} ${p ?? 0} / ${mx}"><i class="${k || ""}" style="width:${p == null ? 0 : p / mx * 100}%"></i><u></u></div><small class="mut">${r && r.mode === "practice" ? _("pratik modu") : r && r.done ? _("sınav modu") : ""}${MOD(m).kind === "obj" && r && r.done ? " · " + score(m).c + "/" + score(m).total + _(" doğru") : ""}</small></div>`; }).join("")}</div>
     ${s.order.filter(m => MOD(m).kind === "obj" && runOf(m) && runOf(m).done).map(m => { const sc = score(m), pat = patterns(m), tc = tagCards(m); return `
-    <section class="sec"><h2>${esc(MOD(m).name)}: ${sc.c}/${sc.total} ${_("doğru,")} ${sc.pts}/${sc.max} ${_("puan")}</h2>
+    <section class="sec"><h2>${esc(MOD(m).name)}: ${sc.c}/${sc.total} ${isBand(s) ? _("doğru · band {b}", { b: fmtBand(sc.pts) }) : _("doğru,") + " " + sc.pts + "/" + sc.max + " " + _("puan")}</h2>
       <div class="bars">${sc.per.map(p => `<div class="brow"><span>${esc(s.ui.part)} ${p.n}</span><div class="meter" role="img" aria-label="${p.c} / ${p.t}"><i class="${p.c / p.t >= .6 ? "ok" : p.c / p.t >= .5 ? "warn" : "no"}" style="width:${Math.round(p.c / p.t * 100)}%"></i><u></u></div><b>${p.c}/${p.t}</b></div>`).join("")}</div>
       <p class="mut" style="margin-top:6px">${_("Çizgi %60'ı gösterir. Kullanılan süre:")} ${mmss(elapsed(m))}.</p>
       ${pat.length ? `<h3 style="font-size:26px;margin:22px 0 10px">${_("Hata kalıpların")}</h3><div class="cards">${pat.map(([t, d, hot]) => `<div class="card${hot ? " hot" : ""}"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>` : ""}
@@ -722,7 +776,7 @@ function summaryText() {
   const s = S(), lines = ["Prova · " + LANGS[s.lang].name + " " + s.level + " · " + s.title + " (" + s.exam + ")"];
   s.order.forEach(m => {
     const r = runOf(m); if (!r || !r.done) return;
-    const p = modPts(m); let l = MOD(m).name + ": " + (p == null ? _("puanlanmadı") : p + "/" + MOD(m).max) + (r.mode === "practice" ? _(" (pratik)") : "");
+    const p = modPts(m); let l = MOD(m).name + ": " + (p == null ? _("puanlanmadı") : isBand(s) ? "band " + fmtBand(p) : p + "/" + MOD(m).max) + (r.mode === "practice" ? _(" (pratik)") : "");
     if (MOD(m).kind === "obj") { const sc = score(m); l += " · " + sc.c + "/" + sc.total + " · " + sc.per.map(x => s.ui.part + " " + x.n + ": " + x.c + "/" + x.t).join(", ") + _(" · yanlışlar: ") + sc.wrong.map(i => i.n + "=" + (r.ans[i.n] || _("boş")) + "→" + i.a).join(", "); }
     lines.push(l);
   });
@@ -785,6 +839,7 @@ document.addEventListener("input", e => {
   const t = e.target, r = st.curMod && S() ? R(st.curMod) : null; if (!r) return;
   if (t.dataset.act === "text") { r.text[t.dataset.k] = t.value; const el = $("#wc" + t.dataset.k); if (el) el.textContent = words(t.value); save(); }
   else if (t.dataset.act === "form") { r.text[t.dataset.k] = t.value; save(); }
+  else if (t.dataset.act === "gap") { if (r.done) return; if (t.value.trim()) r.ans[t.dataset.n] = t.value; else delete r.ans[t.dataset.n]; save(); refreshProg(st.curMod); }
   else if (t.dataset.act === "spk") { r.text[t.id] = t.value; save(); }
 });
 document.addEventListener("change", e => { const t = e.target; if (t.dataset.act === "self") { const r = R(t.dataset.m); r.self = r.self || {}; r.self[t.dataset.t] = r.self[t.dataset.t] || {}; r.self[t.dataset.t][t.dataset.c] = t.value === "" ? null : +t.value; save(); } });

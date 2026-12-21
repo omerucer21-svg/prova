@@ -1,6 +1,6 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v15";
+const CACHE = "prova-v17";
 const SHELL = [
   "./",
   "./index.html",
@@ -53,6 +53,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; /* yazı tipleri, hesap servisi vb. tarayıcıya kalsın */
   if (url.search) return; /* giriş dönüşündeki ?code= gibi adresler önbelleğe girmesin */
+  if (url.pathname.includes("/audio/")) return; /* ses dosyaları parça parça (206) gelir, önbelleğe alınamaz */
   e.respondWith(
     fetch(req, { cache: "no-cache" }) /* tarayıcının eski kopyasını değil, sunucudaki son sürümü al */
       .then(res => {
