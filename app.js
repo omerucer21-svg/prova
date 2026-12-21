@@ -95,9 +95,10 @@ function optsOf(it, p, s = S()) {
   if (t === "yng") return s.ui.yng;
   if (t === "match") return p.ads.map(a => [a.k, ""]).concat(p.zero ? [["0", ""]] : []);
   if (t === "who") return Object.entries(p.who);
+  if (t === "list") return p.list.items.map(([k]) => [k, ""]);
   return Object.entries(it.o);
 }
-const label = (it, p, v) => { if (v == null || v === "") return _("boş"); if (isGap(it)) return v; const o = optsOf(it, p).find(x => x[0] === v); return o && o[1] ? v + ") " + o[1] : v; };
+const label = (it, p, v) => { if (v == null || v === "") return _("boş"); if (isGap(it)) return v; if (it.ptype === "list") { const o = p.list.items.find(x => x[0] === v); return o ? v + ") " + o[1] : v; } const o = optsOf(it, p).find(x => x[0] === v); return o && o[1] ? v + ") " + o[1] : v; };
 /* ---------- IELTS: typed answers and band scores ---------- */
 const isGap = it => (it.ptype || it.type) === "gap";
 const okAns = (it, v) => v != null && v !== "" && (isGap(it) ? (it.accept || [it.a]).some(a => norm(a) === norm(v)) : v === it.a);
@@ -183,10 +184,11 @@ function loadVoices() { try { AU.all = speechSynthesis.getVoices(); } catch (e) 
 const FEM = /anna|katja|hedda|marlene|vicki|petra|helena|amala|elke|klarissa|louisa|maja|tanja|gisela|ingrid|seraphina|female|frau|elsa|isabella|alice|federica|paola|denise|julie|amelie|hortense|marie|elvira|helena|laura|lucia|monica|paulina|google/i,
   MAL = /stefan|conrad|killian|hans|markus|yannick|bernd|christoph|florian|kasper|ralf|jonas|male|mann|diego|cosimo|giuseppe|luca|henri|paul|claude|thomas|alvaro|jorge|pablo|raul/i;
 function pickVoice(g) {
-  const vs = AU.voices; if (!vs.length) return { v: null, pitch: g === "m" ? .8 : g === "f2" ? 1.2 : 1.05 };
+  const vs = AU.voices; if (!vs.length) return { v: null, pitch: g === "m" ? .8 : g === "m2" ? .7 : g === "f2" ? 1.2 : 1.05 };
   const F = vs.filter(v => FEM.test(v.name)), M = vs.filter(v => MAL.test(v.name) && !FEM.test(v.name));
   if (g === "m") return M[0] ? { v: M[0], pitch: 1 } : { v: vs[0], pitch: .78 };
   if (g === "f2") return F[1] ? { v: F[1], pitch: 1 } : { v: F[0] || vs[0], pitch: 1.22 };
+  if (g === "m2") return M[1] ? { v: M[1], pitch: 1 } : { v: M[0] || vs[0], pitch: M[0] ? .86 : .7 };
   return { v: F[0] || vs[0], pitch: 1.04 };
 }
 const useClaude = () => AU.tts && AU.src !== "browser";
@@ -210,7 +212,17 @@ function speakBrowser(lines, rate) {
   });
 }
 const CV = { f: "airy", m: "buttery", f2: "glassy", m2: "rounded" };
+/* IELTS gibi kayıtlarda bir satırdan sonra sessiz okuma süresi: { t, pause: saniye } */
+const hold = sec => new Promise((res, rej) => { const t0 = Date.now(); const tick = () => AU.stop ? rej({ code: "viewer_stopped" }) : Date.now() - t0 >= sec * 1000 ? res() : setTimeout(tick, 200); tick(); });
 async function speak(lines, rate) {
+  if (!lines.some(l => l.pause)) return speakOnce(lines, rate);
+  const groups = []; let g = [];
+  for (const l of lines) { g.push(l); if (l.pause) { groups.push([g, l.pause]); g = []; } }
+  if (g.length) groups.push([g, 0]);
+  AU.stop = false;
+  for (const [ls, p] of groups) { await speakOnce(ls, rate); if (p) await hold(p); }
+}
+async function speakOnce(lines, rate) {
   if (useClaude()) {
     try { await AU.tts.speak(lines.map(l => ({ text: l.t, voice: CV[l.g] || "airy", language: lang(), rate }))); return; }
     catch (e) { if (e && (e.code === "viewer_stopped" || e.code === "busy")) throw e; AU.src = "browser"; flash(_("Claude sesi şu an kullanılamıyor (") + (e && e.code || "hata") + _("). Tarayıcı sesine geçildi.")); }
@@ -341,9 +353,9 @@ function status(m) {
   if (!r.done) return { k: "run", t: _("Devam ediyor") };
   const p = modPts(m);
   if (p == null) return { k: "done", t: _("Teslim edildi, değerlendirme bekliyor") };
-  return { k: modStatus(m) || "done", t: p + " / " + MOD(m).max + _(" puan") };
+  return { k: modStatus(m) || "done", t: isBand() ? "band " + fmtBand(p) : p + " / " + MOD(m).max + _(" puan") };
 }
-const pillFor = k => k === "ok" ? `<span class="pill ok">${IC.ok}${_("Geçer")}</span>` : k === "warn" ? `<span class="pill warn">${IC.warn}${_("Sınırda")}</span>` : k === "no" ? `<span class="pill no">${IC.no}${_("Geçmez")}</span>` : "";
+const pillFor = (k, band) => k === "ok" ? `<span class="pill ok">${IC.ok}${band ? _("Hedefte") : _("Geçer")}</span>` : k === "warn" ? `<span class="pill warn">${IC.warn}${band ? _("Hedefe yakın") : _("Sınırda")}</span>` : k === "no" ? `<span class="pill no">${IC.no}${band ? _("Hedefin altında") : _("Geçmez")}</span>` : "";
 function renderSet() {
   const s = S(); if (!s) { location.hash = "#start"; return; }
   const full = fullOn(), mins = s.order.map(m => MOD(m).kind === "speak" ? `${MOD(m).name} ${s.sprechen.prepMinutes} ${_("dk hazırlık")}` : `${MOD(m).name} ${s[m].minutes} ${_("dk")}`).join(", ");
@@ -354,12 +366,12 @@ function renderSet() {
       <button class="mode" role="radio" aria-checked="${st.mode === "exam"}" data-act="mode" data-v="exam" type="button"><b>${_("Sınav modu")}</b><span class="mut">${_("Süre durmaz ve bitince teslim edilir. Dinleme metinleri gerçek sınavdaki kadar çalınır, metinler gizlidir. Gerçek seviyeni bu mod ölçer.")}</span></button>
       <button class="mode" role="radio" aria-checked="${st.mode === "practice"}" data-act="mode" data-v="practice" type="button"><b>${_("Pratik modu")}</b><span class="mut">${_("Süre sınırı ve dinleme sınırı yok, metni gösterebilirsin. Puan geçmişe ‘pratik’ olarak yazılır.")}</span></button>
     </div>
-    <section class="full"><div><h2>${full ? _("Tam sınav devam ediyor") : _("Tam sınav")}</h2><p>${full ? `${_("Sıradaki modül:")} ${MOD(s.order[SS().full.idx]).name}${_(". Puanlar sonda birlikte gösterilir.")}` : `${_("Bütün modüller gerçek sırasıyla arka arkaya:")} ${esc(mins)}${_(". Her zaman sınav modunda çalışır. Sonunda tek bir rapor alırsın.")}`}</p></div>
-      ${full ? `<a class="btn" href="#ara">${_("Devam et")}</a>` : `<button class="btn" type="button" data-act="fullstart">${_("Tam sınavı başlat")}</button>`}</section>
+    ${s.partial ? `<div class="note">${esc(s.partial)}</div>` : `<section class="full"><div><h2>${full ? _("Tam sınav devam ediyor") : _("Tam sınav")}</h2><p>${full ? `${_("Sıradaki modül:")} ${MOD(s.order[SS().full.idx]).name}${_(". Puanlar sonda birlikte gösterilir.")}` : `${_("Bütün modüller gerçek sırasıyla arka arkaya:")} ${esc(mins)}${_(". Her zaman sınav modunda çalışır. Sonunda tek bir rapor alırsın.")}`}</p></div>
+      ${full ? `<a class="btn" href="#ara">${_("Devam et")}</a>` : `<button class="btn" type="button" data-act="fullstart">${_("Tam sınavı başlat")}</button>`}</section>`}
     <h2 class="setsub">${_("Ya da tek modül çalış")}</h2>
     <div class="mods">${s.order.map(m => { const M = MOD(m), St = status(m), r = runOf(m), answered = M.kind === "obj" && r ? Object.keys(r.ans).length : 0, tot = M.kind === "obj" ? allItems(m).length : 0;
       return `<article class="mod"><h2>${esc(M.name)} <small>${esc(M.tr)}</small></h2><p class="mut">${esc(M.info || "")}</p>
-        <p class="st">${St.k === "run" ? `<span class="pill run">${IC.clock}${St.t}${answered ? " · " + answered + "/" + tot : ""}</span>` : St.k === "new" ? `<span class="pill">${St.t}</span>` : pillFor(St.k) + " " + esc(St.t)}${r && r.mode === "practice" && r.start ? _(" <span class=\"pill\">pratik</span>") : ""}</p>
+        <p class="st">${St.k === "run" ? `<span class="pill run">${IC.clock}${St.t}${answered ? " · " + answered + "/" + tot : ""}</span>` : St.k === "new" ? `<span class="pill">${St.t}</span>` : pillFor(St.k, isBand(s)) + " " + esc(St.t)}${r && r.mode === "practice" && r.start ? _(" <span class=\"pill\">pratik</span>") : ""}</p>
         <div class="row"><a class="btn" href="#m-${m}">${St.k === "new" ? _("Başlat") : St.k === "run" ? _("Devam et") : _("İncele")}</a>${r && r.done ? `<button class="btn gh" type="button" data-act="reset" data-m="${m}">${_("Yeniden çöz")}</button>` : ""}</div></article>`; }).join("")}</div>
     ${s.order.some(m => runOf(m) && runOf(m).done) ? `<p style="margin-top:22px"><a class="btn hl" href="#sonuc">${_("Sonuç ve analiz")}</a></p>` : ""}
     ${s.links ? `<div class="note" style="margin-top:24px"><b>${_("Resmi örnek setler:")}</b> ${s.links.map(l => `<a href="${esc(l.url)}">${esc(l.t)}</a>`).join(" · ")}</div>` : ""}`;
@@ -437,10 +449,13 @@ function gapHtml(it, r, m) {
   const body = bits.length > 1 ? esc(bits[0]) + inp + esc(bits.slice(1).join("")) : (q ? esc(q) + " " : "") + inp;
   return `<div class="q gapq">${it.pre ? `<div class="pre">${esc(it.pre)}</div>` : ""}<div class="qt"><span class="qn">${it.n}</span><span>${body}</span></div>${lock && !ok ? `<p class="gapa">${_("Doğru:")} <b>${esc(it.a)}</b></p>` : ""}</div>`;
 }
+const listBox = l => `<div class="olist">${l.title ? `<p><b>${esc(l.title)}</b></p>` : ""}<ul>${l.items.map(([k, t]) => `<li><span class="k">${esc(k)}</span><span>${esc(t)}</span></li>`).join("")}</ul></div>`;
 function qHtml(it, p, r, m, opts2) {
   if (isGap(it)) return gapHtml(it, r, m);
+  const first = it.ptype === "list" && p.list && !p.list.shown && itemsOfPart(m, p).find(x => x.ptype === "list");
+  if (first && first.n === it.n) return listBox(p.list) + qHtml(it, { ...p, list: { ...p.list, shown: 1 } }, r, m, opts2);
   const o = opts2 || {}, opts = optsOf(it, p), v = r.ans[it.n], lock = r.done;
-  const cls = it.ptype === "match" ? "opts grid" : (it.ptype === "abc" || it.ptype === "who") ? "opts col" : "opts";
+  const cls = it.ptype === "match" || it.ptype === "list" ? "opts grid" : (it.ptype === "abc" || it.ptype === "who") ? "opts col" : "opts";
   return `<div class="q">${it.pre ? `<div class="pre">${esc(it.pre)}</div>` : ""}${o.noQ ? "" : `<div class="qt"><span class="qn">${it.n}</span><span>${esc(it.q || "")}</span></div>`}
     <div class="${cls}" role="radiogroup" aria-label="Aufgabe ${it.n}">${opts.map(([k, t]) => {
       let c = ""; if (lock) { if (k === it.a) c = " ok"; else if (k === v) c = " bad"; }
@@ -474,7 +489,7 @@ function partHtml(m, p, r) {
   }
 }
 const spk = (s, k) => s.hoeren.speakers[k] || { name: k, g: "f" };
-const linesOf = clip => clip.lines.map(l => ({ t: l.t, g: spk(S(), l.s).g }));
+const linesOf = clip => clip.lines.map(l => ({ t: l.t, g: spk(S(), l.s).g, pause: l.pause }));
 function playerHtml(p, ci, clip, r) {
   const key = p.n + "-" + ci, used = r.plays[key] || 0, exam = r.mode === "exam", max = clip.plays || p.plays, s = S();
   const left = exam ? Math.max(0, max - used) : Infinity, on = AU.playing === key;
@@ -700,7 +715,7 @@ function patterns(m) {
     if (p.type === "jn" && p.question) { const inv = its.filter(i => r.ans[i.n] && r.ans[i.n] !== i.a).length; if (inv >= Math.ceil(its.length * .7)) out.push([_("{p} {n}'te soruyu ters okumuş olabilirsin", { p: s.ui.part, n: p.n }), _("{t} yorumdan {i} tanesini tam tersi işaretledin. Bu genelde metni değil, soruyu yanlış okumaktan olur. Soru: „{q}“. Önce örneğin cevabına bak, sonra soruyu Türkçeye çevirip kâğıdın üstüne yaz.", { t: its.length, i: inv, q: p.question }), true]); }
     if (p.zero) { const z = its.filter(i => r.ans[i.n] === "0").length, needs = its.filter(i => i.a === "0").length; if (needs && !z) out.push([_("{p} {n}'te 0'ı hiç kullanmadın", { p: s.ui.part, n: p.n }), _("Bir kişiye uyan ilan yoktur, onun cevabı 0'dır. Her kişiye zorla bir ilan bulmaya çalışma."), true]); else if (z > needs) out.push([_("{p} {n}'te 0'ı fazla kullandın", { p: s.ui.part, n: p.n }), _("{z} kişiye 0 verdin, oysa {k} kişinin cevabı 0.", { z, k: needs }), true]); }
   });
-  const rf = allItems(m).filter(i => i.ptype === "rf"), R1 = s.ui.rf[0][0], F1 = s.ui.rf[1][0];
+  const rf = s.ui.rf ? allItems(m).filter(i => i.ptype === "rf") : [], R1 = s.ui.rf ? s.ui.rf[0][0] : "", F1 = s.ui.rf ? s.ui.rf[1][0] : "";
   const saidR = rf.filter(i => r.ans[i.n] === R1 && i.a === F1).length, saidF = rf.filter(i => r.ans[i.n] === F1 && i.a === R1).length;
   if (saidR >= 2 && saidR > saidF) out.push([_("Doğru/yanlış sorularında ‘{a}’e kayıyorsun", { a: s.ui.rf[0][1] }), _("{n} soruda cevap {b} iken {a} dedin. Metinde aynı kelimeyi görünce ‘doğru’ demek yaygın bir tuzaktır. Olumsuzluk ve sayıları kontrol et.", { n: saidR, a: s.ui.rf[0][1], b: s.ui.rf[1][1] }), false]);
   if (saidF >= 2 && saidF > saidR) out.push([_("Doğru/yanlış sorularında ‘{b}’a kayıyorsun", { b: s.ui.rf[1][1] }), _("{n} soruda cevap {a} iken {b} dedin. Soru metindeki kelimeleri kullanmaz; anlam aynıysa cevap {a}.", { n: saidF, a: s.ui.rf[0][1], b: s.ui.rf[1][1] }), false]);
@@ -740,6 +755,7 @@ function verdict(s) {
   const pts = Object.fromEntries(s.order.map(m => [m, modPts(m)])), measured = s.order.filter(m => pts[m] != null);
   if (!measured.length) return [_("Teslim ettin, değerlendirme bekleniyor."), ""];
   if (isBand(s)) {
+    if (s.partial) return [_("Şimdiye kadar: {l}", { l: measured.map(m => MOD(m).name + " " + fmtBand(pts[m])).join(" · ") }), _("Bu denemenin diğer bölümleri hazırlanıyor. Genel band dört bölümün ortalamasıdır")];
     if (measured.length < s.order.length) return [_("Şimdiye kadar: {l}", { l: measured.map(m => MOD(m).name + " " + fmtBand(pts[m])).join(" · ") }), _("{n} bölüm eksik. Genel band dört bölümün ortalamasıdır", { n: s.order.length - measured.length })];
     const ov = bandRound(measured.reduce((a, m) => a + pts[m], 0) / measured.length);
     return [_("Genel band {b} · {name}", { b: fmtBand(ov), name: bandName(ov) }), _("Dört bölümün ortalaması en yakın yarım banda yuvarlanır. Çoğu üniversite ve göç programı 6.0 ile 7.0 arası ister")];
