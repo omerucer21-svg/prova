@@ -345,26 +345,248 @@ function deckCards() {
   const ds = Object.values(DECKS); if (sec) sec.hidden = !ds.length;
   host.innerHTML = ds.map(d => deckCard(d, true)).join("");
 }
+/* ---------- Kelime Akademisi (#k-<deste>) ----------
+   Konular destedeki konulardır; her konu yaklaşık 10 kelimelik derslere bölünür ve dersler sırayla açılır.
+   Konunun bütün dersleri bitince o konunun sonu testi açılır; %60 ve üstüyle geçilirse sonraki konu açılır.
+   Yanlış cevaplanan kelimeler tekrar listesine girer, üst üste 2 kez doğru bilinince listeden çıkar.
+   İlerleme st.kel'de tutulur ve hesaba yazılır; kelime kutuları (st.words) eski kart sistemiyle ortaktır. */
+if (window._add) window._add("en", {"%{p} ile geçilir": "Pass mark {p}%", "Aktif konu": "Current topic", "Açık konuların kelimeleri. Kartı çevir, bilip bilmediğini işaretle. Bilmediklerin tekrar listene eklenir.": "Words from your unlocked topics. Flip the card and mark whether you knew it. Words you don't know go to your review list.", "Başarı": "Score", "Bir kelime üst üste 2 kez doğru bilinince listeden çıkar.": "A word leaves the list after 2 correct answers in a row.", "Bu ders, önceki ders bitince açılır.": "This lesson unlocks when you finish the previous one.", "Bu dersin kelimelerine göz at": "Preview the words in this lesson", "Bu hafta": "This week", "Bu kelime biraz sonra tekrar sorulacak ve tekrar listene eklendi.": "You'll get this word again shortly, and it has been added to your review list.", "Bu kelime ne demek?": "What does this word mean?", "Bu sefer baraja ulaşamadın": "You didn't reach the pass mark this time", "Bu seviyenin son konusuydu.": "That was the last topic of this level.", "Bu test, konunun bütün dersleri bitince açılır.": "This test unlocks when you finish all lessons in the topic.", "Daha az göster": "Show less", "Ders tamamlandı!": "Lesson complete!", "Ders {a} / {b}": "Lesson {a} / {b}", "Ders {n}": "Lesson {n}", "Derse başla": "Start lesson", "Dersi tekrar et": "Repeat lesson", "Doğru": "Correct", "Doğru cevap:": "Correct answer:", "Doğru!": "Correct!", "En iyi: %{p}": "Best: {p}%", "Geçildi": "Passed", "Geçme barajı %{p}. Geçersen sıradaki konu açılır.": "Pass mark {p}%. Pass it to unlock the next topic.", "Geçme barajı %{p}. Sıradaki konu kilitli kalır.": "The pass mark is {p}%. The next topic stays locked.", "Gün serisi: üst üste çalıştığın gün sayısı": "Streak: days in a row you have studied", "Hangi kelime bu anlama geliyor?": "Which word has this meaning?", "Hazırsın!": "You're ready!", "Henüz yanlış yaptığın kelime yok. Derslerde ve testlerde yanlış cevapladığın kelimeler buraya gelir.": "No mistakes yet. Words you get wrong in lessons and tests appear here.", "Hepsi tamamlandı": "All complete", "Her soruda 3 seçenek; sorular ve seçenekler her denemede karışır": "3 options per question; questions and options are shuffled on every attempt", "Kartlarla serbest çalış": "Free practice with cards", "Kelime Akademisi": "Word Academy", "Kelime öğrenme alanı": "Word learning area", "Kelimeden anlama ve anlamdan kelimeye sorular": "Questions from word to meaning and from meaning to word", "Kilitli": "Locked", "Konu sonu testi": "End-of-topic test", "Konu sonu testi açık": "End-of-topic test unlocked", "Konu sonu testi açıldı!": "End-of-topic test unlocked!", "Konu sonu testine geç": "Go to the end-of-topic test", "Konu {a}": "Topic {a}", "Konu {a} / {b}": "Topic {a} / {b}", "Konular ve dersler": "Topics and lessons", "Listede {n} kelime kaldı. Bir kelime üst üste 2 kez doğru bilinince listeden çıkar.": "{n} words left on the list. A word leaves the list after 2 correct answers in a row.", "Profil sayfası": "Profile page", "Profilim": "My profile", "Profilin ve ilerlemen": "Your profile and progress", "Seviye ilerlemesi": "Level progress", "Seviye tamamlandı": "Level complete", "Seçenekler": "Options", "Son deneme: %{a} · En iyi: %{b} · {n}. deneme": "Last attempt: {a}% · Best: {b}% · attempt {n}", "Son denemede baraja ulaşmadın. Yanlış yaptığın {n} kelimeyi bir kez doğru cevaplayınca test yeniden açılır.": "You didn't reach the pass mark last time. Answer the {n} words you got wrong correctly once, and the test opens again.", "Sonraki derse başla": "Start the next lesson", "Sıradaki hedef": "Next goal", "Sıradaki konu açıldı: {t}": "Next topic unlocked: {t}", "Sıradaki konuya başla": "Start the next topic", "Tamamlanan ders": "Lessons completed", "Tamamlanan konu": "Topics completed", "Tamamlandı": "Completed", "Tebrikler! {l} seviyesinin bütün konularını geçtin.": "Congratulations! You've passed every topic in {l}.", "Tebrikler, konuyu geçtin!": "Congratulations, you passed the topic!", "Tekrar listen boşaldı. Harika!": "Your review list is empty. Great work!", "Tekrar listene eklendi.": "Added to your review list.", "Tekrar listesindeki kelimeleri çalışmaya ya da derslere geri dönüp pekiştirmeye devam edebilirsin.": "You can keep working on your review list or go back to the lessons to reinforce them.", "Tekrar testi": "Review test", "Tekrar testi bitti": "Review test finished", "Tekrar testini çöz": "Take the review test", "Tekrar çalışılacak kelimeler": "Words to review", "Testi başlat": "Start test", "Testi yeniden çöz": "Retake the test", "Toplam soru": "Questions", "Tümünü göster ({n})": "Show all ({n})", "Yanlış": "Wrong", "Yanlış kelimeleri çalış": "Study the words you missed", "Yanlış yaptığın kelimeler": "Words you got wrong", "Yanlış yaptığın kelimelerin hepsini doğru cevapladın. Konu sonu testini yeniden çözebilirsin.": "You answered all the words you missed correctly. You can retake the end-of-topic test.", "Yanlışları çalış": "Study your mistakes", "Yola dön": "Back to the path", "gün seri": "day streak", "kelime öğrenildi": "words learned", "{a} / {b} ders": "{a} / {b} lessons", "{k} / {n} öğrenildi": "{k} / {n} learned", "{l} seviyesi": "Level {l}", "{l} seviyesine geç": "Go to {l}", "{l} → Türkçe ve Türkçe → {l} sorular": "{l} → meaning and meaning → {l} questions", "{n} cevap": "{n} answers", "{n} gün": "{n} days", "1 gün": "1 day", "{n} kelime · {f} tanesini ilk denemede bildin.": "{n} words · {f} right on the first try.", "{n} kelime. Her soruda 3 seçenek var; yanlış yaptığın kelime dersin sonunda tekrar sorulur ve tekrar listene eklenir.": "{n} words. Each question has 3 options; any word you miss comes back at the end of the lesson and goes to your review list.", "{n} soru, sadece bu konunun kelimelerinden": "{n} questions, only from this topic's words", "Çık, yola dön": "Exit to the path", "Önce yanlış yaptığın kelimeleri çalış": "Study the words you missed first", "Önce yanlış yaptığın kelimeleri çalış, sonra testi yeniden çöz. Sorular ve seçenekler her denemede değişir.": "Study the words you missed first, then retake the test. Questions and options change on every attempt.", "Önce yanlışları çalış": "Study your mistakes first", "İpucu: 1, 2, 3 tuşlarıyla da seçebilirsin.": "Tip: you can also answer with the 1, 2 and 3 keys.", "Şimdi": "Now", "“{t}” konusunun bütün derslerini bitirdin. Testi %{p} ve üstüyle geçersen sıradaki konu açılır.": "You've finished every lesson in “{t}”. Score {p}% or more on the test to unlock the next topic.", "“{t}” tamamlandı olarak işaretlendi.": "“{t}” is marked as complete."});
+const K_LES = 10, K_TEST = 20, K_PASS = 60, K_REV_OK = 2, K_DAY = 864e5;
+const KI = {
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+  fire: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.6 3.2 4.8 5.6 4.8 10.6A4.8 4.8 0 0 1 12 17.4a4.8 4.8 0 0 1-4.8-4.8c0-2 .9-3.4 2-4.6.2 1.6 1 2.6 2.1 2.9C10.6 8.3 11.2 5 12 2z"/><path fill="currentColor" opacity=".55" d="M5 14.5A7 7 0 0 0 19 14.5c0 4.1-3.1 7.5-7 7.5s-7-3.4-7-7.5z"/></svg>',
+  flag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  rep: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+  down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const kShuf = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const kDay = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const kTr = () => window.PROVA_UI !== "en";
+const kMean = x => kTr() ? x.tr : x.def;
+const kPct = p => kTr() ? "%" + p : p + "%";
+const kNorm = s => String(s || "").toLowerCase().trim();
+const KW = {}, KL = {};
+const kWords = d => KW[d.id] || (KW[d.id] = Object.fromEntries(deckWords(d).map(x => [x.id, x])));
+function kRoot() { const k = st.kel || (st.kel = {}); k.days = k.days || {}; k.decks = k.decks || {}; return k; }
+function KD(d) { const r = kRoot(), k = r.decks[d.id] || (r.decks[d.id] = {}); k.les = k.les || {}; k.tst = k.tst || {}; k.rev = k.rev || {}; return k; }
+function kLessons(d, t) {
+  const key = d.id + "/" + t.k; if (KL[key]) return KL[key];
+  const n = Math.max(1, Math.ceil(t.w.length / K_LES)), out = []; let i = 0;
+  for (let k = 0; k < n; k++) { const sz = Math.round((t.w.length - i) / (n - k)); out.push(t.w.slice(i, i + sz).map(w => t.k + "/" + w[0])); i += sz; }
+  return (KL[key] = out);
+}
+const kLesDone = (d, t, i) => (KD(d).les[t.k] || []).includes(i);
+const kAllLes = (d, t) => kLessons(d, t).every((x, i) => kLesDone(d, t, i));
+const kTest = (d, t) => KD(d).tst[t.k] || null;
+const kPassed = (d, t) => !!(kTest(d, t) && kTest(d, t).pass);
+const kTopicOpen = (d, ti) => ti === 0 || kPassed(d, d.topics[ti - 1]);
+const kLesOpen = (d, ti, li) => kTopicOpen(d, ti) && (li === 0 || kLesDone(d, d.topics[ti], li - 1));
+const kTestOpen = (d, ti) => kTopicOpen(d, ti) && kAllLes(d, d.topics[ti]);
+const kNeed = (d, t) => { const x = kTest(d, t); return (x && !x.pass && x.need) || []; };
+function kPos(d) {
+  for (let ti = 0; ti < d.topics.length; ti++) {
+    const t = d.topics[ti]; if (kPassed(d, t)) continue;
+    const L = kLessons(d, t); for (let li = 0; li < L.length; li++) if (!kLesDone(d, t, li)) return { ti, li };
+    return { ti, li: -1 };
+  }
+  return { done: true };
+}
+function kStats(d) {
+  let les = 0, all = 0, top = 0;
+  d.topics.forEach(t => { const L = kLessons(d, t); all += L.length; les += L.filter((x, i) => kLesDone(d, t, i)).length; if (kPassed(d, t)) top++; });
+  return { les, all, top, topAll: d.topics.length, pct: Math.round((les + top) / (all + d.topics.length) * 100) };
+}
+function kStreak() { const days = kRoot().days; let n = 0, t = Date.now(); if (!days[kDay(t)]) t -= K_DAY; while (days[kDay(t)]) { n++; t -= K_DAY; } return n; }
+function kLog() { const r = kRoot(), k = kDay(); r.days[k] = (r.days[k] || 0) + 1; const ks = Object.keys(r.days).sort(); if (ks.length > 60) ks.slice(0, ks.length - 60).forEach(x => delete r.days[x]); }
+const kRevIds = d => Object.entries(KD(d).rev).filter(([id]) => kWords(d)[id]).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0)).map(([id]) => id);
+
+/* Soru: dir "f" = kelime → anlam, "r" = anlam → kelime. 3 seçenek, çeldiriciler önce aynı konudan. */
+function kQ(d, id, dir) {
+  const W = kWords(d), x = W[id], key = dir === "f" ? kMean : (y => y.w), all = deckWords(d);
+  const bad = new Set([kNorm(kMean(x)), kNorm(x.w)]), seen = new Set([kNorm(key(x))]), opts = [id];
+  for (const y of kShuf(all.filter(y => y.t === x.t && y.id !== id)).concat(kShuf(all.filter(y => y.t !== x.t)))) {
+    if (opts.length >= 3) break;
+    const k = kNorm(key(y)); if (seen.has(k) || bad.has(kNorm(kMean(y))) || bad.has(kNorm(y.w))) continue;
+    seen.add(k); opts.push(y.id);
+  }
+  return { id, dir, opts: kShuf(opts), pick: null };
+}
+let KV = { deck: null, mode: "home", sel: null, s: null, open: {}, revAll: false };
+function kReset() { KV = { deck: curDeck, mode: "home", sel: null, s: null, open: {}, revAll: false }; KS = null; }
+function kStart(kind, ti, li) {
+  const d = DECKS[curDeck], t = d.topics[ti]; let ids, dirs;
+  if (kind === "lesson") { ids = kShuf(kLessons(d, t)[li]); dirs = ids.map(() => "f"); }
+  else if (kind === "test") { ids = kShuf(t.w.map(w => t.k + "/" + w[0])).slice(0, K_TEST); const h = Math.ceil(ids.length / 2); dirs = ids.map((x, i) => i < h ? "f" : "r"); }
+  else if (kind === "fix") { ids = kShuf(kNeed(d, t)); dirs = ids.map(() => Math.random() < .5 ? "f" : "r"); }
+  else { ids = kShuf(kRevIds(d)).slice(0, K_TEST); dirs = ids.map(() => Math.random() < .5 ? "f" : "r"); }
+  if (!ids.length) return;
+  KV.s = { kind, ti, li, q: kShuf(ids.map((id, i) => kQ(d, id, dirs[i]))), i: 0, ok: 0, n: ids.length, miss: [], res: null };
+  KV.mode = "q"; stopAudio();
+}
+function kAnswer(o) {
+  const s = KV.s, q = s && s.q[s.i]; if (!q || q.pick) return;
+  const d = DECKS[curDeck], K = KD(d), good = o === q.id;
+  st.words = st.words || {}; const box = st.words[d.id] = st.words[d.id] || {}, r = K.rev[q.id];
+  q.pick = o;
+  box[q.id] = good ? Math.min((box[q.id] || 0) + 1, 4) : 0;
+  if (!good) K.rev[q.id] = { n: (r ? r.n || 0 : 0) + 1, s: 0, ts: Date.now() };
+  else if (r) { r.s = (r.s || 0) + 1; if (r.s >= K_REV_OK) delete K.rev[q.id]; }
+  if (good) s.ok++;
+  else { if (!s.miss.includes(q.id)) s.miss.push(q.id); if (s.kind === "lesson" || s.kind === "fix") s.q.push(kQ(d, q.id, q.dir)); }
+  K.t = Date.now(); kLog(); save();
+}
+function kFinish() {
+  const s = KV.s, d = DECKS[curDeck], K = KD(d), t = d.topics[s.ti];
+  if (s.kind === "lesson") {
+    const before = kAllLes(d, t), a = K.les[t.k] = K.les[t.k] || []; if (!a.includes(s.li)) a.push(s.li);
+    s.res = { first: s.n - s.miss.length, opened: !before && kAllLes(d, t) && !kPassed(d, t), ready: kAllLes(d, t) && !kPassed(d, t) };
+  } else if (s.kind === "test") {
+    const pct = Math.round(s.ok / s.n * 100), pass = pct >= K_PASS, prev = K.tst[t.k] || {};
+    K.tst[t.k] = { pass: !!prev.pass || pass, best: Math.max(prev.best || 0, pct), tries: (prev.tries || 0) + 1, last: { c: s.ok, n: s.n, pct, ts: Date.now() }, need: pass || prev.pass ? [] : s.miss.slice() };
+    s.res = { pct, pass, first: pass && !prev.pass };
+  } else if (s.kind === "fix") { if (K.tst[t.k]) K.tst[t.k].need = []; s.res = {}; }
+  else s.res = { pct: Math.round(s.ok / s.n * 100), left: kRevIds(d).length };
+  K.t = Date.now(); KV.mode = "done"; save();
+}
+
+/* ---------- görünüm ---------- */
+const kSay = (t, cls) => `<button class="ksay${cls ? " " + cls : ""}" type="button" data-kact="say" data-t="${esc(t)}" aria-label="${_("Dinle")}: ${esc(t)}">${IC.spk}</button>`;
+const kMeter = (p, cls) => `<div class="meter${cls ? " " + cls : ""}" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`;
+const kWordRow = (d, id) => { const x = kWords(d)[id]; return x ? `<li><span><b lang="${d.lang}">${esc(x.w)}</b><span>${esc(kMean(x))}</span></span>${kSay(x.w)}</li>` : ""; };
+function renderKel() {
+  const d = DECKS[curDeck], host = $("#kelv"); if (!d || !host) return;
+  if (KV.deck !== curDeck) kReset();
+  const L = LANGS[d.lang];
+  host.innerHTML = crumb([[L.name, "#" + d.lang], [d.level + " · " + d.title]]) + `<h1 class="sr">${_("Kelime Akademisi")} · ${esc(L.name)} ${esc(d.level)}</h1>
+    <div class="kac">${kLeft(d)}<section class="kc" aria-label="${_("Kelime öğrenme alanı")}">${kCenter(d)}</section>${kRight(d)}</div>`;
+}
+function kFocus() { const el = $("#kelv #knext") || $("#kelv .kopt:not([disabled])") || $("#kelv .kc .btn"); if (el) el.focus({ preventScroll: true }); }
+
+function kLeft(d) {
+  const L = LANGS[d.lang], S2 = kStats(d), pos = kPos(d), others = Object.values(DECKS).filter(x => x.lang === d.lang);
+  const topics = d.topics.map((t, ti) => {
+    const open = kTopicOpen(d, ti), done = kPassed(d, t), cur = !pos.done && pos.ti === ti, Ls = kLessons(d, t), nd = Ls.filter((x, i) => kLesDone(d, t, i)).length;
+    const exp = open && (KV.open[ti] ?? cur), cls = done ? "done" : !open ? "lock" : cur ? "cur" : "";
+    const sub = done ? _("Tamamlandı") : !open ? _("Kilitli") : kAllLes(d, t) ? (kNeed(d, t).length ? _("Önce yanlışları çalış") : _("Konu sonu testi açık")) : _("{a} / {b} ders", { a: nd, b: Ls.length });
+    const tst = kTest(d, t), tOpen = kTestOpen(d, ti);
+    const sel = KV.sel || (pos.done ? {} : pos), now = (ti2, li2) => sel.ti === ti2 && sel.li === li2;
+    const les = exp ? `<ol class="kls">${Ls.map((ids, li) => { const dn = kLesDone(d, t, li), op = kLesOpen(d, ti, li);
+        return `<li><button type="button" class="kli${dn ? " done" : !op ? " lock" : ""}${now(ti, li) ? " on" : ""}" data-kact="les" data-ti="${ti}" data-li="${li}"${op ? "" : " disabled"}${now(ti, li) ? ' aria-current="step"' : ""}><span class="kd">${dn ? IC.ok : op ? li + 1 : KI.lock}</span><span class="kx">${_("Ders {n}", { n: li + 1 })}<small>${dn ? _("Tamamlandı") : _("{n} kelime", { n: ids.length })}</small></span></button></li>`; }).join("")}
+        <li><button type="button" class="kli kte${done ? " done" : !tOpen ? " lock" : ""}${now(ti, -1) ? " on" : ""}" data-kact="test" data-ti="${ti}"${tOpen ? "" : " disabled"}${now(ti, -1) ? ' aria-current="step"' : ""}><span class="kd">${done ? IC.ok : tOpen ? KI.flag : KI.lock}</span><span class="kx">${_("Konu sonu testi")}<small>${tst ? _("En iyi: %{p}", { p: tst.best }) : _("%{p} ile geçilir", { p: K_PASS })}</small></span></button></li></ol>` : "";
+    return `<li class="kt ${cls}"><button type="button" class="ktb" data-kact="topen" data-ti="${ti}"${open ? ` aria-expanded="${!!exp}"` : ' disabled'}>
+        <span class="kn">${done ? IC.ok : ti + 1}</span><span class="kx"><b>${esc(t.name)}</b><small>${esc(sub)}${done ? " " + IC.ok : ""}</small></span>${cur ? `<em class="know">${_("Şimdi")}</em>` : ""}${!open ? `<span class="klk">${KI.lock}</span>` : `<span class="kcv">${KI.down}</span>`}</button>${les}</li>`;
+  }).join("");
+  return `<aside class="kl" aria-label="${_("Konular ve dersler")}">
+    <div class="klh"><span class="kflag" aria-hidden="true">${esc(d.lang.toUpperCase())}</span><div class="kx"><b>${esc(L.name)}</b><span>${_("{l} seviyesi", { l: esc(d.level) })}</span></div>
+      ${others.length > 1 ? `<label class="sr" for="kdeck">${_("Seviye")}</label><select class="langsel kdeck" id="kdeck">${others.map(x => `<option value="${x.id}"${x.id === d.id ? " selected" : ""}>${esc(x.level)}</option>`).join("")}</select>` : ""}</div>
+    <div class="kbar"><span>${_("Seviye ilerlemesi")}</span><b>${kPct(S2.pct)}</b>${kMeter(S2.pct)}</div>
+    <ol class="kpath">${topics}</ol></aside>`;
+}
+
+function kTop(label, p, count, exit) {
+  const sk = kStreak();
+  return `<div class="kch"><b>${label}</b>${p == null ? "" : kMeter(p)}${count ? `<span class="kcnt">${count}</span>` : ""}
+    <span class="kfire${sk ? " on" : ""}" title="${_("Gün serisi: üst üste çalıştığın gün sayısı")}">${KI.fire}${sk === 1 ? _("1 gün") : _("{n} gün", { n: sk })}</span>${exit ? `<button class="rnd kexit" type="button" data-kact="exit" aria-label="${_("Çık, yola dön")}" title="${_("Çık, yola dön")}">${KI.x}</button>` : ""}</div>`;
+}
+function kCenter(d) {
+  if (KV.mode === "cards") return kCards(d);
+  if (KV.mode === "q" && KV.s) return kQView(d);
+  if (KV.mode === "done" && KV.s && KV.s.res) return kDone(d);
+  return kHome(d);
+}
+function kHome(d) {
+  const pos = kPos(d), sel = KV.sel || (pos.done ? null : pos), L = LANGS[d.lang];
+  const cards = `<p class="kalt"><button class="lnk" type="button" data-kact="cards">${KI.book}${_("Kartlarla serbest çalış")}</button></p>`;
+  if (!sel) {
+    const nx = Object.values(DECKS).filter(x => x.lang === d.lang && x.level > d.level).sort((a, b) => a.level < b.level ? -1 : 1)[0];
+    return kTop(_("Seviye tamamlandı"), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Tebrikler! {l} seviyesinin bütün konularını geçtin.", { l: esc(d.level) })}</h2>
+      <p class="mut">${_("Tekrar listesindeki kelimeleri çalışmaya ya da derslere geri dönüp pekiştirmeye devam edebilirsin.")}</p>
+      ${nx ? `<p><a class="btn" href="#k-${nx.id}">${_("{l} seviyesine geç", { l: esc(nx.level) })}</a></p>` : ""}</div>` + cards;
+  }
+  const t = d.topics[sel.ti], Ls = kLessons(d, t), tp = Math.round(Ls.filter((x, i) => kLesDone(d, t, i)).length / Ls.length * 100);
+  const head = kTop(_("Konu {a} / {b}", { a: sel.ti + 1, b: d.topics.length }) + " · " + esc(t.name), tp);
+  if (sel.li < 0) {
+    const tst = kTest(d, t), need = kNeed(d, t), n = Math.min(K_TEST, t.w.length), open = kTestOpen(d, sel.ti);
+    return head + `<div class="khome"><p class="eb">${kPassed(d, t) ? _("Geçildi") : _("Sıradaki hedef")}</p><h2>${_("Konu sonu testi")}<span>${esc(t.name)}</span></h2>
+      <ul class="kfacts"><li>${_("{n} soru, sadece bu konunun kelimelerinden", { n })}</li><li>${kTr() ? _("{l} → Türkçe ve Türkçe → {l} sorular", { l: esc(L.name) }) : _("Kelimeden anlama ve anlamdan kelimeye sorular")}</li><li>${_("Her soruda 3 seçenek; sorular ve seçenekler her denemede karışır")}</li><li>${_("Geçme barajı %{p}. Geçersen sıradaki konu açılır.", { p: K_PASS })}</li></ul>
+      ${tst ? `<p class="kprev">${_("Son deneme: %{a} · En iyi: %{b} · {n}. deneme", { a: tst.last.pct, b: tst.best, n: tst.tries })}</p>` : ""}
+      ${!open ? `<p class="note">${_("Bu test, konunun bütün dersleri bitince açılır.")}</p>`
+        : need.length ? `<div class="kfb bad"><span class="kfi">${IC.no}</span><div><b>${_("Önce yanlış yaptığın kelimeleri çalış")}</b><p>${_("Son denemede baraja ulaşmadın. Yanlış yaptığın {n} kelimeyi bir kez doğru cevaplayınca test yeniden açılır.", { n: need.length })}</p></div></div>
+          <ul class="kwl">${need.map(id => kWordRow(d, id)).join("")}</ul><p class="kgo"><button class="btn" type="button" data-kact="fix" data-ti="${sel.ti}">${_("Yanlış kelimeleri çalış")}${IC.right}</button></p>`
+        : `<p class="kgo"><button class="btn" type="button" data-kact="go" data-ti="${sel.ti}" data-li="-1">${tst ? _("Testi yeniden çöz") : _("Testi başlat")}${IC.right}</button></p>`}</div>` + cards;
+  }
+  const ids = Ls[sel.li], dn = kLesDone(d, t, sel.li), op = kLesOpen(d, sel.ti, sel.li);
+  return head + `<div class="khome"><p class="eb">${dn ? _("Tamamlanan ders") : _("Sıradaki hedef")}</p><h2>${_("Ders {a} / {b}", { a: sel.li + 1, b: Ls.length })}<span>${esc(t.name)}</span></h2>
+    <p class="mut">${_("{n} kelime. Her soruda 3 seçenek var; yanlış yaptığın kelime dersin sonunda tekrar sorulur ve tekrar listene eklenir.", { n: ids.length })}</p>
+    <details class="kpre"><summary>${_("Bu dersin kelimelerine göz at")}</summary><ul class="kwl">${ids.map(id => kWordRow(d, id)).join("")}</ul></details>
+    <p class="kgo">${op ? `<button class="btn" type="button" data-kact="go" data-ti="${sel.ti}" data-li="${sel.li}">${dn ? _("Dersi tekrar et") : _("Derse başla")}${IC.right}</button>` : `<span class="note">${_("Bu ders, önceki ders bitince açılır.")}</span>`}</p></div>` + cards;
+}
+function kQView(d) {
+  const s = KV.s, q = s.q[s.i], x = kWords(d)[q.id], t = d.topics[s.ti], answered = q.pick != null, good = q.pick === q.id;
+  const label = s.kind === "lesson" ? _("Konu {a}", { a: s.ti + 1 }) + " · " + _("Ders {n}", { n: s.li + 1 }) : s.kind === "test" ? _("Konu sonu testi") + " · " + esc(t.name) : s.kind === "fix" ? _("Yanlışları çalış") : _("Tekrar testi");
+  const done = s.kind === "lesson" || s.kind === "fix" ? new Set(s.q.slice(0, s.i + (answered ? 1 : 0)).filter(z => z.pick === z.id).map(z => z.id)).size : s.i + (answered ? 1 : 0);
+  const prompt = q.dir === "f" ? `<p class="kqk">${_("Bu kelime ne demek?")}</p><h2 class="kqw" lang="${d.lang}">${esc(x.w)}</h2>`
+    : `<p class="kqk">${_("Hangi kelime bu anlama geliyor?")}</p><h2 class="kqw">${esc(kMean(x))}</h2>`;
+  const opts = q.opts.map((o, i) => { const y = kWords(d)[o], txt = q.dir === "f" ? kMean(y) : y.w, st2 = !answered ? "" : o === q.id ? " ok" : o === q.pick ? " bad" : " dim";
+    return `<button type="button" class="kopt${st2}" data-kact="ans" data-o="${esc(o)}"${answered ? " disabled" : ""}${q.dir === "r" ? ` lang="${d.lang}"` : ""}><span class="kk" aria-hidden="true">${i + 1}</span><span class="kot">${esc(txt)}</span>${st2 === " ok" ? `<span class="kmk">${IC.ok}</span>` : st2 === " bad" ? `<span class="kmk">${IC.no}</span>` : ""}</button>`; }).join("");
+  const fb = !answered ? "" : `<div class="kfb ${good ? "ok" : "bad"}" id="kfb" role="status"><span class="kfi">${good ? IC.ok : IC.no}</span><div><b>${good ? _("Doğru!") : _("Yanlış")}</b>
+      <p>${good ? `<span lang="${d.lang}">${esc(x.w)}</span> = ${esc(kMean(x))}` : _("Doğru cevap:") + ` <strong${q.dir === "r" ? ` lang="${d.lang}"` : ""}>${esc(q.dir === "f" ? kMean(x) : x.w)}</strong>`}</p>${!good && (s.kind === "lesson" || s.kind === "fix") ? `<p class="ksm">${_("Bu kelime biraz sonra tekrar sorulacak ve tekrar listene eklendi.")}</p>` : !good ? `<p class="ksm">${_("Tekrar listene eklendi.")}</p>` : ""}</div></div>
+    <div class="kwc">${kSay(x.w, "big")}<div><p><b lang="${d.lang}">${esc(x.w)}</b> <span class="kar">→ ${esc(kMean(x))}</span></p>${kTr() ? `<p class="mut" lang="en">${esc(x.def)}</p>` : ""}<p class="kex" lang="${d.lang}">“${esc(x.ex)}” <button class="lnk" type="button" data-kact="say" data-t="${esc(x.ex)}">${_("Cümleyi dinle")}</button></p></div></div>`;
+  return kTop(label, done / s.n * 100, `${done} / ${s.n}`, true) + `<div class="kq">
+    <div class="kqh"><div>${prompt}</div>${q.dir === "f" ? kSay(x.w, "big") : ""}</div>
+    <div class="kopts" role="group" aria-label="${_("Seçenekler")}">${opts}</div>
+    ${answered ? fb + `<p class="kgo"><button class="btn" id="knext" type="button" data-kact="next" aria-describedby="kfb">${s.i + 1 >= s.q.length ? _("Bitir") : _("Devam et")}${IC.right}</button></p>` : `<p class="khint mut">${_("İpucu: 1, 2, 3 tuşlarıyla da seçebilirsin.")}</p>`}</div>`;
+}
+function kDone(d) {
+  const s = KV.s, r = s.res, t = d.topics[s.ti], pos = kPos(d);
+  const wrongs = s.miss.length ? `<h3 class="kh3">${_("Yanlış yaptığın kelimeler")}</h3><ul class="kwl">${s.miss.map(id => kWordRow(d, id)).join("")}</ul>` : "";
+  const back = `<button class="btn gh" type="button" data-kact="exit">${_("Yola dön")}</button>`;
+  if (s.kind === "lesson") {
+    const nx = !r.ready && pos.ti === s.ti && pos.li >= 0 ? pos.li : null;
+    return kTop(_("Konu {a}", { a: s.ti + 1 }) + " · " + _("Ders {n}", { n: s.li + 1 }), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Ders tamamlandı!")}</h2>
+      <p class="mut">${_("{n} kelime · {f} tanesini ilk denemede bildin.", { n: s.n, f: r.first })}</p>
+      ${r.opened ? `<div class="kfb ok"><span class="kfi">${KI.flag}</span><div><b>${_("Konu sonu testi açıldı!")}</b><p>${_("“{t}” konusunun bütün derslerini bitirdin. Testi %{p} ve üstüyle geçersen sıradaki konu açılır.", { t: esc(t.name), p: K_PASS })}</p></div></div>` : ""}
+      ${wrongs}<p class="kgo">${r.ready ? `<button class="btn" type="button" data-kact="${r.opened && !kNeed(d, t).length ? "go" : "test"}" data-ti="${s.ti}" data-li="-1">${_("Konu sonu testine geç")}${IC.right}</button>` : nx != null ? `<button class="btn" type="button" data-kact="go" data-ti="${s.ti}" data-li="${nx}">${_("Sonraki derse başla")}${IC.right}</button>` : ""}${back}</p></div>`;
+  }
+  if (s.kind === "test") {
+    const nt = d.topics[s.ti + 1];
+    return kTop(_("Konu sonu testi") + " · " + esc(t.name), 100) + `<div class="khome kwin"><span class="kbig ${r.pass ? "ok" : "no"}">${r.pass ? IC.ok : IC.no}</span>
+      <h2>${r.pass ? _("Tebrikler, konuyu geçtin!") : _("Bu sefer baraja ulaşamadın")}</h2>
+      <div class="ktiles"><div><span>${_("Toplam soru")}</span><b>${s.n}</b></div><div class="ok"><span>${_("Doğru")}</span><b>${s.ok}</b></div><div class="no"><span>${_("Yanlış")}</span><b>${s.n - s.ok}</b></div><div class="${r.pass ? "ok" : "no"}"><span>${_("Başarı")}</span><b>${kPct(r.pct)}</b></div></div>
+      <div class="kpass" aria-hidden="true">${kMeter(r.pct, r.pass ? "ok" : "no")}<i style="left:${K_PASS}%"></i><span style="left:${K_PASS}%">${kPct(K_PASS)}</span></div>
+      ${r.pass ? `<div class="kfb ok"><span class="kfi">${IC.ok}</span><div><b>${_("“{t}” tamamlandı olarak işaretlendi.", { t: esc(t.name) })}</b><p>${r.first && nt ? _("Sıradaki konu açıldı: {t}", { t: esc(nt.name) }) : nt ? "" : _("Bu seviyenin son konusuydu.")}</p></div></div>`
+        : `<div class="kfb bad"><span class="kfi">${IC.no}</span><div><b>${_("Geçme barajı %{p}. Sıradaki konu kilitli kalır.", { p: K_PASS })}</b><p>${_("Önce yanlış yaptığın kelimeleri çalış, sonra testi yeniden çöz. Sorular ve seçenekler her denemede değişir.")}</p></div></div>`}
+      ${wrongs}<p class="kgo">${r.pass ? (nt && pos.ti === s.ti + 1 ? `<button class="btn" type="button" data-kact="go" data-ti="${s.ti + 1}" data-li="0">${_("Sıradaki konuya başla")}${IC.right}</button>` : "") : `<button class="btn" type="button" data-kact="fix" data-ti="${s.ti}">${_("Yanlış kelimeleri çalış")}${IC.right}</button>`}${back}</p></div>`;
+  }
+  if (s.kind === "fix") return kTop(_("Yanlışları çalış"), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Hazırsın!")}</h2>
+    <p class="mut">${_("Yanlış yaptığın kelimelerin hepsini doğru cevapladın. Konu sonu testini yeniden çözebilirsin.")}</p>
+    <p class="kgo"><button class="btn" type="button" data-kact="go" data-ti="${s.ti}" data-li="-1">${_("Testi yeniden çöz")}${IC.right}</button>${back}</p></div>`;
+  return kTop(_("Tekrar testi"), 100) + `<div class="khome kwin"><span class="kbig ${r.pct >= K_PASS ? "ok" : "no"}">${r.pct >= K_PASS ? IC.ok : IC.no}</span><h2>${_("Tekrar testi bitti")}</h2>
+    <div class="ktiles"><div><span>${_("Toplam soru")}</span><b>${s.n}</b></div><div class="ok"><span>${_("Doğru")}</span><b>${s.ok}</b></div><div class="no"><span>${_("Yanlış")}</span><b>${s.n - s.ok}</b></div><div><span>${_("Başarı")}</span><b>${kPct(r.pct)}</b></div></div>
+    <p class="mut">${r.left ? _("Listede {n} kelime kaldı. Bir kelime üst üste 2 kez doğru bilinince listeden çıkar.", { n: r.left }) : _("Tekrar listen boşaldı. Harika!")}</p>
+    ${wrongs}<p class="kgo">${r.left ? `<button class="btn" type="button" data-kact="rev">${_("Yeniden çöz")}${IC.right}</button>` : ""}${back}</p></div>`;
+}
+
+/* Serbest kart çalışması: önceki kart sistemi, açık konularla sınırlı */
 let KS = null; /* oturum: { topic, q: [id], i, flip, yes, no } */
+const kOpenTopics = d => d.topics.filter((t, i) => kTopicOpen(d, i));
 function kelSession(topic) {
-  const d = DECKS[curDeck], b = (st.words && st.words[d.id]) || {};
-  const pool = deckWords(d).filter(x => topic === "all" || x.t === topic);
+  const d = DECKS[curDeck], b = (st.words && st.words[d.id]) || {}, ok = new Set(kOpenTopics(d).map(t => t.k));
+  const pool = deckWords(d).filter(x => ok.has(x.t) && (topic === "all" || x.t === topic));
   const ranked = pool.map(x => ({ x, r: (b[x.id] ?? -1) + Math.random() })).sort((a, c) => a.r - c.r).map(o => o.x.id);
   KS = { topic, q: ranked.slice(0, 20), i: 0, flip: false, yes: 0, no: 0 };
 }
-function renderKel() {
-  const d = DECKS[curDeck], host = $("#kelv"); if (!d || !host) return;
+function kCards(d) {
   if (!KS) kelSession("all");
-  const L = LANGS[d.lang], words = Object.fromEntries(deckWords(d).map(x => [x.id, x])), p = deckProg(d), tr = window.PROVA_UI !== "en";
-  const chips = `<div class="kchips" role="group" aria-label="${_("Konu")}">${[["all", _("Tümü")], ...d.topics.map(t => [t.k, t.name])].map(([k, n]) => `<button type="button" class="kchip" data-kact="topic" data-k="${k}" aria-pressed="${KS.topic === k}">${esc(n)}</button>`).join("")}</div>`;
-  const head = crumb([[L.name, "#" + d.lang], [d.level + " · " + d.title]]) + `<h1>${esc(d.title)}</h1><p class="lead">${esc(d.note)}</p>
-    <div class="kprog"><span><b>${p.known}</b> / ${p.all} ${_("öğrenildi")}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(p.known / p.all * 100)}%"></i></div></div>` + chips;
-  if (KS.i >= KS.q.length) {
-    host.innerHTML = head + `<div class="fcard done"><p class="fw" style="font-size:clamp(30px,6vw,44px)">${_("Tur bitti")}</p><p>${_("{y} biliyorum · {n} bilmiyorum", { y: KS.yes, n: KS.no })}</p><button class="btn" type="button" data-kact="again">${_("Yeni tur")}</button></div>`;
-    return;
-  }
+  const words = kWords(d), p = deckProg(d), tr = kTr();
+  const head = kTop(_("Kartlarla serbest çalış"), Math.round(p.known / p.all * 100), _("{k} / {n} öğrenildi", { k: p.known, n: p.all }), true)
+    + `<p class="mut kcm">${_("Açık konuların kelimeleri. Kartı çevir, bilip bilmediğini işaretle. Bilmediklerin tekrar listene eklenir.")}</p>
+    <div class="kchips" role="group" aria-label="${_("Konu")}">${[["all", _("Tümü")], ...kOpenTopics(d).map(t => [t.k, t.name])].map(([k, n]) => `<button type="button" class="kchip" data-kact="topic" data-k="${k}" aria-pressed="${KS.topic === k}">${esc(n)}</button>`).join("")}</div>`;
+  if (KS.i >= KS.q.length) return head + `<div class="fcard done"><p class="fw" style="font-size:clamp(30px,6vw,44px)">${_("Tur bitti")}</p><p>${_("{y} biliyorum · {n} bilmiyorum", { y: KS.yes, n: KS.no })}</p><button class="btn" type="button" data-kact="again">${_("Yeni tur")}</button></div>`;
   const c = words[KS.q[KS.i]];
-  host.innerHTML = head + `<p class="mut kcount">${_("Bu turda {i} / {n}", { i: KS.i + 1, n: KS.q.length })}</p>
+  return head + `<p class="mut kcount">${_("Bu turda {i} / {n}", { i: KS.i + 1, n: KS.q.length })}</p>
     <div class="fcard${KS.flip ? " back" : ""}">
       <div class="frow"><p class="fw" lang="${d.lang}">${esc(c.w)}</p><button class="rnd say" type="button" data-kact="say" data-t="${esc(c.w)}" aria-label="${_("Dinle")}">${IC.play}</button></div>
       ${KS.flip ? `${tr ? `<p class="ftr">${esc(c.tr)}</p>` : ""}<p class="fdef" lang="en">${esc(c.def)}</p><p class="fex" lang="${d.lang}">${esc(c.ex)} <button class="lnk" type="button" data-kact="say" data-t="${esc(c.ex)}">${_("Cümleyi dinle")}</button></p>`
@@ -372,21 +594,75 @@ function renderKel() {
     </div>
     <div class="kbtns"><button class="btn kno" type="button" data-kact="no">${_("Bilmiyorum")}</button><button class="btn kyes" type="button" data-kact="yes">${_("Biliyorum")}</button></div>`;
 }
+
+function kRight(d) {
+  const p = st.profile || {}, A = window.PROVA_ACC, m = (A && A.user && A.user.user_metadata) || {}, name = p.name || m.full_name || m.name || "";
+  const photo = ["a1", "a2", "a3", "a4", "a5"].includes(p.avatar) ? "img/av/" + p.avatar + ".jpg" : p.avatar === "google" ? (m.avatar_url || m.picture || "") : "";
+  const ini = (name.trim().split(/\s+/).filter(Boolean).map(w => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join("") || "?").toUpperCase();
+  const S2 = kStats(d), pos = kPos(d), known = deckProg(d).known, sk = kStreak(), L = LANGS[d.lang];
+  const rev = kRevIds(d), shown = KV.revAll ? rev : rev.slice(0, 5);
+  const days = kRoot().days, t0 = new Date(); t0.setHours(12, 0, 0, 0); const mon = t0.getTime() - ((t0.getDay() + 6) % 7) * K_DAY;
+  const wk = [...Array(7)].map((x, i) => { const t = mon + i * K_DAY, n = days[kDay(t)] || 0; return { n, t, today: kDay(t) === kDay() }; }), act = wk.filter(x => x.n).length, mx = Math.max(10, ...wk.map(x => x.n));
+  const wd = t => { try { return new Date(t).toLocaleDateString(window.PROVA_LOCALE || "tr-TR", { weekday: "short" }); } catch (e) { return ""; } };
+  return `<aside class="kr" aria-label="${_("Profilin ve ilerlemen")}">
+    <section class="kcard kprof"><div class="kpt"><span class="kav">${photo ? `<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" decoding="async">` : esc(ini)}<em>${esc(d.level)}</em></span>
+      <div class="kx"><b>${esc(name || _("Profilim"))}</b><span>${esc(L.name)} · ${esc(d.level)}</span></div><a class="rnd" href="#profil" aria-label="${_("Profil sayfası")}" title="${_("Profil sayfası")}">${IC.right}</a></div>
+      <div class="kpst"><span class="kfire${sk ? " on" : ""}">${KI.fire}<b>${sk}</b> ${_("gün seri")}</span><span>${KI.book}<b>${known}</b> ${_("kelime öğrenildi")}</span></div>
+      <div class="kbar"><span>${_("Seviye ilerlemesi")}</span><b>${kPct(S2.pct)}</b>${kMeter(S2.pct)}</div>
+      <dl class="kdl"><div><dt>${_("Tamamlanan ders")}</dt><dd>${S2.les} / ${S2.all}</dd></div><div><dt>${_("Tamamlanan konu")}</dt><dd>${S2.top} / ${S2.topAll}</dd></div>
+        <div><dt>${_("Seviye")}</dt><dd>${esc(d.level)}</dd></div><div><dt>${_("Aktif konu")}</dt><dd>${pos.done ? _("Hepsi tamamlandı") : esc(d.topics[pos.ti].name)}</dd></div>
+        <div class="kfull"><dt>${_("Sıradaki hedef")}</dt><dd>${pos.done ? "—" : pos.li < 0 ? _("Konu sonu testi") : _("Ders {n}", { n: pos.li + 1 })}</dd></div></dl></section>
+    <section class="kcard krev"><h2 class="kch2">${KI.rep}<span>${_("Tekrar çalışılacak kelimeler")}</span><em>${rev.length}</em></h2>
+      ${rev.length ? `<ul class="kwl">${shown.map(id => kWordRow(d, id)).join("")}</ul>${rev.length > 5 ? `<button class="lnk kmore" type="button" data-kact="revall">${KV.revAll ? _("Daha az göster") : _("Tümünü göster ({n})", { n: rev.length })}</button>` : ""}
+        <p class="kgo"><button class="btn" type="button" data-kact="rev">${_("Tekrar testini çöz")}</button></p><p class="ksm mut">${_("Bir kelime üst üste 2 kez doğru bilinince listeden çıkar.")}</p>`
+        : `<p class="mut">${_("Henüz yanlış yaptığın kelime yok. Derslerde ve testlerde yanlış cevapladığın kelimeler buraya gelir.")}</p>`}</section>
+    <section class="kcard kweek"><h2 class="kch2"><span>${_("Bu hafta")}</span><em class="okb">${act} / 7</em></h2>
+      <div class="kdays">${wk.map(x => `<div class="${x.n ? "on" : ""}${x.today ? " now" : ""}" title="${_("{n} cevap", { n: x.n })}"><i style="height:${x.n ? Math.max(18, Math.round(x.n / mx * 100)) : 10}%"></i><span>${esc(wd(x.t))}</span></div>`).join("")}</div></section>
+  </aside>`;
+}
+
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-kact]"); if (!b || view !== "kel") return;
-  const a = b.dataset.kact, d = DECKS[curDeck];
+  const a = b.dataset.kact, d = DECKS[curDeck]; if (!d) return;
+  const ti = b.dataset.ti == null ? null : +b.dataset.ti, li = b.dataset.li == null ? null : +b.dataset.li;
+  let focus = true;
   if (a === "say") { stopAudio(); speak([{ t: b.dataset.t, g: "f" }], AU.rate || 1).catch(() => {}); return; }
-  if (a === "flip") { KS.flip = true; renderKel(); const f = $(".fcard .ftr, .fcard .fdef"); if (f) f.focus && f.focus(); return; }
-  if (a === "topic") { kelSession(b.dataset.k); renderKel(); return; }
-  if (a === "again") { kelSession(KS.topic); renderKel(); return; }
-  if (a === "yes" || a === "no") {
-    const id = KS.q[KS.i]; st.words = st.words || {}; const box = st.words[d.id] = st.words[d.id] || {};
+  if (a === "topen") { const p = kPos(d), cur = !p.done && p.ti === ti; KV.open[ti] = !(KV.open[ti] ?? cur); focus = false; }
+  else if (a === "les") { KV.sel = { ti, li }; KV.mode = "home"; KV.s = null; }
+  else if (a === "test") { KV.sel = { ti, li: -1 }; KV.mode = "home"; KV.s = null; }
+  else if (a === "go") { if (li >= 0 ? kLesOpen(d, ti, li) : kTestOpen(d, ti) && !kNeed(d, d.topics[ti]).length) { KV.sel = { ti, li }; KV.open[ti] = true; kStart(li >= 0 ? "lesson" : "test", ti, li); } }
+  else if (a === "fix") { KV.sel = { ti, li: -1 }; kStart("fix", ti); }
+  else if (a === "rev") kStart("review");
+  else if (a === "ans") kAnswer(b.dataset.o);
+  else if (a === "next") { KV.s.i++; if (KV.s.i >= KV.s.q.length) { kFinish(); KV.sel = null; } }
+  else if (a === "exit") { KV.mode = "home"; KV.s = null; KV.sel = null; stopAudio(); }
+  else if (a === "cards") { KV.mode = "cards"; kelSession("all"); }
+  else if (a === "revall") { KV.revAll = !KV.revAll; focus = false; }
+  else if (a === "flip") { KS.flip = true; }
+  else if (a === "topic") { kelSession(b.dataset.k); focus = false; }
+  else if (a === "again") { kelSession(KS.topic); }
+  else if (a === "yes" || a === "no") {
+    const id = KS.q[KS.i]; st.words = st.words || {}; const box = st.words[d.id] = st.words[d.id] || {}, K = KD(d);
     if (a === "yes") { box[id] = Math.min((box[id] || 0) + 1, 4); KS.yes++; }
-    else { box[id] = 0; KS.no++; if (KS.q.slice(KS.i + 1).indexOf(id) < 0) KS.q.splice(Math.min(KS.i + 4, KS.q.length), 0, id); }
-    KS.i++; KS.flip = false; save(); renderKel();
-    const nb = $("#kelv .fflip") || $("#kelv [data-kact=again]"); if (nb) nb.focus();
+    else { box[id] = 0; KS.no++; K.rev[id] = { n: ((K.rev[id] || {}).n || 0) + 1, s: 0, ts: Date.now() }; if (KS.q.slice(KS.i + 1).indexOf(id) < 0) KS.q.splice(Math.min(KS.i + 4, KS.q.length), 0, id); }
+    KS.i++; KS.flip = false; K.t = Date.now(); kLog(); save();
   }
+  else return;
+  const y = window.scrollY; renderKel();
+  if (a === "topen" || a === "revall" || a === "topic") { const el = $(`#kelv [data-kact="${a}"]${a === "topen" ? `[data-ti="${ti}"]` : a === "topic" ? `[data-k="${b.dataset.k}"]` : ""}`); if (el) el.focus({ preventScroll: true }); window.scrollTo(0, y); return; }
+  if (a === "flip") { const f = $("#kelv .kbtns .kyes"); if (f) f.focus({ preventScroll: true }); return; }
+  if (a === "yes" || a === "no") { const nb = $("#kelv .fflip") || $("#kelv [data-kact=again]"); if (nb) nb.focus({ preventScroll: true }); return; }
+  if (a === "ans") { const nb = $("#kelv #knext"); if (nb) nb.focus(); return; }
+  if (focus) { const c = $("#kelv .kc"); if (c) { const r = c.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .5) c.scrollIntoView({ block: "start" }); } kFocus(); }
 });
+document.addEventListener("keydown", e => {
+  if (view !== "kel" || KV.mode !== "q" || !KV.s || e.altKey || e.ctrlKey || e.metaKey) return;
+  const tg = e.target; if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
+  const q = KV.s.q[KV.s.i]; if (!q || q.pick != null || !/^[1-3]$/.test(e.key)) return;
+  const o = q.opts[+e.key - 1]; if (!o) return;
+  e.preventDefault(); kAnswer(o); renderKel(); const nb = $("#kelv #knext"); if (nb) nb.focus();
+});
+document.addEventListener("change", e => { const t = e.target; if (view === "kel" && t && t.id === "kdeck" && DECKS[t.value]) location.hash = "#k-" + t.value; });
 function langCards() {
   const host = $("#langcards"); if (!host) return;
   host.innerHTML = Object.entries(LANGS).map(([k, L]) => { const lv = new Set(setsFor(k).map(s => s.level)), n = setsFor(k).length;

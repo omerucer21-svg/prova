@@ -71,6 +71,38 @@
     return t;
   }
   function hkey(h) { return h.ts + "|" + h.set + "|" + h.m; }
+  /* Kelime ilerlemesi (#k- sayfası): kelime kutularında büyük olan kalır; biten dersler ve geçilen konu testleri
+     iki kopyadan birleşir; tekrar listesi ve son test sonucu en son çalışılan kopyadan gelir. */
+  function copy(x) { return JSON.parse(JSON.stringify(x)); }
+  function mergeWords(a, b) {
+    a = a || {}; b = b || {}; var out = {};
+    Object.keys(a).concat(Object.keys(b)).forEach(function (d) {
+      var x = a[d] || {}, y = b[d] || {}, o = out[d] = out[d] || {};
+      Object.keys(x).concat(Object.keys(y)).forEach(function (k) { o[k] = Math.max(x[k] || 0, y[k] || 0); });
+    });
+    return out;
+  }
+  function mergeKel(a, b) {
+    if (!a || !b) return copy(a || b || {});
+    var out = { days: {}, decks: {} }, ad = a.decks || {}, bd = b.decks || {};
+    [a.days || {}, b.days || {}].forEach(function (d) { Object.keys(d).forEach(function (k) { out.days[k] = Math.max(out.days[k] || 0, d[k] || 0); }); });
+    Object.keys(ad).concat(Object.keys(bd)).forEach(function (id) {
+      if (out.decks[id]) return;
+      var x = ad[id], y = bd[id];
+      if (!x || !y) { out.decks[id] = copy(x || y); return; }
+      var newer = (x.t || 0) >= (y.t || 0) ? x : y, older = newer === x ? y : x, o = copy(newer);
+      o.les = o.les || {}; o.tst = o.tst || {};
+      Object.keys(older.les || {}).forEach(function (k) { var s = o.les[k] || []; (older.les[k] || []).forEach(function (i) { if (s.indexOf(i) < 0) s.push(i); }); o.les[k] = s; });
+      Object.keys(older.tst || {}).forEach(function (k) {
+        var p = older.tst[k] || {}, q = o.tst[k];
+        if (!q) { o.tst[k] = copy(p); return; }
+        q.pass = !!(q.pass || p.pass); q.best = Math.max(q.best || 0, p.best || 0); q.tries = Math.max(q.tries || 0, p.tries || 0);
+        if (q.pass) q.need = [];
+      });
+      out.decks[id] = o;
+    });
+    return out;
+  }
   ACC.merge = function (local, remote) {
     if (!remote || !remote.v) return local;
     var out = JSON.parse(JSON.stringify(local));
@@ -83,6 +115,8 @@
     var lp = local.profile || {}, rp = remote.profile || {};
     out.profile = (rp.updatedAt || 0) > (lp.updatedAt || 0) ? rp : lp;
     if (!out.cur && remote.cur) out.cur = remote.cur;
+    if (local.words || remote.words) out.words = mergeWords(local.words, remote.words);
+    if (local.kel || remote.kel) out.kel = mergeKel(local.kel, remote.kel);
     return out;
   };
 
