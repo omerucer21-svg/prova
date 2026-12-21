@@ -449,17 +449,22 @@ const deckProg = d => {
   d.topics.forEach(t => ((K.les || {})[t.k] || []).forEach(i => (kLessons(d, t)[i] || []).forEach(id => les.add(id))));
   return { all: all.length, known: all.filter(x => !rev[x.id] && (les.has(x.id) || (b[x.id] || 0) >= 3)).length, k3: all.filter(x => (b[x.id] || 0) >= 3).length, seen: all.filter(x => x.id in b).length };
 };
-const deckCard = (d, withLang) => { const p = deckProg(d); return `<div class="lvc"><b>${esc(d.level)}</b><span>${esc(withLang ? LANGS[d.lang].name : d.title)} · ${_("{n} kelime", { n: p.all })}</span><span class="mut">${_("{k} öğrenildi", { k: p.known })}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(p.known / p.all * 100)}%"></i></div><div><a class="btn" href="#k-${d.id}">${p.seen ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`; };
+const deckCard = d => { const p = deckProg(d); return `<div class="lvc"><b>${esc(d.level)}</b><span>${esc(d.title)} · ${_("{n} kelime", { n: p.all })}</span><span class="mut">${_("{k} öğrenildi", { k: p.known })}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(p.known / p.all * 100)}%"></i></div><div><a class="btn" href="#k-${d.id}">${p.seen ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`; };
 function deckList(lg) {
   const ds = Object.values(DECKS).filter(d => d.lang === lg); if (!ds.length) return "";
   return `<h2 style="margin-top:44px">${_("Kelime kartları")}</h2><p class="mut">${_("Seviyene göre kelimeleri kartlarla çalış. Bilmediğin kelimeler daha sık karşına çıkar; ilerlemen hesabına kaydedilir.")}</p>
     <div class="lvls" style="margin-top:18px">${ds.map(d => deckCard(d)).join("")}</div>`;
 }
-/* Ana sayfadaki kelime bölümü: bütün dillerin desteleri, ilerlemeyle birlikte */
+/* Ana sayfadaki kelime bölümü: her dil tek kart (bütün seviyelerin toplam ilerlemesiyle). Kart, üst menüdeki gibi deckFor'un seçtiği desteyi açar; seviye orada değiştirilir. */
+function langDeckCard(k) {
+  const ds = Object.values(DECKS).filter(d => d.lang === k).sort(lvOrd), ps = ds.map(deckProg), sum = f => ps.reduce((n, p) => n + p[f], 0);
+  const all = sum("all"), known = sum("known"), lv = ds.length > 1 ? ds[0].level + "–" + ds[ds.length - 1].level : ds[0].level;
+  return `<div class="lvc lgc"><b>${esc(LANGS[k].name)}</b><span>${esc(lv)} · ${_("{n} kelime", { n: all })}</span><span class="mut">${_("{k} öğrenildi", { k: known })}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(known / all * 100)}%"></i></div><div><a class="btn" href="#k-${deckFor(k).id}" aria-label="${esc(LANGS[k].name)}: ${sum("seen") ? _("Devam et") : _("Çalışmaya başla")}">${sum("seen") ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`;
+}
 function deckCards() {
   const host = $("#deckcards"), sec = $("#kelimeler"); if (!host) return;
-  const ds = Object.values(DECKS); if (sec) sec.hidden = !ds.length;
-  host.innerHTML = ds.map(d => deckCard(d, true)).join("");
+  const ls = Object.keys(LANGS).filter(k => Object.values(DECKS).some(d => d.lang === k)); if (sec) sec.hidden = !ls.length;
+  host.innerHTML = ls.map(langDeckCard).join("");
 }
 /* ---------- Kelime Akademisi (#k-<deste>) ----------
    Konular destedeki konulardır; her konu yaklaşık 10 kelimelik derslere bölünür ve dersler sırayla açılır.
