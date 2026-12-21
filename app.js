@@ -361,7 +361,7 @@ document.addEventListener("focusin", e => { const m = $("#lmenu"); if (m && !m.h
 /* ---------- Gelenler: sadece site sahibi görür (ana sayfanın altında) ----------
    Liste veritabanındaki prova_new_users fonksiyonundan gelir; fonksiyon site sahibi dışındaki herkese hata döner.
    Sayfa açıkken 30 saniyede bir yenilenir. Son ziyaretten beri gelenler "Yeni" olarak işaretlenir. */
-if (window._add) window._add("en", {"Sadece sen görüyorsun": "Only you can see this", "Siteye": "People who", "gelenler": "joined", "Toplam kullanıcı": "Total users", "Son 24 saatte": "Last 24 hours", "Son 7 günde": "Last 7 days", "Yükleniyor…": "Loading…", "Liste şu an alınamadı. 30 saniye sonra tekrar denenecek.": "The list couldn't be loaded right now. Trying again in 30 seconds.", "Henüz kimse yok.": "No one yet.", "Yeni": "New", "Sen": "You", "İsimsiz": "No name", "{t} katıldı": "joined {t}", "son giriş {t}": "last sign-in {t}", "Hedef: {e}": "Target: {e}", "{l} çalışıyor": "Studying {l}", "{n} bölüm": "{n} sections", "Güncellendi: {t} · 30 saniyede bir yenilenir · son 50 kişi": "Updated {t} · refreshes every 30 seconds · last 50 people"});
+if (window._add) window._add("en", {"Sadece sen görüyorsun": "Only you can see this", "Siteye": "People who", "gelenler": "joined", "Toplam kullanıcı": "Total users", "Son 24 saatte": "Last 24 hours", "Son 7 günde": "Last 7 days", "Yükleniyor…": "Loading…", "Liste şu an alınamadı. 30 saniye sonra tekrar denenecek.": "The list couldn't be loaded right now. Trying again in 30 seconds.", "Henüz kimse yok.": "No one yet.", "Yeni": "New", "Sen": "You", "İsimsiz": "No name", "{t} katıldı": "joined {t}", "son giriş {t}": "last sign-in {t}", "Hedef": "Target", "Dil": "Language", "Bölüm": "Sections", "Güncellendi: {t} · 30 saniyede bir yenilenir · son 50 kişi": "Updated {t} · refreshes every 30 seconds · last 50 people"});
 const NU = { rows: null, err: false, at: 0, seen: null, saved: false, timer: null };
 function nuAgo(t) {
   const s = (Date.now() - new Date(t).getTime()) / 1000; let rtf; try { rtf = new Intl.RelativeTimeFormat(window.PROVA_LOCALE || "tr-TR", { numeric: "auto" }); } catch (e) { return ""; }
@@ -384,6 +384,7 @@ function nuLoad() {
     .then(() => { nuRender(); next(); });
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && view === "start" && NU.timer && NU.timer !== -1) { clearTimeout(NU.timer); nuLoad(); } });
+document.addEventListener("error", e => { const t = e.target; if (t && t.tagName === "IMG" && t.closest && t.closest(".nuav")) t.remove(); }, true);
 function nuRender() {
   const sec = $("#gelenler"); if (!sec || sec.hidden) return;
   const R = NU.rows, A = window.PROVA_ACC, me = A && A.user && A.user.email, now = Date.now();
@@ -395,11 +396,13 @@ function nuRender() {
     + (NU.err && !R ? `<p class="alert no">${_("Liste şu an alınamadı. 30 saniye sonra tekrar denenecek.")}</p>` : !R ? `<p class="mut">${_("Yükleniyor…")}</p>` : !R.length ? `<p class="mut">${_("Henüz kimse yok.")}</p>`
     : `<ul class="nul">${R.map(x => { const nm = x.name || "", isNew = new Date(x.joined_at).getTime() > NU.seen && NU.seen > 0, mine = me && x.email === me;
         const ini = (nm.trim().split(/\s+/).filter(Boolean).map(w => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join("") || (x.email || "?")[0]).toUpperCase();
-        const tgt = x.target_lang && LANGS[x.target_lang] ? `<span class="pill">${_("Hedef: {e}", { e: esc(LANGS[x.target_lang].name + (x.target_level ? " " + x.target_level : "")) })}</span>` : "";
-        const stl = x.study_lang && LANGS[x.study_lang] ? `<span class="pill">${_("{l} çalışıyor", { l: esc(LANGS[x.study_lang].name) })}</span>` : "";
-        const xp = x.xp ? `<span class="pill">${Math.round(x.xp)} XP</span>` : "", sc = +x.sections ? `<span class="pill">${_("{n} bölüm", { n: x.sections })}</span>` : "";
-        return `<li class="${isNew ? "new" : ""}"><span class="nuav" aria-hidden="true">${esc(ini)}</span><div class="nux"><b>${esc(nm || _("İsimsiz"))}${isNew ? ` <span class="pill hl">${_("Yeni")}</span>` : ""}${mine ? ` <span class="pill">${_("Sen")}</span>` : ""}</b><span>${esc(x.email || "")}</span></div>`
-          + `<div class="nuc">${stl}${tgt}${xp}${sc}</div><div class="nut"><b>${esc(_("{t} katıldı", { t: nuAgo(x.joined_at) }))}</b>${x.last_seen ? `<span>${esc(_("son giriş {t}", { t: nuAgo(x.last_seen) }))}</span>` : ""}</div></li>`; }).join("")}</ul>`)
+        const src = /^a[1-5]$/.test(x.avatar || "") ? "img/av/" + x.avatar + ".jpg" : /^https:\/\//.test(x.avatar || "") ? x.avatar : "";
+        const tgt = x.target_lang && LANGS[x.target_lang] ? LANGS[x.target_lang].name + (x.target_level ? " " + x.target_level : "") : "", stl = x.study_lang && LANGS[x.study_lang] ? LANGS[x.study_lang].name : "";
+        const st3 = (k, v) => `<div><dt>${k}</dt><dd${v ? "" : ' class="nil"'}>${v ? esc(v) : "–"}</dd></div>`;
+        return `<li${isNew ? ' class="new"' : ""}><div class="nuh"><span class="nuav" aria-hidden="true">${esc(ini)}${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}</span>`
+          + `<div class="nux"><b>${esc(nm || _("İsimsiz"))}</b><span>${esc(x.email || "")}</span></div>${isNew ? `<span class="pill hl">${_("Yeni")}</span>` : mine ? `<span class="pill">${_("Sen")}</span>` : ""}</div>`
+          + `<dl class="nud">${st3(tgt ? _("Hedef") : _("Dil"), tgt || stl)}${st3("XP", Math.round(x.xp || 0) || "")}${st3(_("Bölüm"), +x.sections || "")}</dl>`
+          + `<p class="nut"><b>${esc(_("{t} katıldı", { t: nuAgo(x.joined_at) }))}</b>${x.last_seen ? `<span>${esc(_("son giriş {t}", { t: nuAgo(x.last_seen) }))}</span>` : ""}</p></li>`; }).join("")}</ul>`)
     + (R ? `<p class="mut nunote">${_("Güncellendi: {t} · 30 saniyede bir yenilenir · son 50 kişi", { t: tm })}</p>` : "");
 }
 function renderHos() {

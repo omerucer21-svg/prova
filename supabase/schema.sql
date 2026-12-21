@@ -116,10 +116,12 @@ as $$
   select exists (select 1 from public.site_admins a where a.user_id = auth.uid());
 $$;
 
-create or replace function public.prova_new_users(lim integer default 50)
+-- Dönen sütunlar değişirse fonksiyonun önce silinmesi gerekir
+drop function if exists public.prova_new_users(integer);
+create function public.prova_new_users(lim integer default 50)
 returns table (
   joined_at timestamptz, last_seen timestamptz, name text, email text,
-  target_lang text, target_level text, study_lang text, xp numeric, sections bigint, total bigint
+  target_lang text, target_level text, study_lang text, xp numeric, sections bigint, total bigint, avatar text
 )
 language plpgsql stable security definer set search_path = ''
 as $$
@@ -134,7 +136,10 @@ begin
     s.data->'study'->>'lang',
     case when jsonb_typeof(s.data->'xp'->'total') = 'number' then (s.data->'xp'->>'total')::numeric end,
     (select count(*) from public.attempts t where t.user_id = u.id),
-    count(*) over ()
+    count(*) over (),
+    -- sadece kişinin profilinde kendi seçtiği resim; seçmediyse boş (baş harfleri görünür)
+    case when s.data->'profile'->>'avatar' in ('a1', 'a2', 'a3', 'a4', 'a5') then s.data->'profile'->>'avatar'
+         when s.data->'profile'->>'avatar' = 'google' then coalesce(u.raw_user_meta_data->>'avatar_url', u.raw_user_meta_data->>'picture') end
   from auth.users u
   left join public.profiles p on p.id = u.id
   left join public.user_state s on s.user_id = u.id
