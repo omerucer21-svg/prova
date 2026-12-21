@@ -106,10 +106,21 @@
   var NB = [["Baykuş", "Owl"], ["Tilki", "Fox"], ["Yunus", "Dolphin"], ["Kartal", "Eagle"], ["Panda", "Panda"], ["Kaplan", "Tiger"], ["Serçe", "Sparrow"], ["Penguen", "Penguin"], ["Kirpi", "Hedgehog"], ["Sincap", "Squirrel"], ["Leylek", "Stork"], ["Balina", "Whale"], ["Kurt", "Wolf"], ["Geyik", "Deer"], ["Tavşan", "Rabbit"], ["Vaşak", "Lynx"], ["Martı", "Seagull"], ["Şahin", "Falcon"], ["Aslan", "Lion"], ["Kedi", "Cat"]];
   var BD = { uid: null, data: null, err: false, busy: false, at: 0, sync: null };
   function nick(x) { var i = window.PROVA_UI === "tr" ? 0 : 1; return x ? (NA[x[0]] || NA[0])[i] + " " + (NB[x[1]] || NB[0])[i] + " " + x[2] : ""; }
+  /* Örnek görünüm: sadece site sahibine, sadece bu ekranda. Veritabanına yazılmaz, başka kullanıcı görmez; listede 5 gerçek kişi olunca kendiliğinden kalkar. */
+  var DEMO = [[3, 7, 41, 1840], [17, 1, 66, 1320], [7, 9, 12, 950], [12, 4, 88, 610], [1, 2, 30, 540], [5, 5, 55, 420], [9, 8, 19, 380], [6, 3, 71, 300], [2, 6, 23, 260]];
+  function demoCan(d) { return !!(d && A().isAdmin && d.count < 5); }
+  function withDemo(d) {
+    var all = d.top.concat(DEMO.map(function (x) { return { nick: x.slice(0, 3), xp: x[3], me: false }; })).sort(function (a, b) { return b.xp - a.xp; });
+    all = all.map(function (x, i) { return { r: i + 1, nick: x.nick, xp: x.xp, me: x.me }; });
+    var mine = all.find(function (x) { return x.me; });
+    return Object.assign({}, d, { top: all.slice(0, 10), rank: mine ? mine.r : null, champ: d.champ || { nick: [15, 18, 34], xp: 3120, me: false } });
+  }
   function boardInner() {
-    var d = BD.data, h = '<div><p class="eb">' + _("Pazartesi sıfırlanır") + '</p><h2 id="pbh" style="font-size:clamp(32px,3.6vw,44px)">' + _("Haftalık XP listesi") + '</h2></div>';
+    var d = BD.data, can = demoCan(d), demo = can && !BD.real; if (demo) d = withDemo(d);
+    var h = '<div><p class="eb">' + _("Pazartesi sıfırlanır") + '</p><h2 id="pbh" style="font-size:clamp(32px,3.6vw,44px)">' + _("Haftalık XP listesi") + '</h2></div>';
     if (!d) return h + '<p class="mut" role="status">' + (BD.err ? _("Liste şu an açılamadı.") + ' <button class="btn gh" type="button" data-pact="board" data-b="">' + _("Tekrar dene") + '</button>' : _("Liste yükleniyor…")) + '</p>';
     var row = function (r, n, xp, me) { return '<li' + (me ? ' class="me"' : '') + '><b class="pbr">' + r + '</b><span>' + esc(n) + (me ? ' <em>' + _("Sen") + '</em>' : '') + '</span><b>' + num(xp) + ' XP</b></li>'; };
+    if (can) h += '<div class="row" style="align-items:center"><span class="pill warn">' + (demo ? _("Örnek görünüm · sadece sen görüyorsun") : _("Gerçek liste")) + '</span><button class="btn gh" type="button" data-pact="boarddemo">' + (demo ? _("Gerçek listeyi göster") : _("Örnek görünümü göster")) + '</button></div>';
     if (d.champ) h += '<p class="pbc">' + IB + '<span>' + _("Geçen haftanın şampiyonu") + '</span><b>' + esc(nick(d.champ.nick)) + (d.champ.me ? ' (' + _("Sen") + ')' : '') + ' · ' + num(d.champ.xp) + ' XP</b></p>';
     h += d.top.length ? '<ol class="pbl">' + d.top.map(function (x) { return row(x.r, nick(x.nick), x.xp, x.me); }).join("")
       + (d.rank && !d.top.some(function (x) { return x.me; }) ? row(d.rank, nick(d.nick), d.xp, true) : '') + '</ol>' : '<p class="lead">' + _("Bu hafta listede henüz kimse yok.") + '</p>';
@@ -279,6 +290,7 @@
     var a = b.dataset.pact, acc = A(), st = P().getState();
     if (a === "trend") { trendMod = b.dataset.m; render(); }
     else if (a === "weak") { P().startReview(b.dataset.deck); }
+    else if (a === "boarddemo") { BD.real = !BD.real; boardDraw(); }
     else if (a === "board") { b.disabled = true; boardLoad(b.dataset.b); }
     else if (a === "signin") { b.disabled = true; acc.signIn("google"); }
     else if (a === "signout") { b.disabled = true; acc.signOut().then(render); }
@@ -331,6 +343,7 @@
   window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy };
 
   if (window._add) window._add("en", {
+    "Örnek görünüm · sadece sen görüyorsun": "Sample view · only you can see this", "Gerçek liste": "Real list", "Gerçek listeyi göster": "Show the real list", "Örnek görünümü göster": "Show the sample view",
     "Pazartesi sıfırlanır": "Resets on Monday", "Haftalık XP listesi": "Weekly XP list", "Liste şu an açılamadı.": "The list couldn't be loaded.", "Liste yükleniyor…": "Loading the list…", "Sen": "You",
     "Geçen haftanın şampiyonu": "Last week's champion", "Bu hafta listede henüz kimse yok.": "No one is on this week's list yet.", "Listedesin. Bu hafta ilk XP'ni kazanınca sıran görünür.": "You're in. Your rank appears once you earn your first XP this week.",
     "Takma adın: {n}. Başkaları sadece bu adı ve haftalık XP'ni görür.": "Your nickname: {n}. Others see only this name and your weekly XP.", "Başka ad ver": "Get another name", "Listeden çık": "Leave the list", "Listeye katıl": "Join the list",
