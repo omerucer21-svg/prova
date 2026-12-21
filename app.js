@@ -499,7 +499,7 @@ const kTest = (d, t) => KD(d).tst[t.k] || null;
 const kPassed = (d, t) => !!(kTest(d, t) && kTest(d, t).pass);
 const kTopicOpen = (d, ti) => ti === 0 || kPassed(d, d.topics[ti - 1]);
 const kLesOpen = (d, ti, li) => kTopicOpen(d, ti) && (li === 0 || kLesDone(d, d.topics[ti], li - 1));
-const kTestOpen = (d, ti) => kTopicOpen(d, ti) && kAllLes(d, d.topics[ti]);
+const kTestOpen = (d, ti) => kTopicOpen(d, ti) && (kPassed(d, d.topics[ti]) || kAllLes(d, d.topics[ti])); /* geçilmiş konuya sonradan ders eklense de test açık kalır */
 const kNeed = (d, t) => { const x = kTest(d, t); return (x && !x.pass && x.need) || []; };
 function kPos(d) {
   for (let ti = 0; ti < d.topics.length; ti++) {
@@ -680,7 +680,7 @@ function sView(d) {
       ${retry ? `<p>${_("{n} hakkın kaldı.", { n: s.left })}</p>` : `<p>${s.r === "ok" ? "" : _("Doğru cevap:") + " "}<strong lang="${d.lang}">${esc(x.en)}</strong> <button class="lnk" type="button" data-kact="say" data-t="${esc(x.en)}">${_("Cümleyi dinle")}</button></p>${last ? `<p class="ksm">${_("Hakkın bitti. Cümle tekrarlanacak cümlelere eklendi.")}</p>` : s.r === "bad" ? `<p class="ksm">${s.kind === "sent" ? _("Bu cümle ders sonunda tekrar sorulacak.") : _("Bu cümle birazdan tekrar sorulacak.")}</p>` : ""}`}</div></div>
     <p class="kgo"><button class="btn" id="knext" type="button" data-kact="snext" aria-describedby="kfb">${retry ? _("Tekrar dene") : _("Devam et")}${IC.right}</button></p>`;
   return kTop(label, done / s.q.length * 100, s.again ? _("Tekrar {a} / {b} · kalan hak: {n}", { a: s.i + 1, b: s.q.length, n: s.left }) : `${s.i + 1} / ${s.q.length}`, true) + `<div class="kq stl">
-    <div><p class="kqk">${kTr() ? _("Bu cümleyi İngilizce kur") : _("Kelimeleri doğru sıraya koy")}</p>${kTr() ? `<h2 class="stq">${esc(x.tr)}</h2>` : ""}</div>
+    <div><p class="kqk">${kTr() ? (d.lang === "de" ? _("Bu cümleyi Almanca kur") : _("Bu cümleyi İngilizce kur")) : _("Kelimeleri doğru sıraya koy")}</p>${kTr() ? `<h2 class="stq">${esc(x.tr)}</h2>` : ""}</div>
     <div class="sts ${s.r}" role="group" aria-label="${_("Kurduğun cümle")}" lang="${d.lang}">${slots}</div>
     ${s.r ? fb : `<p class="mut ksm">${_("Kelimelere sırayla dokun")}</p><div class="stb" lang="${d.lang}">${s.b.filter(j => !s.p.includes(j)).map(j => `<button type="button" class="stw" data-kact="spick" data-o="${j}">${esc(x.w[j])}</button>`).join("")}</div>`}</div>`;
 }
