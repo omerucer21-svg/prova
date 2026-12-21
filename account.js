@@ -193,6 +193,11 @@
     if (!sb || !ACC.user || !ACC.isAdmin) return Promise.resolve(null);
     return sb.rpc("prova_new_users", { lim: lim || 50 }).then(function (r) { if (r.error) throw r.error; return r.data || []; });
   };
+  /* Haftalık XP listesi: sadece takma ad, sıra ve XP döner. act: "" (oku), "_join" (katıl / yeni ad), "_leave" (ayrıl) */
+  ACC.board = function (act) {
+    if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
+    return sb.rpc("prova_board" + (act || "")).then(function (r) { if (r.error) throw r.error; return r.data; });
+  };
   ACC.schedule = function () {
     if (!sb || !ACC.user || ACC.status === "syncing") return;
     clearTimeout(timer); timer = setTimeout(push, 1500);

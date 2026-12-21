@@ -101,6 +101,38 @@
     return h + '</section>';
   }
 
+  /* Haftalık XP listesi: katılmak isteğe bağlı; takma ad hazır listeden gelir, kimsenin profili açılmaz */
+  var NA = [["Mavi", "Blue"], ["Sarı", "Yellow"], ["Yeşil", "Green"], ["Turuncu", "Orange"], ["Mor", "Purple"], ["Gümüş", "Silver"], ["Altın", "Golden"], ["Hızlı", "Swift"], ["Sakin", "Calm"], ["Cesur", "Brave"], ["Neşeli", "Cheerful"], ["Meraklı", "Curious"], ["Çalışkan", "Diligent"], ["Akıllı", "Clever"], ["Sabırlı", "Patient"], ["Parlak", "Bright"], ["Güçlü", "Strong"], ["Uykusuz", "Sleepless"], ["Gezgin", "Wandering"], ["Kararlı", "Steady"]];
+  var NB = [["Baykuş", "Owl"], ["Tilki", "Fox"], ["Yunus", "Dolphin"], ["Kartal", "Eagle"], ["Panda", "Panda"], ["Kaplan", "Tiger"], ["Serçe", "Sparrow"], ["Penguen", "Penguin"], ["Kirpi", "Hedgehog"], ["Sincap", "Squirrel"], ["Leylek", "Stork"], ["Balina", "Whale"], ["Kurt", "Wolf"], ["Geyik", "Deer"], ["Tavşan", "Rabbit"], ["Vaşak", "Lynx"], ["Martı", "Seagull"], ["Şahin", "Falcon"], ["Aslan", "Lion"], ["Kedi", "Cat"]];
+  var BD = { uid: null, data: null, err: false, busy: false, at: 0, sync: null };
+  function nick(x) { var i = window.PROVA_UI === "tr" ? 0 : 1; return x ? (NA[x[0]] || NA[0])[i] + " " + (NB[x[1]] || NB[0])[i] + " " + x[2] : ""; }
+  function boardInner() {
+    var d = BD.data, h = '<div><p class="eb">' + _("Pazartesi sıfırlanır") + '</p><h2 id="pbh" style="font-size:clamp(32px,3.6vw,44px)">' + _("Haftalık XP listesi") + '</h2></div>';
+    if (!d) return h + '<p class="mut" role="status">' + (BD.err ? _("Liste şu an açılamadı.") + ' <button class="btn gh" type="button" data-pact="board" data-b="">' + _("Tekrar dene") + '</button>' : _("Liste yükleniyor…")) + '</p>';
+    var row = function (r, n, xp, me) { return '<li' + (me ? ' class="me"' : '') + '><b class="pbr">' + r + '</b><span>' + esc(n) + (me ? ' <em>' + _("Sen") + '</em>' : '') + '</span><b>' + num(xp) + ' XP</b></li>'; };
+    if (d.champ) h += '<p class="pbc">' + IB + '<span>' + _("Geçen haftanın şampiyonu") + '</span><b>' + esc(nick(d.champ.nick)) + (d.champ.me ? ' (' + _("Sen") + ')' : '') + ' · ' + num(d.champ.xp) + ' XP</b></p>';
+    h += d.top.length ? '<ol class="pbl">' + d.top.map(function (x) { return row(x.r, nick(x.nick), x.xp, x.me); }).join("")
+      + (d.rank && !d.top.some(function (x) { return x.me; }) ? row(d.rank, nick(d.nick), d.xp, true) : '') + '</ol>' : '<p class="lead">' + _("Bu hafta listede henüz kimse yok.") + '</p>';
+    if (d.joined) h += (d.rank ? '' : '<p>' + _("Listedesin. Bu hafta ilk XP'ni kazanınca sıran görünür.") + '</p>')
+      + '<p class="mut">' + _("Takma adın: {n}. Başkaları sadece bu adı ve haftalık XP'ni görür.", { n: '<b>' + esc(nick(d.nick)) + '</b>' }) + '</p><div class="row"><button class="btn gh" type="button" data-pact="board" data-b="_join">' + _("Başka ad ver") + '</button><button class="btn gh" type="button" data-pact="board" data-b="_leave">' + _("Listeden çık") + '</button></div>';
+    else h += '<p>' + _("Katılırsan sana rastgele bir takma ad verilir. Başkaları sadece takma adını ve haftalık XP'ni görür; adın, resmin ve profilin görünmez.") + '</p><div class="row"><button class="btn" type="button" data-pact="board" data-b="_join">' + _("Listeye katıl") + '</button></div>';
+    if (BD.err) h += '<p class="alert no" role="alert">' + _("İşlem yapılamadı, tekrar dene.") + '</p>';
+    return h + '<p class="mut" style="font-size:14px">' + _("Günde en fazla {n} XP sayılır.", { n: num(2000) }) + '</p>';
+  }
+  function boardDraw() { var el = document.getElementById("pboard"); if (el) el.innerHTML = boardInner(); }
+  function boardLoad(act) {
+    var acc = A(), uid = acc.user && acc.user.id; if (!uid || BD.busy) return;
+    BD.busy = true; BD.err = false;
+    acc.board(act).then(function (d) { if (BD.uid === uid) BD.data = d; }, function () { BD.err = true; })
+      .then(function () { BD.busy = false; BD.at = Date.now(); boardDraw(); });
+  }
+  function boardBox() {
+    var acc = A(); if (acc.status !== "in" || !acc.user || !acc.board) return "";
+    if (BD.uid !== acc.user.id) { BD.uid = acc.user.id; BD.data = null; BD.at = 0; }
+    if (!BD.busy && (BD.sync !== acc.lastSync || Date.now() - BD.at > 60000)) { BD.sync = acc.lastSync; boardLoad(""); }
+    return '<section class="pboard" id="pboard" aria-labelledby="pbh">' + boardInner() + '</section>';
+  }
+
   function accountBox(st) {
     var acc = A(), mail = acc.user && acc.user.email;
     var h = '<div class="card"><h3>' + _("Hesap") + '</h3>';
@@ -170,7 +202,7 @@
       + '<div class="tile"><b>' + _("Seri") + '</b><span class="n">' + streak(hist) + '</span><span class="mut">' + _("gün üst üste") + '</span></div>'
       + '<div class="tile"><b>' + _("Son deneme") + '</b><span class="n" style="font-size:40px">' + (hist.length ? esc(fmtDate(hist[hist.length - 1].ts)) : "–") + '</span><span class="mut">' + (hist.length ? esc((L[hist[hist.length - 1].lang] || {}).name || "") + " " + esc(hist[hist.length - 1].level || "") : _("Henüz yok")) + '</span></div></div>';
 
-    h += '<div class="pgrid"><div class="pmain">' + wordBox();
+    h += '<div class="pgrid"><div class="pmain">' + wordBox() + boardBox();
     /* modüller */
     h += '<section><h2 class="big" style="font-size:clamp(32px,3.6vw,44px)">' + _("Modüllere göre hazırlık") + '</h2>';
     if (!set) h += '<p class="lead">' + _("Hedef sınavını seç ya da bir deneme çöz; hazırlık burada görünür.") + '</p>';
@@ -247,6 +279,7 @@
     var a = b.dataset.pact, acc = A(), st = P().getState();
     if (a === "trend") { trendMod = b.dataset.m; render(); }
     else if (a === "weak") { P().startReview(b.dataset.deck); }
+    else if (a === "board") { b.disabled = true; boardLoad(b.dataset.b); }
     else if (a === "signin") { b.disabled = true; acc.signIn("google"); }
     else if (a === "signout") { b.disabled = true; acc.signOut().then(render); }
     else if (a === "sync") { b.disabled = true; acc.syncNow().then(render); }
@@ -288,6 +321,7 @@
       + sec(_("Bu cihazda"), [_("İlerlemen hızlı açılsın ve internetsiz de çalışsın diye bir kopyası bu cihazın tarayıcısında da tutulur.")])
       + sec(_("Hesabında"), [_("Saklananlar: Google hesabındaki adın ve e-posta adresin; profil ayarların (hedef sınav, sınav tarihi, haftalık hedef, site dili); denemelerdeki cevapların, yazdığın metinler, puanların ve geçmişin."), _("Neden: Telefonda ve bilgisayarda aynı yerden devam edebilmen ve ilerlemeni profilinde görebilmen için. Verilerini satmıyoruz, reklam için kullanmıyoruz, başkasıyla paylaşmıyoruz.")])
       + sec(_("Nerede"), [_("Veriler Supabase'in Frankfurt (Almanya) sunucularında tutulur. Her kullanıcı sadece kendi verisine erişebilir; bu, veritabanı kurallarıyla sağlanır.")])
+      + sec(_("Haftalık XP listesi"), [_("Bu listeye sadece sen katılırsan girersin. Katılınca diğer kullanıcılar rastgele verilen takma adını, sıranı ve haftalık XP'ni görür; adın, e-postan, resmin ve profilin görünmez. Profilinden istediğin an çıkabilirsin.")])
       + sec(_("Senin hakların"), [_("Profil sayfasından verilerinin bir kopyasını indirebilir ve hesabını silebilirsin. Hesabını silince hesaptaki bütün verilerin kalıcı olarak silinir.")])
       + sec(_("Claude ile puanlama"), [_("Site claude.ai içinde açıldığında yazma ve konuşma cevapların puanlanmak için Claude'a gönderilebilir. Bu sadece sen \"Claude ile puanla\" ya da partnerle konuşma düğmelerini kullanınca olur.")])
       + sec(_("Geri bildirim"), [_("Geri bildirim balonundan yazdığın mesaj, eklediysen e-posta adresin, bulunduğun sayfa ve sınav bilgisi, bize e-posta olarak ulaşması için Web3Forms hizmetine gönderilir. Bu sadece sen gönder düğmesine basınca olur.")])
@@ -297,6 +331,12 @@
   window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy };
 
   if (window._add) window._add("en", {
+    "Pazartesi sıfırlanır": "Resets on Monday", "Haftalık XP listesi": "Weekly XP list", "Liste şu an açılamadı.": "The list couldn't be loaded.", "Liste yükleniyor…": "Loading the list…", "Sen": "You",
+    "Geçen haftanın şampiyonu": "Last week's champion", "Bu hafta listede henüz kimse yok.": "No one is on this week's list yet.", "Listedesin. Bu hafta ilk XP'ni kazanınca sıran görünür.": "You're in. Your rank appears once you earn your first XP this week.",
+    "Takma adın: {n}. Başkaları sadece bu adı ve haftalık XP'ni görür.": "Your nickname: {n}. Others see only this name and your weekly XP.", "Başka ad ver": "Get another name", "Listeden çık": "Leave the list", "Listeye katıl": "Join the list",
+    "Katılırsan sana rastgele bir takma ad verilir. Başkaları sadece takma adını ve haftalık XP'ni görür; adın, resmin ve profilin görünmez.": "If you join, you get a random nickname. Others see only that nickname and your weekly XP; your name, picture and profile stay hidden.",
+    "İşlem yapılamadı, tekrar dene.": "That didn't work. Try again.", "Günde en fazla {n} XP sayılır.": "Up to {n} XP counts per day.",
+    "Bu listeye sadece sen katılırsan girersin. Katılınca diğer kullanıcılar rastgele verilen takma adını, sıranı ve haftalık XP'ni görür; adın, e-postan, resmin ve profilin görünmez. Profilinden istediğin an çıkabilirsin.": "You appear on this list only if you join it. Other users then see your random nickname, your rank and your weekly XP; your name, email, picture and profile stay hidden. You can leave at any time from your profile.",
     "Hesap": "Account", "Hesap açma çok yakında: giriş yapınca ilerlemen hesabına kaydedilecek ve telefonda, bilgisayarda aynı yerden devam edeceksin.": "Accounts are coming very soon: once you sign in, your progress will be saved to your account so you can continue on your phone or computer.", "Şimdilik ilerlemen bu cihazda saklanıyor.": "For now your progress is stored on this device.", "Hesaplar şu an kapalı. İlerlemen bu cihazda saklanıyor.": "Accounts are off right now. Your progress is stored on this device.",
     "Hesabına bağlanılıyor…": "Connecting to your account…", "Hesap servisine şu an ulaşılamıyor. İlerlemen bu cihazda saklanmaya devam ediyor.": "The account service can't be reached right now. Your progress is still stored on this device.",
     "Tekrar dene": "Try again", "Giriş yapıldı:": "Signed in:", "Son eşitleme başarısız oldu, bağlantı gelince tekrar denenecek.": "The last sync failed; it will retry when you're back online.",

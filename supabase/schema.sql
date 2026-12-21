@@ -152,3 +152,86 @@ revoke all on function public.prova_is_admin() from public, anon;
 grant execute on function public.prova_is_admin() to authenticated;
 revoke all on function public.prova_new_users(integer) from public, anon;
 grant execute on function public.prova_new_users(integer) to authenticated;
+
+-- 6) Haftalık XP listesi (sadece profil sayfasında). Katılmak isteğe bağlıdır; listede sadece hazır listeden verilen
+--    takma ad, sıra ve o haftaki XP görünür. Takma ad üç sayıdır (sıfat, hayvan, numara); site kendi dilinde yazar.
+--    Tabloya doğrudan erişim yoktur, her şey aşağıdaki fonksiyonlardan geçer; kimsenin kimliği dışarı verilmez.
+create table if not exists public.board_members (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  a smallint not null check (a between 0 and 19),
+  b smallint not null check (b between 0 and 19),
+  n smallint not null check (n between 10 and 99),
+  joined_at timestamptz not null default now(),
+  unique (a, b, n)
+);
+alter table public.board_members enable row level security;
+revoke all on public.board_members from public, anon, authenticated;
+
+-- Bir haftanın XP'si: günde en fazla 2000 sayılır, gelecekteki günler sayılmaz
+create or replace function public.prova_week_xp(d jsonb, wk date)
+returns integer language sql stable set search_path = '' as $$
+  select coalesce(sum(case when jsonb_typeof(d->'xp'->'days'->k.day) = 'number'
+      then least(greatest((d->'xp'->'days'->>k.day)::numeric, 0), 2000) else 0 end), 0)::integer
+  from (select to_char(wk + i, 'YYYY-MM-DD') as day from generate_series(0, 6) i
+        where wk + i <= (now() at time zone 'Europe/Istanbul')::date + 1) k;
+$$;
+
+create or replace function public.prova_board()
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare
+  me uuid := auth.uid();
+  wk date := date_trunc('week', now() at time zone 'Europe/Istanbul')::date;
+  res jsonb;
+begin
+  if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  with m as (
+    select b.*, public.prova_week_xp(s.data, wk) as xp, public.prova_week_xp(s.data, wk - 7) as prev
+    from public.board_members b left join public.user_state s on s.user_id = b.user_id
+  ), r as (
+    select m.*, rank() over (order by m.xp desc) as rk, row_number() over (order by m.xp desc, m.joined_at) as pos from m where m.xp > 0
+  )
+  select jsonb_build_object(
+    'joined', exists (select 1 from m where m.user_id = me),
+    'nick', (select jsonb_build_array(m.a, m.b, m.n) from m where m.user_id = me),
+    'xp', (select m.xp from m where m.user_id = me),
+    'rank', (select r.rk from r where r.user_id = me),
+    'count', (select count(*) from r),
+    'top', coalesce((select jsonb_agg(jsonb_build_object('r', r.rk, 'nick', jsonb_build_array(r.a, r.b, r.n), 'xp', r.xp, 'me', r.user_id = me) order by r.pos) from r where r.pos <= 10), '[]'::jsonb),
+    'champ', (select jsonb_build_object('nick', jsonb_build_array(m.a, m.b, m.n), 'xp', m.prev, 'me', m.user_id = me) from m
+              where m.prev > 0 and (m.joined_at at time zone 'Europe/Istanbul')::date < wk order by m.prev desc, m.joined_at limit 1)
+  ) into res;
+  return res;
+end
+$$;
+
+-- Katıl ya da yeni takma ad al (ad rastgele seçilir, aynı ad iki kişide olmaz)
+create or replace function public.prova_board_join()
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  for i in 1..30 loop
+    begin
+      insert into public.board_members as t (user_id, a, b, n)
+      values (me, floor(random() * 20)::int, floor(random() * 20)::int, 10 + floor(random() * 90)::int)
+      on conflict (user_id) do update set a = excluded.a, b = excluded.b, n = excluded.n;
+      return public.prova_board();
+    exception when unique_violation then null;
+    end;
+  end loop;
+  raise exception 'no free name';
+end
+$$;
+
+create or replace function public.prova_board_leave()
+returns jsonb language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  delete from public.board_members where user_id = auth.uid();
+  return public.prova_board();
+end
+$$;
+
+revoke all on function public.prova_week_xp(jsonb, date) from public, anon, authenticated;
+revoke all on function public.prova_board(), public.prova_board_join(), public.prova_board_leave() from public, anon;
+grant execute on function public.prova_board(), public.prova_board_join(), public.prova_board_leave() to authenticated;
