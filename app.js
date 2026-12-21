@@ -25,6 +25,7 @@ const IC = {
   spk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 };
 const ico = k => IC[k].replace("<svg", '<svg class="ico"');
+if (window._add) window._add("en", {"Artikeller": "Articles", "Önce ismin cinsiyetine ve tekil mi çoğul mu olduğuna, sonra ilk harflerine bak. Yeni kelimeyi hep artikeliyle ezberle.": "Check the noun's gender and number first, then its first letters. Always learn a new word with its article.", "Yardımcı fiiller": "Auxiliary verbs", "Önce hangi yardımcı fiilin geldiğine (hareket ve durum değişimi mi, başka bir eylem mi), sonra öznenin kim olduğuna bak.": "First decide which auxiliary is needed (movement or change of state, or another action), then check who the subject is.", "Kelime seçimi": "Word choice", "Boşluğun önündeki ve arkasındaki kelimeye bak: şık hem anlamca hem de bu kelimelerle birlikte kullanılabiliyor olmalı.": "Look at the words before and after the gap: the option must fit both the meaning and those words.", "Siena Yabancılar Üniversitesi (Università per Stranieri di Siena)": "University for Foreigners of Siena (Università per Stranieri di Siena)", "Her beceri ayrı geçilir. A1 ve A2'de beş becerinin her birinde 12 üzerinden en az 7 gerekir; geçilen beceri bir yıl saklanır.": "Each skill is passed separately. At A1 and A2 you need at least 7 out of 12 in each of the five skills; a passed skill is kept for one year.", "kelime · hedef {r}": "words · target {r}", "{m} için {k} puan daha lazım": "{m} needs {k} more points", "Çizgi geçme sınırını gösterir. Kullanılan süre:": "The line shows the pass mark. Time used:"});
 const TAGS = {
   para: [_("Eş anlamlı ifade"), _("Soru, metindeki kelimeleri tekrar etmez. Önce sorunun anlamını kendi kelimelerinle söyle, sonra metinde aynı anlamı taşıyan cümleyi ara.")],
   trap: [_("Tuzak kelime"), _("Bir kelime hem şıkta hem metinde geçiyor diye o şık doğru olmaz. Kelimenin geçtiği cümlenin tamamını ve bir sonraki cümleyi oku.")],
@@ -38,7 +39,10 @@ const TAGS = {
   who: [_("Kim söyledi"), _("Kişisel ifadeleri yakala (bizde, kendimden, benim işimde). Sunucu da bir cevap olabilir.")],
   time: [_("Saat ve gün"), _("Saatler ve günler tuzaklıdır: önce söylenen bilgi sonradan düzeltilebilir. Son söyleneni dinle.")],
   place: [_("Yer ve yön"), _("Kat, oda, peron, sokak gibi yer bilgilerini dinlerken not al. Önce söylenen yer değişebilir.")],
-  sign: [_("Tabela ve duyuru"), _("Kısa yazılarda tek kelime anlamı değiştirir: sadece, her gün, kapalı, ücretsiz, yasak.")]
+  sign: [_("Tabela ve duyuru"), _("Kısa yazılarda tek kelime anlamı değiştirir: sadece, her gün, kapalı, ücretsiz, yasak.")],
+  art: [_("Artikeller"), _("Önce ismin cinsiyetine ve tekil mi çoğul mu olduğuna, sonra ilk harflerine bak. Yeni kelimeyi hep artikeliyle ezberle.")],
+  aux: [_("Yardımcı fiiller"), _("Önce hangi yardımcı fiilin geldiğine (hareket ve durum değişimi mi, başka bir eylem mi), sonra öznenin kim olduğuna bak.")],
+  word: [_("Kelime seçimi"), _("Boşluğun önündeki ve arkasındaki kelimeye bak: şık hem anlamca hem de bu kelimelerle birlikte kullanılabiliyor olmalı.")]
 };
 const LVL_TR = { A1: _("Başlangıç"), A2: _("Temel"), B1: _("Orta"), B2: _("İleri orta"), C1: _("İleri"), C2: _("Ustalık"), GT: _("Genel"), AC: _("Akademik") };
 const LANGS = {
@@ -50,9 +54,9 @@ const LANGS = {
     lvlInfo: { GT: _("İş, göç ve yurt dışında üniversite dışı eğitim için"), AC: _("Üniversite ve meslek kaydı için") },
     modsNote: _("Listening ve Speaking iki türde de aynı; Reading ve Writing farklı."), ruleTitle: _("Puanlama"),
     mods: [_("Listening · dinleme"), _("Reading · okuma"), _("Writing · yazma"), _("Speaking · konuşma")], rule: _("Geçme ya da kalma yok: her bölüm 0–9 arası band alır, genel band dört bölümün ortalamasıdır. Gereken bandı başvurduğun kurum belirler; çoğu yer 6.0–7.0 ister.") },
-  it: { name: _("İtalyanca"), native: "Italiano", exam: _("CILS ya da CELI"), org: _("Siena ya da Perugia Yabancılar Üniversitesi (karar verilmedi)"), tts: "it",
+  it: { name: _("İtalyanca"), native: "Italiano", exam: "CILS", org: _("Siena Yabancılar Üniversitesi (Università per Stranieri di Siena)"), tts: "it",
     levels: { A1: "CILS A1", A2: "CILS A2", B1: "CILS UNO-B1", B2: "CILS DUE-B2", C1: "CILS TRE-C1", C2: "CILS QUATTRO-C2" },
-    mods: [_("Ascolto · dinleme"), _("Lettura · okuma"), _("Strutture · dil yapıları"), _("Scrittura · yazma"), _("Orale · konuşma")], rule: _("CILS'te her beceri ayrı geçilir ve geçilen beceri saklanır. CELI'de yazılı ve sözlü ayrı geçilir.") },
+    mods: [_("Ascolto · dinleme"), _("Lettura · okuma"), _("Strutture · dil yapıları"), _("Scrittura · yazma"), _("Orale · konuşma")], rule: _("Her beceri ayrı geçilir. A1 ve A2'de beş becerinin her birinde 12 üzerinden en az 7 gerekir; geçilen beceri bir yıl saklanır.") },
   fr: { name: _("Fransızca"), native: "Français", exam: "DELF / DALF", org: "France Éducation international", tts: "fr",
     levels: { A1: "DELF A1", A2: "DELF A2", B1: "DELF B1", B2: "DELF B2", C1: "DALF C1", C2: "DALF C2" },
     mods: [_("Compréhension de l’oral · dinleme"), _("Compréhension des écrits · okuma"), _("Production écrite · yazma"), _("Production orale · konuşma")], rule: _("Toplam en az 50/100 ve her bölümde en az 5/25.") },
@@ -101,6 +105,9 @@ function optsOf(it, p, s = S()) {
 }
 const label = (it, p, v) => { if (v == null || v === "") return _("boş"); if (isGap(it)) return v; if (it.ptype === "list") { const o = p.list.items.find(x => x[0] === v); return o ? v + ") " + o[1] : v; } const o = optsOf(it, p).find(x => x[0] === v); return o && o[1] ? v + ") " + o[1] : v; };
 /* ---------- IELTS: typed answers and band scores ---------- */
+/* scoring.dec: puanlar bir ondalıkla tutulur (CILS: 12 üzerinden, geçme 7). parts[].pts: bölümdeki bir doğru cevabın puanı. */
+const rnd = (x, s) => s.scoring.dec ? Math.round(x * 10 + 1e-6) / 10 : Math.round(x);
+const passOf = s => s.scoring.pass || 60;
 const isGap = it => (it.ptype || it.type) === "gap";
 const okAns = (it, v) => v != null && v !== "" && (isGap(it) ? (it.accept || [it.a]).some(a => norm(a) === norm(v)) : v === it.a);
 const isBand = (s = S()) => !!(s && s.scoring && s.scoring.type === "band");
@@ -118,8 +125,8 @@ function score(m, id = st.cur) {
     pp.t++; if (good) { c++; pp.c++; } else { wrong.push(it); if (v == null || v === "") blanks++; }
     for (const t of it.tags || []) { tag[t] = tag[t] || { w: 0, t: 0 }; tag[t].t++; if (!good) tag[t].w++; }
   }
-  const max = s.mods[m].max;
-  return { c, total: items.length, pts: isBand(s) ? bandOf(c, s.scoring.tables[m]) : Math.round(c / items.length * max), max, per, tag, wrong, blanks };
+  const max = s.mods[m].max, w = partsOf(m, s).every(p => p.pts) ? partsOf(m, s).reduce((a, p) => a + p.pts * per.find(x => x.n === p.n).c, 0) : c / items.length * max;
+  return { c, total: items.length, pts: isBand(s) ? bandOf(c, s.scoring.tables[m]) : rnd(w, s), max, per, tag, wrong, blanks };
 }
 
 /* ---------- writing / speaking points ---------- */
@@ -144,7 +151,7 @@ function writePts(id = st.cur, src) {
     const zero = k.zeroIf && grades[k.n][k.zeroIf] != null && +grades[k.n][k.zeroIf] === 0;
     mx += b.mx; sum += zero ? 0 : b.sum;
   }
-  return Math.round(sum / mx * s.mods.schreiben.max);
+  return rnd(sum / mx * s.mods.schreiben.max, s);
 }
 function speakPts(id = st.cur, src) {
   const s = SETS[id], r = runOf("sprechen", id); if (!r) return null;
@@ -152,7 +159,7 @@ function speakPts(id = st.cur, src) {
   if (isBand(s)) { const vals = []; for (const t of s.sprechen.teile) { const g = grades[t.n]; if (!g) return null; for (const c of t.rubric) { if (g[c.k] == null || g[c.k] === "") return null; vals.push(+g[c.k]); } } return bandRound(vals.reduce((a, v) => a + v, 0) / vals.length); }
   let sum = 0, mx = 0;
   for (const t of s.sprechen.teile) { const b = blockPts(t.rubric, grades[t.n]); if (!b) return null; sum += b.sum; mx += b.mx; }
-  return Math.round(sum / mx * s.mods.sprechen.max);
+  return rnd(sum / mx * s.mods.sprechen.max, s);
 }
 const norm = v => String(v).toLowerCase().normalize("NFC").replace(/[.,;:!?'"„“”«»()\-]/g, " ").replace(/\s+/g, " ").trim();
 const formOk = (f, v) => f.accept.some(a => norm(a) === norm(v));
@@ -264,14 +271,14 @@ function caps() {
 const micBtn = id => DICT ? `<button class="mic" type="button" data-act="mic" data-t="${id}" aria-pressed="false" aria-label="${_("Konuşarak yaz")}">${IC.mic}</button>` : "";
 
 /* ---------- routing ---------- */
-const MODVIEW = /^m-(lesen|hoeren|schreiben|sprechen)$/;
+const MODVIEW = /^m-(lesen|hoeren|strutture|schreiben|sprechen)$/;
 function route() {
   const h = location.hash.slice(1);
   if (LANGS[h]) { curLang = h; view = "lvl"; }
   else if (h === "b1") { st.cur = "de-b1-1"; view = "set"; }
   else if (h.startsWith("s-") && SETS[h.slice(2)]) { st.cur = h.slice(2); curLang = SETS[st.cur].lang; view = "set"; save(); }
   else if (h.startsWith("k-") && DECKS[h.slice(2)]) { if (curDeck !== h.slice(2)) KS = null; curDeck = h.slice(2); curLang = DECKS[curDeck].lang; view = "kel"; }
-  else if (MODVIEW.test(h) && S()) { st.curMod = h.slice(2); view = "mod"; }
+  else if (MODVIEW.test(h) && S() && S().mods[h.slice(2)]) { st.curMod = h.slice(2); view = "mod"; }
   else if (["lesen", "hoeren", "schreiben", "sprechen"].includes(h) && S()) { st.curMod = h; view = "mod"; }
   else if (["ara", "sonuc", "gecmis", "profil", "gizlilik", "hos"].includes(h)) view = h;
   else view = "start";
@@ -1122,6 +1129,16 @@ function qHtml(it, p, r, m, opts2) {
 function exHtml(q, opts, a, pre) {
   return `<div class="q ex">${pre ? `<div class="pre">${esc(pre)}</div>` : ""}<div class="qt"><span class="qn">0</span><span>${esc(q)} <span class="mut">(${esc((S() && S().ui.exLabel) || "Beispiel")} / ${_("örnek")})</span></span></div><div class="opts">${opts.map(([k, t]) => `<span class="bub" aria-hidden="true" style="cursor:default${k === a ? ";border-color:var(--mut)" : ""}"><span class="d" style="${k === a ? "background:var(--mut);color:var(--bg);border-color:var(--mut)" : "border-color:var(--mut);color:var(--mut)"}">${k}</span>${t ? `<span>${esc(t)}</span>` : ""}</span>`).join("")}</div></div>`;
 }
+/* Metin içi boşluk: gövdede {n} yazan yere n numaralı sorunun kutusu gelir; şıklı sorularda sadece numaralı boşluk görünür, şıklar metnin altındadır. {0:x} örnektir. */
+function clozeHtml(p, its, r, m) {
+  const lock = r.done, one = (_a, n, x) => {
+    if (x != null) return `<span class="cz"><b>(${n})</b> <u>${esc(x)}</u></span>`;
+    const it = its.find(i => i.n === +n), v = r.ans[n], ok = lock && okAns(it, v);
+    if (!isGap(it)) { const o = it.o[lock ? it.a : v]; return `<span class="cz"><b>(${n})</b> ${o ? `<u>${esc(o)}</u>` : "______"}</span>`; }
+    return `<span class="cz"><b>(${n})</b><input class="gap czi${lock ? (ok ? " ok" : " bad") : ""}" type="text" data-act="gap" data-m="${m}" data-n="${n}" value="${esc(v == null ? "" : v)}" ${lock ? "disabled" : ""} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${_("Soru")} ${n}">${lock && !ok ? ` <b class="czk">${esc(it.a)}</b>` : ""}</span>`;
+  };
+  return `<article class="paper cloze">${p.cloze.title ? `<h3>${esc(p.cloze.title)}</h3>` : ""}${p.cloze.body.map(b => `<p>${esc(b).replace(/\{(\d+)(?::([^}]*))?\}/g, one)}</p>`).join("")}</article>`;
+}
 const paperHtml = tx => `<article class="paper" data-paper>${tx.title ? `<h3>${esc(tx.title)}</h3>` : ""}${tx.body.map(b => /^§/.test(b) ? `<p class="par">${esc(b)}</p>` : `<p>${esc(b)}</p>`).join("")}${tx.source ? `<p class="src">${esc(tx.source)}</p>` : ""}</article>`;
 function partHtml(m, p, r) {
   const s = S(), its = itemsOfPart(m, p);
@@ -1140,6 +1157,7 @@ function partHtml(m, p, r) {
     case "comments": return h + `<p class="qbanner">${esc(p.question)}</p>${p.example ? `<div class="cm"><p class="who">${esc(p.example.who)} <span class="mut">Beispiel 0 · ${esc((s.ui.jn.find(x => x[0] === p.example.a) || [])[1] || "")}</span></p><p>${esc(p.example.text)}</p></div>` : ""}`
       + its.map(i => `<div class="cm"><p class="who"><span class="qn">${i.n}</span>${esc(i.who)}</p><p>${esc(i.text)}</p>${qHtml(i, p, r, m, { noQ: true })}</div>`).join("");
     case "itemsText": return h + `<div class="split">${Q(its)}${paperHtml(p.texts[0])}</div>`;
+    case "cloze": { const ch = its.filter(i => !isGap(i)); return h + clozeHtml(p, its, r, m) + (ch.length ? `<div class="qs">${ex}${ch.map(i => qHtml(i, p, r, m)).join("")}</div>` : ""); }
     case "clips": return h + (ex ? `<div class="qs">${ex}</div>` : "") + p.clips.map((c, ci) => playerHtml(p, ci, c, r) + `<div class="qs">${c.items.map(i => qHtml({ ...i, ptype: i.type || p.type, part: p.n }, p, r, m)).join("")}</div>`).join("");
     case "clip": return h + (ex ? `<div class="qs">${ex}</div>` : "") + playerHtml(p, 0, p.clips[0], r) + Q(its);
     default: return h + `<div class="qs">${ex}${its.map(i => qHtml(i, p, r, m)).join("")}</div>`;
@@ -1226,13 +1244,13 @@ function formTask(k, r) {
 }
 function textTask(k, r) {
   const n = words(r.text[k.n] || "");
-  return `<section class="task"><div class="ph"><h2>${esc(S().ui.part)} ${k.n}</h2><p class="mut">${k.minutes ? `${_("yaklaşık")} ${k.minutes} ${_("dakika ·")} ` : ""}${_("yaklaşık")} ${k.words} ${_("kelime")}</p></div>
+  return `<section class="task"><div class="ph"><h2>${esc(S().ui.part)} ${k.n}</h2><p class="mut">${k.minutes ? `${_("yaklaşık")} ${k.minutes} ${_("dakika ·")} ` : ""}${k.range ? k.range.join("–") : _("yaklaşık") + " " + k.words} ${_("kelime")}</p></div>
     <p class="instr">${esc(k.situation)}</p>${k.quote ? `<div class="quote"><b>${esc(k.quote.who)}</b><br>${esc(k.quote.text)}</div>` : ""}<p class="instr" style="margin-top:8px">${esc(k.prompt)}</p>
     ${k.points_list && k.points_list.length ? `<ul>${k.points_list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${k.hint ? `<p class="mut" translate="no">${esc(k.hint)}</p>` : ""}
     <div class="grid2" style="margin-top:10px"><label class="sr" for="sch${k.n}">Metin ${k.n}</label><textarea id="sch${k.n}" data-act="text" data-k="${k.n}" ${r.done ? "readonly" : ""} spellcheck="false" autocomplete="off">${esc(r.text[k.n] || "")}</textarea>${r.done ? "" : micBtn("sch" + k.n)}</div>
-    <p class="wc"><span><b id="wc${k.n}">${n}</b> ${_("kelime · hedef yaklaşık")} ${k.words}</span><span>${wcHint(n, k.words)}</span></p></section>`;
+    <p class="wc"><span><b id="wc${k.n}">${n}</b> ${k.range ? _("kelime · hedef {r}", { r: k.range.join("–") }) : _("kelime · hedef yaklaşık") + " " + k.words}</span><span>${wcHint(n, k.words, k.range)}</span></p></section>`;
 }
-function wcHint(n, target) { if (!n) return ""; if (n < target * .5) return _("Çok kısa: hedefin yarısından az."); if (n < target * .8) return _("Biraz kısa."); if (n > target * 1.6) return _("Uzun: hata riski artar."); return _("Uzunluk iyi."); }
+function wcHint(n, target, rg) { if (!n) return ""; if (rg) return n < rg[0] ? _("Biraz kısa.") : n > rg[1] ? _("Uzun: hata riski artar.") : _("Uzunluk iyi."); if (n < target * .5) return _("Çok kısa: hedefin yarısından az."); if (n < target * .8) return _("Biraz kısa."); if (n > target * 1.6) return _("Uzun: hata riski artar."); return _("Uzunluk iyi."); }
 function rubricBlocks(m) {
   const s = S();
   if (m === "schreiben") return s.schreiben.tasks.filter(k => k.kind !== "form").map(k => ({ id: k.n, name: s.ui.part + " " + k.n, rubric: k.rubric, labels: k.labels }));
@@ -1252,7 +1270,7 @@ function gradeBox(m) {
 function checklist() {
   const s = S(), r = R("schreiben");
   return s.schreiben.tasks.filter(k => k.kind !== "form").map(k => {
-    const t = r.text[k.n] || "", n = words(t), chk = [[n >= k.words * .8, `${_("Uzunluk:")} ${n} ${_("kelime (hedef yaklaşık")} ${k.words})`]];
+    const t = r.text[k.n] || "", n = words(t), chk = [k.range ? [n >= k.range[0] && n <= k.range[1], `${_("Uzunluk:")} ${n} ${_("kelime · hedef {r}", { r: k.range.join("–") })}`] : [n >= k.words * .8, `${_("Uzunluk:")} ${n} ${_("kelime (hedef yaklaşık")} ${k.words})`]];
     (k.checks || []).forEach(c => chk.push([new RegExp(c.re, "im").test(t), c.t]));
     return `<div class="card" style="margin:10px 0"><b>${esc(s.ui.part)} ${k.n}</b>${chk.map(([ok, txt]) => `<span style="display:flex;gap:8px;align-items:center;color:${ok ? "var(--ok)" : "var(--no)"}">${ico(ok ? "ok" : "no")}<span style="color:var(--ink)">${esc(txt)}</span></span>`).join("")}<small class="mut">${_("Otomatik kontrol sadece biçime bakar, içerik ve grameri değerlendirmez.")}</small></div>`;
   }).join("");
@@ -1262,7 +1280,7 @@ const rubricText = rb => rb.map(c => `${c.k} (${c.name}; allowed values: ${c.ste
 function writePrompt() {
   const s = S(), r = R("schreiben");
   return `You are an experienced, strict examiner for the ${s.exam} exam ${lvlNote(s)}, writing section. Score each candidate text realistically by the official criteria. ${s.schreiben.examinerNote || "Be strict, not generous: errors in word order, endings and articles lower the language criteria."} For each criterion choose exactly one of the allowed values.
-${s.schreiben.tasks.filter(k => k.kind !== "form").map(k => `\nTask ${k.n} (about ${k.words} words): ${k.situation} ${k.quote ? "Opinion by " + k.quote.who + ": " + k.quote.text + " " : ""}${k.prompt} ${(k.points_list || []).join(" ")}\nCriteria: ${rubricText(k.rubric)}\nCandidate text:\n«${(r.text[k.n] || "").trim() || "(empty)"}»`).join("\n")}
+${s.schreiben.tasks.filter(k => k.kind !== "form").map(k => `\nTask ${k.n} (${k.range ? k.range.join("–") : "about " + k.words} words): ${k.situation} ${k.quote ? "Opinion by " + k.quote.who + ": " + k.quote.text + " " : ""}${k.prompt} ${(k.points_list || []).join(" ")}\nCriteria: ${rubricText(k.rubric)}\nCandidate text:\n«${(r.text[k.n] || "").trim() || "(empty)"}»`).join("\n")}
 
 Answer only with JSON: {"tasks":[{"n":<task number>,"points":{"<criterion key>":<value>},"kommentar_tr":"2–3 sentences in ${window.PROVA_UI_NAME || "Turkish"}, honest and direct","fehler":[{"falsch":"…","richtig":"…","grund_tr":"short explanation in ${window.PROVA_UI_NAME || "Turkish"}"}]}],"gesamt_tr":"2 sentences in ${window.PROVA_UI_NAME || "Turkish"} on what costs the most points"}. At most 4 most important errors per text.`;
 }
@@ -1423,6 +1441,7 @@ function verdict(s) {
     return [sum >= s.scoring.pass ? `${_("Toplam")} ${sum}${_("/100: geçme sınırının üstündesin.")}` : `${_("Toplam")} ${sum}${_("/100: geçmek için")} ${s.scoring.pass - sum} ${_("puan eksik.")}`, `${_("Bu sınavda dört bölümün toplamına bakılır, en az")} ${s.scoring.pass}${_(" gerekir.")}`];
   }
   const passed = measured.filter(m => modStatus(m) === "ok");
+  if (s.scoring.dec) return [measured.length === s.order.length && passed.length === measured.length ? _("Bütün modülleri geçtin.") : _("{n} modülden {p} tanesi geçme puanına ulaştı.", { n: measured.length, p: passed.length }), measured.filter(m => !passed.includes(m)).map(m => _("{m} için {k} puan daha lazım", { m: MOD(m).name, k: rnd(s.scoring.passPts - pts[m], s) })).join(". ")];
   const gaps = measured.filter(m => modStatus(m) !== "ok" && MOD(m).kind === "obj").map(m => { const sc = score(m), need = Math.ceil(s.scoring.pass / 100 * sc.total); return _("{m} için {k} doğru daha lazım", { m: MOD(m).name, k: need - sc.c }); });
   return [measured.length === s.order.length && passed.length === measured.length ? _("Bütün modülleri geçtin.") : _("{n} modülden {p} tanesi geçme puanına ulaştı.", { n: measured.length, p: passed.length }), gaps.join(". ")];
 }
@@ -1433,11 +1452,11 @@ function renderSonuc() {
   const f = SS().full, [head, sub] = verdict(s), anyPractice = s.order.some(m => runOf(m) && runOf(m).done && runOf(m).mode === "practice");
   host.innerHTML = `<div class="verdict"><div class="w"><p class="eb">${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}${f && f.done ? ` ${_("· tam sınav")}${Math.round((f.end - f.start) / 60000) >= 1 ? " · " + Math.round((f.end - f.start) / 60000) + _(" dakika") : ""}` : ""}</p><h1>${esc(head)}</h1><p>${sub ? esc(sub.replace(/\.$/, "")) + ". " : ""}${anyPractice ? _("Bazı bölümler pratik modunda çözüldü, o puanlar gerçek sınav koşullarını yansıtmaz. ") : ""}${_("Bu deneme tek bir ölçüm, seviyeni resmi örnek setle de doğrula.")}</p></div></div>
   <div class="w">
-    <div class="tiles" style="grid-template-columns:repeat(${Math.min(4, s.order.length)},minmax(0,1fr))">${s.order.map(m => { const p = modPts(m), r = runOf(m), mx = MOD(m).max, k = modStatus(m); return `<div class="tile"><b>${esc(MOD(m).name)}</b><span class="n">${p == null ? "–" : isBand(s) ? fmtBand(p) : p}<small>/${mx}</small></span>${p == null ? `<span class="pill">${r && r.done ? _("Puanlanmadı") : _("Ölçülmedi")}</span>` : s.scoring.type === "perModule" ? pillFor(k) : ""}<div class="meter" role="img" aria-label="${esc(MOD(m).name)} ${p ?? 0} / ${mx}"><i class="${k || ""}" style="width:${p == null ? 0 : p / mx * 100}%"></i><u></u></div><small class="mut">${r && r.mode === "practice" ? _("pratik modu") : r && r.done ? _("sınav modu") : ""}${MOD(m).kind === "obj" && r && r.done ? " · " + score(m).c + "/" + score(m).total + _(" doğru") : ""}</small></div>`; }).join("")}</div>
+    <div class="tiles" style="grid-template-columns:repeat(${Math.min(4, s.order.length)},minmax(0,1fr))">${s.order.map(m => { const p = modPts(m), r = runOf(m), mx = MOD(m).max, k = modStatus(m); return `<div class="tile"><b>${esc(MOD(m).name)}</b><span class="n">${p == null ? "–" : isBand(s) ? fmtBand(p) : p}<small>/${mx}</small></span>${p == null ? `<span class="pill">${r && r.done ? _("Puanlanmadı") : _("Ölçülmedi")}</span>` : s.scoring.type === "perModule" ? pillFor(k) : ""}<div class="meter" role="img" aria-label="${esc(MOD(m).name)} ${p ?? 0} / ${mx}"><i class="${k || ""}" style="width:${p == null ? 0 : p / mx * 100}%"></i><u style="inset-inline-start:${passOf(s)}%"></u></div><small class="mut">${r && r.mode === "practice" ? _("pratik modu") : r && r.done ? _("sınav modu") : ""}${MOD(m).kind === "obj" && r && r.done ? " · " + score(m).c + "/" + score(m).total + _(" doğru") : ""}</small></div>`; }).join("")}</div>
     ${s.order.filter(m => MOD(m).kind === "obj" && runOf(m) && runOf(m).done).map(m => { const sc = score(m), pat = patterns(m), tc = tagCards(m); return `
     <section class="sec"><h2>${esc(MOD(m).name)}: ${sc.c}/${sc.total} ${isBand(s) ? _("doğru · band {b}", { b: fmtBand(sc.pts) }) : _("doğru,") + " " + sc.pts + "/" + sc.max + " " + _("puan")}</h2>
-      <div class="bars">${sc.per.map(p => `<div class="brow"><span>${esc(s.ui.part)} ${p.n}</span><div class="meter" role="img" aria-label="${p.c} / ${p.t}"><i class="${p.c / p.t >= .6 ? "ok" : p.c / p.t >= .5 ? "warn" : "no"}" style="width:${Math.round(p.c / p.t * 100)}%"></i><u></u></div><b>${p.c}/${p.t}</b></div>`).join("")}</div>
-      <p class="mut" style="margin-top:6px">${_("Çizgi %60'ı gösterir. Kullanılan süre:")} ${mmss(elapsed(m))}.</p>
+      <div class="bars">${sc.per.map(p => `<div class="brow"><span>${esc(s.ui.part)} ${p.n}</span><div class="meter" role="img" aria-label="${p.c} / ${p.t}"><i class="${p.c / p.t >= passOf(s) / 100 ? "ok" : p.c / p.t >= passOf(s) / 100 - .1 ? "warn" : "no"}" style="width:${Math.round(p.c / p.t * 100)}%"></i><u style="inset-inline-start:${passOf(s)}%"></u></div><b>${p.c}/${p.t}</b></div>`).join("")}</div>
+      <p class="mut" style="margin-top:6px">${s.scoring.dec ? _("Çizgi geçme sınırını gösterir. Kullanılan süre:") : _("Çizgi %60'ı gösterir. Kullanılan süre:")} ${mmss(elapsed(m))}.</p>
       ${pat.length ? `<h3 style="font-size:26px;margin:22px 0 10px">${_("Hata kalıpların")}</h3><div class="cards">${pat.map(([t, d, hot]) => `<div class="card${hot ? " hot" : ""}"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>` : ""}
       ${tc ? `<h3 style="font-size:26px;margin:22px 0 10px">${_("En çok zorlandığın soru tipleri")}</h3><div class="cards">${tc}</div>` : ""}
       <h3 style="font-size:26px;margin:22px 0 10px">${_("Soru soru inceleme")}</h3><div class="rv">${reviewObj(m)}</div></section>`; }).join("")}
@@ -1484,7 +1503,7 @@ document.addEventListener("click", e => {
   else if (a === "fullnext") fullNext();
   else if (a === "fullquit") { if (sure(b, _("Emin misin? Tam sınav iptal olur"))) { SS().full = null; save(); location.hash = "#s-" + st.cur; } }
   else if (a === "start") prepWarn(() => startMod(m));
-  else if (a === "ans") { const r = R(m); if (r.done) return; r.ans[b.dataset.n] = b.dataset.v; save(); b.parentElement.querySelectorAll(".bub").forEach(x => x.setAttribute("aria-checked", String(x === b))); refreshProg(m); }
+  else if (a === "ans") { const r = R(m); if (r.done) return; r.ans[b.dataset.n] = b.dataset.v; save(); b.parentElement.querySelectorAll(".bub").forEach(x => x.setAttribute("aria-checked", String(x === b))); refreshProg(m); const cp = partsOf(m).find(p => p.layout === "cloze" && itemsOfPart(m, p).some(i => i.n === +b.dataset.n)), cz = cp && $(".cloze"); if (cz) cz.outerHTML = clozeHtml(cp, itemsOfPart(m, cp), r, m); }
   else if (a === "part") { part[m] = +b.dataset.p; renderObj(m); const x = $(".steps"); x && x.scrollIntoView({ block: "start" }); }
   else if (a === "submit") submit(m, false);
   else if (a === "reset") { if (sure(b, _("Emin misin? Cevaplar silinir"))) { stopAudio(); delete SS().run[m]; save(); renderSet(); } }

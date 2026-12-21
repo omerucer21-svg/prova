@@ -1,6 +1,6 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v47";
+const CACHE = "prova-v48";
 const SHELL = [
   "./",
   "./index.html",
@@ -66,6 +66,7 @@ const SHELL = [
   "./sets/de-b1-2.js",
   "./sets/en-gt-1.js",
   "./sets/en-gt-2.js",
+  "./sets/it-a1-1.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
