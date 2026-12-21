@@ -100,6 +100,7 @@
         q.pass = !!(q.pass || p.pass); q.best = Math.max(q.best || 0, p.best || 0); q.tries = Math.max(q.tries || 0, p.tries || 0);
         if (q.pass) q.need = [];
       });
+      if (x.cert && y.cert) o.cert = copy(x.cert.ts <= y.cert.ts ? x.cert : y.cert); else if (x.cert || y.cert) o.cert = copy(x.cert || y.cert); /* sertifika numarası değişmesin */
       out.decks[id] = o;
     });
     return out;

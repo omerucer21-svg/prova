@@ -598,6 +598,19 @@ function kFinish() {
   K.t = Date.now(); KV.mode = "done"; save();
 }
 
+/* Seviye sertifikası (çizim ve paylaşım cert.js'te): seviye bitince numara ve tarih bir kez verilir, sonra değişmez. */
+function kCert(d) {
+  if (!kPos(d).done || !window.PROVA_CERT) return null;
+  const K = KD(d), T = d.topics.map(t => K.tst[t.k]);
+  if (!K.cert) {
+    const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = crypto.getRandomValues(new Uint8Array(6));
+    K.cert = { no: `PRV-${d.lang.toUpperCase()}-${d.level}-${[...r].map(x => A[x % 32]).join("")}`, ts: Math.max(...T.map(x => (x.last && x.last.ts) || 0)) || Date.now() }; save();
+  }
+  const m = (window.PROVA_ACC && window.PROVA_ACC.user && window.PROVA_ACC.user.user_metadata) || {}, dt = new Date(K.cert.ts), z = n => String(n).padStart(2, "0");
+  return { lang: d.lang, level: d.level, name: ((st.profile && st.profile.name) || m.full_name || m.name || "").trim(), no: K.cert.no, ts: K.cert.ts, date: `${z(dt.getDate())}.${z(dt.getMonth() + 1)}.${dt.getFullYear()}`,
+    words: deckWords(d).length, topics: T.length, avg: Math.round(T.reduce((n, x) => n + (x.best || 0), 0) / T.length) };
+}
+
 /* ---------- görünüm ---------- */
 const kSay = (t, cls) => `<button class="ksay${cls ? " " + cls : ""}" type="button" data-kact="say" data-t="${esc(t)}" aria-label="${_("Dinle")}: ${esc(t)}">${IC.spk}</button>`;
 const kMeter = (p, cls) => `<div class="meter${cls ? " " + cls : ""}" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`;
@@ -609,6 +622,7 @@ function renderKel() {
   const L = LANGS[d.lang];
   host.innerHTML = crumb([[L.name, "#" + d.lang], [d.level + " · " + d.title]]) + `<h1 class="sr">${_("Kelime Akademisi")} · ${esc(L.name)} ${esc(d.level)}</h1>
     <div class="kac">${kLeft(d)}<section class="kc" aria-label="${_("Kelime öğrenme alanı")}">${kCenter(d)}</section>${kRight(d)}</div>`;
+  if ($("#kcertcv")) window.PROVA_CERT.mount(kCert(d));
 }
 function kFocus() { const el = $("#kelv #knext") || $("#kelv .kopt:not([disabled])") || $("#kelv .kc .btn"); if (el) el.focus({ preventScroll: true }); }
 
@@ -652,8 +666,9 @@ function kHome(d) {
   const pos = kPos(d), sel = KV.sel || (pos.done ? null : pos), L = LANGS[d.lang];
   const cards = `<p class="kalt"><button class="lnk" type="button" data-kact="cards">${KI.book}${_("Kartlarla serbest çalış")}</button></p>`, nudge = kWeakNudge(d);
   if (!sel) {
-    const nx = Object.values(DECKS).filter(x => x.lang === d.lang && x.level > d.level).sort((a, b) => a.level < b.level ? -1 : 1)[0];
+    const nx = Object.values(DECKS).filter(x => x.lang === d.lang && x.level > d.level).sort((a, b) => a.level < b.level ? -1 : 1)[0], ct = kCert(d);
     return kTop(_("Seviye tamamlandı"), 100) + nudge + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Tebrikler! {l} seviyesinin bütün konularını geçtin.", { l: esc(d.level) })}</h2>
+      ${ct ? window.PROVA_CERT.html(ct, esc) : ""}
       <p class="mut">${_("Tekrar listesindeki kelimeleri çalışmaya ya da derslere geri dönüp pekiştirmeye devam edebilirsin.")}</p>
       ${nx ? `<p><a class="btn" href="#k-${nx.id}">${_("{l} seviyesine geç", { l: esc(nx.level) })}</a></p>` : ""}</div>` + cards;
   }
@@ -711,7 +726,7 @@ function kDone(d) {
       <div class="kpass" aria-hidden="true">${kMeter(r.pct, r.pass ? "ok" : "no")}<i style="left:${K_PASS}%"></i><span style="left:${K_PASS}%">${kPct(K_PASS)}</span></div>
       ${r.pass ? `<div class="kfb ok"><span class="kfi">${IC.ok}</span><div><b>${_("“{t}” tamamlandı olarak işaretlendi.", { t: esc(t.name) })}</b><p>${r.first && nt ? _("Sıradaki konu açıldı: {t}", { t: esc(nt.name) }) : nt ? "" : _("Bu seviyenin son konusuydu.")}</p></div></div>`
         : `<div class="kfb bad"><span class="kfi">${IC.no}</span><div><b>${_("Geçme barajı %{p}. Sıradaki konu kilitli kalır.", { p: K_PASS })}</b><p>${_("Önce yanlış yaptığın kelimeleri çalış, sonra testi yeniden çöz. Sorular ve seçenekler her denemede değişir.")}</p></div></div>`}
-      ${wrongs}<p class="kgo">${r.pass ? (nt && pos.ti === s.ti + 1 ? `<button class="btn" type="button" data-kact="go" data-ti="${s.ti + 1}" data-li="0">${_("Sıradaki konuya başla")}${IC.right}</button>` : "") : `<button class="btn" type="button" data-kact="fix" data-ti="${s.ti}">${_("Yanlış kelimeleri çalış")}${IC.right}</button>`}${back}</p></div>`;
+      ${wrongs}<p class="kgo">${r.pass ? (nt && pos.ti === s.ti + 1 ? `<button class="btn" type="button" data-kact="go" data-ti="${s.ti + 1}" data-li="0">${_("Sıradaki konuya başla")}${IC.right}</button>` : pos.done && window.PROVA_CERT ? `<button class="btn" type="button" data-kact="exit">${_("Sertifikanı gör")}${IC.right}</button>` : "") : `<button class="btn" type="button" data-kact="fix" data-ti="${s.ti}">${_("Yanlış kelimeleri çalış")}${IC.right}</button>`}${back}</p></div>`;
   }
   if (s.kind === "fix") return kTop(_("Yanlışları çalış"), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Hazırsın!")}</h2>${kXpWon(s)}
     <p class="mut">${_("Yanlış yaptığın kelimelerin hepsini doğru cevapladın. Konu sonu testini yeniden çözebilirsin.")}</p>

@@ -384,6 +384,8 @@ nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .kwin{justify-items:center;text-align:center;margin-inline:auto;width:100%;padding-top:clamp(4px,2vw,20px)}
 .kwin h2{font-size:clamp(30px,3.6vw,44px)}
 .kwin .kgo{justify-content:center}.kwin .kwl,.kwin .kfb,.kwin .kh3{width:100%;text-align:start}
+@font-face{font-family:"Caveat";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/caveat-latin-600-normal.woff2) format("woff2")}
+.kcert{display:grid;gap:12px;justify-items:center;width:100%}.kcert h3{font-size:24px}.kcert canvas{width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;display:block}.kcm2{font-weight:600}.kcm2:empty{display:none}.lin{background:var(--win);color:var(--char);border-radius:5px;padding:3px 5px 4px;font-size:14px;line-height:1}
 .kbig{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:var(--win);animation:kpop .35s ease-out}
 .kbig svg{width:40px;height:40px}.kbig.ok{background:var(--ok)}.kbig.no{background:var(--no)}
 @keyframes kpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
@@ -832,6 +834,7 @@ footer p{font-size:15px}
 <script src="words/en-b1.js"></script>
 <script src="words/en-b2.js"></script>
 <script src="words/en-c1.js"></script>
+<script src="cert.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

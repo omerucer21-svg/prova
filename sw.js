@@ -1,11 +1,12 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v31";
+const CACHE = "prova-v32";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./app.js",
+  "./cert.js",
   "./words/de-a1.js",
   "./words/de-a2.js",
   "./words/de-b1.js",
@@ -28,6 +29,8 @@ const SHELL = [
   "./fonts/barlow-latin-ext-700-normal.woff2",
   "./fonts/barlow-condensed-latin-700-normal.woff2",
   "./fonts/barlow-condensed-latin-ext-700-normal.woff2",
+  "./fonts/barlow-latin-ext-600-normal.woff2",
+  "./fonts/caveat-latin-600-normal.woff2",
   "./img/hero-1400.jpg",
   "./img/hero-900.jpg",
   "./img/bg.jpg",
