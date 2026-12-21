@@ -301,6 +301,7 @@ function renderHos() {
 }
 function render() {
   if (view === "hos") renderHos();
+  else if (view === "start") deckCards();
   else if (view === "lvl") renderLvl();
   else if (view === "kel") renderKel();
   else if (view === "set") renderSet();
@@ -332,10 +333,17 @@ function renderLvl() {
 /* ---------- kelime kartları ---------- */
 const deckWords = d => d.topics.flatMap(t => t.w.map(([w, tr, def, ex]) => ({ id: t.k + "/" + w, t: t.k, w, tr, def, ex })));
 const deckProg = d => { const b = (st.words && st.words[d.id]) || {}, all = deckWords(d); return { all: all.length, known: all.filter(x => (b[x.id] || 0) >= 3).length, seen: all.filter(x => x.id in b).length }; };
+const deckCard = (d, withLang) => { const p = deckProg(d); return `<div class="lvc"><b>${esc(d.level)}</b><span>${esc(withLang ? LANGS[d.lang].name : d.title)} · ${_("{n} kelime", { n: p.all })}</span><span class="mut">${_("{k} öğrenildi", { k: p.known })}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(p.known / p.all * 100)}%"></i></div><div><a class="btn" href="#k-${d.id}">${p.seen ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`; };
 function deckList(lg) {
   const ds = Object.values(DECKS).filter(d => d.lang === lg); if (!ds.length) return "";
   return `<h2 style="margin-top:44px">${_("Kelime kartları")}</h2><p class="mut">${_("Seviyene göre kelimeleri kartlarla çalış. Bilmediğin kelimeler daha sık karşına çıkar; ilerlemen hesabına kaydedilir.")}</p>
-    <div class="lvls" style="margin-top:18px">${ds.map(d => { const p = deckProg(d); return `<div class="lvc"><b>${esc(d.level)}</b><span>${esc(d.title)} · ${_("{n} kelime", { n: p.all })}</span><span class="mut">${_("{k} öğrenildi", { k: p.known })}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(p.known / p.all * 100)}%"></i></div><div><a class="btn" href="#k-${d.id}">${p.seen ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`; }).join("")}</div>`;
+    <div class="lvls" style="margin-top:18px">${ds.map(d => deckCard(d)).join("")}</div>`;
+}
+/* Ana sayfadaki kelime bölümü: bütün dillerin desteleri, ilerlemeyle birlikte */
+function deckCards() {
+  const host = $("#deckcards"), sec = $("#kelimeler"); if (!host) return;
+  const ds = Object.values(DECKS); if (sec) sec.hidden = !ds.length;
+  host.innerHTML = ds.map(d => deckCard(d, true)).join("");
 }
 let KS = null; /* oturum: { topic, q: [id], i, flip, yes, no } */
 function kelSession(topic) {
