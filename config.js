@@ -8,3 +8,11 @@ window.PROVA_SUPABASE = window.PROVA_SUPABASE || {
   anonKey: "sb_publishable__bwJW-tFT092L9Fa0nqYjg_O4Do31u-",
   providers: ["google"]
 };
+
+/* Geri bildirim balonu (feedback.js). key: web3forms.com'dan alınan "Access Key"; sayfada görünmesi normaldir, sadece sana mail attırır.
+   mail: gönderim başarısız olursa çıkan "E-posta ile gönder" bağlantısının adresi (herkes görebilir; boşsa bağlantı çıkmaz).
+   key boşsa balon görünmez. */
+window.PROVA_FEEDBACK = window.PROVA_FEEDBACK || {
+  key: "",
+  mail: ""
+};

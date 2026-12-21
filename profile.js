@@ -290,6 +290,7 @@
       + sec(_("Nerede"), [_("Veriler Supabase'in Frankfurt (Almanya) sunucularında tutulur. Her kullanıcı sadece kendi verisine erişebilir; bu, veritabanı kurallarıyla sağlanır.")])
       + sec(_("Senin hakların"), [_("Profil sayfasından verilerinin bir kopyasını indirebilir ve hesabını silebilirsin. Hesabını silince hesaptaki bütün verilerin kalıcı olarak silinir.")])
       + sec(_("Claude ile puanlama"), [_("Site claude.ai içinde açıldığında yazma ve konuşma cevapların puanlanmak için Claude'a gönderilebilir. Bu sadece sen \"Claude ile puanla\" ya da partnerle konuşma düğmelerini kullanınca olur.")])
+      + sec(_("Geri bildirim"), [_("Geri bildirim balonundan yazdığın mesaj, eklediysen e-posta adresin, bulunduğun sayfa ve sınav bilgisi, bize e-posta olarak ulaşması için Web3Forms hizmetine gönderilir. Bu sadece sen gönder düğmesine basınca olur.")])
       + '<p class="note">' + _("Bu metin bilgilendirme amaçlıdır ve hukuki danışmanlık yerine geçmez.") + '</p>';
   }
 

@@ -15,5 +15,6 @@ Instituto Cervantes ya da İtalyan üniversiteleriyle bağlantısı yoktur; soru
 - `index.html` — sayfa ve görünüm
 - `app.js` — sınav motoru (formattan bağımsız)
 - `i18n.js` — site dili (şimdilik Türkçe ve İngilizce). Arayüz metinleri `_("Türkçe metin")` ile yazılır; sözlükte karşılığı yoksa Türkçe görünür. Sınavın kendisi kendi dilinde kalır.
+- `feedback.js` — her ekranda duran geri bildirim balonu; ayarı `config.js` içinde
 - `sets/` — deneme setleri; her set kendi sınavının formatını (bölümler, süreler, puanlama) taşır
 - `manifest.webmanifest`, `sw.js`, `icons/` — uygulama olarak kurulum ve çevrimdışı çalışma
