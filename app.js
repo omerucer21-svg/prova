@@ -274,15 +274,13 @@ function route() {
   else if (MODVIEW.test(h) && S()) { st.curMod = h.slice(2); view = "mod"; }
   else if (["lesen", "hoeren", "schreiben", "sprechen"].includes(h) && S()) { st.curMod = h; view = "mod"; }
   else if (["ara", "sonuc", "gecmis", "profil", "gizlilik", "hos"].includes(h)) view = h;
-  else if (h === "kelimeler") { view = "start"; pendingScroll = "kelimeler"; }
   else view = "start";
   const lk = locked();
   if (lk && !OPEN_VIEWS.includes(view)) view = "hos";
   else if (!lk && view === "hos") view = "start";
   document.body.classList.toggle("landing", view === "hos");
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
-  const kw = h === "kelimeler" || view === "kel";
-  $$("nav.main a").forEach(a => { const t = a.getAttribute("href").slice(1); const cur = t === "kelimeler" ? kw : t === "start" ? !kw && ["start", "lvl", "set", "ara", "mod"].includes(view) : t === view; cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  $$("nav.main a").forEach(a => { const t = a.getAttribute("href").slice(1); const cur = t === view || (t === "start" && ["lvl", "set", "ara", "mod", "kel"].includes(view)); cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   loadVoices(); render();
   if (pendingScroll && view === "start") { const el = document.getElementById(pendingScroll); pendingScroll = null; requestAnimationFrame(() => el && el.scrollIntoView({ block: "start" })); } else window.scrollTo(0, 0);
 }
@@ -879,8 +877,6 @@ function renderGecmis() {
 const sure = (b, txt) => { if (b.dataset.sure) return true; b.dataset.sure = "1"; b.textContent = txt; b.style.background = "var(--no)"; b.style.borderColor = "var(--no)"; b.style.color = "var(--win)"; return false; };
 document.addEventListener("click", e => {
   if (e.target.closest("#inst, #inst2") && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; ["#inst", "#inst2"].forEach(q => { const b = $(q); if (b) b.hidden = true; }); }); return; }
-  const nk = e.target.closest('nav.main a[href="#kelimeler"]');
-  if (nk && location.hash === "#kelimeler" && view === "start") { e.preventDefault(); const el = document.getElementById("kelimeler"); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act, m = b.dataset.m;
   if (a === "theme") { const d = document.documentElement, dark = d.dataset.theme !== "dark"; d.dataset.theme = dark ? "dark" : "light"; try { localStorage.setItem("prova.theme", d.dataset.theme); } catch (err) {} themeUi(); return; }
