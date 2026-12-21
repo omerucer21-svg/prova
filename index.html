@@ -319,6 +319,12 @@ nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .kbtns{display:flex;gap:12px;margin-top:18px;max-width:720px}
 .kbtns .btn{flex:1}
 .kbtns .kno{background:var(--fill2);color:var(--ink)}
+/* sınavdan önce eğitim uyarısı */
+.prepw{border:0;margin:auto;width:min(500px,calc(100vw - 32px));padding:clamp(22px,5vw,34px);border-radius:28px;background:var(--win);color:var(--ink)}
+.prepw::backdrop{background:rgba(8,11,20,.6)}
+.prepw h2{font-size:clamp(27px,5vw,34px);line-height:1.1;margin:0 0 12px}.prepw p{margin:0}.prepw .prepp{margin:18px 0 8px}
+.prepb{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.prepb .btn{flex:1 1 190px}
+
 /* Kelime Akademisi: solda konu yolu, ortada soru alanı, sağda profil ve ilerleme */
 .view[data-view=kel] .w{max-width:1380px}
 .kac{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr) minmax(260px,310px);gap:16px;align-items:start}

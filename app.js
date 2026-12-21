@@ -987,6 +987,26 @@ function renderSet() {
     ${s.order.some(m => runOf(m) && runOf(m).done) ? `<p style="margin-top:22px"><a class="btn hl" href="#sonuc">${_("Sonuç ve analiz")}</a></p>` : ""}
     ${s.links ? `<div class="note" style="margin-top:24px"><b>${_("Resmi örnek setler:")}</b> ${s.links.map(l => `<a href="${esc(l.url)}">${esc(l.t)}</a>`).join(" · ")}</div>` : ""}`;
 }
+/* ---------- eğitim uyarısı ----------
+   Sınavın seviyesindeki Kelime Akademisi eğitimi bitmeden tam sınav ya da modül başlatılırsa uyarı çıkar; giriş kapanmaz, isteyen yine de girer.
+   Dile ve seviyeye göre çalışır: yeni eklenen setlerde ayrıca bir şey yazmak gerekmez. O dilde eğitim yoksa uyarı da yoktur.
+   PREP_LVL: adı A1–C1 olmayan sınavların hangi eğitime baktığı (IELTS'te çoğu kurumun istediği 6.0–7.0 bandı yaklaşık B2'dir). */
+const PREP_LVL = { GT: "B2", AC: "B2", C2: "C1" };
+if (window._add) window._add("en", {"Önce {l} {v} eğitimini bitirmeni öneririz": "We recommend finishing the {l} {v} course first", "Kelime Akademisi'ndeki bu eğitimi henüz tamamlamadın. Dersleri bitirip girersen sonucun daha iyi olur, deneme de boşa gitmez.": "You haven't completed this Word Academy course yet. If you finish the lessons first, you'll do better and won't waste a mock exam.", "Tamamlanan: {p}": "Completed: {p}", "Derslere devam et": "Continue lessons", "Derslere başla": "Start lessons", "Yine de sınava gir": "Take the exam anyway"});
+function prepWarn(go) {
+  const s = S(), lv = s && (PREP_LVL[s.level] || s.level), d = s && Object.values(DECKS).find(x => x.lang === s.lang && x.level === lv);
+  if (!d || kPos(d).done) return go();
+  const p = Math.min(99, kStats(d).pct), old = $("#prepw"); if (old) old.remove();
+  const w = document.createElement("dialog"); w.id = "prepw"; w.className = "prepw"; w.setAttribute("aria-labelledby", "prepwh");
+  w.innerHTML = `<h2 id="prepwh">${_("Önce {l} {v} eğitimini bitirmeni öneririz", { l: esc(LANGS[d.lang].name), v: esc(d.level) })}</h2>
+    <p>${_("Kelime Akademisi'ndeki bu eğitimi henüz tamamlamadın. Dersleri bitirip girersen sonucun daha iyi olur, deneme de boşa gitmez.")}</p>
+    <p class="prepp"><b>${_("Tamamlanan: {p}", { p: kPct(p) })}</b></p>${kMeter(p)}
+    <div class="prepb"><a class="btn" href="#k-${d.id}" autofocus>${p ? _("Derslere devam et") : _("Derslere başla")}</a><button class="btn gh" type="button">${_("Yine de sınava gir")}</button></div>`;
+  w.addEventListener("close", () => w.remove());
+  w.addEventListener("click", e => { if (e.target === w || e.target.closest("a")) w.close(); else if (e.target.closest("button")) { w.close(); go(); } });
+  addEventListener("hashchange", () => w.close(), { once: true });
+  document.body.appendChild(w); w.showModal();
+}
 function startFull(b) {
   const s = S(), any = s.order.some(m => runOf(m) && runOf(m).start);
   if (any && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = _("Emin misin? Bu denemedeki cevapların silinir"); b.style.background = "var(--no)"; b.style.borderColor = "var(--no)"; b.style.color = "var(--win)"; return; }
@@ -1434,10 +1454,10 @@ document.addEventListener("click", e => {
   if (a === "goto") { const id = b.dataset.to; if (view !== "start") { pendingScroll = id; location.hash = "#start"; } else { const el = document.getElementById(id); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
   if (a === "feat") { featIdx += +b.dataset.d; heroPanels(); return; }
   if (a === "mode") { st.mode = b.dataset.v; save(); renderSet(); }
-  else if (a === "fullstart") startFull(b);
+  else if (a === "fullstart") { if (b.dataset.sure) startFull(b); else prepWarn(() => startFull($('[data-act="fullstart"]') || b)); }
   else if (a === "fullnext") fullNext();
   else if (a === "fullquit") { if (sure(b, _("Emin misin? Tam sınav iptal olur"))) { SS().full = null; save(); location.hash = "#s-" + st.cur; } }
-  else if (a === "start") startMod(m);
+  else if (a === "start") prepWarn(() => startMod(m));
   else if (a === "ans") { const r = R(m); if (r.done) return; r.ans[b.dataset.n] = b.dataset.v; save(); b.parentElement.querySelectorAll(".bub").forEach(x => x.setAttribute("aria-checked", String(x === b))); refreshProg(m); }
   else if (a === "part") { part[m] = +b.dataset.p; renderObj(m); const x = $(".steps"); x && x.scrollIntoView({ block: "start" }); }
   else if (a === "submit") submit(m, false);
