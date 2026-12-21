@@ -16,3 +16,6 @@ window.PROVA_FEEDBACK = window.PROVA_FEEDBACK || {
   key: "f4bcadc7-fc53-4bb1-9ed2-a8b9b7ace1a6",
   mail: ""
 };
+
+/* Google Analytics ölçüm kimliği (analytics.js). Sayfada görünmesi normaldir. Boş bırakılırsa ölçüm kapanır. */
+window.PROVA_GA_ID = "G-NFLZPXML4Y";

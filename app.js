@@ -289,7 +289,7 @@ function route() {
   document.body.classList.toggle("landing", view === "hos");
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
   lmenuClose(); navUi(); if (view !== "start" && NU.timer) { if (NU.timer !== -1) clearTimeout(NU.timer); NU.timer = null; }
-  loadVoices(); render();
+  loadVoices(); render(); window.PROVA_GA && window.PROVA_GA();
   if (pendingScroll && view === "start") { const el = document.getElementById(pendingScroll); pendingScroll = null; requestAnimationFrame(() => el && el.scrollIntoView({ block: "start" })); } else window.scrollTo(0, 0);
 }
 /* Hesapsız kullanım kapalı: hesap servisi açıksa, giriş yapmamış biri sadece giriş sayfasını ve gizlilik metnini görür. */
