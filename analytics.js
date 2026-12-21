@@ -33,15 +33,18 @@
     var s = screen(); if (!s) return;
     var url = BASE + s[0]; if (url === last) return;
     var page = { page_location: url + (last ? "" : query), page_title: "Prova · " + s[1], page_referrer: last || ref };
-    last = url;
+    var first = !last; last = url;
     gtag("set", page); /* kaydırma gibi otomatik olaylar da aynı temiz adresi kullansın */
-    gtag("event", "page_view", page);
+    if (first) start(); else gtag("event", "page_view", page);
   }
 
-  gtag("js", new Date());
-  gtag("set", { page_location: BASE + query, page_referrer: ref });
-  gtag("config", ID, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
-  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(s);
+  /* Google etiketi ilk görüntülemeyi send_page_view:false olsa da kendisi gönderiyor (22 Aralık 2026'da denendi).
+     Bu yüzden etiket ilk ekran belli olunca yüklenir ve ilk page_view ona bırakılır; elle de gönderilirse çift sayılır. */
+  function start() {
+    gtag("js", new Date());
+    gtag("config", ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(s);
+  }
 
   /* app.js her ekran değişiminde çağırır; açılıştaki kısa giriş ekranı sayılmasın diye biraz beklenir */
   window.PROVA_GA = function () { clearTimeout(timer); timer = setTimeout(send, 700); };
