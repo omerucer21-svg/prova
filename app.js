@@ -281,7 +281,7 @@ function route() {
   if (["lvl", "kel", "set"].includes(view) && LREADY(curLang)) setStudy(curLang);
   document.body.classList.toggle("landing", view === "hos");
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
-  lmenuClose(); navUi();
+  lmenuClose(); navUi(); if (view !== "start" && NU.timer) { if (NU.timer !== -1) clearTimeout(NU.timer); NU.timer = null; }
   loadVoices(); render();
   if (pendingScroll && view === "start") { const el = document.getElementById(pendingScroll); pendingScroll = null; requestAnimationFrame(() => el && el.scrollIntoView({ block: "start" })); } else window.scrollTo(0, 0);
 }
@@ -358,6 +358,50 @@ document.addEventListener("keydown", e => {
   its[n].focus();
 });
 document.addEventListener("focusin", e => { const m = $("#lmenu"); if (m && !m.hidden && !e.target.closest(".mnav")) lmenuClose(); });
+/* ---------- Gelenler: sadece site sahibi görür (ana sayfanın altında) ----------
+   Liste veritabanındaki prova_new_users fonksiyonundan gelir; fonksiyon site sahibi dışındaki herkese hata döner.
+   Sayfa açıkken 30 saniyede bir yenilenir. Son ziyaretten beri gelenler "Yeni" olarak işaretlenir. */
+if (window._add) window._add("en", {"Sadece sen görüyorsun": "Only you can see this", "Siteye": "People who", "gelenler": "joined", "Toplam kullanıcı": "Total users", "Son 24 saatte": "Last 24 hours", "Son 7 günde": "Last 7 days", "Yükleniyor…": "Loading…", "Liste şu an alınamadı. 30 saniye sonra tekrar denenecek.": "The list couldn't be loaded right now. Trying again in 30 seconds.", "Henüz kimse yok.": "No one yet.", "Yeni": "New", "Sen": "You", "İsimsiz": "No name", "{t} katıldı": "joined {t}", "son giriş {t}": "last sign-in {t}", "Hedef: {e}": "Target: {e}", "{l} çalışıyor": "Studying {l}", "{n} bölüm": "{n} sections", "Güncellendi: {t} · 30 saniyede bir yenilenir · son 50 kişi": "Updated {t} · refreshes every 30 seconds · last 50 people"});
+const NU = { rows: null, err: false, at: 0, seen: null, saved: false, timer: null };
+function nuAgo(t) {
+  const s = (Date.now() - new Date(t).getTime()) / 1000; let rtf; try { rtf = new Intl.RelativeTimeFormat(window.PROVA_LOCALE || "tr-TR", { numeric: "auto" }); } catch (e) { return ""; }
+  if (s < 45) return rtf.format(0, "second"); if (s < 3600) return rtf.format(-Math.max(1, Math.round(s / 60)), "minute");
+  if (s < 86400) return rtf.format(-Math.round(s / 3600), "hour"); if (s < 30 * 86400) return rtf.format(-Math.round(s / 86400), "day");
+  try { return new Date(t).toLocaleDateString(window.PROVA_LOCALE || "tr-TR", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; }
+}
+function adminFeed() {
+  const sec = $("#gelenler"), A = window.PROVA_ACC; if (!sec) return;
+  const on = !!(A && A.isAdmin && A.status === "in" && A.newUsers); sec.hidden = !on;
+  if (!on || view !== "start") { if (NU.timer) clearTimeout(NU.timer); NU.timer = null; return; }
+  if (NU.seen == null) { try { NU.seen = +localStorage.getItem("prova.nuSeen") || 0; } catch (e) { NU.seen = 0; } }
+  nuRender(); if (!NU.timer) nuLoad();
+}
+function nuLoad() {
+  const A = window.PROVA_ACC; NU.timer = -1;
+  const next = () => { NU.timer = view === "start" && A && A.isAdmin ? setTimeout(nuLoad, 30000) : null; };
+  if (document.hidden || !A || !A.newUsers) { next(); return; }
+  A.newUsers(50).then(r => { NU.rows = r || []; NU.err = false; NU.at = Date.now(); if (!NU.saved) { NU.saved = true; try { localStorage.setItem("prova.nuSeen", String(Date.now())); } catch (e) {} } }, () => { NU.err = true; })
+    .then(() => { nuRender(); next(); });
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && view === "start" && NU.timer && NU.timer !== -1) { clearTimeout(NU.timer); nuLoad(); } });
+function nuRender() {
+  const sec = $("#gelenler"); if (!sec || sec.hidden) return;
+  const R = NU.rows, A = window.PROVA_ACC, me = A && A.user && A.user.email, now = Date.now();
+  const within = h => (R || []).filter(x => now - new Date(x.joined_at).getTime() < h * 3600e3).length;
+  const total = R && R.length ? R[0].total : 0, capped = n => n >= (R || []).length && (R || []).length >= 50 ? n + "+" : n;
+  const tm = NU.at ? new Date(NU.at).toLocaleTimeString(window.PROVA_LOCALE || "tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
+  sec.innerHTML = `<div class="sh"><p class="eb">${_("Sadece sen görüyorsun")}</p><h2 id="nuh">${_("Siteye")} <span class="ac">${_("gelenler")}</span></h2></div>`
+    + (R ? `<div class="nustats"><span><b>${total}</b>${_("Toplam kullanıcı")}</span><span><b>${capped(within(24))}</b>${_("Son 24 saatte")}</span><span><b>${capped(within(168))}</b>${_("Son 7 günde")}</span></div>` : "")
+    + (NU.err && !R ? `<p class="alert no">${_("Liste şu an alınamadı. 30 saniye sonra tekrar denenecek.")}</p>` : !R ? `<p class="mut">${_("Yükleniyor…")}</p>` : !R.length ? `<p class="mut">${_("Henüz kimse yok.")}</p>`
+    : `<ul class="nul">${R.map(x => { const nm = x.name || "", isNew = new Date(x.joined_at).getTime() > NU.seen && NU.seen > 0, mine = me && x.email === me;
+        const ini = (nm.trim().split(/\s+/).filter(Boolean).map(w => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join("") || (x.email || "?")[0]).toUpperCase();
+        const tgt = x.target_lang && LANGS[x.target_lang] ? `<span class="pill">${_("Hedef: {e}", { e: esc(LANGS[x.target_lang].name + (x.target_level ? " " + x.target_level : "")) })}</span>` : "";
+        const stl = x.study_lang && LANGS[x.study_lang] ? `<span class="pill">${_("{l} çalışıyor", { l: esc(LANGS[x.study_lang].name) })}</span>` : "";
+        const xp = x.xp ? `<span class="pill">${Math.round(x.xp)} XP</span>` : "", sc = +x.sections ? `<span class="pill">${_("{n} bölüm", { n: x.sections })}</span>` : "";
+        return `<li class="${isNew ? "new" : ""}"><span class="nuav" aria-hidden="true">${esc(ini)}</span><div class="nux"><b>${esc(nm || _("İsimsiz"))}${isNew ? ` <span class="pill hl">${_("Yeni")}</span>` : ""}${mine ? ` <span class="pill">${_("Sen")}</span>` : ""}</b><span>${esc(x.email || "")}</span></div>`
+          + `<div class="nuc">${stl}${tgt}${xp}${sc}</div><div class="nut"><b>${esc(_("{t} katıldı", { t: nuAgo(x.joined_at) }))}</b>${x.last_seen ? `<span>${esc(_("son giriş {t}", { t: nuAgo(x.last_seen) }))}</span>` : ""}</div></li>`; }).join("")}</ul>`)
+    + (R ? `<p class="mut nunote">${_("Güncellendi: {t} · 30 saniyede bir yenilenir · son 50 kişi", { t: tm })}</p>` : "");
+}
 function renderHos() {
   const L = window.PROVA_UI === "en" ? "en" : "tr";
   $$("[data-ld]").forEach(im => { const f = `img/land/${im.dataset.ld}-desk-${L}.jpg`; if (!im.getAttribute("src")) im.src = f; });
@@ -365,7 +409,7 @@ function renderHos() {
 }
 function render() {
   if (view === "hos") renderHos();
-  else if (view === "start") deckCards();
+  else if (view === "start") { deckCards(); adminFeed(); }
   else if (view === "lvl") renderLvl();
   else if (view === "kel") renderKel();
   else if (view === "set") renderSet();
@@ -1340,7 +1384,7 @@ function boot(d) {
   addEventListener("hashchange", route);
   route(); caps();
   const A = window.PROVA_ACC;
-  if (A) { A.on(() => { const lk = locked(); if ((lk && !OPEN_VIEWS.includes(view)) || (!lk && view === "hos")) route(); else if (view === "profil" || view === "gecmis") render(); acctUi(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
+  if (A) { A.on(() => { const lk = locked(); if ((lk && !OPEN_VIEWS.includes(view)) || (!lk && view === "hos")) route(); else if (view === "profil" || view === "gecmis") render(); acctUi(); adminFeed(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
   document.addEventListener("click", e => {
     const b = e.target.closest && e.target.closest("[data-lact]"); if (!b || !A) return;
     if (b.dataset.lact === "login") {

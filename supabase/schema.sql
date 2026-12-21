@@ -99,3 +99,51 @@ revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
 revoke all on function public.handle_new_user() from public, anon, authenticated;
 revoke all on function public.touch_updated_at() from public, anon, authenticated;
+
+-- 5) Site sahibi için "Gelenler" listesi (ana sayfanın altında, sadece site sahibi görür, sadece görüntüleme)
+create table if not exists public.site_admins (
+  user_id uuid primary key references auth.users (id) on delete cascade
+);
+alter table public.site_admins enable row level security;
+revoke all on public.site_admins from anon, authenticated;
+-- Site sahibini eklemek için (e-postayı kendi adresinle değiştir):
+-- insert into public.site_admins (user_id) select id from auth.users where email = 'SENIN@EPOSTAN' on conflict do nothing;
+
+create or replace function public.prova_is_admin()
+returns boolean
+language sql stable security definer set search_path = ''
+as $$
+  select exists (select 1 from public.site_admins a where a.user_id = auth.uid());
+$$;
+
+create or replace function public.prova_new_users(lim integer default 50)
+returns table (
+  joined_at timestamptz, last_seen timestamptz, name text, email text,
+  target_lang text, target_level text, study_lang text, xp numeric, sections bigint, total bigint
+)
+language plpgsql stable security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.site_admins a where a.user_id = auth.uid()) then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  return query
+  select u.created_at, u.last_sign_in_at,
+    coalesce(nullif(p.display_name, ''), u.raw_user_meta_data->>'full_name', u.raw_user_meta_data->>'name'),
+    u.email::text, p.target_lang, p.target_level,
+    s.data->'study'->>'lang',
+    case when jsonb_typeof(s.data->'xp'->'total') = 'number' then (s.data->'xp'->>'total')::numeric end,
+    (select count(*) from public.attempts t where t.user_id = u.id),
+    count(*) over ()
+  from auth.users u
+  left join public.profiles p on p.id = u.id
+  left join public.user_state s on s.user_id = u.id
+  order by u.created_at desc
+  limit least(greatest(coalesce(lim, 50), 1), 200);
+end
+$$;
+
+revoke all on function public.prova_is_admin() from public, anon;
+grant execute on function public.prova_is_admin() to authenticated;
+revoke all on function public.prova_new_users(integer) from public, anon;
+grant execute on function public.prova_new_users(integer) to authenticated;
