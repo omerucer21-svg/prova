@@ -971,7 +971,7 @@ function renderSet() {
       ${full ? `<a class="btn" href="#ara">${_("Devam et")}</a>` : `<button class="btn" type="button" data-act="fullstart">${_("Tam sınavı başlat")}</button>`}</section>`}
     <h2 class="setsub">${_("Ya da tek modül çalış")}</h2>
     <div class="mods">${s.order.map(m => { const M = MOD(m), St = status(m), r = runOf(m), answered = M.kind === "obj" && r ? Object.keys(r.ans).length : 0, tot = M.kind === "obj" ? allItems(m).length : 0;
-      return `<article class="mod"><h2>${esc(M.name)} <small>${esc(M.tr)}</small></h2><p class="mut">${esc(M.info || "")}</p>
+      return `<article class="mod"><h2><span translate="no">${esc(M.name)}</span> <small>${esc(M.tr)}</small></h2><p class="mut">${esc(M.info || "")}</p>
         <p class="st">${St.k === "run" ? `<span class="pill run">${IC.clock}${St.t}${answered ? " · " + answered + "/" + tot : ""}</span>` : St.k === "new" ? `<span class="pill">${St.t}</span>` : pillFor(St.k, isBand(s)) + " " + esc(St.t)}${r && r.mode === "practice" && r.start ? _(" <span class=\"pill\">pratik</span>") : ""}</p>
         <div class="row"><a class="btn" href="#m-${m}">${St.k === "new" ? _("Başlat") : St.k === "run" ? _("Devam et") : _("İncele")}</a>${r && r.done ? `<button class="btn gh" type="button" data-act="reset" data-m="${m}">${_("Yeniden çöz")}</button>` : ""}</div></article>`; }).join("")}</div>
     ${s.order.some(m => runOf(m) && runOf(m).done) ? `<p style="margin-top:22px"><a class="btn hl" href="#sonuc">${_("Sonuç ve analiz")}</a></p>` : ""}
@@ -1172,7 +1172,7 @@ function textTask(k, r) {
   const n = words(r.text[k.n] || "");
   return `<section class="task"><div class="ph"><h2>${esc(S().ui.part)} ${k.n}</h2><p class="mut">${k.minutes ? `${_("yaklaşık")} ${k.minutes} ${_("dakika ·")} ` : ""}${_("yaklaşık")} ${k.words} ${_("kelime")}</p></div>
     <p class="instr">${esc(k.situation)}</p>${k.quote ? `<div class="quote"><b>${esc(k.quote.who)}</b><br>${esc(k.quote.text)}</div>` : ""}<p class="instr" style="margin-top:8px">${esc(k.prompt)}</p>
-    ${k.points_list && k.points_list.length ? `<ul>${k.points_list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${k.hint ? `<p class="mut">${esc(k.hint)}</p>` : ""}
+    ${k.points_list && k.points_list.length ? `<ul>${k.points_list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${k.hint ? `<p class="mut" translate="no">${esc(k.hint)}</p>` : ""}
     <div class="grid2" style="margin-top:10px"><label class="sr" for="sch${k.n}">Metin ${k.n}</label><textarea id="sch${k.n}" data-act="text" data-k="${k.n}" ${r.done ? "readonly" : ""} spellcheck="false" autocomplete="off">${esc(r.text[k.n] || "")}</textarea>${r.done ? "" : micBtn("sch" + k.n)}</div>
     <p class="wc"><span><b id="wc${k.n}">${n}</b> ${_("kelime · hedef yaklaşık")} ${k.words}</span><span>${wcHint(n, k.words)}</span></p></section>`;
 }
@@ -1224,7 +1224,7 @@ const ta = (id, r, ph, h) => `<div class="grid2"><label class="sr" for="${id}">$
 function teilHtml(t, r) {
   const s = S(), id = "sp" + t.n;
   let h = `<section class="task"><div class="ph"><h2>${esc(s.ui.part)} ${t.n} · ${esc(t.title)}</h2>${t.minutes ? `<p class="mut">${_("yaklaşık")} ${t.minutes} ${_("dakika")}</p>` : ""}</div>
-    ${t.situation ? `<p class="instr">${esc(t.situation)}</p>` : ""}${t.task ? `<p style="margin-top:8px">${esc(t.task)}</p>` : ""}
+    ${t.situation ? `<p class="instr">${esc(t.situation)}</p>` : ""}${t.task ? `<p translate="no" style="margin-top:8px">${esc(t.task)}</p>` : ""}
     ${t.list ? `<ul>${t.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     ${t.slides ? `<div class="slides">${t.slides.map((x, i) => `<div class="slide"><b>${i + 1}. ${esc(x.h)}</b>${esc(x.d)}</div>`).join("")}</div>` : ""}
     ${t.cards ? `<p class="ctx">${esc(t.cardsTitle || "")}</p><div class="chips cards">${t.cards.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}`;
@@ -1234,14 +1234,14 @@ function teilHtml(t, r) {
       ${r.done ? "" : `${ta(id, r, t.hint || _("Yaz ya da konuş…"), 90)}<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" data-act="say" data-t="${t.n}">${_("Gönder")}</button>${chat.length ? "" : `<button class="btn gh" type="button" data-act="pturn" data-t="${t.n}">${_("Partner başlasın")}</button>`}${AU.tts ? `<button class="btn gh" type="button" data-act="voicepartner" aria-pressed="${!!r.voice}">${IC.spk}${r.voice ? _("Partner sesli") : _("Partner sessiz")}</button>` : ""}</p><p class="mut" id="pstat${t.n}"></p>`}`
       : ta(id, r, t.hint || _("Önerilerini ve kullanacağın kalıpları yaz."));
   } else if (t.mode === "feedback") {
-    h += `<h3 style="font-size:24px;margin-top:14px">${_("Partnerinin sunumu:")} ${esc(t.partnerTopic)}</h3>
+    h += `<h3 style="font-size:24px;margin-top:14px">${_("Partnerinin sunumu:")} <span translate="no">${esc(t.partnerTopic)}</span></h3>
       ${audioSource() ? `<p style="margin:10px 0"><button class="btn" type="button" data-act="playtalk" data-t="${t.n}">${IC.spk}${_("Sunumu dinle")}</button></p><p class="mut">${_("Gerçek sınavda sunumu sadece dinlersin. Metne takılırsan bak.")}</p>` : ""}
       <details class="tr" ${audioSource() ? "" : "open"}><summary>${_("Sunumun metni")}</summary><div class="paper">${t.partnerTalk.map(x => `<p>${esc(x)}</p>`).join("")}</div></details>
       ${ta(id + "a", r, t.hint || _("Geri bildirim ve bir soru"))}
       ${SAMPLE ? `${r.partner[t.n] ? `<p class="msg pt" style="margin-top:12px"><small>${_("Partner (Claude) senin sunumun hakkında")}</small>${esc(r.partner[t.n])}</p>` : ""}${r.done ? "" : `<p style="margin:10px 0"><button class="btn gh" type="button" data-act="pask" data-t="${t.n}">${_("Partner sunumum hakkında soru sorsun")}</button></p>`}<p class="mut" id="pstat${t.n}"></p>${r.partner[t.n] ? ta(id + "b", r, _("Partnerin sorusuna cevabın"), 90) : ""}` : ""}`;
   } else if (t.mode === "cards") {
-    h += `<p class="mut" style="margin-top:8px">${esc(t.youDo || "")}</p>${ta(id + "a", r, t.hintA || _("Senin cümlelerin"))}
-      ${SAMPLE ? `${r.partner[t.n] ? `<p class="msg pt" style="margin-top:12px"><small>Partner (Claude)</small>${esc(r.partner[t.n])}</p>` : ""}${r.done ? "" : `<p style="margin:10px 0"><button class="btn gh" type="button" data-act="pask" data-t="${t.n}">${_("Partner bana sorsun")}</button></p>`}<p class="mut" id="pstat${t.n}"></p>${r.partner[t.n] ? ta(id + "b", r, _("Partnere cevabın"), 80) : ""}` : (t.partnerSample ? `<p class="mut" style="margin-top:8px">${_("Partnerin örneğin şunu sorabilir:")} <i>${esc(t.partnerSample)}</i></p>${ta(id + "b", r, _("Cevabın"), 80)}` : "")}`;
+    h += `<p class="mut" translate="no" style="margin-top:8px">${esc(t.youDo || "")}</p>${ta(id + "a", r, t.hintA || _("Senin cümlelerin"))}
+      ${SAMPLE ? `${r.partner[t.n] ? `<p class="msg pt" style="margin-top:12px"><small>Partner (Claude)</small>${esc(r.partner[t.n])}</p>` : ""}${r.done ? "" : `<p style="margin:10px 0"><button class="btn gh" type="button" data-act="pask" data-t="${t.n}">${_("Partner bana sorsun")}</button></p>`}<p class="mut" id="pstat${t.n}"></p>${r.partner[t.n] ? ta(id + "b", r, _("Partnere cevabın"), 80) : ""}` : (t.partnerSample ? `<p class="mut" style="margin-top:8px">${_("Partnerin örneğin şunu sorabilir:")} <i translate="no">${esc(t.partnerSample)}</i></p>${ta(id + "b", r, _("Cevabın"), 80)}` : "")}`;
   } else {
     h += `${ta(id, r, t.hint || _("Konuş ya da yaz."), t.slides ? 200 : 140)}${t.words ? `<p class="wc"><span><b>${words(r.text[id] || "")}</b> ${_("kelime")}</span><span>${esc(t.words)}</span></p>` : ""}`;
   }
@@ -1335,7 +1335,7 @@ function reviewObj(m) {
     const sorted = [...its].sort((a, b) => okAns(a, r.ans[a.n]) - okAns(b, r.ans[b.n]) || a.n - b.n);
     return `<details ${c < its.length ? "open" : ""}><summary>${esc(s.ui.part)} ${p.n} · ${c}/${its.length} ${_("doğru")}</summary>
       ${sorted.map(i => { const ok = okAns(i, r.ans[i.n]); return `<div class="ri"><div class="h">${ok ? `<span class="pill ok">${IC.ok}${_("doğru")}</span>` : `<span class="pill no">${IC.no}${_("yanlış")}</span>`}<b>${i.n}.</b> <span>${esc(i.q || i.who || i.pre || "")}</span></div>
-        ${ok ? "" : `<p>${_("Senin cevabın:")} <b>${esc(label(i, p, r.ans[i.n]))}</b> ${_("· Doğru:")} <b>${esc(label(i, p, i.a))}</b></p>`}
+        ${ok ? "" : `<p>${_("Senin cevabın:")} <b${r.ans[i.n] == null ? "" : ' translate="no"'}>${esc(label(i, p, r.ans[i.n]))}</b> ${_("· Doğru:")} <b translate="no">${esc(label(i, p, i.a))}</b></p>`}
         ${i.ev && i.ev !== "—" ? `<p class="ev">${esc(i.ev)}</p>` : ""}<p>${esc(i.why)}</p></div>`; }).join("")}
       ${p.vocab ? `<p style="margin-top:10px"><b>${_("Bu bölümün kelimeleri")}</b></p><div class="voc">${p.vocab.map(([d, t]) => `<span><b>${esc(d)}</b> = ${esc(_(t))}</span>`).join("")}</div>` : ""}</details>`;
   }).join("");
@@ -1350,7 +1350,7 @@ function reviewGrade(m) {
     ${raw.gesamt_tr ? `<p class="note">${esc(raw.gesamt_tr)}</p>` : ""}
     <div class="scroll"><table class="stack"><thead><tr><th>${_("Bölüm")}</th><th>${_("Ölçütler")}</th><th>${_("Puan")}</th></tr></thead><tbody>${blocks.map(b => { const gr = g.grades[b.id] || {}; const sum = b.rubric.reduce((a, c) => a + (+gr[c.k] || 0), 0), mx = b.rubric.reduce((a, c) => a + c.steps[0], 0); return `<tr><td><b>${esc(b.name)}</b></td><td>${b.rubric.map(c => `${esc(c.name)} ${gr[c.k] ?? "–"}/${c.steps[0]}`).join(" · ")}</td><td><b>${sum}/${mx}</b></td></tr>`; }).join("")}</tbody></table></div>
     ${list.filter(t => t.kommentar_tr).map(t => `<p style="margin-top:10px"><b>${esc(s.ui.part)} ${esc(t.n)}:</b> ${esc(t.kommentar_tr)}</p>`).join("")}
-    ${errs.length ? `<h3 style="font-size:24px;margin-top:18px">${_("En önemli hatalar")}</h3><div class="rv">${errs.map(f => `<div class="ri"><p class="ev">${esc(f.falsch)}</p><p><b>${_("Doğrusu:")}</b> <span style="font-family:'Source Serif 4',Georgia,serif">${esc(f.richtig)}</span></p><p class="mut">${esc(f.grund_tr)}</p></div>`).join("")}</div>` : ""}`;
+    ${errs.length ? `<h3 style="font-size:24px;margin-top:18px">${_("En önemli hatalar")}</h3><div class="rv">${errs.map(f => `<div class="ri"><p class="ev">${esc(f.falsch)}</p><p><b>${_("Doğrusu:")}</b> <span translate="no" style="font-family:'Source Serif 4',Georgia,serif">${esc(f.richtig)}</span></p><p class="mut">${esc(f.grund_tr)}</p></div>`).join("")}</div>` : ""}`;
 }
 function verdict(s) {
   const pts = Object.fromEntries(s.order.map(m => [m, modPts(m)])), measured = s.order.filter(m => pts[m] != null);
