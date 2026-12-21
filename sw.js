@@ -1,6 +1,6 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v38";
+const CACHE = "prova-v39";
 const SHELL = [
   "./",
   "./index.html",
@@ -27,6 +27,16 @@ const SHELL = [
   "./words/en-b2-cumle.js",
   "./words/en-c1.js",
   "./words/en-c1-cumle.js",
+  "./words/it-a1.js",
+  "./words/it-a1-cumle.js",
+  "./words/it-a2.js",
+  "./words/it-a2-cumle.js",
+  "./words/it-b1.js",
+  "./words/it-b1-cumle.js",
+  "./words/it-b2.js",
+  "./words/it-b2-cumle.js",
+  "./words/it-c1.js",
+  "./words/it-c1-cumle.js",
   "./i18n.js",
   "./translate.js",
   "./config.js",
