@@ -89,13 +89,13 @@
     } else if (any) {
       h += '<div class="pweak ok"><div class="pwt"><span class="pwi">' + IC.ok + '</span><div><h3>' + _("Zayıf kelimen yok") + '</h3><p>' + _("Derslerde ve testlerde yanlış yaptığın kelimeler burada toplanır. Onları çalışmak 2 kat XP getirir.") + '</p></div></div></div>';
     }
-    /* desteler */
-    var ds = W.decks.filter(function (d) { return lg || d.started; });
+    /* desteler: sadece çalışmaya başlanan seviyeler */
+    var ds = W.decks.filter(function (d) { return d.started; });
     if (ds.length) h += '<ul class="pdecks">' + ds.map(function (d) {
       return '<li><span class="pdl">' + esc(d.level) + '</span><div class="pdx"><b>' + (lg ? '' : esc(L[d.lang].name) + ' ') + esc(d.title) + '</b><div class="meter"><i style="width:' + d.pct + '%"></i></div>'
         + '<span class="mut">' + _("%{p} · {k} / {a} kelime · {l} / {la} ders · {t} / {ta} konu", { p: d.pct, k: d.known, a: d.all, l: d.les, la: d.lesAll, t: d.top, ta: d.topAll }) + '</span></div>'
         + (d.rev ? '<button class="pdw" type="button" data-pact="weak" data-deck="' + esc(d.id) + '">' + _("{n} zayıf", { n: d.rev }) + '</button>' : '')
-        + '<a class="btn gh" href="#k-' + esc(d.id) + '">' + (d.started ? _("Devam et") : _("Başla")) + '</a></li>';
+        + '<a class="btn gh" href="#k-' + esc(d.id) + '">' + _("Devam et") + '</a></li>';
     }).join("") + '</ul>';
     h += '<p class="mut pxr">' + IB + _("XP: doğru cevap {a} · zayıf kelimede {b} · ilk kez biten ders {c} · ilk kez geçilen konu {d}", { a: xp.rules.ok, b: xp.rules.weak, c: xp.rules.les, d: xp.rules.topic }) + '</p>';
     return h + '</section>';
