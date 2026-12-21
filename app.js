@@ -278,9 +278,10 @@ function route() {
   const lk = locked();
   if (lk && !OPEN_VIEWS.includes(view)) view = "hos";
   else if (!lk && view === "hos") view = "start";
+  if (["lvl", "kel", "set"].includes(view) && LREADY(curLang)) setStudy(curLang);
   document.body.classList.toggle("landing", view === "hos");
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
-  $$("nav.main a").forEach(a => { const t = a.getAttribute("href").slice(1); const cur = t === view || (t === "start" && ["lvl", "set", "ara", "mod", "kel"].includes(view)); cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  lmenuClose(); navUi();
   loadVoices(); render();
   if (pendingScroll && view === "start") { const el = document.getElementById(pendingScroll); pendingScroll = null; requestAnimationFrame(() => el && el.scrollIntoView({ block: "start" })); } else window.scrollTo(0, 0);
 }
@@ -294,6 +295,69 @@ function locked() {
   if (/[?&]code=/.test(location.search)) return false; /* Google'dan dönülüyor, oturum birazdan açılır */
   try { return !localStorage.getItem("prova.auth"); } catch (e) { return true; }
 }
+if (window._add) window._add("en", {"Çalıştığın dil: {l}. Değiştir": "Language you're studying: {l}. Change", "Hangi dili çalışıyorsun?": "Which language are you studying?", "Önce dilini seç. Denemeler ve Kelime Akademisi seçtiğin dile göre açılır.": "Choose your language first. Mock exams and the Word Academy open for the language you pick.", "Denemeler ve Kelime Akademisi seçtiğin dile göre açılır.": "Mock exams and the Word Academy open for the language you pick.", "Bugün kazandığın XP · günlük hedef {g} XP": "XP earned today · daily goal {g} XP", "{n} XP": "{n} XP", "zayıf kelime 2×": "weak word 2×", "+{n} XP kazandın": "You earned +{n} XP", "Bugün {a} / {g} XP": "Today {a} / {g} XP", "{n} zayıf kelimen var": "You have {n} weak words", "Yeni derse geçmeden önce onları tekrar et. Zayıf kelimelerde her doğru cevap 2 kat XP getirir.": "Review them before you start a new lesson. Every correct answer on a weak word earns double XP.", "Şimdi tekrar et": "Review now", "Bir kelime üst üste 2 kez doğru bilinince listeden çıkar. Her doğru cevap 2 kat XP getirir.": "A word leaves the list after 2 correct answers in a row. Each correct answer earns double XP.", "Kelime ve XP": "Words and XP", "Kelime Akademisi'ne git": "Go to the Word Academy", "Önce çalışacağın dili seç. Kelime ilerlemen, XP'n ve zayıf kelimelerin burada görünür.": "Choose the language you're studying first. Your word progress, XP and weak words will show up here.", "Bu hafta günlük XP: {v}": "Daily XP this week: {v}", "Toplam XP": "Total XP", "Bu hafta +{n} XP": "+{n} XP this week", "Bugün": "Today", "Günlük hedefe {n} XP kaldı": "{n} XP to your daily goal", "Günlük hedef tamam": "Daily goal reached", "Öğrenilen kelime": "Words learned", "{l}, bütün seviyeler": "{l}, all levels", "Çalıştığın bütün desteler": "All decks you've studied", "Zayıf kelimelerin": "Your weak words", "Derslerde ve testlerde yanlış cevapladığın kelimeler. Her doğru cevap 2 kat XP getirir; üst üste 2 kez doğru bilince listeden çıkar.": "Words you got wrong in lessons and tests. Each correct answer earns double XP; a word leaves the list after 2 correct answers in a row.", "{n} kez yanlış": "wrong {n}×", "+{n} kelime daha": "+{n} more words", "{l} · {n} kelime": "{l} · {n} words", "{l} zayıf kelimelerini çalış ({n})": "Study {l} weak words ({n})", "Zayıf kelimeleri çalış ({n})": "Study weak words ({n})", "Zayıf kelimen yok": "No weak words", "Derslerde ve testlerde yanlış yaptığın kelimeler burada toplanır. Onları çalışmak 2 kat XP getirir.": "Words you get wrong in lessons and tests collect here. Studying them earns double XP.", "%{p} · {k} / {a} kelime · {l} / {la} ders · {t} / {ta} konu": "{p}% · {k} / {a} words · {l} / {la} lessons · {t} / {ta} topics", "{n} zayıf": "{n} weak", "Başla": "Start", "XP: doğru cevap {a} · zayıf kelimede {b} · ilk kez biten ders {c} · ilk kez geçilen konu {d}": "XP: correct answer {a} · weak word {b} · first lesson completed {c} · first topic passed {d}"});
+/* ---------- üst menü: çalışılan dil ----------
+   Kullanıcı önce dilini seçer; "Denemeler" o dilin sayfasına, "Kelime Akademisi" o dilin destesine gider.
+   Seçim st.study'de tutulur ve hesaba yazılır. Bir dilin sayfasına girmek de seçimi o dile çevirir. */
+const LREADY = k => setsFor(k).length > 0 || Object.values(DECKS).some(d => d.lang === k);
+function studyLang() {
+  const x = st.study && st.study.lang; if (x && LANGS[x] && LREADY(x)) return x;
+  const p = st.profile && st.profile.lang; return p && LANGS[p] && LREADY(p) ? p : null;
+}
+function setStudy(k) { if (!LANGS[k] || !LREADY(k) || (st.study && st.study.lang === k)) return; st.study = { lang: k, t: Date.now() }; save(); }
+const lvOrd = (a, b) => a.level < b.level ? -1 : a.level > b.level ? 1 : 0;
+/* Dilin destesi: en son çalışılan, yoksa profildeki hedef seviye, yoksa en alt seviye */
+function deckFor(k) {
+  const ds = Object.values(DECKS).filter(d => d.lang === k).sort(lvOrd); if (!ds.length) return null;
+  const kd = (st.kel && st.kel.decks) || {}, last = ds.filter(d => kd[d.id] && kd[d.id].t).sort((a, b) => kd[b.id].t - kd[a.id].t)[0];
+  if (last) return last;
+  const p = st.profile || {}; return (p.lang === k && ds.find(d => d.level === p.level)) || ds[0];
+}
+function navUi() {
+  const lg = studyLang(), L = lg && LANGS[lg], b = $("#lpick"), dk = lg && deckFor(lg);
+  if (b) {
+    b.classList.toggle("need", !lg);
+    const c = b.querySelector(".lcode"), n = b.querySelector(".lnm"); if (c) c.textContent = lg ? lg.toUpperCase() : "?"; if (n) n.textContent = lg ? L.name : _("Dil seç");
+    b.setAttribute("aria-label", lg ? _("Çalıştığın dil: {l}. Değiştir", { l: L.name }) : _("Dil seç"));
+  }
+  $$("nav.main a[data-nav]").forEach(a => { a.classList.toggle("need", !lg); a.setAttribute("href", !lg ? "#start" : a.dataset.nav === "exam" ? "#" + lg : dk ? "#k-" + dk.id : "#" + lg); });
+  $$("nav.main a").forEach(a => { const k = a.dataset.nav, cur = k === "exam" ? ["lvl", "set", "ara", "mod"].includes(view) : k === "kel" ? view === "kel" : a.getAttribute("href").slice(1) === view; cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  const nav = $("nav.main"), c = nav && nav.querySelector("[aria-current]"); if (nav && nav.scrollWidth > nav.clientWidth) { const l = c ? c.offsetLeft - nav.offsetLeft : 0, r = c ? l + c.offsetWidth : 0; nav.scrollLeft = !c || r <= nav.clientWidth ? 0 : r - nav.clientWidth + 8; }
+}
+let lmNeed = null; /* dil seçmeden "Denemeler" ya da "Kelime Akademisi"ne tıklandıysa, seçimden sonra oraya gidilir */
+function lmenuOpen(need) {
+  const m = $("#lmenu"), b = $("#lpick"); if (!m || !b) return;
+  lmNeed = need || null; const lg = studyLang();
+  m.innerHTML = `<p class="lmh">${_("Hangi dili çalışıyorsun?")}</p>` + (need || !lg ? `<p class="lmp need">${_("Önce dilini seç. Denemeler ve Kelime Akademisi seçtiğin dile göre açılır.")}</p>` : `<p class="lmp">${_("Denemeler ve Kelime Akademisi seçtiğin dile göre açılır.")}</p>`)
+    + Object.entries(LANGS).map(([k, L]) => { const ok = LREADY(k), on = k === lg;
+      return `<button type="button" class="lmi" data-lang="${k}" aria-pressed="${on}"${ok ? "" : " disabled"}><span class="lcode" aria-hidden="true">${k.toUpperCase()}</span><span class="lx"><b lang="${k}">${esc(L.native)}</b><span>${esc(L.name)} · ${esc(L.exam)}</span></span>${on ? IC.ok.replace("<svg", '<svg class="lok"') : ok ? "" : `<span class="pill">${_("Yakında")}</span>`}</button>`; }).join("");
+  m.hidden = false; b.setAttribute("aria-expanded", "true");
+  const f = m.querySelector('.lmi[aria-pressed="true"]') || m.querySelector(".lmi:not(:disabled)"); if (f) f.focus({ preventScroll: true });
+}
+function lmenuClose(focus) { const m = $("#lmenu"), b = $("#lpick"); if (!m || m.hidden) return; m.hidden = true; if (b) b.setAttribute("aria-expanded", "false"); lmNeed = null; if (focus && b) b.focus(); }
+function lmenuPick(k) {
+  if (!LANGS[k] || !LREADY(k)) return;
+  const need = lmNeed, was = view; st.study = { lang: k, t: Date.now() }; save(); lmenuClose();
+  const dk = deckFor(k), to = (need === "kel" || (!need && was === "kel")) && dk ? "#k-" + dk.id : !need && ["profil", "gecmis", "sonuc"].includes(was) ? null : "#" + k;
+  if (!to) { navUi(); render(); $("#lpick") && $("#lpick").focus(); return; }
+  if (location.hash === to) route(); else location.hash = to;
+}
+document.addEventListener("click", e => {
+  const t = e.target; if (!t || !t.closest) return;
+  if (t.closest("#lpick")) { const m = $("#lmenu"); m && m.hidden ? lmenuOpen() : lmenuClose(); return; }
+  const it = t.closest("#lmenu .lmi"); if (it) { if (!it.disabled) lmenuPick(it.dataset.lang); return; }
+  const nv = t.closest("nav.main a[data-nav]"); if (nv && !studyLang()) { e.preventDefault(); lmenuOpen(nv.dataset.nav); return; }
+  if (!t.closest("#lmenu")) lmenuClose();
+});
+document.addEventListener("keydown", e => {
+  const m = $("#lmenu"); if (!m || m.hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); lmenuClose(true); return; }
+  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+  const its = [...m.querySelectorAll(".lmi:not(:disabled)")]; if (!its.length) return; e.preventDefault();
+  const i = its.indexOf(document.activeElement), n = e.key === "Home" ? 0 : e.key === "End" ? its.length - 1 : e.key === "ArrowDown" ? (i + 1) % its.length : (i - 1 + its.length) % its.length;
+  its[n].focus();
+});
+document.addEventListener("focusin", e => { const m = $("#lmenu"); if (m && !m.hidden && !e.target.closest(".mnav")) lmenuClose(); });
 function renderHos() {
   const L = window.PROVA_UI === "en" ? "en" : "tr";
   $$("[data-ld]").forEach(im => { const f = `img/land/${im.dataset.ld}-desk-${L}.jpg`; if (!im.getAttribute("src")) im.src = f; });
@@ -359,7 +423,8 @@ const KI = {
   rep: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
   book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
-  down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2 4.5 13.6h6.2L9.8 22l9.7-12.3h-6.3z"/></svg>'
 };
 const kShuf = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const kDay = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -402,6 +467,39 @@ function kStreak() { const days = kRoot().days; let n = 0, t = Date.now(); if (!
 function kLog() { const r = kRoot(), k = kDay(); r.days[k] = (r.days[k] || 0) + 1; const ks = Object.keys(r.days).sort(); if (ks.length > 60) ks.slice(0, ks.length - 60).forEach(x => delete r.days[x]); }
 const kRevIds = d => Object.entries(KD(d).rev).filter(([id]) => kWords(d)[id]).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0)).map(([id]) => id);
 
+/* ---------- XP ----------
+   Doğru cevap 10 XP; tekrar listesindeki (zayıf) kelimede 20 XP; ilk kez biten ders +20; ilk kez geçilen konu +50; kartta "Biliyorum" 2 XP.
+   st.xp = { total, days: { "YYYY-MM-DD": xp }, t }. İlk açılışta mevcut ilerlemeden bir başlangıç değeri hesaplanır. */
+const XP = { ok: 10, weak: 20, les: 20, topic: 50, card: 2, day: 50 };
+function xpRoot() {
+  if (!st.xp) {
+    let tot = 0; const kd = (st.kel && st.kel.decks) || {};
+    Object.values(DECKS).forEach(d => { const k = kd[d.id]; if (k) { Object.values(k.les || {}).forEach(a => { tot += (a.length || 0) * XP.les; }); Object.values(k.tst || {}).forEach(x => { if (x && x.pass) tot += XP.topic; }); } if (st.words && st.words[d.id]) tot += deckProg(d).known * XP.ok; });
+    st.xp = { total: tot, days: {}, t: 0 };
+  }
+  st.xp.days = st.xp.days || {}; return st.xp;
+}
+function xpAdd(n) {
+  if (!n) return 0; const x = xpRoot(), k = kDay();
+  x.total = (x.total || 0) + n; x.days[k] = (x.days[k] || 0) + n; x.t = Date.now();
+  const ks = Object.keys(x.days).sort(); if (ks.length > 90) ks.slice(0, ks.length - 90).forEach(z => delete x.days[z]);
+  return n;
+}
+const xpToday = () => xpRoot().days[kDay()] || 0;
+function xpWeek() { const x = xpRoot(), t0 = new Date(); t0.setHours(12, 0, 0, 0); const mon = t0.getTime() - ((t0.getDay() + 6) % 7) * K_DAY; return [...Array(7)].map((z, i) => { const t = mon + i * K_DAY; return { t, n: x.days[kDay(t)] || 0, today: kDay(t) === kDay(), future: t > Date.now() + K_DAY / 2 }; }); }
+/* Profil için kelime özeti: bir dilin (ya da çalışılmış bütün destelerin) ilerlemesi ve zayıf kelimeler */
+function wordSummary(lang) {
+  const kd = (st.kel && st.kel.decks) || {};
+  const ds = Object.values(DECKS).filter(d => lang ? d.lang === lang : !!(kd[d.id] && kd[d.id].t)).sort((a, b) => a.lang === b.lang ? lvOrd(a, b) : a.lang < b.lang ? -1 : 1);
+  const decks = ds.map(d => { const p = deckProg(d), on = !!kd[d.id], S2 = on ? kStats(d) : { les: 0, all: d.topics.reduce((n, t) => n + kLessons(d, t).length, 0), top: 0, topAll: d.topics.length, pct: 0 };
+    return { id: d.id, lang: d.lang, level: d.level, title: d.title, all: p.all, known: p.known, les: S2.les, lesAll: S2.all, top: S2.top, topAll: S2.topAll, pct: S2.pct, rev: on ? kRevIds(d).length : 0, started: !!(on && kd[d.id].t) || p.seen > 0 }; });
+  const weak = ds.filter(d => kd[d.id]).flatMap(d => Object.entries(KD(d).rev).filter(([id]) => kWords(d)[id]).map(([id, r]) => { const x = kWords(d)[id]; return { deck: d.id, lang: d.lang, level: d.level, w: x.w, mean: kMean(x), n: r.n || 1, ts: r.ts || 0 }; }))
+    .sort((a, b) => b.n - a.n || b.ts - a.ts);
+  return { decks, weak, xp: { total: xpRoot().total || 0, today: xpToday(), goal: XP.day, week: xpWeek(), rules: XP } };
+}
+let pendingRev = null; /* profilden "zayıf kelimeleri çalış": desteyi açınca tekrar testi hemen başlar */
+function startReview(id) { if (!DECKS[id]) return; pendingRev = id; if (location.hash === "#k-" + id) route(); else location.hash = "#k-" + id; }
+
 /* Soru: dir "f" = kelime → anlam, "r" = anlam → kelime. 3 seçenek, çeldiriciler önce aynı konudan. */
 function kQ(d, id, dir) {
   const W = kWords(d), x = W[id], key = dir === "f" ? kMean : (y => y.w), all = deckWords(d);
@@ -430,6 +528,8 @@ function kAnswer(o) {
   const d = DECKS[curDeck], K = KD(d), good = o === q.id;
   st.words = st.words || {}; const box = st.words[d.id] = st.words[d.id] || {}, r = K.rev[q.id];
   q.pick = o;
+  const weak = s.kind === "review" || s.kind === "fix" || (!!r && !s.miss.includes(q.id));
+  q.xp = good ? xpAdd(weak ? XP.weak : XP.ok) : 0; q.weak = weak; s.xp = (s.xp || 0) + q.xp;
   box[q.id] = good ? Math.min((box[q.id] || 0) + 1, 4) : 0;
   if (!good) K.rev[q.id] = { n: (r ? r.n || 0 : 0) + 1, s: 0, ts: Date.now() };
   else if (r) { r.s = (r.s || 0) + 1; if (r.s >= K_REV_OK) delete K.rev[q.id]; }
@@ -440,12 +540,12 @@ function kAnswer(o) {
 function kFinish() {
   const s = KV.s, d = DECKS[curDeck], K = KD(d), t = d.topics[s.ti];
   if (s.kind === "lesson") {
-    const before = kAllLes(d, t), a = K.les[t.k] = K.les[t.k] || []; if (!a.includes(s.li)) a.push(s.li);
+    const before = kAllLes(d, t), a = K.les[t.k] = K.les[t.k] || []; if (!a.includes(s.li)) { a.push(s.li); s.xp = (s.xp || 0) + xpAdd(XP.les); }
     s.res = { first: s.n - s.miss.length, opened: !before && kAllLes(d, t) && !kPassed(d, t), ready: kAllLes(d, t) && !kPassed(d, t) };
   } else if (s.kind === "test") {
     const pct = Math.round(s.ok / s.n * 100), pass = pct >= K_PASS, prev = K.tst[t.k] || {};
     K.tst[t.k] = { pass: !!prev.pass || pass, best: Math.max(prev.best || 0, pct), tries: (prev.tries || 0) + 1, last: { c: s.ok, n: s.n, pct, ts: Date.now() }, need: pass || prev.pass ? [] : s.miss.slice() };
-    s.res = { pct, pass, first: pass && !prev.pass };
+    s.res = { pct, pass, first: pass && !prev.pass }; if (s.res.first) s.xp = (s.xp || 0) + xpAdd(XP.topic);
   } else if (s.kind === "fix") { if (K.tst[t.k]) K.tst[t.k].need = []; s.res = {}; }
   else s.res = { pct: Math.round(s.ok / s.n * 100), left: kRevIds(d).length };
   K.t = Date.now(); KV.mode = "done"; save();
@@ -458,6 +558,7 @@ const kWordRow = (d, id) => { const x = kWords(d)[id]; return x ? `<li><span><b 
 function renderKel() {
   const d = DECKS[curDeck], host = $("#kelv"); if (!d || !host) return;
   if (KV.deck !== curDeck) kReset();
+  if (pendingRev === curDeck) { pendingRev = null; KV.sel = null; KV.mode = "home"; if (kRevIds(d).length) kStart("review"); }
   const L = LANGS[d.lang];
   host.innerHTML = crumb([[L.name, "#" + d.lang], [d.level + " · " + d.title]]) + `<h1 class="sr">${_("Kelime Akademisi")} · ${esc(L.name)} ${esc(d.level)}</h1>
     <div class="kac">${kLeft(d)}<section class="kc" aria-label="${_("Kelime öğrenme alanı")}">${kCenter(d)}</section>${kRight(d)}</div>`;
@@ -488,7 +589,7 @@ function kLeft(d) {
 function kTop(label, p, count, exit) {
   const sk = kStreak();
   return `<div class="kch"><b>${label}</b>${p == null ? "" : kMeter(p)}${count ? `<span class="kcnt">${count}</span>` : ""}
-    <span class="kfire${sk ? " on" : ""}" title="${_("Gün serisi: üst üste çalıştığın gün sayısı")}">${KI.fire}${sk === 1 ? _("1 gün") : _("{n} gün", { n: sk })}</span>${exit ? `<button class="rnd kexit" type="button" data-kact="exit" aria-label="${_("Çık, yola dön")}" title="${_("Çık, yola dön")}">${KI.x}</button>` : ""}</div>`;
+    <span class="kchip2"><span class="kfire${sk ? " on" : ""}" title="${_("Gün serisi: üst üste çalıştığın gün sayısı")}">${KI.fire}${sk === 1 ? _("1 gün") : _("{n} gün", { n: sk })}</span><span class="kxp${xpToday() >= XP.day ? " on" : ""}" title="${_("Bugün kazandığın XP · günlük hedef {g} XP", { g: XP.day })}">${KI.bolt}${_("{n} XP", { n: xpToday() })}</span></span>${exit ? `<button class="rnd kexit" type="button" data-kact="exit" aria-label="${_("Çık, yola dön")}" title="${_("Çık, yola dön")}">${KI.x}</button>` : ""}</div>`;
 }
 function kCenter(d) {
   if (KV.mode === "cards") return kCards(d);
@@ -496,12 +597,16 @@ function kCenter(d) {
   if (KV.mode === "done" && KV.s && KV.s.res) return kDone(d);
   return kHome(d);
 }
+function kWeakNudge(d) {
+  const n = kRevIds(d).length; if (n < 3) return "";
+  return `<div class="kweak"><span class="kfi">${KI.rep}</span><div><b>${_("{n} zayıf kelimen var", { n })}</b><p>${_("Yeni derse geçmeden önce onları tekrar et. Zayıf kelimelerde her doğru cevap 2 kat XP getirir.")}</p></div><button class="btn" type="button" data-kact="rev">${_("Şimdi tekrar et")}<span class="x2">2× XP</span></button></div>`;
+}
 function kHome(d) {
   const pos = kPos(d), sel = KV.sel || (pos.done ? null : pos), L = LANGS[d.lang];
-  const cards = `<p class="kalt"><button class="lnk" type="button" data-kact="cards">${KI.book}${_("Kartlarla serbest çalış")}</button></p>`;
+  const cards = `<p class="kalt"><button class="lnk" type="button" data-kact="cards">${KI.book}${_("Kartlarla serbest çalış")}</button></p>`, nudge = kWeakNudge(d);
   if (!sel) {
     const nx = Object.values(DECKS).filter(x => x.lang === d.lang && x.level > d.level).sort((a, b) => a.level < b.level ? -1 : 1)[0];
-    return kTop(_("Seviye tamamlandı"), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Tebrikler! {l} seviyesinin bütün konularını geçtin.", { l: esc(d.level) })}</h2>
+    return kTop(_("Seviye tamamlandı"), 100) + nudge + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Tebrikler! {l} seviyesinin bütün konularını geçtin.", { l: esc(d.level) })}</h2>
       <p class="mut">${_("Tekrar listesindeki kelimeleri çalışmaya ya da derslere geri dönüp pekiştirmeye devam edebilirsin.")}</p>
       ${nx ? `<p><a class="btn" href="#k-${nx.id}">${_("{l} seviyesine geç", { l: esc(nx.level) })}</a></p>` : ""}</div>` + cards;
   }
@@ -509,7 +614,7 @@ function kHome(d) {
   const head = kTop(_("Konu {a} / {b}", { a: sel.ti + 1, b: d.topics.length }) + " · " + esc(t.name), tp);
   if (sel.li < 0) {
     const tst = kTest(d, t), need = kNeed(d, t), n = Math.min(K_TEST, t.w.length), open = kTestOpen(d, sel.ti);
-    return head + `<div class="khome"><p class="eb">${kPassed(d, t) ? _("Geçildi") : _("Sıradaki hedef")}</p><h2>${_("Konu sonu testi")}<span>${esc(t.name)}</span></h2>
+    return head + nudge + `<div class="khome"><p class="eb">${kPassed(d, t) ? _("Geçildi") : _("Sıradaki hedef")}</p><h2>${_("Konu sonu testi")}<span>${esc(t.name)}</span></h2>
       <ul class="kfacts"><li>${_("{n} soru, sadece bu konunun kelimelerinden", { n })}</li><li>${kTr() ? _("{l} → Türkçe ve Türkçe → {l} sorular", { l: esc(L.name) }) : _("Kelimeden anlama ve anlamdan kelimeye sorular")}</li><li>${_("Her soruda 3 seçenek; sorular ve seçenekler her denemede karışır")}</li><li>${_("Geçme barajı %{p}. Geçersen sıradaki konu açılır.", { p: K_PASS })}</li></ul>
       ${tst ? `<p class="kprev">${_("Son deneme: %{a} · En iyi: %{b} · {n}. deneme", { a: tst.last.pct, b: tst.best, n: tst.tries })}</p>` : ""}
       ${!open ? `<p class="note">${_("Bu test, konunun bütün dersleri bitince açılır.")}</p>`
@@ -518,7 +623,7 @@ function kHome(d) {
         : `<p class="kgo"><button class="btn" type="button" data-kact="go" data-ti="${sel.ti}" data-li="-1">${tst ? _("Testi yeniden çöz") : _("Testi başlat")}${IC.right}</button></p>`}</div>` + cards;
   }
   const ids = Ls[sel.li], dn = kLesDone(d, t, sel.li), op = kLesOpen(d, sel.ti, sel.li);
-  return head + `<div class="khome"><p class="eb">${dn ? _("Tamamlanan ders") : _("Sıradaki hedef")}</p><h2>${_("Ders {a} / {b}", { a: sel.li + 1, b: Ls.length })}<span>${esc(t.name)}</span></h2>
+  return head + nudge + `<div class="khome"><p class="eb">${dn ? _("Tamamlanan ders") : _("Sıradaki hedef")}</p><h2>${_("Ders {a} / {b}", { a: sel.li + 1, b: Ls.length })}<span>${esc(t.name)}</span></h2>
     <p class="mut">${_("{n} kelime. Her soruda 3 seçenek var; yanlış yaptığın kelime dersin sonunda tekrar sorulur ve tekrar listene eklenir.", { n: ids.length })}</p>
     <details class="kpre"><summary>${_("Bu dersin kelimelerine göz at")}</summary><ul class="kwl">${ids.map(id => kWordRow(d, id)).join("")}</ul></details>
     <p class="kgo">${op ? `<button class="btn" type="button" data-kact="go" data-ti="${sel.ti}" data-li="${sel.li}">${dn ? _("Dersi tekrar et") : _("Derse başla")}${IC.right}</button>` : `<span class="note">${_("Bu ders, önceki ders bitince açılır.")}</span>`}</p></div>` + cards;
@@ -531,7 +636,7 @@ function kQView(d) {
     : `<p class="kqk">${_("Hangi kelime bu anlama geliyor?")}</p><h2 class="kqw">${esc(kMean(x))}</h2>`;
   const opts = q.opts.map((o, i) => { const y = kWords(d)[o], txt = q.dir === "f" ? kMean(y) : y.w, st2 = !answered ? "" : o === q.id ? " ok" : o === q.pick ? " bad" : " dim";
     return `<button type="button" class="kopt${st2}" data-kact="ans" data-o="${esc(o)}"${answered ? " disabled" : ""}${q.dir === "r" ? ` lang="${d.lang}"` : ""}><span class="kk" aria-hidden="true">${i + 1}</span><span class="kot">${esc(txt)}</span>${st2 === " ok" ? `<span class="kmk">${IC.ok}</span>` : st2 === " bad" ? `<span class="kmk">${IC.no}</span>` : ""}</button>`; }).join("");
-  const fb = !answered ? "" : `<div class="kfb ${good ? "ok" : "bad"}" id="kfb" role="status"><span class="kfi">${good ? IC.ok : IC.no}</span><div><b>${good ? _("Doğru!") : _("Yanlış")}</b>
+  const fb = !answered ? "" : `<div class="kfb ${good ? "ok" : "bad"}" id="kfb" role="status"><span class="kfi">${good ? IC.ok : IC.no}</span><div><span class="kfbh"><b>${good ? _("Doğru!") : _("Yanlış")}</b>${good && q.xp ? `<em class="kxpg${q.weak ? " x2" : ""}">+${q.xp} XP${q.weak ? " · " + _("zayıf kelime 2×") : ""}</em>` : ""}</span>
       <p>${good ? `<span lang="${d.lang}">${esc(x.w)}</span> = ${esc(kMean(x))}` : _("Doğru cevap:") + ` <strong${q.dir === "r" ? ` lang="${d.lang}"` : ""}>${esc(q.dir === "f" ? kMean(x) : x.w)}</strong>`}</p>${!good && (s.kind === "lesson" || s.kind === "fix") ? `<p class="ksm">${_("Bu kelime biraz sonra tekrar sorulacak ve tekrar listene eklendi.")}</p>` : !good ? `<p class="ksm">${_("Tekrar listene eklendi.")}</p>` : ""}</div></div>
     <div class="kwc">${kSay(x.w, "big")}<div><p><b lang="${d.lang}">${esc(x.w)}</b> <span class="kar">→ ${esc(kMean(x))}</span></p>${kTr() ? `<p class="mut" lang="en">${esc(x.def)}</p>` : ""}<p class="kex" lang="${d.lang}">“${esc(x.ex)}” <button class="lnk" type="button" data-kact="say" data-t="${esc(x.ex)}">${_("Cümleyi dinle")}</button></p></div></div>`;
   return kTop(label, done / s.n * 100, `${done} / ${s.n}`, true) + `<div class="kq">
@@ -539,13 +644,14 @@ function kQView(d) {
     <div class="kopts" role="group" aria-label="${_("Seçenekler")}">${opts}</div>
     ${answered ? fb + `<p class="kgo"><button class="btn" id="knext" type="button" data-kact="next" aria-describedby="kfb">${s.i + 1 >= s.q.length ? _("Bitir") : _("Devam et")}${IC.right}</button></p>` : `<p class="khint mut">${_("İpucu: 1, 2, 3 tuşlarıyla da seçebilirsin.")}</p>`}</div>`;
 }
+const kXpWon = s => s.xp ? `<p class="kxpwon">${KI.bolt}${_("+{n} XP kazandın", { n: s.xp })}<span>${_("Bugün {a} / {g} XP", { a: xpToday(), g: XP.day })}</span></p>` : "";
 function kDone(d) {
   const s = KV.s, r = s.res, t = d.topics[s.ti], pos = kPos(d);
   const wrongs = s.miss.length ? `<h3 class="kh3">${_("Yanlış yaptığın kelimeler")}</h3><ul class="kwl">${s.miss.map(id => kWordRow(d, id)).join("")}</ul>` : "";
   const back = `<button class="btn gh" type="button" data-kact="exit">${_("Yola dön")}</button>`;
   if (s.kind === "lesson") {
     const nx = !r.ready && pos.ti === s.ti && pos.li >= 0 ? pos.li : null;
-    return kTop(_("Konu {a}", { a: s.ti + 1 }) + " · " + _("Ders {n}", { n: s.li + 1 }), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Ders tamamlandı!")}</h2>
+    return kTop(_("Konu {a}", { a: s.ti + 1 }) + " · " + _("Ders {n}", { n: s.li + 1 }), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Ders tamamlandı!")}</h2>${kXpWon(s)}
       <p class="mut">${_("{n} kelime · {f} tanesini ilk denemede bildin.", { n: s.n, f: r.first })}</p>
       ${r.opened ? `<div class="kfb ok"><span class="kfi">${KI.flag}</span><div><b>${_("Konu sonu testi açıldı!")}</b><p>${_("“{t}” konusunun bütün derslerini bitirdin. Testi %{p} ve üstüyle geçersen sıradaki konu açılır.", { t: esc(t.name), p: K_PASS })}</p></div></div>` : ""}
       ${wrongs}<p class="kgo">${r.ready ? `<button class="btn" type="button" data-kact="${r.opened && !kNeed(d, t).length ? "go" : "test"}" data-ti="${s.ti}" data-li="-1">${_("Konu sonu testine geç")}${IC.right}</button>` : nx != null ? `<button class="btn" type="button" data-kact="go" data-ti="${s.ti}" data-li="${nx}">${_("Sonraki derse başla")}${IC.right}</button>` : ""}${back}</p></div>`;
@@ -553,17 +659,17 @@ function kDone(d) {
   if (s.kind === "test") {
     const nt = d.topics[s.ti + 1];
     return kTop(_("Konu sonu testi") + " · " + esc(t.name), 100) + `<div class="khome kwin"><span class="kbig ${r.pass ? "ok" : "no"}">${r.pass ? IC.ok : IC.no}</span>
-      <h2>${r.pass ? _("Tebrikler, konuyu geçtin!") : _("Bu sefer baraja ulaşamadın")}</h2>
+      <h2>${r.pass ? _("Tebrikler, konuyu geçtin!") : _("Bu sefer baraja ulaşamadın")}</h2>${kXpWon(s)}
       <div class="ktiles"><div><span>${_("Toplam soru")}</span><b>${s.n}</b></div><div class="ok"><span>${_("Doğru")}</span><b>${s.ok}</b></div><div class="no"><span>${_("Yanlış")}</span><b>${s.n - s.ok}</b></div><div class="${r.pass ? "ok" : "no"}"><span>${_("Başarı")}</span><b>${kPct(r.pct)}</b></div></div>
       <div class="kpass" aria-hidden="true">${kMeter(r.pct, r.pass ? "ok" : "no")}<i style="left:${K_PASS}%"></i><span style="left:${K_PASS}%">${kPct(K_PASS)}</span></div>
       ${r.pass ? `<div class="kfb ok"><span class="kfi">${IC.ok}</span><div><b>${_("“{t}” tamamlandı olarak işaretlendi.", { t: esc(t.name) })}</b><p>${r.first && nt ? _("Sıradaki konu açıldı: {t}", { t: esc(nt.name) }) : nt ? "" : _("Bu seviyenin son konusuydu.")}</p></div></div>`
         : `<div class="kfb bad"><span class="kfi">${IC.no}</span><div><b>${_("Geçme barajı %{p}. Sıradaki konu kilitli kalır.", { p: K_PASS })}</b><p>${_("Önce yanlış yaptığın kelimeleri çalış, sonra testi yeniden çöz. Sorular ve seçenekler her denemede değişir.")}</p></div></div>`}
       ${wrongs}<p class="kgo">${r.pass ? (nt && pos.ti === s.ti + 1 ? `<button class="btn" type="button" data-kact="go" data-ti="${s.ti + 1}" data-li="0">${_("Sıradaki konuya başla")}${IC.right}</button>` : "") : `<button class="btn" type="button" data-kact="fix" data-ti="${s.ti}">${_("Yanlış kelimeleri çalış")}${IC.right}</button>`}${back}</p></div>`;
   }
-  if (s.kind === "fix") return kTop(_("Yanlışları çalış"), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Hazırsın!")}</h2>
+  if (s.kind === "fix") return kTop(_("Yanlışları çalış"), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Hazırsın!")}</h2>${kXpWon(s)}
     <p class="mut">${_("Yanlış yaptığın kelimelerin hepsini doğru cevapladın. Konu sonu testini yeniden çözebilirsin.")}</p>
     <p class="kgo"><button class="btn" type="button" data-kact="go" data-ti="${s.ti}" data-li="-1">${_("Testi yeniden çöz")}${IC.right}</button>${back}</p></div>`;
-  return kTop(_("Tekrar testi"), 100) + `<div class="khome kwin"><span class="kbig ${r.pct >= K_PASS ? "ok" : "no"}">${r.pct >= K_PASS ? IC.ok : IC.no}</span><h2>${_("Tekrar testi bitti")}</h2>
+  return kTop(_("Tekrar testi"), 100) + `<div class="khome kwin"><span class="kbig ${r.pct >= K_PASS ? "ok" : "no"}">${r.pct >= K_PASS ? IC.ok : IC.no}</span><h2>${_("Tekrar testi bitti")}</h2>${kXpWon(s)}
     <div class="ktiles"><div><span>${_("Toplam soru")}</span><b>${s.n}</b></div><div class="ok"><span>${_("Doğru")}</span><b>${s.ok}</b></div><div class="no"><span>${_("Yanlış")}</span><b>${s.n - s.ok}</b></div><div><span>${_("Başarı")}</span><b>${kPct(r.pct)}</b></div></div>
     <p class="mut">${r.left ? _("Listede {n} kelime kaldı. Bir kelime üst üste 2 kez doğru bilinince listeden çıkar.", { n: r.left }) : _("Tekrar listen boşaldı. Harika!")}</p>
     ${wrongs}<p class="kgo">${r.left ? `<button class="btn" type="button" data-kact="rev">${_("Yeniden çöz")}${IC.right}</button>` : ""}${back}</p></div>`;
@@ -607,14 +713,14 @@ function kRight(d) {
   return `<aside class="kr" aria-label="${_("Profilin ve ilerlemen")}">
     <section class="kcard kprof"><div class="kpt"><span class="kav">${photo ? `<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" decoding="async">` : esc(ini)}<em>${esc(d.level)}</em></span>
       <div class="kx"><b>${esc(name || _("Profilim"))}</b><span>${esc(L.name)} · ${esc(d.level)}</span></div><a class="rnd" href="#profil" aria-label="${_("Profil sayfası")}" title="${_("Profil sayfası")}">${IC.right}</a></div>
-      <div class="kpst"><span class="kfire${sk ? " on" : ""}">${KI.fire}<b>${sk}</b> ${_("gün seri")}</span><span>${KI.book}<b>${known}</b> ${_("kelime öğrenildi")}</span></div>
+      <div class="kpst"><span class="kfire${sk ? " on" : ""}">${KI.fire}<b>${sk}</b> ${_("gün seri")}</span><span>${KI.book}<b>${known}</b> ${_("kelime öğrenildi")}</span><span>${KI.bolt}<b>${xpRoot().total || 0}</b> XP</span></div>
       <div class="kbar"><span>${_("Seviye ilerlemesi")}</span><b>${kPct(S2.pct)}</b>${kMeter(S2.pct)}</div>
       <dl class="kdl"><div><dt>${_("Tamamlanan ders")}</dt><dd>${S2.les} / ${S2.all}</dd></div><div><dt>${_("Tamamlanan konu")}</dt><dd>${S2.top} / ${S2.topAll}</dd></div>
         <div><dt>${_("Seviye")}</dt><dd>${esc(d.level)}</dd></div><div><dt>${_("Aktif konu")}</dt><dd>${pos.done ? _("Hepsi tamamlandı") : esc(d.topics[pos.ti].name)}</dd></div>
         <div class="kfull"><dt>${_("Sıradaki hedef")}</dt><dd>${pos.done ? "—" : pos.li < 0 ? _("Konu sonu testi") : _("Ders {n}", { n: pos.li + 1 })}</dd></div></dl></section>
     <section class="kcard krev"><h2 class="kch2">${KI.rep}<span>${_("Tekrar çalışılacak kelimeler")}</span><em>${rev.length}</em></h2>
       ${rev.length ? `<ul class="kwl">${shown.map(id => kWordRow(d, id)).join("")}</ul>${rev.length > 5 ? `<button class="lnk kmore" type="button" data-kact="revall">${KV.revAll ? _("Daha az göster") : _("Tümünü göster ({n})", { n: rev.length })}</button>` : ""}
-        <p class="kgo"><button class="btn" type="button" data-kact="rev">${_("Tekrar testini çöz")}</button></p><p class="ksm mut">${_("Bir kelime üst üste 2 kez doğru bilinince listeden çıkar.")}</p>`
+        <p class="kgo"><button class="btn" type="button" data-kact="rev">${_("Tekrar testini çöz")}<span class="x2">2× XP</span></button></p><p class="ksm mut">${_("Bir kelime üst üste 2 kez doğru bilinince listeden çıkar. Her doğru cevap 2 kat XP getirir.")}</p>`
         : `<p class="mut">${_("Henüz yanlış yaptığın kelime yok. Derslerde ve testlerde yanlış cevapladığın kelimeler buraya gelir.")}</p>`}</section>
     <section class="kcard kweek"><h2 class="kch2"><span>${_("Bu hafta")}</span><em class="okb">${act} / 7</em></h2>
       <div class="kdays">${wk.map(x => `<div class="${x.n ? "on" : ""}${x.today ? " now" : ""}" title="${_("{n} cevap", { n: x.n })}"><i style="height:${x.n ? Math.max(18, Math.round(x.n / mx * 100)) : 10}%"></i><span>${esc(wd(x.t))}</span></div>`).join("")}</div></section>
@@ -643,7 +749,7 @@ document.addEventListener("click", e => {
   else if (a === "again") { kelSession(KS.topic); }
   else if (a === "yes" || a === "no") {
     const id = KS.q[KS.i]; st.words = st.words || {}; const box = st.words[d.id] = st.words[d.id] || {}, K = KD(d);
-    if (a === "yes") { box[id] = Math.min((box[id] || 0) + 1, 4); KS.yes++; }
+    if (a === "yes") { box[id] = Math.min((box[id] || 0) + 1, 4); KS.yes++; xpAdd(XP.card); }
     else { box[id] = 0; KS.no++; K.rev[id] = { n: ((K.rev[id] || {}).n || 0) + 1, s: 0, ts: Date.now() }; if (KS.q.slice(KS.i + 1).indexOf(id) < 0) KS.q.splice(Math.min(KS.i + 4, KS.q.length), 0, id); }
     KS.i++; KS.flip = false; K.t = Date.now(); kLog(); save();
   }
@@ -1156,6 +1262,8 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act, m = b.dataset.m;
   if (a === "theme") { const d = document.documentElement, dark = d.dataset.theme !== "dark"; d.dataset.theme = dark ? "dark" : "light"; try { localStorage.setItem("prova.theme", d.dataset.theme); } catch (err) {} themeUi(); return; }
+  if (a === "startexam") { const lg = studyLang(); if (lg) location.hash = "#" + lg; else lmenuOpen("exam"); return; }
+  if (a === "lpickopen") { window.scrollTo(0, 0); lmenuOpen(b.dataset.need || null); return; }
   if (a === "goto") { const id = b.dataset.to; if (view !== "start") { pendingScroll = id; location.hash = "#start"; } else { const el = document.getElementById(id); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
   if (a === "feat") { featIdx += +b.dataset.d; heroPanels(); return; }
   if (a === "mode") { st.mode = b.dataset.v; save(); renderSet(); }
@@ -1228,7 +1336,7 @@ function boot(d) {
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (view === "mod" && st.curMod === "hoeren") render(); }; }
   window.claude?.hot?.snapshot?.(() => st);
   langCards(); heroPanels(); themeUi();
-  window.PROVA = { getState: () => st, setState: n => { st = migrate(n) || st; save(); render(); }, save, rerender: () => render(), esc, IC, LANGS, SETS, TAGS, pillFor };
+  window.PROVA = { getState: () => st, setState: n => { st = migrate(n) || st; save(); render(); navUi(); }, save, rerender: () => render(), esc, IC, LANGS, SETS, TAGS, pillFor, DECKS, studyLang, deckFor, wordSummary, startReview, kelDays: () => Object.keys((st.kel && st.kel.days) || {}) };
   addEventListener("hashchange", route);
   route(); caps();
   const A = window.PROVA_ACC;

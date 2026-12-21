@@ -88,12 +88,36 @@ html.shot body::before,html.shot #inst{display:none!important}html.shot .win{mar
 header.top{display:flex;align-items:center;gap:14px;padding:18px clamp(16px,2.6vw,30px) 14px;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;color:var(--ink);text-decoration:none;font-size:30px;font-family:var(--fh);font-weight:700;letter-spacing:-.005em;line-height:1}
 .brand .ac{font-style:normal}
-nav.main{display:flex;gap:2px;background:var(--fill);border-radius:999px;padding:5px;margin-inline:auto}
-nav.main a{color:var(--ink);text-decoration:none;padding:0 20px;min-height:40px;display:flex;align-items:center;border-radius:999px;font-weight:600;font-size:16px}
+nav.main{display:flex;gap:2px;background:var(--fill);border-radius:999px;padding:5px}
+nav.main a{color:var(--ink);text-decoration:none;padding:0 16px;min-height:40px;display:flex;align-items:center;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap}
+nav.main a.need{color:var(--mut)}nav.main .ns{display:none}
+/* çalışılan dil: üst menüde, denemeler ve Kelime Akademisi bu dile göre açılır */
+.mnav{display:flex;align-items:center;gap:8px;margin-inline:auto;position:relative}
+.lpick{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:5px 14px 5px 5px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap}
+.lpick:hover{background:var(--fill2)}
+.lcode{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--char);color:var(--win);font-family:var(--fh);font-weight:700;font-size:16px;letter-spacing:.03em}
+.lpick .cv{width:16px;height:16px;color:var(--mut);transition:transform .15s}
+.lpick[aria-expanded=true] .cv{transform:rotate(180deg)}
+.lpick.need{background:var(--hl);color:#141824}.lpick.need:hover{background:#ffd60a}.lpick.need .lcode{background:#141824;color:var(--hl)}.lpick.need .cv{color:#141824}
+.lmenu{position:absolute;top:calc(100% + 10px);inset-inline-start:0;z-index:60;width:min(400px,calc(100vw - 32px));background:var(--win);border-radius:26px;padding:10px;box-shadow:0 28px 70px -24px rgba(20,30,80,.42),0 0 0 1px var(--line)}
+.lmenu[hidden]{display:none}
+.lmh{padding:12px 12px 2px;font-family:var(--fh);font-size:24px;font-weight:700;line-height:1.1}
+.lmp{padding:4px 12px 12px;color:var(--mut);font-size:15px;line-height:1.4}
+.lmp.need{margin:6px 4px 10px;padding:10px 14px;border-radius:16px;background:var(--acct);color:var(--accd);font-weight:600}
+.lmi{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 14px 8px 8px;border:0;border-radius:18px;background:none;text-align:start;cursor:pointer;color:var(--ink)}
+.lmi:hover:not(:disabled){background:var(--fill)}
+.lmi .lcode{width:44px;height:44px;background:var(--fill2);color:var(--ink)}
+.lmi[aria-pressed=true]{background:var(--fill)}.lmi[aria-pressed=true] .lcode{background:var(--char);color:var(--win)}
+.lmi .lx{flex:1;display:grid;line-height:1.25}.lmi .lx b{font-size:17px}.lmi .lx span{font-size:14px;color:var(--mut)}
+.lmi .lok{width:22px;height:22px;color:var(--char);flex:none}
+.lmi:disabled{cursor:not-allowed}.lmi:disabled .lx,.lmi:disabled .lcode{opacity:.5}
+.lmi .pill{background:var(--fill);font-size:13px}
 nav.main a:hover{background:var(--fill2)}
 nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .tright{display:flex;gap:8px;align-items:center}
-@media(max-width:760px){nav.main{order:3;width:100%;margin:0}nav.main a{flex:1;justify-content:center;padding:0 8px}.tright{margin-inline-start:auto}.cta .lbl{display:none}.cta{padding:0 18px}#inst{display:none}}
+@media(max-width:1320px){header.top #inst{display:none}}
+@media(max-width:1180px){.mnav{order:3;width:100%;justify-content:center}.tright{margin-inline-start:auto}}
+@media(max-width:760px){.mnav{justify-content:flex-start}nav.main{flex:1;overflow-x:auto;scrollbar-width:none}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:1 0 auto;justify-content:center;padding:0 12px;font-size:15px}nav.main .nl{display:none}nav.main .ns{display:inline}.lpick{padding-inline-end:10px;gap:6px}.lpick .lnm{display:none}.lmenu{inset-inline-start:0}.tright{margin-inline-start:auto}.cta .lbl{display:none}.cta{padding:0 18px}#inst{display:none}}
 
 /* açılış */
 .view{display:none}.view.on{display:block}
@@ -518,7 +542,7 @@ select{min-height:44px;border:1px solid var(--edge);border-radius:999px;padding:
 .hdrlogin{display:none!important}
 body.landing .hdrlogin{display:inline-flex!important;background:var(--ink);color:var(--win)}
 body.landing .tright{margin-inline-start:auto}
-body.landing nav.main,body.landing #inst,body.landing .tright .cta,body.landing #themebtn,body.landing .pcredit{display:none!important}
+body.landing .mnav,body.landing nav.main,body.landing #inst,body.landing .tright .cta,body.landing #themebtn,body.landing .pcredit{display:none!important}
 .ldhero{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(32px,5vw,64px);padding-top:clamp(12px,3vw,40px);padding-bottom:72px}
 .ldcopy{flex:1 1 420px;min-width:0}.ldcopy .eb{color:var(--char)}
 .ldh1{font-family:var(--fh);font-weight:700;font-size:clamp(52px,6.4vw,92px);line-height:.96;letter-spacing:-.01em;margin:14px 0 22px}
@@ -609,6 +633,52 @@ th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:700px){.verdict{margin:0 8px}}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.brow{grid-template-columns:5.5em minmax(0,1fr) 4.5em}.tile .n{font-size:48px}}
+/* XP ve zayıf kelimeler (Kelime Akademisi) */
+.kxp{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:15px;color:var(--mut);padding:5px 12px 5px 9px;border-radius:999px;background:var(--win);white-space:nowrap;font-variant-numeric:tabular-nums}
+.kxp svg{width:17px;height:17px;color:var(--char)}.kxp.on{background:var(--oks);color:var(--ok)}.kxp.on svg{color:var(--ok)}
+.kfbh{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.kxpg{display:inline-flex;align-items:center;font-style:normal;font-weight:700;font-size:14px;color:var(--ok);background:var(--win);border-radius:999px;padding:2px 10px}
+.kchip2{display:inline-flex;gap:8px;flex-wrap:wrap}
+.kxpg.x2{background:var(--hl);color:#141824}
+.kxpwon{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-weight:700;font-size:18px;background:var(--acct);color:var(--accd);border-radius:999px;padding:6px 16px 6px 12px}
+.kxpwon svg{width:20px;height:20px}.kxpwon span{font-weight:600;font-size:14px;opacity:.8}
+.x2{display:inline-flex;align-items:center;background:var(--hl);color:#141824;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 8px;margin-inline-end:-8px;letter-spacing:.02em}
+.kweak{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-radius:20px;padding:14px 16px;background:var(--nos);margin-bottom:18px;max-width:660px}
+.kweak .kfi{background:var(--no)}.kweak>div{flex:1 1 240px;display:grid;gap:2px}.kweak b{font-size:18px;color:var(--no)}.kweak p{font-size:15px;line-height:1.4}
+/* profil: kelime ve XP */
+.pword{display:grid;gap:14px}
+.pwhd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.pwhd .eb{margin-bottom:6px}.pwhd .btn svg{width:18px;height:18px}
+.pxp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pxp .tile .n{font-size:52px}
+.pxw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;height:56px;align-items:end}
+.pxw div{height:100%;display:grid;grid-template-rows:1fr auto;gap:3px;justify-items:center}
+.pxw i{align-self:end;width:100%;max-width:18px;border-radius:6px;background:var(--fill2)}.pxw .on i{background:var(--char)}.pxw .now i{box-shadow:0 0 0 2px var(--hl)}
+.pxw span{font-size:11px;line-height:1;color:var(--mut);font-weight:600;text-transform:uppercase}
+.pweak{background:var(--nos);border-radius:24px;padding:20px;display:grid;gap:14px}
+.pweak.ok{background:var(--oks)}
+.pwt{display:flex;gap:14px;align-items:flex-start}.pwt>div{display:grid;gap:4px}
+.pwi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--no);color:var(--win)}.pweak.ok .pwi{background:var(--ok)}.pwi svg{width:22px;height:22px}
+.pwt h3{font-size:26px;display:flex;align-items:center;gap:10px}.pweak:not(.ok) .pwt h3{color:var(--no)}.pweak.ok .pwt h3{color:var(--ok)}
+.pwt h3 em{font-style:normal;font-family:var(--ff);font-size:14px;background:var(--no);color:var(--win);border-radius:999px;padding:2px 10px}
+.pwl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pwl li{display:flex;align-items:center;gap:8px;background:var(--win);border-radius:14px;padding:9px 12px 9px 14px}
+.pww{flex:1;display:grid;line-height:1.3;min-width:0}.pww b{overflow-wrap:anywhere}.pww span{color:var(--mut);font-size:14.5px}
+.pwl .pill{background:var(--fill);font-size:12.5px;padding:2px 8px}
+.pwl em{font-style:normal;font-size:13px;font-weight:700;color:var(--no);white-space:nowrap}
+.pwmore{font-size:15px;margin-top:-6px}
+.pweak .row{display:flex;gap:8px;flex-wrap:wrap}.pweak .btn.gh{background:var(--win)}.pweak .btn.gh:hover{background:var(--fill2)}
+.pdecks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pdecks li{display:flex;align-items:center;gap:14px;background:var(--fill);border-radius:20px;padding:12px 12px 12px 12px;flex-wrap:wrap}
+.pdl{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--char);color:var(--win);font-family:var(--fh);font-weight:700;font-size:22px}
+.pdx{flex:1 1 220px;display:grid;gap:6px}.pdx b{font-size:17px}.pdx .meter{background:var(--win)}.pdx .mut{font-size:14px}
+.pdecks .btn.gh{background:var(--win)}.pdecks .btn.gh:hover{background:var(--fill2)}
+.pdw{border:0;cursor:pointer;font-weight:700;font-size:14px;color:var(--no);background:var(--nos);border-radius:999px;padding:6px 12px;min-height:36px}
+.pdw:hover{filter:brightness(.96)}
+.pxr{display:flex;align-items:center;gap:6px;font-size:14px}.pxr svg{width:16px;height:16px;flex:none;color:var(--char)}
+.pstart{background:var(--fill);border-radius:24px;padding:22px;display:grid;gap:14px}
+@media(max-width:900px){.pxp{grid-template-columns:repeat(2,minmax(0,1fr))}.pxp .tile:first-child{grid-column:1/-1}}
+@media(max-width:600px){.pxp{grid-template-columns:1fr}.pwl{grid-template-columns:1fr}.pdecks li{gap:10px}.pdecks .btn.gh{flex:1}}
 footer{margin-top:72px;padding:28px 0 36px;box-shadow:0 -1px 0 var(--line)}
 footer .w{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;align-items:baseline}
 footer p{font-size:15px}
@@ -618,12 +688,16 @@ footer p{font-size:15px}
 <div class="win">
 <header class="top">
   <a class="brand" href="#start" aria-label="Prova, ana sayfa">Prova<span class="ac">.</span></a>
-  <nav class="main" aria-label="Ana menü"><a href="#start">Diller</a><a href="#sonuc">Sonuç</a><a href="#gecmis">Geçmiş</a><a href="#profil">Profil</a></nav>
+  <div class="mnav">
+    <button class="lpick need" id="lpick" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lmenu"><span class="lcode" aria-hidden="true">?</span><span class="lnm">Dil seç</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <nav class="main" aria-label="Ana menü"><a href="#start" data-nav="exam">Denemeler</a><a href="#start" data-nav="kel"><span class="nl">Kelime Akademisi</span><span class="ns">Kelimeler</span></a><a href="#sonuc">Sonuç</a><a href="#gecmis">Geçmiş</a><a href="#profil">Profil</a></nav>
+    <div class="lmenu" id="lmenu" role="menu" aria-labelledby="lpick" hidden></div>
+  </div>
   <div class="tright">
     <button class="btn gh" id="inst" type="button" hidden>Uygulamayı yükle</button>
     <button class="rnd" id="themebtn" type="button" data-act="theme" aria-label="Koyu temaya geç" title="Koyu temaya geç"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <button class="btn hdrlogin" type="button" data-lact="login">Giriş yap</button>
-    <button class="btn cta" type="button" data-act="goto" data-to="diller"><span class="lbl">Denemeye başla</span><span class="sr">Denemeye başla</span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    <button class="btn cta" type="button" data-act="startexam"><span class="lbl">Denemeye başla</span><span class="sr">Denemeye başla</span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   </div>
 </header>
 

@@ -6,8 +6,10 @@
   var P = function () { return window.PROVA; }, A = function () { return window.PROVA_ACC || { enabled: false, status: "off" }; };
   function esc(s) { return P().esc(s); }
   function dayKey(ts) { var d = new Date(ts); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
+  /* Seri: deneme çözülen ya da kelime çalışılan günler */
   function streak(hist) {
     var days = new Set(hist.map(function (h) { return dayKey(h.ts); })), n = 0, t = Date.now();
+    (P().kelDays ? P().kelDays() : []).forEach(function (k) { var a = k.split("-"); if (a.length === 3) days.add(dayKey(new Date(+a[0], +a[1] - 1, +a[2], 12).getTime())); });
     if (!days.has(dayKey(t))) t -= DAY;
     while (days.has(dayKey(t))) { n++; t -= DAY; }
     return n;
@@ -48,6 +50,56 @@
     return pct >= pass ? "ok" : pct >= pass - 10 ? "warn" : "no";
   }
   function color(k) { return k === "ok" ? "var(--ok)" : k === "warn" ? "#a07a1c" : "var(--no)"; }
+
+  /* Kelime ve XP: seçilen dilin desteleri, XP ve zayıf (tekrar listesindeki) kelimeler */
+  var IR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var IB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2 4.5 13.6h6.2L9.8 22l9.7-12.3h-6.3z"/></svg>';
+  function num(n) { try { return Number(n || 0).toLocaleString(window.PROVA_LOCALE || "tr-TR"); } catch (e) { return String(n || 0); } }
+  function wordBox() {
+    var X = P(); if (!X.wordSummary) return "";
+    var L = X.LANGS, lg = X.studyLang(), W = X.wordSummary(lg), xp = W.xp, dk = lg && X.deckFor(lg), IC = X.IC;
+    var any = W.decks.some(function (d) { return d.started; }) || xp.total > 0;
+    var h = '<section class="pword" aria-labelledby="pwh"><div class="pwhd"><div><p class="eb">' + (lg ? esc(L[lg].name) + ' · ' + _("Kelime Akademisi") : _("Kelime Akademisi")) + '</p><h2 id="pwh" style="font-size:clamp(32px,3.6vw,44px)">' + _("Kelime ve XP") + '</h2></div>'
+      + (dk ? '<a class="btn gh" href="#k-' + esc(dk.id) + '">' + _("Kelime Akademisi'ne git") + IC.right + '</a>' : '') + '</div>';
+    if (!lg && !any) {
+      return h + '<div class="pstart"><p class="lead">' + _("Önce çalışacağın dili seç. Kelime ilerlemen, XP'n ve zayıf kelimelerin burada görünür.") + '</p><p><button class="btn" type="button" data-act="lpickopen" data-need="kel">' + _("Dil seç") + '</button></p></div></section>';
+    }
+    /* XP ve kelime kutuları */
+    var wk = xp.week, mx = Math.max(xp.goal, Math.max.apply(null, wk.map(function (x) { return x.n; }))), wsum = wk.reduce(function (a, x) { return a + x.n; }, 0);
+    var known = W.decks.reduce(function (a, d) { return a + d.known; }, 0), all = W.decks.reduce(function (a, d) { return a + d.all; }, 0), left = Math.max(0, xp.goal - xp.today);
+    var wd = function (t) { try { return new Date(t).toLocaleDateString(window.PROVA_LOCALE || "tr-TR", { weekday: "narrow" }); } catch (e) { return ""; } };
+    h += '<div class="pxp">'
+      + '<div class="tile"><b>' + _("Toplam XP") + '</b><span class="n">' + num(xp.total) + '</span><div class="pxw" role="img" aria-label="' + esc(_("Bu hafta günlük XP: {v}", { v: wk.map(function (x) { return x.n; }).join(", ") })) + '">'
+        + wk.map(function (x) { return '<div class="' + (x.n ? "on" : "") + (x.today ? " now" : "") + '"><i style="height:' + (x.n ? Math.max(14, Math.round(x.n / mx * 100)) : 8) + '%"></i><span>' + esc(wd(x.t)) + '</span></div>'; }).join("") + '</div>'
+        + '<span class="mut">' + _("Bu hafta +{n} XP", { n: num(wsum) }) + '</span></div>'
+      + '<div class="tile"><b>' + _("Bugün") + '</b><span class="n">' + num(xp.today) + '<small>/' + xp.goal + ' XP</small></span><div class="meter"><i class="' + (left ? "" : "ok") + '" style="width:' + Math.min(100, Math.round(xp.today / xp.goal * 100)) + '%"></i></div>'
+        + '<span class="mut">' + (left ? _("Günlük hedefe {n} XP kaldı", { n: left }) : _("Günlük hedef tamam")) + '</span></div>'
+      + '<div class="tile"><b>' + _("Öğrenilen kelime") + '</b><span class="n">' + num(known) + (all ? '<small>/' + num(all) + '</small>' : '') + '</span><div class="meter"><i style="width:' + (all ? Math.round(known / all * 100) : 0) + '%"></i></div>'
+        + '<span class="mut">' + (lg ? _("{l}, bütün seviyeler", { l: esc(L[lg].name) }) : _("Çalıştığın bütün desteler")) + '</span></div></div>';
+    /* zayıf kelimeler */
+    var wk2 = W.weak, by = {};
+    wk2.forEach(function (x) { by[x.deck] = (by[x.deck] || 0) + 1; });
+    var dks = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }), multi = dks.length > 1;
+    var lvOf = function (id) { var d = W.decks.find(function (z) { return z.id === id; }); return d ? d.level : ""; };
+    if (wk2.length) {
+      h += '<div class="pweak"><div class="pwt"><span class="pwi">' + IR + '</span><div><h3>' + _("Zayıf kelimelerin") + ' <em>' + wk2.length + '</em></h3><p>' + _("Derslerde ve testlerde yanlış cevapladığın kelimeler. Her doğru cevap 2 kat XP getirir; üst üste 2 kez doğru bilince listeden çıkar.") + '</p></div></div>'
+        + '<ul class="pwl">' + wk2.slice(0, 6).map(function (x) { return '<li><span class="pww"><b lang="' + esc(x.lang) + '">' + esc(x.w) + '</b><span>' + esc(x.mean) + '</span></span>' + (multi ? '<span class="pill">' + esc(x.level) + '</span>' : '') + '<em>' + _("{n} kez yanlış", { n: x.n }) + '</em></li>'; }).join("") + '</ul>'
+        + (wk2.length > 6 ? '<p class="mut pwmore">' + _("+{n} kelime daha", { n: wk2.length - 6 }) + '</p>' : '')
+        + '<div class="row">' + dks.map(function (id, i) { return '<button class="btn' + (i ? ' gh' : '') + '" type="button" data-pact="weak" data-deck="' + esc(id) + '">' + (i ? _("{l} · {n} kelime", { l: esc(lvOf(id)), n: by[id] }) : (multi ? _("{l} zayıf kelimelerini çalış ({n})", { l: esc(lvOf(id)), n: by[id] }) : _("Zayıf kelimeleri çalış ({n})", { n: by[id] }))) + (i ? '' : '<span class="x2">2× XP</span>') + '</button>'; }).join("") + '</div></div>';
+    } else if (any) {
+      h += '<div class="pweak ok"><div class="pwt"><span class="pwi">' + IC.ok + '</span><div><h3>' + _("Zayıf kelimen yok") + '</h3><p>' + _("Derslerde ve testlerde yanlış yaptığın kelimeler burada toplanır. Onları çalışmak 2 kat XP getirir.") + '</p></div></div></div>';
+    }
+    /* desteler */
+    var ds = W.decks.filter(function (d) { return lg || d.started; });
+    if (ds.length) h += '<ul class="pdecks">' + ds.map(function (d) {
+      return '<li><span class="pdl">' + esc(d.level) + '</span><div class="pdx"><b>' + (lg ? '' : esc(L[d.lang].name) + ' ') + esc(d.title) + '</b><div class="meter"><i style="width:' + d.pct + '%"></i></div>'
+        + '<span class="mut">' + _("%{p} · {k} / {a} kelime · {l} / {la} ders · {t} / {ta} konu", { p: d.pct, k: d.known, a: d.all, l: d.les, la: d.lesAll, t: d.top, ta: d.topAll }) + '</span></div>'
+        + (d.rev ? '<button class="pdw" type="button" data-pact="weak" data-deck="' + esc(d.id) + '">' + _("{n} zayıf", { n: d.rev }) + '</button>' : '')
+        + '<a class="btn gh" href="#k-' + esc(d.id) + '">' + (d.started ? _("Devam et") : _("Başla")) + '</a></li>';
+    }).join("") + '</ul>';
+    h += '<p class="mut pxr">' + IB + _("XP: doğru cevap {a} · zayıf kelimede {b} · ilk kez biten ders {c} · ilk kez geçilen konu {d}", { a: xp.rules.ok, b: xp.rules.weak, c: xp.rules.les, d: xp.rules.topic }) + '</p>';
+    return h + '</section>';
+  }
 
   function accountBox(st) {
     var acc = A(), mail = acc.user && acc.user.email;
@@ -118,7 +170,7 @@
       + '<div class="tile"><b>' + _("Seri") + '</b><span class="n">' + streak(hist) + '</span><span class="mut">' + _("gün üst üste") + '</span></div>'
       + '<div class="tile"><b>' + _("Son deneme") + '</b><span class="n" style="font-size:40px">' + (hist.length ? esc(fmtDate(hist[hist.length - 1].ts)) : "–") + '</span><span class="mut">' + (hist.length ? esc((L[hist[hist.length - 1].lang] || {}).name || "") + " " + esc(hist[hist.length - 1].level || "") : _("Henüz yok")) + '</span></div></div>';
 
-    h += '<div class="pgrid"><div class="pmain">';
+    h += '<div class="pgrid"><div class="pmain">' + wordBox();
     /* modüller */
     h += '<section><h2 class="big" style="font-size:clamp(32px,3.6vw,44px)">' + _("Modüllere göre hazırlık") + '</h2>';
     if (!set) h += '<p class="lead">' + _("Hedef sınavını seç ya da bir deneme çöz; hazırlık burada görünür.") + '</p>';
@@ -194,6 +246,7 @@
     var b = e.target.closest && e.target.closest("[data-pact]"); if (!b) return;
     var a = b.dataset.pact, acc = A(), st = P().getState();
     if (a === "trend") { trendMod = b.dataset.m; render(); }
+    else if (a === "weak") { P().startReview(b.dataset.deck); }
     else if (a === "signin") { b.disabled = true; acc.signIn("google"); }
     else if (a === "signout") { b.disabled = true; acc.signOut().then(render); }
     else if (a === "sync") { b.disabled = true; acc.syncNow().then(render); }

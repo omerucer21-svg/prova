@@ -117,6 +117,14 @@
     if (!out.cur && remote.cur) out.cur = remote.cur;
     if (local.words || remote.words) out.words = mergeWords(local.words, remote.words);
     if (local.kel || remote.kel) out.kel = mergeKel(local.kel, remote.kel);
+    /* üst menüde seçilen dil: en son seçilen kalır */
+    if (local.study || remote.study) out.study = copy(((remote.study || {}).t || 0) > ((local.study || {}).t || 0) ? remote.study : local.study);
+    /* XP: iki kopyadan büyük olan; günlük XP her gün için büyük olan */
+    if (local.xp || remote.xp) {
+      var lx = local.xp || {}, rx = remote.xp || {}, days = {};
+      [lx.days || {}, rx.days || {}].forEach(function (d) { Object.keys(d).forEach(function (k) { days[k] = Math.max(days[k] || 0, d[k] || 0); }); });
+      out.xp = { total: Math.max(lx.total || 0, rx.total || 0), days: days, t: Math.max(lx.t || 0, rx.t || 0) };
+    }
     return out;
   };
 
