@@ -272,6 +272,27 @@ nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .opts.grid .bub .d{width:30px;height:30px}
 .ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:1000px}
 .ad{border-radius:18px;padding:14px 16px;background:var(--paper);font-size:16px;line-height:1.5}
+.lvc .meter i,.kprog .meter i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--char)}
+.kprog{display:grid;gap:8px;max-width:520px;margin:22px 0 18px}
+.kchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.kchip{border:0;border-radius:999px;padding:8px 16px;background:var(--fill);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.kchip[aria-pressed="true"]{background:var(--char);color:var(--win)}
+.fcard{background:var(--paper);border-radius:28px;padding:clamp(24px,5vw,44px);min-height:260px;display:grid;align-content:center;gap:14px;max-width:720px}
+.fcard .frow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fcard .fw{font-family:var(--fh);font-size:clamp(40px,9vw,68px);font-weight:600;line-height:1;margin:0;color:var(--ink)}
+.fcard .say{width:48px;height:48px;border:0;border-radius:999px;background:var(--char);color:var(--win);display:grid;place-items:center;cursor:pointer}
+.fcard .say svg{width:22px;height:22px}
+.fcard .ftr{font-size:26px;font-weight:600;margin:0;color:var(--char)}
+.fcard .fdef{margin:0;color:var(--mut);font-size:18px}
+.fcard .fex{margin:0;font-size:19px;line-height:1.5}
+.fcard .fflip{justify-self:start}
+.fcard .lnk{border:0;background:none;color:var(--char);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
+.fcard.done{text-align:left}
+.kcount{margin:0 0 10px}
+@media (max-width:700px){.kchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 18px;padding:0 20px 4px;scrollbar-width:none}.kchips::-webkit-scrollbar{display:none}.kchip{flex:none}.kprog{margin:16px 0 14px}.fcard{min-height:200px}}
+.kbtns{display:flex;gap:12px;margin-top:18px;max-width:720px}
+.kbtns .btn{flex:1}
+.kbtns .kno{background:var(--fill2);color:var(--ink)}
 .olist{border-radius:18px;padding:14px 18px;background:var(--paper);margin:4px 0 14px;max-width:760px}.olist ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.olist li{display:flex;gap:12px;line-height:1.45}.olist .k{font-weight:700;min-width:1.4em;color:var(--char)}
 .ad b{display:flex;gap:10px;align-items:baseline;font-size:18px;font-weight:600;margin-bottom:4px}
 .ad .k{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center;font-size:15px}
@@ -525,6 +546,7 @@ footer p{font-size:15px}
 </section>
 
 <section class="view" data-view="lvl"><div class="w page" id="lvlv"></div></section>
+<section class="view" data-view="kel"><div class="w page" id="kelv"></div></section>
 <section class="view" data-view="ara"><div class="w page" id="arav"></div></section>
 <section class="view" data-view="set"><div class="w page" id="setv"></div></section>
 <section class="view" data-view="mod"><div id="modv"></div></section>
@@ -550,6 +572,7 @@ footer p{font-size:15px}
 <script src="sets/de-b1-2.js"></script>
 <script src="sets/en-gt-1.js"></script>
 <script src="sets/en-gt-2.js"></script>
+<script src="words/en-a1.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

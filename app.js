@@ -4,6 +4,7 @@
 {
 if (/[?&]shot\b/.test(location.search)) document.documentElement.classList.add("shot");
 const SETS = Object.fromEntries((window.PROVA_SETS || []).map(s => [s.id, s]));
+const DECKS = Object.fromEntries((window.PROVA_DECKS || []).map(d => [d.id, d]));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -63,7 +64,7 @@ const setsFor = (lang, lvl) => Object.values(SETS).filter(s => s.lang === lang &
 
 /* ---------- state ---------- */
 const blank = () => ({ v: 2, mode: "exam", cur: null, curMod: null, sets: {}, hist: [] });
-let st = blank(), view = "start", curLang = "de", part = {}, hlOn = false;
+let st = blank(), view = "start", curLang = "de", part = {}, hlOn = false, curDeck = null;
 function migrate(x) {
   if (!x) return null;
   if (x.v === 2) return x;
@@ -179,7 +180,7 @@ const mmss = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s %
 
 /* ---------- audio ---------- */
 const AU = { tts: null, voices: [], all: [], src: "auto", playing: null, stop: false, rate: 1 };
-const lang = () => (S() && S().lang) || "de";
+const lang = () => (view === "kel" && DECKS[curDeck]) ? DECKS[curDeck].lang : (S() && S().lang) || "de";
 function loadVoices() { try { AU.all = speechSynthesis.getVoices(); } catch (e) { AU.all = []; } AU.voices = AU.all.filter(v => v.lang.toLowerCase().startsWith(lang())); if (lang() === "en") AU.voices.sort((a, b) => /gb/i.test(b.lang) - /gb/i.test(a.lang)); }
 const FEM = /anna|katja|hedda|marlene|vicki|petra|helena|amala|elke|klarissa|louisa|maja|tanja|gisela|ingrid|seraphina|female|frau|elsa|isabella|alice|federica|paola|denise|julie|amelie|hortense|marie|elvira|helena|laura|lucia|monica|paulina|google/i,
   MAL = /stefan|conrad|killian|hans|markus|yannick|bernd|christoph|florian|kasper|ralf|jonas|male|mann|diego|cosimo|giuseppe|luca|henri|paul|claude|thomas|alvaro|jorge|pablo|raul/i;
@@ -269,6 +270,7 @@ function route() {
   if (LANGS[h]) { curLang = h; view = "lvl"; }
   else if (h === "b1") { st.cur = "de-b1-1"; view = "set"; }
   else if (h.startsWith("s-") && SETS[h.slice(2)]) { st.cur = h.slice(2); curLang = SETS[st.cur].lang; view = "set"; save(); }
+  else if (h.startsWith("k-") && DECKS[h.slice(2)]) { if (curDeck !== h.slice(2)) KS = null; curDeck = h.slice(2); curLang = DECKS[curDeck].lang; view = "kel"; }
   else if (MODVIEW.test(h) && S()) { st.curMod = h.slice(2); view = "mod"; }
   else if (["lesen", "hoeren", "schreiben", "sprechen"].includes(h) && S()) { st.curMod = h; view = "mod"; }
   else if (["ara", "sonuc", "gecmis", "profil", "gizlilik", "hos"].includes(h)) view = h;
@@ -278,7 +280,7 @@ function route() {
   else if (!lk && view === "hos") view = "start";
   document.body.classList.toggle("landing", view === "hos");
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
-  $$("nav.main a").forEach(a => { const t = a.getAttribute("href").slice(1); const cur = t === view || (t === "start" && ["lvl", "set", "ara", "mod"].includes(view)); cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  $$("nav.main a").forEach(a => { const t = a.getAttribute("href").slice(1); const cur = t === view || (t === "start" && ["lvl", "set", "ara", "mod", "kel"].includes(view)); cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   loadVoices(); render();
   if (pendingScroll && view === "start") { const el = document.getElementById(pendingScroll); pendingScroll = null; requestAnimationFrame(() => el && el.scrollIntoView({ block: "start" })); } else window.scrollTo(0, 0);
 }
@@ -300,6 +302,7 @@ function renderHos() {
 function render() {
   if (view === "hos") renderHos();
   else if (view === "lvl") renderLvl();
+  else if (view === "kel") renderKel();
   else if (view === "set") renderSet();
   else if (view === "ara") renderAra();
   else if (view === "mod") renderMod();
@@ -322,9 +325,60 @@ function renderLvl() {
     <div class="lvls">${Object.entries(L.levels).map(([lv, ex]) => { const ss = setsFor(curLang, lv); return ss.length
       ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill ok">${IC.ok}${_("{n} deneme hazır", { n: ss.length })}</span><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
       : `<div class="lvc off" aria-disabled="true"><b>${lv}</b><span class="mut">${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill">${_("Yakında")}</span></div>`; }).join("")}</div>
+    ${deckList(curLang)}
     <div class="fmt"><div class="card"><h3>${_("Sınavın bölümleri")}</h3><div class="chips">${L.mods.map(m => `<span>${esc(m)}</span>`).join("")}</div>${L.modsNote ? `<p class="mut" style="margin-top:12px">${esc(L.modsNote)}</p>` : ""}</div>
     <div class="card"><h3>${esc(L.ruleTitle || _("Geçme kuralı"))}</h3><p>${esc(L.rule)}</p><p class="mut">${_("Sınavı yapan kurum:")} ${esc(L.org)}</p></div></div>`;
 }
+/* ---------- kelime kartları ---------- */
+const deckWords = d => d.topics.flatMap(t => t.w.map(([w, tr, def, ex]) => ({ id: t.k + "/" + w, t: t.k, w, tr, def, ex })));
+const deckProg = d => { const b = (st.words && st.words[d.id]) || {}, all = deckWords(d); return { all: all.length, known: all.filter(x => (b[x.id] || 0) >= 3).length, seen: all.filter(x => x.id in b).length }; };
+function deckList(lg) {
+  const ds = Object.values(DECKS).filter(d => d.lang === lg); if (!ds.length) return "";
+  return `<h2 style="margin-top:44px">${_("Kelime kartları")}</h2><p class="mut">${_("Seviyene göre kelimeleri kartlarla çalış. Bilmediğin kelimeler daha sık karşına çıkar; ilerlemen hesabına kaydedilir.")}</p>
+    <div class="lvls" style="margin-top:18px">${ds.map(d => { const p = deckProg(d); return `<div class="lvc"><b>${esc(d.level)}</b><span>${esc(d.title)} · ${_("{n} kelime", { n: p.all })}</span><span class="mut">${_("{k} öğrenildi", { k: p.known })}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(p.known / p.all * 100)}%"></i></div><div><a class="btn" href="#k-${d.id}">${p.seen ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`; }).join("")}</div>`;
+}
+let KS = null; /* oturum: { topic, q: [id], i, flip, yes, no } */
+function kelSession(topic) {
+  const d = DECKS[curDeck], b = (st.words && st.words[d.id]) || {};
+  const pool = deckWords(d).filter(x => topic === "all" || x.t === topic);
+  const ranked = pool.map(x => ({ x, r: (b[x.id] ?? -1) + Math.random() })).sort((a, c) => a.r - c.r).map(o => o.x.id);
+  KS = { topic, q: ranked.slice(0, 20), i: 0, flip: false, yes: 0, no: 0 };
+}
+function renderKel() {
+  const d = DECKS[curDeck], host = $("#kelv"); if (!d || !host) return;
+  if (!KS) kelSession("all");
+  const L = LANGS[d.lang], words = Object.fromEntries(deckWords(d).map(x => [x.id, x])), p = deckProg(d), tr = window.PROVA_UI !== "en";
+  const chips = `<div class="kchips" role="group" aria-label="${_("Konu")}">${[["all", _("Tümü")], ...d.topics.map(t => [t.k, t.name])].map(([k, n]) => `<button type="button" class="kchip" data-kact="topic" data-k="${k}" aria-pressed="${KS.topic === k}">${esc(n)}</button>`).join("")}</div>`;
+  const head = crumb([[L.name, "#" + d.lang], [d.level + " · " + d.title]]) + `<h1>${esc(d.title)}</h1><p class="lead">${esc(d.note)}</p>
+    <div class="kprog"><span><b>${p.known}</b> / ${p.all} ${_("öğrenildi")}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(p.known / p.all * 100)}%"></i></div></div>` + chips;
+  if (KS.i >= KS.q.length) {
+    host.innerHTML = head + `<div class="fcard done"><p class="fw" style="font-size:clamp(30px,6vw,44px)">${_("Tur bitti")}</p><p>${_("{y} biliyorum · {n} bilmiyorum", { y: KS.yes, n: KS.no })}</p><button class="btn" type="button" data-kact="again">${_("Yeni tur")}</button></div>`;
+    return;
+  }
+  const c = words[KS.q[KS.i]];
+  host.innerHTML = head + `<p class="mut kcount">${_("Bu turda {i} / {n}", { i: KS.i + 1, n: KS.q.length })}</p>
+    <div class="fcard${KS.flip ? " back" : ""}">
+      <div class="frow"><p class="fw" lang="${d.lang}">${esc(c.w)}</p><button class="rnd say" type="button" data-kact="say" data-t="${esc(c.w)}" aria-label="${_("Dinle")}">${IC.play}</button></div>
+      ${KS.flip ? `${tr ? `<p class="ftr">${esc(c.tr)}</p>` : ""}<p class="fdef" lang="en">${esc(c.def)}</p><p class="fex" lang="${d.lang}">${esc(c.ex)} <button class="lnk" type="button" data-kact="say" data-t="${esc(c.ex)}">${_("Cümleyi dinle")}</button></p>`
+        : `<button class="btn fflip" type="button" data-kact="flip">${_("Anlamını göster")}</button>`}
+    </div>
+    <div class="kbtns"><button class="btn kno" type="button" data-kact="no">${_("Bilmiyorum")}</button><button class="btn kyes" type="button" data-kact="yes">${_("Biliyorum")}</button></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-kact]"); if (!b || view !== "kel") return;
+  const a = b.dataset.kact, d = DECKS[curDeck];
+  if (a === "say") { stopAudio(); speak([{ t: b.dataset.t, g: "f" }], AU.rate || 1).catch(() => {}); return; }
+  if (a === "flip") { KS.flip = true; renderKel(); const f = $(".fcard .ftr, .fcard .fdef"); if (f) f.focus && f.focus(); return; }
+  if (a === "topic") { kelSession(b.dataset.k); renderKel(); return; }
+  if (a === "again") { kelSession(KS.topic); renderKel(); return; }
+  if (a === "yes" || a === "no") {
+    const id = KS.q[KS.i]; st.words = st.words || {}; const box = st.words[d.id] = st.words[d.id] || {};
+    if (a === "yes") { box[id] = Math.min((box[id] || 0) + 1, 4); KS.yes++; }
+    else { box[id] = 0; KS.no++; if (KS.q.slice(KS.i + 1).indexOf(id) < 0) KS.q.splice(Math.min(KS.i + 4, KS.q.length), 0, id); }
+    KS.i++; KS.flip = false; save(); renderKel();
+    const nb = $("#kelv .fflip") || $("#kelv [data-kact=again]"); if (nb) nb.focus();
+  }
+});
 function langCards() {
   const host = $("#langcards"); if (!host) return;
   host.innerHTML = Object.entries(LANGS).map(([k, L]) => { const lv = new Set(setsFor(k).map(s => s.level)), n = setsFor(k).length;
