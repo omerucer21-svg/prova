@@ -481,6 +481,7 @@ const kMean = x => kTr() ? x.tr : x.def;
 const kPct = p => kTr() ? "%" + p : p + "%";
 const kNorm = s => String(s || "").toLowerCase().trim();
 const KW = {}, KL = {};
+const kSentOf = (d, t) => (window.PROVA_SENT && window.PROVA_SENT[d.id] && window.PROVA_SENT[d.id][t.k]) || null;
 const kWords = d => KW[d.id] || (KW[d.id] = Object.fromEntries(deckWords(d).map(x => [x.id, x])));
 function kRoot() { const k = st.kel || (st.kel = {}); k.days = k.days || {}; k.decks = k.decks || {}; return k; }
 function KD(d) { const r = kRoot(), k = r.decks[d.id] || (r.decks[d.id] = {}); k.les = k.les || {}; k.tst = k.tst || {}; k.rev = k.rev || {}; return k; }
@@ -488,8 +489,10 @@ function kLessons(d, t) {
   const key = d.id + "/" + t.k; if (KL[key]) return KL[key];
   const n = Math.max(1, Math.ceil(t.w.length / K_LES)), out = []; let i = 0;
   for (let k = 0; k < n; k++) { const sz = Math.round((t.w.length - i) / (n - k)); out.push(t.w.slice(i, i + sz).map(w => t.k + "/" + w[0])); i += sz; }
+  const sl = kSentOf(d, t); if (sl) { const x = sl.s.map((z, i2) => t.k + "#" + i2); x.sent = sl; out.push(x); } /* cümle dersi: konunun son dersi */
   return (KL[key] = out);
 }
+const kLesName = (d, t, li) => (kLessons(d, t)[li] || {}).sent ? _("Cümle dersi") : _("Ders {n}", { n: li + 1 });
 const kLesDone = (d, t, i) => (KD(d).les[t.k] || []).includes(i);
 const kAllLes = (d, t) => kLessons(d, t).every((x, i) => kLesDone(d, t, i));
 const kTest = (d, t) => KD(d).tst[t.k] || null;
@@ -612,6 +615,85 @@ function kCert(d) {
     words: deckWords(d).length, topics: T.length, avg: Math.round(T.reduce((n, x) => n + (x.best || 0), 0) / T.length) };
 }
 
+/* ---------- cümle dersi ----------
+   Konunun kelime derslerinden sonra gelir (veri: words/<deste>-cumle.js). Üstte cümlenin anlamı, altında boş yer, altta o cümlenin kelimeleri;
+   dokunulan kelime sıradaki boş yere gider. Yanlış cümle kırmızı olur ve ders sonunda 3 hakla yeniden sorulur;
+   3 hakta da yanlışsa "Tekrarlanacak cümleler" listesine (K.srev) girer, sonraki cümle dersinin başında sorulur, doğru yapılınca çıkar. */
+if (window._add) window._add("en", {"Cümle dersi": "Sentence lesson", "{n} cümle": "{n} sentences", "Önce kuralı oku, sonra cümleleri kur.": "Read the rule first, then build the sentences.", "Cümle kurmaya başla": "Start building sentences", "Bu cümleyi İngilizce kur": "Build this sentence", "Kelimeleri doğru sıraya koy": "Put the words in the right order", "Kelimelere sırayla dokun": "Tap the words in order", "Kurduğun cümle": "Your sentence", "geri al": "take back", "Bu cümle ders sonunda tekrar sorulacak.": "You'll get this sentence again at the end of the lesson.", "Bu cümle birazdan tekrar sorulacak.": "You'll get this sentence again shortly.", "{n} hakkın kaldı.": "Tries left: {n}.", "Hakkın bitti. Cümle tekrarlanacak cümlelere eklendi.": "No tries left. The sentence was added to your review list.", "Tekrar dene": "Try again", "Tekrar {a} / {b} · kalan hak: {n}": "Retry {a} / {b} · tries left: {n}", "{n} cümle · {f} tanesini ilk denemede kurdun.": "{n} sentences · {f} right first time.", "Tekrarlanacak cümleler": "Sentences to review", "Bunlar sonraki cümle dersinin başında tekrar sorulacak.": "You'll get these again at the start of your next sentence lesson.", "Cümleleri çalış": "Practise sentences", "Cümle tekrarı": "Sentence review", "Cümle tekrarı bitti": "Sentence review complete", "Henüz tekrarlanacak cümlen yok.": "No sentences to review yet.", "Doğru yaptığın cümle listeden çıkar.": "A sentence leaves the list when you get it right.", "Cümle dersi seni bekliyor": "Sentence lesson available"});
+const K_TRY = 3, K_OLD = 3, K_SREV = 10, KSN = {};
+const sClean = x => x.replace(/^\^/, "").replace(/\s*\|\s*/g, " ").replace(/_/g, " ");
+const sNorm = x => sClean(x).toLowerCase().replace(/[.,?!]/g, "").replace(/\s+/g, " ").trim();
+function kSen(d, id) {
+  const key = d.id + "/" + id; if (key in KSN) return KSN[key];
+  const [k, i] = id.split("#"), t = d.topics.find(x => x.k === k), L = t && kSentOf(d, t), row = L && L.s[+i]; if (!row) return (KSN[key] = null);
+  const raw = row[0], w = raw.replace(/\|/g, " ").trim().split(/\s+/).map(x => x.replace(/[.,?!]+$/, "").replace(/_/g, " "));
+  w[0] = w[0][0] === "^" ? w[0].slice(1) : /^I(\b|')/.test(w[0]) ? w[0] : w[0][0].toLowerCase() + w[0].slice(1);
+  const ok = new Set([raw].concat(row.slice(2)).map(sNorm)), b = raw.split("|"); if (b.length === 2) ok.add(sNorm(b[1] + " " + b[0]));
+  return (KSN[key] = { id, w, ok, en: sClean(raw), tr: row[1], end: raw.slice(-1) });
+}
+const kSrevIds = d => Object.entries(KD(d).srev || {}).filter(([id]) => kSen(d, id)).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0)).map(([id]) => id);
+function sLoad() {
+  const s = KV.s, x = kSen(DECKS[curDeck], s.q[s.i]); let b, n = 0;
+  do b = kShuf(x.w.map((z, i) => i)); while (++n < 20 && x.ok.has(sNorm(b.map(i => x.w[i]).join(" "))));
+  s.b = b; s.p = []; s.r = "";
+}
+function sStart(kind, ti, li) {
+  const d = DECKS[curDeck], old = kSrevIds(d), own = kind === "sent" ? kLessons(d, d.topics[ti])[li].slice() : [];
+  const q = kind === "sent" ? old.filter(x => !own.includes(x)).slice(0, K_OLD).concat(own) : kShuf(old.slice(0, K_SREV)); if (!q.length) return;
+  KV.s = { kind, ti, li, q, i: 0, n: q.length, again: false, miss: [], saved: [], left: K_TRY, res: null }; KV.mode = "s"; stopAudio(); sLoad();
+}
+function sPick(j) {
+  const s = KV.s, d = DECKS[curDeck], id = s.q[s.i], x = kSen(d, id), K = KD(d); if (s.r || s.p.includes(j)) return;
+  s.p.push(j); if (s.p.length < x.w.length) return;
+  K.srev = K.srev || {};
+  if (x.ok.has(sNorm(s.p.map(i => x.w[i]).join(" ")))) { s.r = "ok"; s.weak = !!K.srev[id]; s.gain = xpAdd(s.weak ? XP.weak : XP.ok); s.xp = (s.xp || 0) + s.gain; delete K.srev[id]; }
+  else { s.r = "bad"; if (!s.again) s.miss.push(id); else if (--s.left <= 0) { s.saved.push(id); K.srev[id] = { n: ((K.srev[id] || {}).n || 0) + 1, ts: Date.now() }; } }
+  K.t = Date.now(); kLog(); save();
+}
+function sNext() {
+  const s = KV.s; if (!s.r) return;
+  if (s.r === "bad" && s.again && s.left > 0) return sLoad();
+  s.i++; s.left = K_TRY;
+  if (s.i >= s.q.length && !s.again && s.miss.length) { s.again = true; s.q = s.miss.slice(); s.i = 0; }
+  if (s.i < s.q.length) return sLoad();
+  const d = DECKS[curDeck], K = KD(d); s.res = {};
+  if (s.kind === "sent") {
+    const t = d.topics[s.ti], before = kAllLes(d, t), a = K.les[t.k] = K.les[t.k] || []; if (!a.includes(s.li)) { a.push(s.li); s.xp = (s.xp || 0) + xpAdd(XP.les); }
+    s.res = { opened: !before && kAllLes(d, t) && !kPassed(d, t), ready: kAllLes(d, t) && !kPassed(d, t) };
+  }
+  K.t = Date.now(); KV.mode = "done"; KV.sel = null; save();
+}
+const sRow = (d, id) => { const x = kSen(d, id); return `<li><span><b lang="${d.lang}">${esc(x.en)}</b>${kTr() ? `<span>${esc(x.tr)}</span>` : ""}</span>${kSay(x.en)}</li>`; };
+function sHome(d, sel, L, head) {
+  const t = d.topics[sel.ti], dn = kLesDone(d, t, sel.li), op = kLesOpen(d, sel.ti, sel.li);
+  return head + `<div class="khome"><p class="eb">${dn ? _("Tamamlanan ders") : _("Cümle dersi")} · ${_("{n} cümle", { n: L.s.length })}</p><h2>${esc(kTr() ? L.g : L.ge)}<span>${esc(t.name)}</span></h2>
+    <p class="strule">${esc(kTr() ? L.tr : L.en)}</p><ul class="kwl">${L.ex.map(([e, tr]) => `<li><span><b lang="${d.lang}">${esc(e)}</b>${kTr() ? `<span>${esc(tr)}</span>` : ""}</span>${kSay(e)}</li>`).join("")}</ul>
+    <p class="mut">${_("Önce kuralı oku, sonra cümleleri kur.")}</p>
+    <p class="kgo">${op ? `<button class="btn" type="button" data-kact="go" data-ti="${sel.ti}" data-li="${sel.li}">${dn ? _("Dersi tekrar et") : _("Cümle kurmaya başla")}${IC.right}</button>` : `<span class="note">${_("Bu ders, önceki ders bitince açılır.")}</span>`}</p></div>`;
+}
+function sView(d) {
+  const s = KV.s, x = kSen(d, s.q[s.i]), label = s.kind === "sent" ? _("Cümle dersi") : _("Cümle tekrarı"), done = s.i + (s.r && !(s.r === "bad" && s.again && s.left > 0) ? 1 : 0);
+  const slots = x.w.map((z, k) => { if (k >= s.p.length) return "<i></i>"; let w = x.w[s.p[k]]; if (!k) w = w[0].toUpperCase() + w.slice(1); if (s.r === "ok" && k === x.w.length - 1) w += x.end;
+    return `<button type="button" class="stw" data-kact="sback" data-o="${k}"${s.r ? " disabled" : ` aria-label="${esc(w)}, ${_("geri al")}"`}>${esc(w)}</button>`; }).join("");
+  const last = s.r === "bad" && s.again && s.left <= 0, retry = s.r === "bad" && s.again && s.left > 0;
+  const fb = !s.r ? "" : `<div class="kfb ${s.r}" id="kfb" role="status"><span class="kfi">${s.r === "ok" ? IC.ok : IC.no}</span><div><span class="kfbh"><b>${s.r === "ok" ? _("Doğru!") : _("Yanlış")}</b>${s.r === "ok" ? `<em class="kxpg">+${s.gain} XP</em>` : ""}</span>
+      ${retry ? `<p>${_("{n} hakkın kaldı.", { n: s.left })}</p>` : `<p>${s.r === "ok" ? "" : _("Doğru cevap:") + " "}<strong lang="${d.lang}">${esc(x.en)}</strong> <button class="lnk" type="button" data-kact="say" data-t="${esc(x.en)}">${_("Cümleyi dinle")}</button></p>${last ? `<p class="ksm">${_("Hakkın bitti. Cümle tekrarlanacak cümlelere eklendi.")}</p>` : s.r === "bad" ? `<p class="ksm">${s.kind === "sent" ? _("Bu cümle ders sonunda tekrar sorulacak.") : _("Bu cümle birazdan tekrar sorulacak.")}</p>` : ""}`}</div></div>
+    <p class="kgo"><button class="btn" id="knext" type="button" data-kact="snext" aria-describedby="kfb">${retry ? _("Tekrar dene") : _("Devam et")}${IC.right}</button></p>`;
+  return kTop(label, done / s.q.length * 100, s.again ? _("Tekrar {a} / {b} · kalan hak: {n}", { a: s.i + 1, b: s.q.length, n: s.left }) : `${s.i + 1} / ${s.q.length}`, true) + `<div class="kq stl">
+    <div><p class="kqk">${kTr() ? _("Bu cümleyi İngilizce kur") : _("Kelimeleri doğru sıraya koy")}</p>${kTr() ? `<h2 class="stq">${esc(x.tr)}</h2>` : ""}</div>
+    <div class="sts ${s.r}" role="group" aria-label="${_("Kurduğun cümle")}" lang="${d.lang}">${slots}</div>
+    ${s.r ? fb : `<p class="mut ksm">${_("Kelimelere sırayla dokun")}</p><div class="stb" lang="${d.lang}">${s.b.filter(j => !s.p.includes(j)).map(j => `<button type="button" class="stw" data-kact="spick" data-o="${j}">${esc(x.w[j])}</button>`).join("")}</div>`}</div>`;
+}
+function sDone(d) {
+  const s = KV.s, r = s.res, pos = kPos(d), rev = kSrevIds(d), back = `<button class="btn gh" type="button" data-kact="exit">${_("Yola dön")}</button>`;
+  const list = s.saved.length ? `<h3 class="kh3">${_("Tekrarlanacak cümleler")}</h3><ul class="kwl">${s.saved.map(id => sRow(d, id)).join("")}</ul><p class="mut">${_("Bunlar sonraki cümle dersinin başında tekrar sorulacak.")}</p>` : "";
+  const t = s.ti == null ? null : d.topics[s.ti];
+  return kTop(s.kind === "sent" ? _("Cümle dersi") + " · " + esc(t.name) : _("Cümle tekrarı"), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${s.kind === "sent" ? _("Ders tamamlandı!") : _("Cümle tekrarı bitti")}</h2>${kXpWon(s)}
+    <p class="mut">${_("{n} cümle · {f} tanesini ilk denemede kurdun.", { n: s.n, f: s.n - s.miss.length })}</p>
+    ${r.opened ? `<div class="kfb ok"><span class="kfi">${KI.flag}</span><div><b>${_("Konu sonu testi açıldı!")}</b><p>${_("“{t}” konusunun bütün derslerini bitirdin. Testi %{p} ve üstüyle geçersen sıradaki konu açılır.", { t: esc(t.name), p: K_PASS })}</p></div></div>` : ""}
+    ${list}<p class="kgo">${r.ready ? `<button class="btn" type="button" data-kact="test" data-ti="${s.ti}" data-li="-1">${_("Konu sonu testine geç")}${IC.right}</button>` : ""}${s.kind === "srev" && rev.length ? `<button class="btn" type="button" data-kact="srev">${_("Yeniden çöz")}${IC.right}</button>` : ""}${back}</p></div>`;
+}
+
 /* ---------- görünüm ---------- */
 const kSay = (t, cls) => `<button class="ksay${cls ? " " + cls : ""}" type="button" data-kact="say" data-t="${esc(t)}" aria-label="${_("Dinle")}: ${esc(t)}">${IC.spk}</button>`;
 const kMeter = (p, cls) => `<div class="meter${cls ? " " + cls : ""}" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`;
@@ -625,18 +707,18 @@ function renderKel() {
     <div class="kac">${kLeft(d)}<section class="kc" aria-label="${_("Kelime öğrenme alanı")}">${kCenter(d)}</section>${kRight(d)}</div>`;
   if ($("#kcertcv")) window.PROVA_CERT.mount(kCert(d));
 }
-function kFocus() { const el = $("#kelv #knext") || $("#kelv .kopt:not([disabled])") || $("#kelv .kc .btn"); if (el) el.focus({ preventScroll: true }); }
+function kFocus() { const el = $("#kelv #knext") || $("#kelv .stb .stw") || $("#kelv .kopt:not([disabled])") || $("#kelv .kc .btn"); if (el) el.focus({ preventScroll: true }); }
 
 function kLeft(d) {
   const L = LANGS[d.lang], S2 = kStats(d), pos = kPos(d), others = Object.values(DECKS).filter(x => x.lang === d.lang);
   const topics = d.topics.map((t, ti) => {
     const open = kTopicOpen(d, ti), done = kPassed(d, t), cur = !pos.done && pos.ti === ti, Ls = kLessons(d, t), nd = Ls.filter((x, i) => kLesDone(d, t, i)).length;
     const exp = open && (KV.open[ti] ?? cur), cls = done ? "done" : !open ? "lock" : cur ? "cur" : "";
-    const sub = done ? _("Tamamlandı") : !open ? _("Kilitli") : kAllLes(d, t) ? (kNeed(d, t).length ? _("Önce yanlışları çalış") : _("Konu sonu testi açık")) : _("{a} / {b} ders", { a: nd, b: Ls.length });
+    const sub = done ? (kAllLes(d, t) || !kSentOf(d, t) ? _("Tamamlandı") : _("Cümle dersi seni bekliyor")) : !open ? _("Kilitli") : kAllLes(d, t) ? (kNeed(d, t).length ? _("Önce yanlışları çalış") : _("Konu sonu testi açık")) : _("{a} / {b} ders", { a: nd, b: Ls.length });
     const tst = kTest(d, t), tOpen = kTestOpen(d, ti);
     const sel = KV.sel || (pos.done ? {} : pos), now = (ti2, li2) => sel.ti === ti2 && sel.li === li2;
     const les = exp ? `<ol class="kls">${Ls.map((ids, li) => { const dn = kLesDone(d, t, li), op = kLesOpen(d, ti, li);
-        return `<li><button type="button" class="kli${dn ? " done" : !op ? " lock" : ""}${now(ti, li) ? " on" : ""}" data-kact="les" data-ti="${ti}" data-li="${li}"${op ? "" : " disabled"}${now(ti, li) ? ' aria-current="step"' : ""}><span class="kd">${dn ? IC.ok : op ? li + 1 : KI.lock}</span><span class="kx">${_("Ders {n}", { n: li + 1 })}<small>${dn ? _("Tamamlandı") : _("{n} kelime", { n: ids.length })}</small></span></button></li>`; }).join("")}
+        return `<li><button type="button" class="kli${dn ? " done" : !op ? " lock" : ""}${now(ti, li) ? " on" : ""}" data-kact="les" data-ti="${ti}" data-li="${li}"${op ? "" : " disabled"}${now(ti, li) ? ' aria-current="step"' : ""}><span class="kd">${dn ? IC.ok : op ? li + 1 : KI.lock}</span><span class="kx">${kLesName(d, t, li)}<small>${dn ? _("Tamamlandı") : ids.sent ? _("{n} cümle", { n: ids.length }) : _("{n} kelime", { n: ids.length })}</small></span></button></li>`; }).join("")}
         <li><button type="button" class="kli kte${done ? " done" : !tOpen ? " lock" : ""}${now(ti, -1) ? " on" : ""}" data-kact="test" data-ti="${ti}"${tOpen ? "" : " disabled"}${now(ti, -1) ? ' aria-current="step"' : ""}><span class="kd">${done ? IC.ok : tOpen ? KI.flag : KI.lock}</span><span class="kx">${_("Konu sonu testi")}<small>${tst ? _("En iyi: %{p}", { p: tst.best }) : _("%{p} ile geçilir", { p: K_PASS })}</small></span></button></li></ol>` : "";
     return `<li class="kt ${cls}"><button type="button" class="ktb" data-kact="topen" data-ti="${ti}"${open ? ` aria-expanded="${!!exp}"` : ' disabled'}>
         <span class="kn">${done ? IC.ok : ti + 1}</span><span class="kx"><b>${esc(t.name)}</b><small>${esc(sub)}${done ? " " + IC.ok : ""}</small></span>${cur ? `<em class="know">${_("Şimdi")}</em>` : ""}${!open ? `<span class="klk">${KI.lock}</span>` : `<span class="kcv">${KI.down}</span>`}</button>${les}</li>`;
@@ -657,7 +739,8 @@ function kTop(label, p, count, exit) {
 function kCenter(d) {
   if (KV.mode === "cards") return kCards(d);
   if (KV.mode === "q" && KV.s) return kQView(d);
-  if (KV.mode === "done" && KV.s && KV.s.res) return kDone(d);
+  if (KV.mode === "s" && KV.s) return sView(d);
+  if (KV.mode === "done" && KV.s && KV.s.res) return KV.s.kind === "sent" || KV.s.kind === "srev" ? sDone(d) : kDone(d);
   return kHome(d);
 }
 function kWeakNudge(d) {
@@ -686,6 +769,7 @@ function kHome(d) {
           <ul class="kwl">${need.map(id => kWordRow(d, id)).join("")}</ul><p class="kgo"><button class="btn" type="button" data-kact="fix" data-ti="${sel.ti}">${_("Yanlış kelimeleri çalış")}${IC.right}</button></p>`
         : `<p class="kgo"><button class="btn" type="button" data-kact="go" data-ti="${sel.ti}" data-li="-1">${tst ? _("Testi yeniden çöz") : _("Testi başlat")}${IC.right}</button></p>`}</div>` + cards;
   }
+  if (Ls[sel.li].sent) return sHome(d, sel, Ls[sel.li].sent, head + nudge) + cards;
   const ids = Ls[sel.li], dn = kLesDone(d, t, sel.li), op = kLesOpen(d, sel.ti, sel.li);
   return head + nudge + `<div class="khome"><p class="eb">${dn ? _("Tamamlanan ders") : _("Sıradaki hedef")}</p><h2>${_("Ders {a} / {b}", { a: sel.li + 1, b: Ls.length })}<span>${esc(t.name)}</span></h2>
     <p class="mut">${_("{n} kelime. Her soruda 3 seçenek var; yanlış yaptığın kelime dersin sonunda tekrar sorulur ve tekrar listene eklenir.", { n: ids.length })}</p>
@@ -718,7 +802,7 @@ function kDone(d) {
     return kTop(_("Konu {a}", { a: s.ti + 1 }) + " · " + _("Ders {n}", { n: s.li + 1 }), 100) + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Ders tamamlandı!")}</h2>${kXpWon(s)}
       <p class="mut">${_("{n} kelime · {f} tanesini ilk denemede bildin.", { n: s.n, f: r.first })}</p>
       ${r.opened ? `<div class="kfb ok"><span class="kfi">${KI.flag}</span><div><b>${_("Konu sonu testi açıldı!")}</b><p>${_("“{t}” konusunun bütün derslerini bitirdin. Testi %{p} ve üstüyle geçersen sıradaki konu açılır.", { t: esc(t.name), p: K_PASS })}</p></div></div>` : ""}
-      ${wrongs}<p class="kgo">${r.ready ? `<button class="btn" type="button" data-kact="${r.opened && !kNeed(d, t).length ? "go" : "test"}" data-ti="${s.ti}" data-li="-1">${_("Konu sonu testine geç")}${IC.right}</button>` : nx != null ? `<button class="btn" type="button" data-kact="go" data-ti="${s.ti}" data-li="${nx}">${_("Sonraki derse başla")}${IC.right}</button>` : ""}${back}</p></div>`;
+      ${wrongs}<p class="kgo">${r.ready ? `<button class="btn" type="button" data-kact="${r.opened && !kNeed(d, t).length ? "go" : "test"}" data-ti="${s.ti}" data-li="-1">${_("Konu sonu testine geç")}${IC.right}</button>` : nx != null ? `<button class="btn" type="button" data-kact="${kLessons(d, t)[nx].sent ? "les" : "go"}" data-ti="${s.ti}" data-li="${nx}">${_("Sonraki derse başla")}${IC.right}</button>` : ""}${back}</p></div>`;
   }
   if (s.kind === "test") {
     const nt = d.topics[s.ti + 1];
@@ -781,11 +865,13 @@ function kRight(d) {
       <div class="kbar"><span>${_("Seviye ilerlemesi")}</span><b>${kPct(S2.pct)}</b>${kMeter(S2.pct)}</div>
       <dl class="kdl"><div><dt>${_("Tamamlanan ders")}</dt><dd>${S2.les} / ${S2.all}</dd></div><div><dt>${_("Tamamlanan konu")}</dt><dd>${S2.top} / ${S2.topAll}</dd></div>
         <div><dt>${_("Seviye")}</dt><dd>${esc(d.level)}</dd></div><div><dt>${_("Aktif konu")}</dt><dd>${pos.done ? _("Hepsi tamamlandı") : esc(d.topics[pos.ti].name)}</dd></div>
-        <div class="kfull"><dt>${_("Sıradaki hedef")}</dt><dd>${pos.done ? "—" : pos.li < 0 ? _("Konu sonu testi") : _("Ders {n}", { n: pos.li + 1 })}</dd></div></dl></section>
+        <div class="kfull"><dt>${_("Sıradaki hedef")}</dt><dd>${pos.done ? "—" : pos.li < 0 ? _("Konu sonu testi") : kLesName(d, d.topics[pos.ti], pos.li)}</dd></div></dl></section>
     <section class="kcard krev"><h2 class="kch2">${KI.rep}<span>${_("Tekrar çalışılacak kelimeler")}</span><em>${rev.length}</em></h2>
       ${rev.length ? `<ul class="kwl">${shown.map(id => kWordRow(d, id)).join("")}</ul>${rev.length > 5 ? `<button class="lnk kmore" type="button" data-kact="revall">${KV.revAll ? _("Daha az göster") : _("Tümünü göster ({n})", { n: rev.length })}</button>` : ""}
         <p class="kgo"><button class="btn" type="button" data-kact="rev">${_("Tekrar testini çöz")}<span class="x2">2× XP</span></button></p><p class="ksm mut">${_("Bir kelime üst üste 2 kez doğru bilinince listeden çıkar. Her doğru cevap 2 kat XP getirir.")}</p>`
         : `<p class="mut">${_("Henüz yanlış yaptığın kelime yok. Derslerde ve testlerde yanlış cevapladığın kelimeler buraya gelir.")}</p>`}</section>
+    ${window.PROVA_SENT && window.PROVA_SENT[d.id] ? (sv => `<section class="kcard${sv.length ? " krev" : ""}"><h2 class="kch2">${KI.rep}<span>${_("Tekrarlanacak cümleler")}</span><em${sv.length ? "" : ' class="okb"'}>${sv.length}</em></h2>
+      ${sv.length ? `<ul class="kwl">${sv.slice(0, 5).map(id => sRow(d, id)).join("")}</ul><p class="kgo"><button class="btn" type="button" data-kact="srev">${_("Cümleleri çalış")}<span class="x2">2× XP</span></button></p><p class="ksm mut">${_("Doğru yaptığın cümle listeden çıkar.")}</p>` : `<p class="mut">${_("Henüz tekrarlanacak cümlen yok.")}</p>`}</section>`)(kSrevIds(d)) : ""}
     <section class="kcard kweek"><h2 class="kch2"><span>${_("Bu hafta")}</span><em class="okb">${act} / 7</em></h2>
       <div class="kdays">${wk.map(x => `<div class="${x.n ? "on" : ""}${x.today ? " now" : ""}" title="${_("{n} cevap", { n: x.n })}"><i style="height:${x.n ? Math.max(18, Math.round(x.n / mx * 100)) : 10}%"></i><span>${esc(wd(x.t))}</span></div>`).join("")}</div></section>
   </aside>`;
@@ -800,9 +886,16 @@ document.addEventListener("click", e => {
   if (a === "topen") { const p = kPos(d), cur = !p.done && p.ti === ti; KV.open[ti] = !(KV.open[ti] ?? cur); focus = false; }
   else if (a === "les") { KV.sel = { ti, li }; KV.mode = "home"; KV.s = null; }
   else if (a === "test") { KV.sel = { ti, li: -1 }; KV.mode = "home"; KV.s = null; }
-  else if (a === "go") { if (li >= 0 ? kLesOpen(d, ti, li) : kTestOpen(d, ti) && !kNeed(d, d.topics[ti]).length) { KV.sel = { ti, li }; KV.open[ti] = true; kStart(li >= 0 ? "lesson" : "test", ti, li); } }
+  else if (a === "go") { if (li >= 0 ? kLesOpen(d, ti, li) : kTestOpen(d, ti) && !kNeed(d, d.topics[ti]).length) { KV.sel = { ti, li }; KV.open[ti] = true; if (li >= 0 && kLessons(d, d.topics[ti])[li].sent) sStart("sent", ti, li); else kStart(li >= 0 ? "lesson" : "test", ti, li); } }
   else if (a === "fix") { KV.sel = { ti, li: -1 }; kStart("fix", ti); }
   else if (a === "rev") kStart("review");
+  else if (a === "srev") sStart("srev");
+  else if (a === "snext") sNext();
+  else if (a === "spick" || a === "sback") {
+    if (KV.mode !== "s" || !KV.s) return; const y0 = window.scrollY;
+    if (a === "spick") sPick(+b.dataset.o); else if (!KV.s.r) KV.s.p.splice(+b.dataset.o, 1);
+    renderKel(); window.scrollTo(0, y0); const f = $("#kelv #knext") || $("#kelv .stb .stw"); if (f) { f.focus({ preventScroll: true }); if (f.id === "knext") f.scrollIntoView({ block: "nearest" }); } return;
+  }
   else if (a === "ans") kAnswer(b.dataset.o);
   else if (a === "next") { KV.s.i++; if (KV.s.i >= KV.s.q.length) { kFinish(); KV.sel = null; } }
   else if (a === "exit") { KV.mode = "home"; KV.s = null; KV.sel = null; stopAudio(); }
