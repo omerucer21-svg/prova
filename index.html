@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prova · Dil sınavı denemesi</title>
-<meta name="description" content="Goethe formatında süreli Almanca deneme sınavları (A1, B1). Her bölümden sonra puanını, geçme sınırına uzaklığını ve zorlandığın soru tiplerini gör. Ücretsiz.">
+<title>Prova · Dil öğren, sınava hazırlan</title>
+<meta name="description" content="Almanca, İngilizce ve İtalyancayı A1'den C1'e kelime ve cümle dersleriyle çalış. Goethe, IELTS ve CILS formatında denemelerle kendini ölç. Ücretsiz.">
 <link rel="canonical" href="https://omerucer21-svg.github.io/prova/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prova">
-<meta property="og:title" content="Prova · Sınav gününe hazır gir">
-<meta property="og:description" content="Goethe formatında süreli Almanca deneme sınavları. Puanın, geçme sınırına uzaklığın ve zayıf noktaların. Ücretsiz.">
+<meta property="og:title" content="Prova · Her gün biraz öğren, sınava hazır gir">
+<meta property="og:description" content="Almanca, İngilizce ve İtalyancayı A1'den C1'e kelime ve cümle dersleriyle çalış. Goethe, IELTS ve CILS formatında denemelerle kendini ölç. Ücretsiz.">
 <meta property="og:url" content="https://omerucer21-svg.github.io/prova/">
-<meta property="og:image" content="https://omerucer21-svg.github.io/prova/img/og.jpg">
+<meta property="og:image" content="https://omerucer21-svg.github.io/prova/img/og-dersler.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="tr_TR">
@@ -565,8 +565,8 @@ body.landing .tright{margin-inline-start:auto}
 body.landing .mnav,body.landing nav.main,body.landing #inst,body.landing .tright .cta,body.landing #themebtn,body.landing .pcredit{display:none!important}
 .ldhero{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(32px,5vw,64px);padding-top:clamp(12px,3vw,40px);padding-bottom:72px}
 .ldcopy{flex:1 1 420px;min-width:0}.ldcopy .eb{color:var(--char)}
-.ldh1{font-family:var(--fh);font-weight:700;font-size:clamp(52px,6.4vw,92px);line-height:.96;letter-spacing:-.01em;margin:14px 0 22px}
-.ldh1 mark{background:var(--hl);color:#141824;padding:0 .12em;border-radius:.12em}
+.ldh1{font-family:var(--fh);font-weight:700;font-size:clamp(52px,6.4vw,92px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 22px;isolation:isolate}
+.ldh1 mark{position:relative;background:none;color:#141824;padding:0 .12em}.ldh1 mark::before{content:"";position:absolute;inset:.1em 0 .04em;z-index:-1;border-radius:.12em;background:var(--hl)}
 .ldlead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--mut);max-width:36ch;margin:0}
 .ldacts{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:32px}
 .btn.ldgo{min-height:60px;font-size:19px;padding:0 26px}.btn.ldgo .arr{width:40px;height:40px;margin-inline-end:-16px}
@@ -585,7 +585,7 @@ body.landing .mnav,body.landing nav.main,body.landing #inst,body.landing .tright
 .ldlangs{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-bottom:56px}.ldlangs h2{margin:0 6px 0 0;color:var(--char)}
 .ldchip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px 0 18px;border-radius:999px;background:var(--fill);font-weight:600}
 .ldchip b{padding:4px 10px;border-radius:999px;background:var(--fill2);color:var(--mut);font-size:13px;font-weight:600}
-.ldchip.on{background:var(--char);color:var(--win)}.ldchip.on b{background:var(--hl);color:#141824}
+.ldchip i{font-style:normal}.ldchip.on{background:var(--char);color:var(--win)}.ldchip.on b{background:var(--hl);color:#141824}
 .ldband{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;margin:0 clamp(8px,1.6vw,20px) 8px;padding:clamp(32px,4vw,56px) clamp(22px,3.5vw,40px);border-radius:26px;background:var(--band);color:#fff}
 .ldband h2{font-family:var(--fh);font-weight:700;font-size:clamp(40px,4.4vw,62px);line-height:1;margin:0 0 12px}.ldband p{margin:0;max-width:40ch;font-size:19px;color:rgba(255,255,255,.86)}
 .ldav{display:none}
@@ -599,6 +599,7 @@ body.landing .mnav,body.landing nav.main,body.landing #inst,body.landing .tright
 .ldh1{font-size:clamp(50px,14vw,60px);margin:10px 0 16px}.ldlead{max-width:32ch}
 .ldacts{width:100%;margin-top:28px}.btn.ldgo{width:100%;justify-content:space-between}
 .ldchk{justify-content:center;gap:6px 16px;font-size:15px}.ldlangs{justify-content:center;padding-bottom:40px}.ldlangs h2{flex:1 0 100%;text-align:center;margin:0}
+.ldchip.on{gap:8px;padding:0 6px 0 14px}.ldchip.on b{padding:4px 9px;border-radius:16px}.ldchip i{display:none}
 }
 .pmeta{flex:999 1 360px;display:grid;gap:8px}.pmeta h1{font-size:clamp(40px,5vw,64px)}.pmeta .eb{color:var(--hl)}.pmeta .sub{color:rgba(255,255,255,.86)}
 .pchips{display:flex;gap:8px;flex-wrap:wrap}.pchips .pill{background:rgba(255,255,255,.16);color:#fff}
@@ -747,25 +748,25 @@ footer p{font-size:15px}
   <div class="w ldhero">
     <div class="ldcopy">
       <div class="ldav" aria-hidden="true"><img src="img/av/a3.jpg" alt="" loading="lazy" width="200" height="200"><img src="img/av/a1.jpg" alt="" loading="lazy" width="200" height="200"><img src="img/av/a2.jpg" alt="" loading="lazy" width="200" height="200"><img src="img/av/a5.jpg" alt="" loading="lazy" width="200" height="200"><img src="img/av/a4.jpg" alt="" loading="lazy" width="200" height="200"></div>
-      <p class="eb">Dil sınavı denemeleri</p>
-      <h1 class="ldh1">Sınav gününe <mark>hazır</mark> gir.</h1>
-      <p class="ldlead">Goethe ve IELTS formatında, süreli denemeler çöz. Her bölümden sonra puanını, geçme sınırına ne kadar uzak olduğunu ve zorlandığın soru tiplerini gör.</p>
+      <p class="eb">Dil dersleri ve sınav denemeleri</p>
+      <h1 class="ldh1">Her gün biraz öğren, sınava <mark>hazır</mark> gir.</h1>
+      <p class="ldlead">Almanca, İngilizce ve İtalyancayı A1'den C1'e kelime ve cümle dersleriyle çalış. Hazır olunca Goethe, IELTS ve CILS formatında deneme çöz.</p>
       <div class="ldacts"><button class="btn ldgo" type="button" data-lact="login">Google ile devam et<span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
       <ul class="ldchk"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ücretsiz</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart gerekmez</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>İlerlemen telefonda ve bilgisayarda</li></ul>
     </div>
     <div class="ldvis">
-      <figure class="ldwin ldq"><div class="ldbar"><i></i><i></i><i></i><span>Almanca A1 · Lesen</span></div><img data-ld="q" width="1200" height="676" alt="Prova'da bir Almanca A1 okuma sorusu: süre, cevaplanan soru sayısı ve Richtig / Falsch seçenekleri"></figure>
-      <figure class="ldwin ldr"><div class="ldbar"><i></i><i></i><i></i><span>Sonuç</span></div><img data-ld="r" width="1000" height="492" alt="Sonuç ekranı: toplam 86/100 ve dört bölümün puanları"></figure>
+      <figure class="ldwin ldq"><div class="ldbar"><i></i><i></i><i></i><span>Kelime Akademisi · Almanca A1</span></div><img data-ld="k" width="1200" height="676" alt="Prova'da bir Almanca A1 cümle dersi: kelimelere sırayla dokunarak cümle kurma"></figure>
+      <figure class="ldwin ldr"><div class="ldbar"><i></i><i></i><i></i><span>Deneme sonucu</span></div><img data-ld="r" width="1000" height="492" alt="Sonuç ekranı: toplam 86/100 ve dört bölümün puanları"></figure>
     </div>
   </div>
   <section class="w ldsteps" aria-labelledby="ldsh">
     <h2 class="eb" id="ldsh">Nasıl çalışır</h2>
-    <div class="ldstep"><span class="n" aria-hidden="true">1</span><h3>Sınavını seç</h3><p>Dil ve seviye. İstersen tek bir bölüm, istersen dört bölümlük tam sınav.</p></div>
-    <div class="ldstep"><span class="n" aria-hidden="true">2</span><h3>Gerçek koşullarda çöz</h3><p>Gerçek sınavdaki bölümler, süreler ve soru tipleri. Dinleme bölümü sesli.</p></div>
-    <div class="ldstep"><span class="n" aria-hidden="true">3</span><h3>Sonucunu gör</h3><p>Bölüm bölüm puanın, geçme sınırına göre durumun ve en çok zorlandığın soru tipleri.</p></div>
+    <div class="ldstep"><span class="n" aria-hidden="true">1</span><h3>Dilini seç</h3><p>Almanca, İngilizce ya da İtalyanca. Sonra seviyen: A1'den C1'e.</p></div>
+    <div class="ldstep"><span class="n" aria-hidden="true">2</span><h3>Her gün çalış</h3><p>Konu konu ilerle: kelimeleri öğren, onlarla cümle kur, yanlışlarını tekrar et.</p></div>
+    <div class="ldstep"><span class="n" aria-hidden="true">3</span><h3>Denemeyle kendini ölç</h3><p>Gerçek sınavın bölümleri, süreleri ve soru tipleri. Sonunda her bölümün puanını ve en çok zorlandığın soru tiplerini gör.</p></div>
   </section>
-  <div class="w ldlangs"><h2 class="eb">Diller</h2><span class="ldchip" data-lang="de">Almanca · Goethe<b>Yakında</b></span><span class="ldchip" data-lang="en">İngilizce · IELTS<b>Yakında</b></span><span class="ldchip" data-lang="it">İtalyanca · CILS<b>Yakında</b></span><span class="ldchip" data-lang="fr">Fransızca · DELF<b>Yakında</b></span><span class="ldchip" data-lang="es">İspanyolca · DELE<b>Yakında</b></span></div>
-  <section class="ldband"><div><h2>İlk denemeni bugün çöz.</h2><p>Hesap ücretsiz. Kaldığın yerden telefonda ve bilgisayarda devam edersin.</p></div><button class="btn hl ldgo" type="button" data-lact="login">Google ile devam et<span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></section>
+  <div class="w ldlangs"><h2 class="eb">Diller</h2><span class="ldchip" data-lang="de">Almanca<b>Yakında</b></span><span class="ldchip" data-lang="en">İngilizce<b>Yakında</b></span><span class="ldchip" data-lang="it">İtalyanca<b>Yakında</b></span><span class="ldchip" data-lang="fr">Fransızca · DELF<b>Yakında</b></span><span class="ldchip" data-lang="es">İspanyolca · DELE<b>Yakında</b></span></div>
+  <section class="ldband"><div><h2>İlk dersine bugün başla.</h2><p>Hesap ücretsiz. Kaldığın yerden telefonda ve bilgisayarda devam edersin.</p></div><button class="btn hl ldgo" type="button" data-lact="login">Google ile devam et<span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></section>
 </section>
 
 <section class="view" data-view="start">

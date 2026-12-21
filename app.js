@@ -415,7 +415,14 @@ function nuRender() {
 function renderHos() {
   const L = window.PROVA_UI === "en" ? "en" : "tr";
   $$("[data-ld]").forEach(im => { const f = `img/land/${im.dataset.ld}-desk-${L}.jpg`; if (!im.getAttribute("src")) im.src = f; });
-  $$(".ldchip[data-lang]").forEach(c => { const ok = Object.values(SETS).some(x => x.lang === c.dataset.lang); c.classList.toggle("on", ok); const b = c.querySelector("b"); if (b) b.textContent = ok ? _("Hazır") : _("Yakında"); });
+  /* Etiketler gerçek içerikten üretilir: yeni seviye ya da deneme eklenince kendiliğinden güncellenir. */
+  const EX = { de: "Goethe", en: "IELTS", it: "CILS", fr: "DELF", es: "DELE" }, uniq = a => [...new Set(a)].sort();
+  $$(".ldchip[data-lang]").forEach(c => {
+    const l = c.dataset.lang, dk = uniq(Object.values(DECKS).filter(x => x.lang === l).map(x => x.level)), ex = uniq(Object.values(SETS).filter(x => x.lang === l).map(x => x.level)), b = c.querySelector("b"), p = [];
+    if (dk.length) p.push(_("{a} dersler", { a: dk.length > 1 ? dk[0] + "–" + dk[dk.length - 1] : dk[0] }));
+    if (ex.length) p.push(EX[l] + " " + ex.map(v => v === "GT" ? "General Training" : v).join(", ") + `<i> ${_("denemesi")}</i>`);
+    c.classList.toggle("on", !!p.length); if (b) b.innerHTML = p.length ? p.join(" · ") : _("Yakında");
+  });
 }
 function render() {
   if (view === "hos") renderHos();
