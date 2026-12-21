@@ -471,6 +471,7 @@ const KI = {
   x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
   book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
   down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cert: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 14 7 22l5-2.8L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
   bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2 4.5 13.6h6.2L9.8 22l9.7-12.3h-6.3z"/></svg>'
 };
 const kShuf = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -644,7 +645,8 @@ function kLeft(d) {
     <div class="klh"><span class="kflag" aria-hidden="true">${esc(d.lang.toUpperCase())}</span><div class="kx"><b>${esc(L.name)}</b><span>${_("{l} seviyesi", { l: esc(d.level) })}</span></div>
       ${others.length > 1 ? `<label class="sr" for="kdeck">${_("Seviye")}</label><select class="langsel kdeck" id="kdeck">${others.map(x => `<option value="${x.id}"${x.id === d.id ? " selected" : ""}>${esc(x.level)}</option>`).join("")}</select>` : ""}</div>
     <div class="kbar"><span>${_("Seviye ilerlemesi")}</span><b>${kPct(S2.pct)}</b>${kMeter(S2.pct)}</div>
-    <ol class="kpath">${topics}</ol></aside>`;
+    <ol class="kpath">${topics}${window.PROVA_CERT ? `<li class="kt kcrt ${pos.done ? "done" : "lock"}"><button type="button" class="ktb" data-kact="exit"${pos.done ? "" : " disabled"}>
+        <span class="kn">${KI.cert}</span><span class="kx"><b>${_("{l} sertifikası", { l: esc(L.name) + " " + esc(d.level) })}</b><small>${pos.done ? _("Sertifikanı gör") : _("Bütün konuları geçince açılır")}</small></span>${pos.done ? "" : `<span class="klk">${KI.lock}</span>`}</button></li>` : ""}</ol></aside>`;
 }
 
 function kTop(label, p, count, exit) {

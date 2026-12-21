@@ -6,7 +6,7 @@
   "use strict";
   var SITE = "omerucer21-svg.github.io/prova", W = 1344, H = 756, S = 1920 / W;
   if (window._add) window._add("en", {
-    "Sertifikan hazır": "Your certificate is ready", "Sertifikanı gör": "See your certificate", "LinkedIn'de paylaş": "Share on LinkedIn", "LinkedIn profiline ekle": "Add to LinkedIn profile", "Sertifikayı indir": "Download certificate",
+    "{l} sertifikası": "{l} certificate", "Bütün konuları geçince açılır": "Unlocks when you pass every topic", "Sertifikan hazır": "Your certificate is ready", "Sertifikanı gör": "See your certificate", "LinkedIn'de paylaş": "Share on LinkedIn", "LinkedIn profiline ekle": "Add to LinkedIn profile", "Sertifikayı indir": "Download certificate",
     "Ad profilinden gelir.": "The name comes from your profile.", "Adı düzelt": "Edit name", "Sertifikada görünecek adı profiline yaz.": "Add the name for your certificate to your profile.", "Profile git": "Go to profile",
     "{n} sertifikası: {l} seviyesi": "{n}'s certificate: {l} level", "Sertifika görseli kopyalandı. LinkedIn'de gönderi kutusuna yapıştır (Ctrl+V, Mac'te ⌘V) ve yayınla.": "Certificate image copied. Paste it into the LinkedIn post box (Ctrl+V, or ⌘V on a Mac) and post.",
     "Sertifika görseli indirildi. LinkedIn'de gönderiye fotoğraf olarak ekle ve yayınla.": "Certificate image downloaded. Add it to your LinkedIn post as a photo and post.", "LinkedIn'i aç": "Open LinkedIn", "Sertifika indirildi.": "Certificate downloaded.",
