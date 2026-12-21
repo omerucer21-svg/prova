@@ -93,7 +93,8 @@ nav.main a{color:var(--ink);text-decoration:none;padding:0 20px;min-height:40px;
 nav.main a:hover{background:var(--fill2)}
 nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .tright{display:flex;gap:8px;align-items:center}
-@media(max-width:760px){nav.main{order:3;width:100%;margin:0}nav.main a{flex:1;justify-content:center;padding:0 8px}.tright{margin-inline-start:auto}.cta .lbl{display:none}.cta{padding:0 18px}#inst{display:none}}
+@media(max-width:760px){nav.main{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}nav.main a{flex:1 0 auto;justify-content:center;padding:0 7px;font-size:15px;white-space:nowrap}.tright{margin-inline-start:auto}.cta .lbl{display:none}.cta{padding:0 18px}#inst{display:none}}
+@media(max-width:400px){nav.main a{font-size:14px;padding:0 4px}}
 
 /* açılış */
 .view{display:none}.view.on{display:block}
@@ -464,7 +465,7 @@ footer p{font-size:15px}
 <div class="win">
 <header class="top">
   <a class="brand" href="#start" aria-label="Prova, ana sayfa">Prova<span class="ac">.</span></a>
-  <nav class="main" aria-label="Ana menü"><a href="#start">Diller</a><a href="#sonuc">Sonuç</a><a href="#gecmis">Geçmiş</a><a href="#profil">Profil</a></nav>
+  <nav class="main" aria-label="Ana menü"><a href="#start">Diller</a><a href="#kelimeler">Kelime çalış</a><a href="#sonuc">Sonuç</a><a href="#gecmis">Geçmiş</a><a href="#profil">Profil</a></nav>
   <div class="tright">
     <button class="btn gh" id="inst" type="button" hidden>Uygulamayı yükle</button>
     <button class="rnd" id="themebtn" type="button" data-act="theme" aria-label="Koyu temaya geç" title="Koyu temaya geç"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
