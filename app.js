@@ -443,7 +443,12 @@ function renderLvl() {
 }
 /* ---------- kelime kartları ---------- */
 const deckWords = d => d.topics.flatMap(t => t.w.map(([w, tr, def, ex]) => ({ id: t.k + "/" + w, t: t.k, w, tr, def, ex })));
-const deckProg = d => { const b = (st.words && st.words[d.id]) || {}, all = deckWords(d); return { all: all.length, known: all.filter(x => (b[x.id] || 0) >= 3).length, seen: all.filter(x => x.id in b).length }; };
+/* Öğrenilen kelime: bitirilen derslerin bütün kelimeleri (ve kartlarda 3 kez bilinenler), zayıf kelime listesindekiler hariç. */
+const deckProg = d => {
+  const b = (st.words && st.words[d.id]) || {}, all = deckWords(d), K = (st.kel && st.kel.decks && st.kel.decks[d.id]) || {}, rev = K.rev || {}, les = new Set();
+  d.topics.forEach(t => ((K.les || {})[t.k] || []).forEach(i => (kLessons(d, t)[i] || []).forEach(id => les.add(id))));
+  return { all: all.length, known: all.filter(x => !rev[x.id] && (les.has(x.id) || (b[x.id] || 0) >= 3)).length, k3: all.filter(x => (b[x.id] || 0) >= 3).length, seen: all.filter(x => x.id in b).length };
+};
 const deckCard = (d, withLang) => { const p = deckProg(d); return `<div class="lvc"><b>${esc(d.level)}</b><span>${esc(withLang ? LANGS[d.lang].name : d.title)} · ${_("{n} kelime", { n: p.all })}</span><span class="mut">${_("{k} öğrenildi", { k: p.known })}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(p.known / p.all * 100)}%"></i></div><div><a class="btn" href="#k-${d.id}">${p.seen ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`; };
 function deckList(lg) {
   const ds = Object.values(DECKS).filter(d => d.lang === lg); if (!ds.length) return "";
@@ -525,7 +530,7 @@ const XP = { ok: 10, weak: 20, les: 20, topic: 50, card: 2, day: 50 };
 function xpRoot() {
   if (!st.xp) {
     let tot = 0; const kd = (st.kel && st.kel.decks) || {};
-    Object.values(DECKS).forEach(d => { const k = kd[d.id]; if (k) { Object.values(k.les || {}).forEach(a => { tot += (a.length || 0) * XP.les; }); Object.values(k.tst || {}).forEach(x => { if (x && x.pass) tot += XP.topic; }); } if (st.words && st.words[d.id]) tot += deckProg(d).known * XP.ok; });
+    Object.values(DECKS).forEach(d => { const k = kd[d.id]; if (k) { Object.values(k.les || {}).forEach(a => { tot += (a.length || 0) * XP.les; }); Object.values(k.tst || {}).forEach(x => { if (x && x.pass) tot += XP.topic; }); } if (st.words && st.words[d.id]) tot += deckProg(d).k3 * XP.ok; });
     st.xp = { total: tot, days: {}, t: 0 };
   }
   st.xp.days = st.xp.days || {}; return st.xp;
