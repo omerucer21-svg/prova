@@ -585,6 +585,9 @@ body.landing .mnav,body.landing nav.main,body.landing #inst,body.landing .tright
 .ldchip{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px 0 18px;border-radius:999px;background:var(--fill);font-weight:600}
 .ldchip b{padding:4px 10px;border-radius:999px;background:var(--fill2);color:var(--mut);font-size:13px;font-weight:600}
 .ldchip i{font-style:normal}.ldchip.on{background:var(--char);color:var(--win)}.ldchip.on b{background:var(--hl);color:#141824}
+.ldcert{padding-bottom:56px}.ldcin{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(20px,3.4vw,40px);border-radius:26px;background:var(--fill)}
+.ldct{flex:1 1 300px;min-width:0}.ldct .eb{margin:0;color:var(--char)}.ldct h2{font-family:var(--fh);font-weight:700;font-size:clamp(34px,3.6vw,50px);line-height:1.04;margin:12px 0 14px;text-wrap:balance}.ldct p{margin:0;font-size:18px;color:var(--mut)}.ldct .ldcs{margin-top:12px;font-size:15px}
+.ldcin>img{flex:1.7 1 480px;min-width:0;width:100%;height:auto;border-radius:14px;box-shadow:0 24px 48px -24px rgba(20,24,36,.35)}
 .ldband{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;margin:0 clamp(8px,1.6vw,20px) 8px;padding:clamp(32px,4vw,56px) clamp(22px,3.5vw,40px);border-radius:26px;background:var(--band);color:#fff}
 .ldband h2{font-family:var(--fh);font-weight:700;font-size:clamp(40px,4.4vw,62px);line-height:1;margin:0 0 12px}.ldband p{margin:0;max-width:40ch;font-size:19px;color:rgba(255,255,255,.86)}
 .ldav{display:none}
@@ -598,7 +601,7 @@ body.landing .mnav,body.landing nav.main,body.landing #inst,body.landing .tright
 .ldh1{font-size:clamp(50px,14vw,60px);margin:10px 0 16px}.ldlead{max-width:32ch}
 .ldacts{width:100%;margin-top:28px}.btn.ldgo{width:100%;justify-content:space-between}
 .ldchk{justify-content:center;gap:6px 16px;font-size:15px}.ldlangs{justify-content:center;padding-bottom:40px}.ldlangs h2{flex:1 0 100%;text-align:center;margin:0}
-.ldchip.on{gap:8px;padding:0 6px 0 14px}.ldchip.on b{padding:4px 9px;border-radius:16px}.ldchip i{display:none}
+.ldcin{display:grid;gap:20px}.ldcert{padding-bottom:40px}.ldchip.on{gap:8px;padding:0 6px 0 14px}.ldchip.on b{padding:4px 9px;border-radius:16px}.ldchip i{display:none}
 }
 .pmeta{flex:999 1 360px;display:grid;gap:8px}.pmeta h1{font-size:clamp(40px,5vw,64px)}.pmeta .eb{color:var(--hl)}.pmeta .sub{color:rgba(255,255,255,.86)}
 .pchips{display:flex;gap:8px;flex-wrap:wrap}.pchips .pill{background:rgba(255,255,255,.16);color:#fff}
@@ -769,6 +772,10 @@ footer .soc{display:grid;justify-items:start}footer .ig{display:inline-flex;alig
     <div class="ldstep"><span class="n" aria-hidden="true">3</span><h3>Denemeyle kendini ölç</h3><p>Gerçek sınavın bölümleri, süreleri ve soru tipleri. Sonunda her bölümün puanını ve en çok zorlandığın soru tiplerini gör.</p></div>
   </section>
   <div class="w ldlangs"><h2 class="eb">Diller</h2><span class="ldchip" data-lang="de">Almanca<b>Yakında</b></span><span class="ldchip" data-lang="en">İngilizce<b>Yakında</b></span><span class="ldchip" data-lang="it">İtalyanca<b>Yakında</b></span><span class="ldchip" data-lang="fr">Fransızca · DELF<b>Yakında</b></span><span class="ldchip" data-lang="es">İspanyolca · DELE<b>Yakında</b></span></div>
+  <section class="w ldcert" aria-labelledby="ldch"><div class="ldcin">
+    <div class="ldct"><p class="eb">Sertifika</p><h2 id="ldch">Seviyeni bitir, sertifikanı al.</h2><p>Kelime Akademisi'nde bir seviyenin bütün derslerini bitirip konu testlerini geçince adına sertifika veriyoruz. İndirebilir, LinkedIn profiline ekleyebilirsin.</p><p class="ldcs">Ücretsizdir. Resmî dil sınavı sertifikası değildir.</p></div>
+    <img data-ld="c" width="1400" height="788" loading="lazy" alt="Örnek Prova sertifikası: İngilizce B1 seviyesi">
+  </div></section>
   <section class="ldband"><div><h2>İlk dersine bugün başla.</h2><p>Hesap ücretsiz. Kaldığın yerden telefonda ve bilgisayarda devam edersin.</p></div><button class="btn hl ldgo" type="button" data-lact="login">Google ile devam et<span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></section>
 </section>
 
