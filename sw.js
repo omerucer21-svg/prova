@@ -1,6 +1,6 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v52";
+const CACHE = "prova-v53";
 const SHELL = [
   "./",
   "./index.html",
@@ -44,6 +44,7 @@ const SHELL = [
   "./account.js",
   "./profile.js",
   "./feedback.js",
+  "./hatirlat.js",
   "./fonts/barlow-latin-400-normal.woff2",
   "./fonts/barlow-latin-500-normal.woff2",
   "./fonts/barlow-latin-600-normal.woff2",
@@ -102,4 +103,17 @@ self.addEventListener("fetch", e => {
       })
       .catch(() => caches.match(req).then(hit => hit || caches.match("./index.html")))
   );
+});
+
+/* Günlük hatırlatma (hatirlat.js, supabase/functions/hatirlat) */
+self.addEventListener("push", e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
+  e.waitUntil(self.registration.showNotification(d.title || "Prova", { body: d.body || "", icon: "./icons/icon-192.png", tag: "prova-gunluk" }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
+    const c = cs.find(x => x.url.startsWith(self.registration.scope));
+    return c ? c.focus() : self.clients.openWindow(self.registration.scope);
+  }));
 });

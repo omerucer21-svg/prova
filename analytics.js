@@ -18,6 +18,7 @@
   if (/^https:\/\/(accounts\.google\.[a-z.]+|[a-z0-9]+\.supabase\.co)\//.test(ref)) ref = BASE;
 
   function screen() {
+    if (window.PROVA_GA_PAGE) return window.PROVA_GA_PAGE; /* girişsiz sınav sayfaları */
     var on = document.querySelector(".view.on"), v = on && on.dataset.view, h = location.hash.slice(1);
     if (!v) return null;
     var P = window.PROVA, st = (P && P.getState && P.getState()) || {}, cur = st.cur || "";

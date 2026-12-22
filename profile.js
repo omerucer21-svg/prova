@@ -256,7 +256,7 @@
         var sc = x.m === "full" ? (x.mods ? Object.values(x.mods).filter(function (v) { return v != null; }).length + "/" + Object.keys(x.mods).length + " " + _("modül") : "") : (x.pts == null ? "–" : x.pts + "/" + (x.max || ""));
         return '<tr><td data-l="' + _("Tarih") + '">' + esc(fmtDate(x.ts)) + '</td><td data-l="' + _("Deneme") + '">' + esc(((L[x.lang] || {}).name || "") + " " + (x.level || "") + (s ? " · " + s.title : "")) + '</td><td data-l="' + _("Bölüm") + '">' + esc(mod) + '</td><td data-l="' + _("Mod") + '">' + (x.mode === "practice" ? _("Pratik") : _("Sınav")) + '</td><td data-l="' + _("Puan") + '"><b>' + esc(sc) + '</b></td></tr>';
       }).join("") + '</tbody></table></div>';
-    h += '</section></div><aside class="paside">' + accountBox(st) + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a></p></aside></div></div>';
+    h += '</section></div><aside class="paside">' + (window.PROVA_PUSH ? window.PROVA_PUSH.box() : "") + accountBox(st) + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a></p></aside></div></div>';
     host.innerHTML = h;
   }
 
@@ -281,7 +281,7 @@
     else if (a === "weak") { P().startReview(b.dataset.deck); }
     else if (a === "board") { b.disabled = true; boardLoad(b.dataset.b); }
     else if (a === "signin") { b.disabled = true; acc.signIn("google"); }
-    else if (a === "signout") { b.disabled = true; acc.signOut().then(render); }
+    else if (a === "signout") { b.disabled = true; /* çıkan kişinin hatırlatması bu cihaza gelmesin */ (window.PROVA_PUSH ? window.PROVA_PUSH.out() : Promise.resolve()).then(function () { return acc.signOut(); }).then(render); }
     else if (a === "sync") { b.disabled = true; acc.syncNow().then(render); }
     else if (a === "retry") { acc.status = "off"; window.PROVA_ACC_RETRY && window.PROVA_ACC_RETRY(); }
     else if (a === "export") download(st);
@@ -322,6 +322,7 @@
       + sec(_("Hesabında"), [_("Saklananlar: Google hesabındaki adın ve e-posta adresin; profil ayarların (hedef sınav, sınav tarihi, haftalık hedef, site dili); denemelerdeki cevapların, yazdığın metinler, puanların ve geçmişin."), _("Neden: Telefonda ve bilgisayarda aynı yerden devam edebilmen ve ilerlemeni profilinde görebilmen için. Hesabındaki bu verileri satmıyoruz, reklam için kullanmıyoruz, başkasıyla paylaşmıyoruz.")])
       + sec(_("Nerede"), [_("Veriler Supabase'in Frankfurt (Almanya) sunucularında tutulur. Her kullanıcı sadece kendi verisine erişebilir; bu, veritabanı kurallarıyla sağlanır.")])
       + sec(_("Haftalık XP listesi"), [_("Bu listeye sadece sen katılırsan girersin. Katılınca diğer kullanıcılar rastgele verilen takma adını, sıranı ve haftalık XP'ni görür; adın, e-postan, resmin ve profilin görünmez. Profilinden istediğin an çıkabilirsin.")])
+      + sec(_("Hatırlatma"), [_("Günlük hatırlatmayı açarsan tarayıcının verdiği bildirim adresi, seçtiğin saat, saat dilimin ve dilin hesabında saklanır; sadece hatırlatma göndermek için kullanılır. Kapatınca ya da hesabını silince silinir.")])
       + sec(_("Senin hakların"), [_("Profil sayfasından verilerinin bir kopyasını indirebilir ve hesabını silebilirsin. Hesabını silince hesaptaki bütün verilerin kalıcı olarak silinir.")])
       + sec(_("Claude ile puanlama"), [_("Site claude.ai içinde açıldığında yazma ve konuşma cevapların puanlanmak için Claude'a gönderilebilir. Bu sadece sen \"Claude ile puanla\" ya da partnerle konuşma düğmelerini kullanınca olur.")])
       + sec(_("Ziyaret ölçümü"), [_("Siteye kaç kişi geldiğini, hangi ülkeden ve hangi sayfadan gelindiğini görmek için Google Analytics kullanıyoruz. Google bunun için çerez kullanır; ziyaret ettiğin sayfaları, cihaz ve tarayıcı türünü ve yaklaşık konumunu işler. Adını, e-postanı, cevaplarını ve puanlarını Google Analytics'e göndermeyiz, reklam özellikleri kapalıdır."), _("Ölçülmek istemezsen tarayıcına Google'ın <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">Analytics devre dışı bırakma eklentisini</a> kurabilir ya da çerezleri engelleyebilirsin.")])

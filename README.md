@@ -17,5 +17,7 @@ Instituto Cervantes ya da İtalyan üniversiteleriyle bağlantısı yoktur; soru
 - `i18n.js` — site dili (şimdilik Türkçe ve İngilizce). Arayüz metinleri `_("Türkçe metin")` ile yazılır; sözlükte karşılığı yoksa Türkçe görünür. Sınavın kendisi kendi dilinde kalır.
 - `feedback.js` — her ekranda duran geri bildirim balonu; ayarı `config.js` içinde
 - `analytics.js` — Google Analytics 4 ziyaret ölçümü; kimliği `config.js` içinde
+- `hatirlat.js` — günlük hatırlatma (bildirim); sunucu tarafı `supabase/hatirlatma.sql` ve `supabase/functions/hatirlat`
+- `araclar/sinav-sayfalari.js` — girişsiz sınav sayfalarını (`goethe-a1-deneme/` vb.) ve `sitemap.xml`'i üretir; görünüm `sinav.css`
 - `sets/` — deneme setleri; her set kendi sınavının formatını (bölümler, süreler, puanlama) taşır
 - `manifest.webmanifest`, `sw.js`, `icons/` — uygulama olarak kurulum ve çevrimdışı çalışma

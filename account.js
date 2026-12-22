@@ -198,6 +198,11 @@
     if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
     return sb.rpc("prova_board" + (act || "")).then(function (r) { if (r.error) throw r.error; return r.data; });
   };
+  /* Günlük hatırlatma (hatirlat.js): act "key" | "save" | "off" */
+  ACC.push = function (act, args) {
+    if (!sb || !ACC.user) return Promise.reject(new Error("signed out"));
+    return sb.rpc("prova_push_" + act, args || {}).then(function (r) { if (r.error) throw r.error; return r.data; });
+  };
   ACC.schedule = function () {
     if (!sb || !ACC.user || ACC.status === "syncing") return;
     clearTimeout(timer); timer = setTimeout(push, 1500);

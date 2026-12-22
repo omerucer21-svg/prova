@@ -837,7 +837,7 @@ function kQView(d) {
     <div class="kopts" role="group" aria-label="${_("Seçenekler")}">${opts}</div>
     ${answered ? fb + `<p class="kgo"><button class="btn" id="knext" type="button" data-kact="next" aria-describedby="kfb">${s.i + 1 >= s.q.length ? _("Bitir") : _("Devam et")}${IC.right}</button></p>` : `<p class="khint mut">${_("İpucu: 1, 2, 3 tuşlarıyla da seçebilirsin.")}</p>`}</div>`;
 }
-const kXpWon = s => s.xp ? `<p class="kxpwon">${KI.bolt}${_("+{n} XP kazandın", { n: s.xp })}<span>${_("Bugün {a} / {g} XP", { a: xpToday(), g: XP.day })}</span></p>` : "";
+const kXpWon = s => s.xp ? `<p class="kxpwon">${KI.bolt}${_("+{n} XP kazandın", { n: s.xp })}<span>${_("Bugün {a} / {g} XP", { a: xpToday(), g: XP.day })}</span></p>${window.PROVA_PUSH ? window.PROVA_PUSH.hint() : ""}` : "";
 function kDone(d) {
   const s = KV.s, r = s.res, t = d.topics[s.ti], pos = kPos(d);
   const wrongs = s.miss.length ? `<h3 class="kh3">${_("Yanlış yaptığın kelimeler")}</h3><ul class="kwl">${s.miss.map(id => kWordRow(d, id)).join("")}</ul>` : "";
