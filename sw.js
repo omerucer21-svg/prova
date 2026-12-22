@@ -1,6 +1,6 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v82";
+const CACHE = "prova-v83";
 const SHELL = [
   "./",
   "./index.html",
@@ -17,6 +17,7 @@ const SHELL = [
   "./words/de-b2-cumle.js",
   "./words/de-c1.js",
   "./words/de-c1-cumle.js",
+  "./words/de-gramer.js",
   "./words/en-a1.js",
   "./words/en-a1-cumle.js",
   "./words/en-a2.js",
@@ -27,6 +28,7 @@ const SHELL = [
   "./words/en-b2-cumle.js",
   "./words/en-c1.js",
   "./words/en-c1-cumle.js",
+  "./words/en-gramer.js",
   "./words/it-a1.js",
   "./words/it-a1-cumle.js",
   "./words/it-a2.js",
@@ -37,6 +39,7 @@ const SHELL = [
   "./words/it-b2-cumle.js",
   "./words/it-c1.js",
   "./words/it-c1-cumle.js",
+  "./words/it-gramer.js",
   "./words/es-a1.js",
   "./words/es-a1-cumle.js",
   "./words/es-a2.js",
@@ -47,6 +50,7 @@ const SHELL = [
   "./words/es-b2-cumle.js",
   "./words/es-c1.js",
   "./words/es-c1-cumle.js",
+  "./words/es-gramer.js",
   "./words/fr-a1.js",
   "./words/fr-a1-cumle.js",
   "./words/fr-a2.js",
