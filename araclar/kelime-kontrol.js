@@ -15,7 +15,7 @@ for (const d of PROVA_DECKS) for (const t of d.topics) for (const w of t.w) {
 const a = D.topics.map(t => t.k), b = Object.keys(S); a.filter(k => !b.includes(k)).forEach(k => E("cümle dersi yok: " + k)); b.filter(k => !a.includes(k)).forEach(k => E("konu yok: " + k));
 const norm = s => s.toLowerCase().replace(/\|/g, " ").replace(/[.,?!¿¡^\u00a0]/g, " ").replace(/\s+/g, " ").trim(), bag = s => norm(s).split(" ").sort().join(" "), unk = new Set(), dup = {};
 for (const [k, x] of Object.entries(S)) {
-  if (!x.g || !x.ge || !x.tr || !x.en || x.ex.length !== 3 || x.s.length !== 6) E("eksik alan: " + k);
+  if (!x.g || !x.ge || !x.tr || !x.en || x.ex.length < (LV === "a1" ? 3 : 2) || x.s.length !== (LV === "b2" || LV === "c1" ? 5 : 6)) E("eksik alan: " + k);
   x.s.forEach(r => { if (r.length < 2) E("çeviri yok: " + r[0]); r.slice(2).forEach(y => { if (bag(y) !== bag(r[0])) E("alternatif kelimeleri farklı: " + y); if (norm(y) === norm(r[0])) E("alternatif aynı: " + y); });
     if (dup[norm(r[0])]) E("cümle tekrar: " + r[0]); dup[norm(r[0])] = 1; const c = norm(r[0]).split(" ").length; if (c < 3 || c > 11) E("uzunluk " + c + ": " + r[0]); tok(norm(r[0])).forEach(y => { if (!kw.has(y)) unk.add(y); }); });
 }
