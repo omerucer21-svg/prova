@@ -615,6 +615,7 @@ function kAnswer(o) {
   box[q.id] = good ? Math.min((box[q.id] || 0) + 1, 4) : 0;
   if (!good) K.rev[q.id] = { n: (r ? r.n || 0 : 0) + 1, s: 0, ts: Date.now() };
   else if (r) { r.s = (r.s || 0) + 1; if (r.s >= K_REV_OK) delete K.rev[q.id]; }
+  kTone(good);
   if (good) s.ok++;
   else { if (!s.miss.includes(q.id)) s.miss.push(q.id); if (s.kind === "lesson" || s.kind === "fix") s.q.push(kQ(d, q.id, q.dir)); }
   K.t = Date.now(); kLog(); save();
@@ -678,7 +679,8 @@ function sPick(j) {
   const s = KV.s, d = DECKS[curDeck], id = s.q[s.i], x = kSen(d, id), K = KD(d); if (s.r || s.p.includes(j)) return;
   s.p.push(j); if (s.p.length < x.w.length) return;
   K.srev = K.srev || {};
-  if (x.ok.has(sNorm(s.p.map(i => x.w[i]).join(" ")))) { s.r = "ok"; s.weak = !!K.srev[id]; s.gain = xpAdd(s.weak ? XP.weak : XP.ok); s.xp = (s.xp || 0) + s.gain; delete K.srev[id]; }
+  const good = x.ok.has(sNorm(s.p.map(i => x.w[i]).join(" "))); kTone(good);
+  if (good) { s.r = "ok"; s.weak = !!K.srev[id]; s.gain = xpAdd(s.weak ? XP.weak : XP.ok); s.xp = (s.xp || 0) + s.gain; delete K.srev[id]; }
   else { s.r = "bad"; if (!s.again) s.miss.push(id); else if (--s.left <= 0) { s.saved.push(id); K.srev[id] = { n: ((K.srev[id] || {}).n || 0) + 1, ts: Date.now() }; } }
   K.t = Date.now(); kLog(); save();
 }
@@ -729,7 +731,7 @@ function sDone(d) {
 /* ---------- otomatik okuma ----------
    Derste, testte ve kartlarda yeni kelime ekrana gelince bir kez okunur. Anlamdan kelimeye sorularda cevabı ele vermemek için cevaptan sonra okunur.
    Sessize alma tercihi bu cihazda saklanır; hoparlör düğmeleri sessizdeyken de çalışır. */
-if (window._add) window._add("en", {"Otomatik okuma": "Read words aloud", "Sesli okuma açık · sessize al": "Reading aloud is on · mute", "Sessizde · sesli okumayı aç": "Muted · turn reading aloud on"});
+if (window._add) window._add("en", {"Sesler": "Sounds", "Ses açık · sessize al": "Sound is on · mute", "Sessizde · sesi aç": "Muted · turn sound on"});
 let kMute = false, kSaid = null; try { kMute = localStorage.getItem("prova.kmute") === "1"; } catch (e) {}
 function kNow(d) {
   if (KV.mode === "q" && KV.s && KV.s.q[KV.s.i]) { const q = KV.s.q[KV.s.i]; return { on: q, w: q.dir === "f" || q.pick != null ? kWords(d)[q.id].w : "" }; }
@@ -741,9 +743,27 @@ function kAuto(d, again) {
   const same = kSaid && kSaid.on === n.on && kSaid.i === n.i; if (same && kSaid.w === n.w && !again) return;
   if (!same) stopAudio();
   kSaid = n; if (kMute || !n.w) return;
-  stopAudio(); speak([{ t: n.w, g: "f" }], AU.rate || 1).catch(() => {});
+  const say = () => { stopAudio(); speak([{ t: n.w, g: "f" }], AU.rate || 1).catch(() => {}); };
+  if (same && !again) setTimeout(() => { if (kSaid === n && !kMute && view === "kel") say(); }, 380); /* cevaptan sonra: önce doğru/yanlış sesi bitsin */
+  else say();
 }
-const kMuteBtn = () => { const t = kMute ? _("Sessizde · sesli okumayı aç") : _("Sesli okuma açık · sessize al"); return `<button class="rnd kexit kmute" type="button" data-kact="mute" aria-pressed="${!kMute}" aria-label="${_("Otomatik okuma")}" title="${t}">${kMute ? KI.mute : IC.spk}</button>`; };
+/* Doğru/yanlış sesi: dosya yok, tarayıcıda üretilir. Doğruda yükselen iki kısa nota, yanlışta alçalan iki pes nota. Sessize alma düğmesi bunu da kapatır. */
+let kAC = null;
+function kTone(good) {
+  if (kMute) return;
+  try {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    kAC = kAC || new C(); if (kAC.state !== "running") kAC.resume().catch(() => {});
+    const t0 = kAC.currentTime + .01;
+    (good ? [[659.25, 0, .12], [987.77, .09, .22]] : [[246.94, 0, .13], [196, .11, .2]]).forEach(([f, at, len]) => {
+      const o = kAC.createOscillator(), g = kAC.createGain(), t = t0 + at;
+      o.type = good ? "sine" : "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(good ? .11 : .14, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      o.connect(g); g.connect(kAC.destination); o.start(t); o.stop(t + len + .02);
+    });
+  } catch (e) {}
+}
+const kMuteBtn = () => { const t = kMute ? _("Sessizde · sesi aç") : _("Ses açık · sessize al"); return `<button class="rnd kexit kmute" type="button" data-kact="mute" aria-pressed="${!kMute}" aria-label="${_("Sesler")}" title="${t}">${kMute ? KI.mute : IC.spk}</button>`; };
 
 /* ---------- görünüm ---------- */
 const kSay = (t, cls) => `<button class="ksay${cls ? " " + cls : ""}" type="button" data-kact="say" data-t="${esc(t)}" aria-label="${_("Dinle")}: ${esc(t)}">${IC.spk}</button>`;
@@ -786,7 +806,7 @@ function kLeft(d) {
 function kTop(label, p, count, exit) {
   const sk = kStreak();
   return `<div class="kch"><b>${label}</b>${p == null ? "" : kMeter(p)}${count ? `<span class="kcnt">${count}</span>` : ""}
-    <span class="kchip2"><span class="kfire${sk ? " on" : ""}" title="${_("Gün serisi: üst üste çalıştığın gün sayısı")}">${KI.fire}${sk === 1 ? _("1 gün") : _("{n} gün", { n: sk })}</span><span class="kxp${xpToday() >= XP.day ? " on" : ""}" title="${_("Bugün kazandığın XP · günlük hedef {g} XP", { g: XP.day })}">${KI.bolt}${_("{n} XP", { n: xpToday() })}</span></span>${kNow(DECKS[curDeck]) ? kMuteBtn() : ""}${exit ? `<button class="rnd kexit" type="button" data-kact="exit" aria-label="${_("Çık, yola dön")}" title="${_("Çık, yola dön")}">${KI.x}</button>` : ""}</div>`;
+    <span class="kchip2"><span class="kfire${sk ? " on" : ""}" title="${_("Gün serisi: üst üste çalıştığın gün sayısı")}">${KI.fire}${sk === 1 ? _("1 gün") : _("{n} gün", { n: sk })}</span><span class="kxp${xpToday() >= XP.day ? " on" : ""}" title="${_("Bugün kazandığın XP · günlük hedef {g} XP", { g: XP.day })}">${KI.bolt}${_("{n} XP", { n: xpToday() })}</span></span>${kNow(DECKS[curDeck]) || (KV.mode === "s" && KV.s && !KV.s.res) ? kMuteBtn() : ""}${exit ? `<button class="rnd kexit" type="button" data-kact="exit" aria-label="${_("Çık, yola dön")}" title="${_("Çık, yola dön")}">${KI.x}</button>` : ""}</div>`;
 }
 function kCenter(d) {
   if (KV.mode === "cards") return kCards(d);
