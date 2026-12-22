@@ -5,14 +5,21 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SITE = "https://omerucer21-svg.github.io/prova/";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-const TEXT = {
-  tr: (xp: number) => xp > 0
-    ? { title: "Hedefe az kaldı", body: `Bugünkü hedefine ${50 - xp} XP kaldı. Kısa bir ders yeter.` }
-    : { title: "Bugünkü dersin hazır", body: "Bugün henüz çalışmadın. Kısa bir dersle serini sürdür." },
-  en: (xp: number) => xp > 0
-    ? { title: "Almost there", body: `${50 - xp} XP left to today's goal. One short lesson will do it.` }
-    : { title: "Today's lesson is ready", body: "You haven't studied yet today. Keep your streak with one short lesson." },
-};
+type Due = { endpoint: string; p256dh: string; auth: string; lang: "tr" | "en"; weak: number; streak: number; sent: number };
+/* Kişiye uyan metinlerden biri; her gönderimde sıradaki gelir, aynı cümle üst üste gelmesin */
+function text(s: Due) {
+  const tr = s.lang === "tr", w = s.weak, n = s.streak, o: [string, string][] = [];
+  if (w > 0) o.push(tr ? ["Zayıf kelimelerin bekliyor", `Bugün ${w} zayıf kelimen seni bekliyor. Her doğru cevap 2 kat XP.`]
+    : ["Your weak words are waiting", `${w} weak ${w === 1 ? "word is" : "words are"} waiting for you today. Each right answer earns double XP.`]);
+  if (n > 1) o.push(tr ? [`${n} günlük serin sürüyor`, "Bugün henüz çalışmadın. Kısa bir ders seriyi korur."]
+    : [`You're on a ${n}-day streak`, "You haven't studied yet today. One short lesson keeps it going."]);
+  o.push(tr ? ["Bugünkü dersin hazır", "Bugün henüz çalışmadın. Kısa bir ders yeter."]
+    : ["Today's lesson is ready", "You haven't studied yet today. One short lesson is enough."]);
+  if (o.length < 3) o.push(tr ? ["Birkaç dakikan var mı?", "Kaldığın yerden devam et, birkaç yeni kelime öğren."]
+    : ["Got a few minutes?", "Pick up where you left off and learn a few new words."]);
+  const [title, body] = o[(s.sent - 1) % o.length];
+  return { title, body };
+}
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
 Deno.serve(async (req) => {
@@ -30,10 +37,10 @@ Deno.serve(async (req) => {
   const { data: due, error: e2 } = await db.rpc("prova_push_due");
   if (e2) return json({ error: "due" }, 500);
   let sent = 0, gone = 0, failed = 0;
-  const one = async (s: { endpoint: string; p256dh: string; auth: string; lang: "tr" | "en"; xp: number }) => {
+  const one = async (s: Due) => {
     try {
       const r = webpush.generateRequestDetails({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-        JSON.stringify((TEXT[s.lang] || TEXT.en)(s.xp)),
+        JSON.stringify(text(s)),
         { vapidDetails: { subject: SITE, publicKey: c.public_key, privateKey: c.private_key }, TTL: 4 * 3600, contentEncoding: "aes128gcm" });
       const res = await fetch(r.endpoint, { method: "POST", headers: r.headers as Record<string, string>, body: r.body, redirect: "error" });
       await res.body?.cancel();

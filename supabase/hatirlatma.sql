@@ -49,7 +49,7 @@ begin
   insert into public.push_subs as s (endpoint, user_id, p256dh, auth, hour, tz, lang)
   values (ep, me, k, a, h, z, case when l = 'tr' then 'tr' else 'en' end)
   on conflict (endpoint) do update set user_id = me, p256dh = excluded.p256dh, auth = excluded.auth,
-    hour = excluded.hour, tz = excluded.tz, lang = excluded.lang,
+    hour = excluded.hour, tz = excluded.tz, lang = excluded.lang, last_seen = now(),
     last_sent = case when s.user_id = me and s.hour = excluded.hour then s.last_sent end;
   -- bir hesapta en fazla 10 cihaz
   delete from public.push_subs d where d.user_id = me and d.endpoint in (
@@ -62,28 +62,50 @@ returns void language sql security definer set search_path = '' as $$
   delete from public.push_subs where endpoint = ep and user_id = auth.uid();
 $$;
 
--- Bu saatte bildirim alacaklar: kendi saatinde, bugün gönderilmemiş ve günlük 50 XP hedefi dolmamış olanlar.
--- Seçilenler aynı anda "gönderildi" diye işaretlenir, iki kez gitmez.
-create or replace function public.prova_push_due()
-returns table (endpoint text, p256dh text, auth text, lang text, xp integer)
-language sql security definer set search_path = '' as $$
-  with d as (
-    select s.endpoint as ep, (now() at time zone s.tz)::date as today,
-      case when jsonb_typeof(u.data->'xp'->'days'->to_char(now() at time zone s.tz, 'YYYY-MM-DD')) = 'number'
-        then (u.data->'xp'->'days'->>to_char(now() at time zone s.tz, 'YYYY-MM-DD'))::numeric::integer else 0 end as x
-    from public.push_subs s left join public.user_state u on u.user_id = s.user_id
-    where extract(hour from now() at time zone s.tz) = s.hour
-      and (s.last_sent is null or s.last_sent < (now() at time zone s.tz)::date)
-  )
-  update public.push_subs p set last_sent = d.today from d
-  where p.endpoint = d.ep and d.x < 50
-  returning p.endpoint, p.p256dh, p.auth, p.lang, d.x;
+alter table public.push_subs add column if not exists last_seen timestamptz not null default now(),
+  add column if not exists sent integer not null default 0;
+
+-- Kullanıcı o gün (kendi saatinde) çalıştı mı: XP, Kelime Akademisi ya da teslim edilen deneme
+create or replace function public.prova_studied(u uuid, d jsonb, g date, z text)
+returns boolean language sql stable set search_path = '' as $$
+  select coalesce(d->'xp'->'days' ? g::text, false) or coalesce(d->'kel'->'days' ? g::text, false)
+    or exists (select 1 from public.attempts t where t.user_id = u
+      and t.ts >= (g::timestamp at time zone z) and t.ts < ((g + 1)::timestamp at time zone z));
 $$;
 
-revoke all on function public.prova_push_key(), public.prova_push_save(text, text, text, integer, text, text), public.prova_push_off(text), public.prova_push_due() from public, anon, authenticated;
-grant execute on function public.prova_push_key(), public.prova_push_save(text, text, text, integer, text, text), public.prova_push_off(text) to authenticated;
+-- Bu saatte bildirim alacaklar: kendi saatinde, bugün hiç çalışmamış olanlar.
+-- Siteyi açmayana seyrekleşir: ilk 3 gün her gün, 14. güne kadar 3 günde bir, sonra haftada bir.
+-- weak: çalıştığı dildeki zayıf kelime sayısı, streak: düne kadar üst üste çalışılan gün.
+-- Seçilenler aynı anda "gönderildi" diye işaretlenir, iki kez gitmez.
+drop function if exists public.prova_push_due();
+create function public.prova_push_due()
+returns table (endpoint text, p256dh text, auth text, lang text, weak integer, streak integer, sent integer)
+language sql security definer set search_path = '' as $$
+  with a as (
+    select s.endpoint as ep, s.user_id as uid, s.tz, s.last_sent, u.data,
+      (now() at time zone s.tz)::date as today,
+      (now() at time zone s.tz)::date - (greatest(s.last_seen, u.updated_at) at time zone s.tz)::date as idle
+    from public.push_subs s left join public.user_state u on u.user_id = s.user_id
+    where extract(hour from now() at time zone s.tz) = s.hour
+  ), d as (
+    select a.*,
+      (select count(*) from jsonb_each(case when jsonb_typeof(a.data->'kel'->'decks') = 'object' then a.data->'kel'->'decks' else '{}'::jsonb end) k
+        cross join lateral jsonb_object_keys(case when jsonb_typeof(k.value->'rev') = 'object' then k.value->'rev' else '{}'::jsonb end) r
+        where a.data->'study'->>'lang' is null or split_part(k.key, '-', 1) = a.data->'study'->>'lang')::integer as weak,
+      coalesce((select min(i) - 1 from generate_series(1, 60) i where not public.prova_studied(a.uid, a.data, a.today - i, a.tz)), 60)::integer as streak
+    from a
+    where (a.last_sent is null or a.today - a.last_sent >= case when a.idle <= 3 then 1 when a.idle <= 14 then 3 else 7 end)
+      and not public.prova_studied(a.uid, a.data, a.today, a.tz)
+  )
+  update public.push_subs p set last_sent = d.today, sent = p.sent + 1 from d
+  where p.endpoint = d.ep
+  returning p.endpoint, p.p256dh, p.auth, p.lang, d.weak, d.streak, p.sent;
+$$;
+revoke all on function public.prova_studied(uuid, jsonb, date, text), public.prova_push_due() from public, anon, authenticated;
 grant execute on function public.prova_push_due() to service_role;
 
+revoke all on function public.prova_push_key(), public.prova_push_save(text, text, text, integer, text, text), public.prova_push_off(text) from public, anon, authenticated;
+grant execute on function public.prova_push_key(), public.prova_push_save(text, text, text, integer, text, text), public.prova_push_off(text) to authenticated;
 -- Her saat başı "hatirlat" fonksiyonunu çağır (kayıtlı kimse yoksa çağırmaz)
 select cron.schedule('prova-hatirlat', '0 * * * *', $cron$
   select net.http_post(

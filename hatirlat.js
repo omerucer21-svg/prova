@@ -5,7 +5,7 @@
   var A = function () { return window.PROVA_ACC || {}; };
   var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-  function hour() { var h = NaN; try { h = parseInt(localStorage.getItem(KEY), 10); } catch (e) {} return h >= 0 && h <= 23 ? h : 20; }
+  function hour() { var h = NaN; try { h = parseInt(localStorage.getItem(KEY), 10); } catch (e) {} return h >= 0 && h <= 23 ? h : 19; }
   function keep(h) { try { localStorage.setItem(KEY, String(h)); } catch (e) {} }
   function reg() { return navigator.serviceWorker.getRegistration().then(function (r) { if (!r) throw new Error("no sw"); return navigator.serviceWorker.ready; }); }
   function bytes(s) { var b = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
@@ -43,10 +43,10 @@
     var h = '<h3>' + _("Günlük hatırlatma") + '</h3>';
     if (!can) return h + '<p>' + (ios ? _("iPhone ve iPad'de bildirim için önce Prova'yı ana ekrana ekle: Safari'de Paylaş, sonra Ana Ekrana Ekle. Oradan açınca hatırlatmayı burada açabilirsin.") : _("Bu tarayıcı bildirim göndermeyi desteklemiyor. Chrome, Edge ya da Safari'de dene.")) + '</p>';
     var cur = hour(), o = ""; for (var i = 6; i <= 23; i++) o += '<option value="' + i + '"' + (i === cur ? " selected" : "") + '>' + hh(i) + '</option>';
-    h += '<p>' + _("Günlük 50 XP hedefini tamamlamadıysan seçtiğin saatte bu cihaza bir bildirim gelir. Tamamladıysan gelmez.") + '</p>'
+    h += '<p>' + _("O gün hiç çalışmadıysan seçtiğin saatte bu cihaza bir bildirim gelir. Çalıştıysan gelmez, siteye birkaç gün girmezsen seyrekleşir.") + '</p>'
       + '<label class="phl">' + _("Saat") + '<select id="phour"' + (ST.busy ? " disabled" : "") + '>' + o + '</select></label>'
       + '<div class="row"><button class="btn' + (ST.on ? ' gh' : '') + '" type="button" data-push="' + (ST.on ? "off" : "on") + '"' + (ST.busy ? " disabled" : "") + '>' + (ST.on ? _("Hatırlatmayı kapat") : _("Hatırlatmayı aç")) + '</button></div>'
-      + '<p class="mut" role="status">' + (ST.err || (ST.on ? _("Açık: her gün {t}", { t: hh(cur) }) : "")) + '</p>';
+      + '<p class="mut" role="status">' + (ST.err || (ST.on ? _("Açık: saat {t}", { t: hh(cur) }) : "")) + '</p>';
     return h;
   }
   function box() { if (A().status !== "in" || !A().push) return ""; check(); return '<div class="card" id="phat" style="margin-bottom:14px">' + inner() + '</div>'; }
@@ -68,11 +68,11 @@
     "Günlük hatırlatma": "Daily reminder",
     "iPhone ve iPad'de bildirim için önce Prova'yı ana ekrana ekle: Safari'de Paylaş, sonra Ana Ekrana Ekle. Oradan açınca hatırlatmayı burada açabilirsin.": "On iPhone and iPad, first add Prova to your Home Screen: in Safari tap Share, then Add to Home Screen. Open it from there and you can turn the reminder on here.",
     "Bu tarayıcı bildirim göndermeyi desteklemiyor. Chrome, Edge ya da Safari'de dene.": "This browser doesn't support notifications. Try Chrome, Edge or Safari.",
-    "Günlük 50 XP hedefini tamamlamadıysan seçtiğin saatte bu cihaza bir bildirim gelir. Tamamladıysan gelmez.": "If you haven't reached your daily 50 XP goal, this device gets a notification at the time you pick. If you have, it doesn't.",
-    "Saat": "Time", "Hatırlatmayı aç": "Turn on the reminder", "Hatırlatmayı kapat": "Turn off the reminder", "Açık: her gün {t}": "On: every day at {t}",
+    "O gün hiç çalışmadıysan seçtiğin saatte bu cihaza bir bildirim gelir. Çalıştıysan gelmez, siteye birkaç gün girmezsen seyrekleşir.": "If you haven't studied at all that day, this device gets a notification at the time you pick. If you have, it doesn't, and it comes less often if you stay away for a few days.",
+    "Saat": "Time", "Hatırlatmayı aç": "Turn on the reminder", "Hatırlatmayı kapat": "Turn off the reminder", "Açık: saat {t}": "On: at {t}",
     "Bildirim izni verilmedi. Tarayıcı ayarlarından bu siteye izin verip tekrar dene.": "Notifications weren't allowed. Allow them for this site in your browser settings and try again.",
     "Yarın da hatırlatalım mı? Günlük hatırlatmayı aç": "Want a reminder tomorrow? Turn on the daily reminder",
     "Hatırlatma": "Reminder",
-    "Günlük hatırlatmayı açarsan tarayıcının verdiği bildirim adresi, seçtiğin saat, saat dilimin ve dilin hesabında saklanır; sadece hatırlatma göndermek için kullanılır. Kapatınca ya da hesabını silince silinir.": "If you turn on the daily reminder, the notification address given by your browser, the time you pick, your time zone and your language are stored in your account and used only to send the reminder. They are deleted when you turn it off or delete your account."
+    "Günlük hatırlatmayı açarsan tarayıcının verdiği bildirim adresi, seçtiğin saat, saat dilimin, dilin ve siteyi son açtığın zaman hesabında saklanır; bunlar ve çalışma kayıtların (çalıştığın günler, zayıf kelime sayın) hatırlatmayı göndermek ve metnini seçmek için kullanılır. Kapatınca ya da hesabını silince silinir.": "If you turn on the daily reminder, the notification address given by your browser, the time you pick, your time zone, your language and when you last opened the site are stored in your account; these and your study records (days studied, number of weak words) are used to send the reminder and choose its text. They are deleted when you turn it off or delete your account."
   });
 })();
