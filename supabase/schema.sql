@@ -153,7 +153,7 @@ grant execute on function public.prova_is_admin() to authenticated;
 revoke all on function public.prova_new_users(integer) from public, anon;
 grant execute on function public.prova_new_users(integer) to authenticated;
 
--- 6) Haftalık XP listesi (sadece profil sayfasında). Katılmak isteğe bağlıdır; listede sadece hazır listeden verilen
+-- 6) Haftalık XP listesi (sadece profil sayfasında). Giriş yapan herkes otomatik girer, isteyen çıkar (hidden); listede sadece hazır listeden verilen
 --    takma ad, sıra ve o haftaki XP görünür. Takma ad üç sayıdır (sıfat, hayvan, numara); site kendi dilinde yazar.
 --    Tabloya doğrudan erişim yoktur, her şey aşağıdaki fonksiyonlardan geçer; kimsenin kimliği dışarı verilmez.
 create table if not exists public.board_members (
@@ -166,6 +166,7 @@ create table if not exists public.board_members (
 );
 alter table public.board_members enable row level security;
 revoke all on public.board_members from public, anon, authenticated;
+alter table public.board_members add column if not exists hidden boolean not null default false;
 
 -- Bir haftanın XP'si: günde en fazla 2000 sayılır, gelecekteki günler sayılmaz
 create or replace function public.prova_week_xp(d jsonb, wk date)
@@ -176,17 +177,33 @@ returns integer language sql stable set search_path = '' as $$
         where wk + i <= (now() at time zone 'Europe/Istanbul')::date + 1) k;
 $$;
 
+-- Kişiyi listeye ekler ve boş bir takma ad verir; zaten listedeyse dokunmaz
+create or replace function public.prova_board_add(u uuid)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  for i in 1..30 loop
+    if exists (select 1 from public.board_members t where t.user_id = u) then return; end if;
+    insert into public.board_members (user_id, a, b, n)
+    values (u, floor(random() * 20)::int, floor(random() * 20)::int, 10 + floor(random() * 90)::int)
+    on conflict do nothing;
+  end loop;
+end
+$$;
+
+-- Kayıt sırasında eklenememiş biri varsa liste açılınca eklenir
 create or replace function public.prova_board()
-returns jsonb language plpgsql stable security definer set search_path = '' as $$
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   me uuid := auth.uid();
   wk date := date_trunc('week', now() at time zone 'Europe/Istanbul')::date;
   res jsonb;
 begin
   if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  perform public.prova_board_add(me);
   with m as (
     select b.*, public.prova_week_xp(s.data, wk) as xp, public.prova_week_xp(s.data, wk - 7) as prev
     from public.board_members b left join public.user_state s on s.user_id = b.user_id
+    where not b.hidden
   ), r as (
     select m.*, rank() over (order by m.xp desc) as rk, row_number() over (order by m.xp desc, m.joined_at) as pos from m where m.xp > 0
   )
@@ -204,7 +221,7 @@ begin
 end
 $$;
 
--- Katıl ya da yeni takma ad al (ad rastgele seçilir, aynı ad iki kişide olmaz)
+-- Yeni takma ad al (ad rastgele seçilir, aynı ad iki kişide olmaz)
 create or replace function public.prova_board_join()
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid();
@@ -214,7 +231,7 @@ begin
     begin
       insert into public.board_members as t (user_id, a, b, n)
       values (me, floor(random() * 20)::int, floor(random() * 20)::int, 10 + floor(random() * 90)::int)
-      on conflict (user_id) do update set a = excluded.a, b = excluded.b, n = excluded.n;
+      on conflict (user_id) do update set a = excluded.a, b = excluded.b, n = excluded.n, hidden = false;
       return public.prova_board();
     exception when unique_violation then null;
     end;
@@ -227,11 +244,40 @@ create or replace function public.prova_board_leave()
 returns jsonb language plpgsql security definer set search_path = '' as $$
 begin
   if auth.uid() is null then raise exception 'not signed in' using errcode = '42501'; end if;
-  delete from public.board_members where user_id = auth.uid();
+  perform public.prova_board_add(auth.uid());
+  update public.board_members set hidden = true where user_id = auth.uid();
   return public.prova_board();
 end
 $$;
 
+create or replace function public.prova_board_back()
+returns jsonb language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  update public.board_members set hidden = false where user_id = auth.uid();
+  return public.prova_board();
+end
+$$;
+
+-- Yeni üye kayıt olur olmaz listeye girer; burada bir hata olsa bile kayıt bozulmaz
+create or replace function public.prova_board_new_user()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  begin
+    perform public.prova_board_add(new.id);
+  exception when others then null;
+  end;
+  return new;
+end
+$$;
+drop trigger if exists on_auth_user_board on auth.users;
+create trigger on_auth_user_board after insert on auth.users
+  for each row execute function public.prova_board_new_user();
+
+-- Eski üyeleri de ekle
+select public.prova_board_add(u.id) from auth.users u;
+
+revoke all on function public.prova_board_add(uuid), public.prova_board_new_user() from public, anon, authenticated;
 revoke all on function public.prova_week_xp(jsonb, date) from public, anon, authenticated;
-revoke all on function public.prova_board(), public.prova_board_join(), public.prova_board_leave() from public, anon;
-grant execute on function public.prova_board(), public.prova_board_join(), public.prova_board_leave() to authenticated;
+revoke all on function public.prova_board(), public.prova_board_join(), public.prova_board_leave(), public.prova_board_back() from public, anon;
+grant execute on function public.prova_board(), public.prova_board_join(), public.prova_board_leave(), public.prova_board_back() to authenticated;
