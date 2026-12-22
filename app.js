@@ -588,7 +588,6 @@ function startReview(id) { if (!DECKS[id]) return; pendingRev = id; if (location
 
 /* Kelime dersi önce kartlarla başlar (kelime, anlam, örnek), son karttan sonra aynı kelimelerin soruları gelir. Kartlar ilerlemeyi ve XP'yi değiştirmez. */
 if (window._add) window._add("en", {"Kelimeleri tanı": "Meet the words", "Sıradaki kelime": "Next word", "Önceki kelime": "Previous word", "Sorulara başla": "Start the questions"});
-const K_INTRO = ["en"];
 function kIntro(d) {
   const s = KV.s, n = s.intro.ids.length, i = s.intro.i, x = kWords(d)[s.intro.ids[i]];
   return kTop(_("Kelimeleri tanı") + " · " + _("Ders {n}", { n: s.li + 1 }), (i + 1) / n * 100, `${i + 1} / ${n}`, true) + `<div class="kq">
@@ -619,7 +618,7 @@ function kStart(kind, ti, li) {
   if (!ids.length) return;
   KV.s = { kind, ti, li, q: kShuf(ids.map((id, i) => kQ(d, id, dirs[i]))), i: 0, ok: 0, n: ids.length, miss: [], res: null };
   KV.mode = "q"; stopAudio();
-  if (kind === "lesson" && K_INTRO.includes(d.lang)) { KV.s.intro = { ids: kLessons(d, t)[li].slice(), i: 0 }; KV.mode = "i"; }
+  if (kind === "lesson") { KV.s.intro = { ids: kLessons(d, t)[li].slice(), i: 0 }; KV.mode = "i"; }
 }
 function kAnswer(o) {
   const s = KV.s, q = s && s.q[s.i]; if (!q || q.pick) return;
