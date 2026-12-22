@@ -1,6 +1,6 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v67";
+const CACHE = "prova-v68";
 const SHELL = [
   "./",
   "./index.html",
@@ -55,8 +55,8 @@ const SHELL = [
   "./fonts/barlow-condensed-latin-ext-700-normal.woff2",
   "./fonts/barlow-latin-ext-600-normal.woff2",
   "./fonts/caveat-latin-600-normal.woff2",
-  "./img/hero-1400.jpg",
-  "./img/hero-900.jpg",
+  "./img/ogrenciler-1374.jpg",
+  "./img/ogrenciler-900.jpg",
   "./img/bg.jpg",
   "./img/av/a1.jpg",
   "./img/av/a2.jpg",

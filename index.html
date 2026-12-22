@@ -122,11 +122,11 @@ nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 
 /* açılış */
 .view{display:none}.view.on{display:block}
-.hero{position:relative;margin:0 14px;border-radius:26px;overflow:clip;min-height:clamp(620px,84vh,800px);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;background:var(--band);color:#fff}
-.hero .hphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:24% 50%;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(var(--bandrgb),.97) 0%,rgba(var(--bandrgb),.9) 34%,rgba(var(--bandrgb),.45) 54%,rgba(var(--bandrgb),0) 68%)}
-.hero .copy{width:min(560px,100%);margin-inline-start:auto;padding:clamp(36px,6vw,76px) clamp(24px,4vw,56px) 24px 0}
-.hero h1{font-size:clamp(52px,6.6vw,96px);font-weight:700;font-family:var(--fh);line-height:.98;letter-spacing:-.005em}
+.hero{position:relative;margin:0 14px;border-radius:26px;overflow:clip;min-height:clamp(620px,84vh,800px);display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:clamp(24px,3vw,44px);padding:14px 14px 0;isolation:isolate;background:var(--band);color:#fff}
+.hero .hphoto{grid-area:1/1;width:100%;height:0;min-height:100%;border-radius:20px;object-fit:cover;object-position:8% 30%}
+.hero .copy{grid-area:1/2;align-self:center;padding:clamp(28px,4vw,52px) clamp(12px,2vw,28px) clamp(28px,4vw,52px) 0}
+.hero .hpanels{grid-column:1/-1;padding:14px 0}
+.hero h1{font-size:clamp(52px,5.4vw,80px);font-weight:700;font-family:var(--fh);line-height:1.16;letter-spacing:-.005em}
 .hero .lead{margin-top:20px;font-size:19px;max-width:40ch;color:rgba(255,255,255,.88)}
 .hero .eb{color:rgba(255,255,255,.78)}
 .hero .ac{background:var(--hl)!important;color:#141824!important;padding:0 .1em;border-radius:.06em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -150,11 +150,10 @@ nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .stats div+div{border-inline-start:1px solid var(--line)}
 .stats b{font-size:44px;font-weight:700;font-family:var(--fh);line-height:1;letter-spacing:-.005em}
 .stats span{font-size:14px;color:var(--mut);line-height:1.3}
-@media(max-width:1020px){.hpanels{grid-template-columns:1fr}.hpanels .dk{flex-direction:row;align-items:center}}
+@media(max-width:1020px){.hero{display:block;min-height:0}.hero .hphoto{height:auto;min-height:0;aspect-ratio:16/9;object-position:50% 22%}.hero .copy{padding:28px 14px 16px}.hpanels{grid-template-columns:1fr}.hpanels .dk{flex-direction:row;align-items:center}}
 @media(max-width:760px){
   .hero{min-height:0;margin:0 8px;border-radius:22px;padding:8px}
-  .hero .hphoto{position:relative;height:240px;border-radius:16px;object-position:28% 50%}
-  .hero::before{display:none}
+  .hero .hphoto{height:240px;aspect-ratio:auto;border-radius:16px;object-position:20% 22%}
   .hero .copy{width:auto;margin:0;padding:22px 12px 12px}
   .hpanels{grid-template-columns:1fr;padding:12px 0 0}
   .glass{background:var(--win);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -775,7 +774,7 @@ footer .soc{display:grid;justify-items:start}footer .ig{display:inline-flex;alig
 
 <section class="view" data-view="start">
   <div class="hero">
-    <img class="hphoto" src="img/hero-1400.jpg" srcset="img/hero-900.jpg 900w, img/hero-1400.jpg 1400w, img/hero-2400.jpg 2400w" sizes="(max-width:1380px) 100vw, 1380px" alt="Gün batımında Paris: Eyfel Kulesi ve şehrin çatıları" fetchpriority="high">
+    <img class="hphoto" src="img/ogrenciler-1374.jpg" srcset="img/ogrenciler-900.jpg 900w, img/ogrenciler-1374.jpg 1374w" sizes="(max-width:1020px) 100vw, 800px" alt="Kütüphanede ellerinde kitaplarla gülüşen üç öğrenci" fetchpriority="high">
     <div class="copy">
       <p class="eb">Almanca — İngilizce</p>
       <h1>Dil sınavına <span class="ac">prova</span> yap.</h1>
@@ -842,7 +841,7 @@ footer .soc{display:grid;justify-items:start}footer .ig{display:inline-flex;alig
   <div class="soc"><p class="mut">Sosyal medya</p><a class="ig notranslate" translate="no" href="https://www.instagram.com/prova.dil/" target="_blank" rel="noopener" aria-label="Instagram: @prova.dil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>@prova.dil</a><a class="ig notranslate" translate="no" href="https://www.linkedin.com/company/prova-dil/" target="_blank" rel="noopener" aria-label="LinkedIn: Prova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M12 16v-5M12 13.2c0-1.4 1-2.2 2.2-2.2S16.3 11.8 16.3 13.2V16"/><circle cx="8" cy="7.9" r=".6" fill="currentColor"/></svg>LinkedIn</a></div>
   <nav class="fex" aria-labelledby="fexh"><p class="mut" id="fexh">Sınavlar</p><a href="goethe-a1-deneme/">Goethe A1</a><a href="goethe-b1-deneme/">Goethe B1</a><a href="ielts-general-training-deneme/">IELTS General Training</a><a href="cils-a1-deneme/">CILS A1</a></nav>
   <p class="mut">Bağımsız alıştırma sitesi, sınav kurumlarıyla bağlantısı yok.</p>
-  <p class="mut"><a href="#gizlilik">Gizlilik</a><span class="pcredit"> · <span>Üst fotoğraf: Paris, Unsplash.</span></span></p>
+  <p class="mut"><a href="#gizlilik">Gizlilik</a><span class="pcredit"> · <span>Üst fotoğraf: Andy Barbour, Pexels.</span></span></p>
 </div></footer>
 </div>
 
