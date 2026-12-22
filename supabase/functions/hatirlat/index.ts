@@ -1,4 +1,4 @@
-/* Prova · günlük hatırlatma gönderici. Zamanlayıcı (pg_cron) saat başı çağırır; x-cron-key tutmazsa hiçbir şey yapmaz.
+/* Prova · günlük hatırlatma gönderici. Zamanlayıcı (pg_cron) vakti gelen biri olunca çağırır; x-cron-key tutmazsa hiçbir şey yapmaz.
    Bildirim anahtarları ilk çağrıda burada üretilir ve sadece sunucunun okuyabildiği push_config tablosunda durur. */
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";

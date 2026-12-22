@@ -5,14 +5,16 @@
   var A = function () { return window.PROVA_ACC || {}; };
   var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-  function hour() { var h = NaN; try { h = parseInt(localStorage.getItem(KEY), 10); } catch (e) {} return h >= 0 && h <= 23 ? h : 19; }
-  function keep(h) { try { localStorage.setItem(KEY, String(h)); } catch (e) {} }
+  /* Saat "SS:DD" olarak tutulur */
+  function time(v) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(v || "") ? v : ""; }
+  function saved() { var v = ""; try { v = localStorage.getItem(KEY) || ""; } catch (e) {} return time(v) || (/^\d\d?$/.test(v) && time(v.padStart(2, "0") + ":00")) || "19:00"; }
+  function keep(t) { try { localStorage.setItem(KEY, t); } catch (e) {} }
   function reg() { return navigator.serviceWorker.getRegistration().then(function (r) { if (!r) throw new Error("no sw"); return navigator.serviceWorker.ready; }); }
   function bytes(s) { var b = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   function draw() { var el = document.getElementById("phat"); if (el) el.innerHTML = inner(); }
   function send(sub, h) {
     var j = sub.toJSON(), tz = "Europe/Istanbul"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
-    return A().push("save", { ep: j.endpoint, k: j.keys.p256dh, a: j.keys.auth, h: h, z: tz, l: document.documentElement.lang === "tr" || !window.PROVA_LOCALE || /^tr/.test(window.PROVA_LOCALE) ? "tr" : "en" });
+    return A().push("save", { ep: j.endpoint, k: j.keys.p256dh, a: j.keys.auth, h: +h.slice(0, 2), m: +h.slice(3), z: tz, l: document.documentElement.lang === "tr" || !window.PROVA_LOCALE || /^tr/.test(window.PROVA_LOCALE) ? "tr" : "en" });
   }
   function run(p) { ST.busy = true; ST.err = ""; draw(); return p.catch(function () { ST.err = ST.err || _("İşlem yapılamadı, tekrar dene."); }).then(function () { ST.busy = false; draw(); }); }
   function on(h) {
@@ -36,17 +38,16 @@
   function check() {
     if (ST.checked || !can || A().status !== "in" || !A().push) return; ST.checked = true;
     if (Notification.permission !== "granted") return;
-    reg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (s) { if (!s) return; return send(s, hour()).then(function () { ST.on = true; draw(); }); }).catch(function () {});
+    reg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (s) { if (!s) return; return send(s, saved()).then(function () { ST.on = true; draw(); }); }).catch(function () {});
   }
-  function hh(h) { return String(h).padStart(2, "0") + ":00"; }
   function inner() {
     var h = '<h3>' + _("Günlük hatırlatma") + '</h3>';
     if (!can) return h + '<p>' + (ios ? _("iPhone ve iPad'de bildirim için önce Prova'yı ana ekrana ekle: Safari'de Paylaş, sonra Ana Ekrana Ekle. Oradan açınca hatırlatmayı burada açabilirsin.") : _("Bu tarayıcı bildirim göndermeyi desteklemiyor. Chrome, Edge ya da Safari'de dene.")) + '</p>';
-    var cur = hour(), o = ""; for (var i = 6; i <= 23; i++) o += '<option value="' + i + '"' + (i === cur ? " selected" : "") + '>' + hh(i) + '</option>';
+    var cur = saved();
     h += '<p>' + _("O gün hiç çalışmadıysan seçtiğin saatte bu cihaza bir bildirim gelir. Çalıştıysan gelmez, siteye birkaç gün girmezsen seyrekleşir.") + '</p>'
-      + '<label class="phl">' + _("Saat") + '<select id="phour"' + (ST.busy ? " disabled" : "") + '>' + o + '</select></label>'
+      + '<label class="phl">' + _("Saat") + '<input type="time" id="phour" required value="' + cur + '"' + (ST.busy ? " disabled" : "") + '></label>'
       + '<div class="row"><button class="btn' + (ST.on ? ' gh' : '') + '" type="button" data-push="' + (ST.on ? "off" : "on") + '"' + (ST.busy ? " disabled" : "") + '>' + (ST.on ? _("Hatırlatmayı kapat") : _("Hatırlatmayı aç")) + '</button></div>'
-      + '<p class="mut" role="status">' + (ST.err || (ST.on ? _("Açık: saat {t}", { t: hh(cur) }) : "")) + '</p>';
+      + '<p class="mut" role="status">' + (ST.err || (ST.on ? _("Açık: saat {t}", { t: cur }) : "")) + '</p>';
     return h;
   }
   function box() { if (A().status !== "in" || !A().push) return ""; check(); return '<div class="card" id="phat" style="margin-bottom:14px">' + inner() + '</div>'; }
@@ -55,11 +56,18 @@
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-push]"); if (!b) return;
-    if (b.dataset.push === "on") on(parseInt(document.getElementById("phour").value, 10)); else off();
+    if (b.dataset.push === "on") on(time(document.getElementById("phour").value) || saved()); else off();
   });
+  /* Klavyeyle yazarken her rakamda değil, seçim bitince kaydet; kutu yeniden çizilmez ki yazarken odak kaybolmasın */
+  var wait = null;
   document.addEventListener("change", function (e) {
-    if (e.target.id !== "phour") return; var h = parseInt(e.target.value, 10); keep(h);
-    if (ST.on) run(reg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (s) { if (!s) { ST.on = false; return; } return send(s, h); }));
+    if (e.target.id !== "phour") return; var t = time(e.target.value); if (!t) return; keep(t);
+    if (!ST.on) return; clearTimeout(wait);
+    wait = setTimeout(function () {
+      var say = function (x) { var p = document.querySelector("#phat [role=status]"); if (p) p.textContent = x; };
+      reg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (s) { if (!s) { ST.on = false; draw(); return; } return send(s, t).then(function () { ST.err = ""; say(_("Açık: saat {t}", { t: t })); }); })
+        .catch(function () { say(_("İşlem yapılamadı, tekrar dene.")); });
+    }, 900);
   });
   if (A().on) A().on(function () { if (A().status === "out") { ST.on = false; ST.checked = false; } else check(); });
   window.PROVA_PUSH = { box: box, hint: hint, out: out };
