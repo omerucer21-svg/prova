@@ -331,7 +331,7 @@ function navUi() {
     b.setAttribute("aria-label", lg ? _("Çalıştığın dil: {l}. Değiştir", { l: L.name }) : _("Dil seç"));
   }
   $$("nav.main a[data-nav]").forEach(a => { a.classList.toggle("need", !lg); a.setAttribute("href", !lg ? "#start" : a.dataset.nav === "exam" ? "#" + lg : dk ? "#k-" + dk.id : "#" + lg); });
-  $$("nav.main a").forEach(a => { const k = a.dataset.nav, cur = k === "exam" ? ["lvl", "set", "ara", "mod"].includes(view) : k === "kel" ? view === "kel" : a.getAttribute("href").slice(1) === view; cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  $$("nav.main a").forEach(a => { const k = a.dataset.nav, cur = k === "exam" ? ["lvl", "set", "ara", "mod", "sonuc", "gecmis"].includes(view) : k === "kel" ? view === "kel" : a.getAttribute("href").slice(1) === view; cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   const nav = $("nav.main"), c = nav && nav.querySelector("[aria-current]"); if (nav && nav.scrollWidth > nav.clientWidth) { const l = c ? c.offsetLeft - nav.offsetLeft : 0, r = c ? l + c.offsetWidth : 0; nav.scrollLeft = !c || r <= nav.clientWidth ? 0 : r - nav.clientWidth + 8; }
 }
 let lmNeed = null; /* dil seçmeden "Denemeler" ya da "Kelime Akademisi"ne tıklandıysa, seçimden sonra oraya gidilir */
@@ -447,10 +447,13 @@ const crumb = parts => `<nav class="crumb" aria-label="${_("Konum")}"><a href="#
 const setCrumb = (s, extra) => crumb([[LANGS[s.lang].name, "#" + s.lang], [s.level + " · " + s.title, "#s-" + s.id], ...(extra || [])]);
 
 /* ---------- language + level pages ---------- */
+/* Sonuç ve Geçmiş üst menüde değil, denemeler sayfasındadır. Sonuç: bu dilde en son çözülen, teslim edilmiş bölümü olan deneme. */
+const lastDone = lg => setsFor(lg).filter(s => s.order.some(m => (runOf(m, s.id) || {}).done)).sort((a, b) => (st.sets[b.id].touched || 0) - (st.sets[a.id].touched || 0))[0];
+const examLinks = lg => { const s = lastDone(lg); return `<p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">${s ? `<button class="btn gh" type="button" data-act="lastres" data-set="${s.id}">${_("Sonuç ve analiz")}</button>` : ""}<a class="btn gh" href="#gecmis">${_("Geçmiş")}</a></p>`; };
 function renderLvl() {
   const L = LANGS[curLang], any = setsFor(curLang).length;
   $("#lvlv").innerHTML = crumb([[L.name]]) + `<h1>${esc(L.native)} <span class="mut" style="font-size:.55em">${esc(L.name)}</span></h1>
-    <p class="lead">${any ? _("Seviyeni seç. Hazır olan seviyelerde tek modül ya da tam sınav çözebilirsin.") : LREADY(curLang) ? _("Kelime Akademisi hazır: kelimelerle ve cümle dersleriyle başla. Denemeler hazırlanıyor.") : _("Bu dil hazırlanıyor. Seviyeler ve sınav formatı aşağıda, denemeler eklendikçe açılacak.")}</p>
+    <p class="lead">${any ? _("Seviyeni seç. Hazır olan seviyelerde tek modül ya da tam sınav çözebilirsin.") : LREADY(curLang) ? _("Kelime Akademisi hazır: kelimelerle ve cümle dersleriyle başla. Denemeler hazırlanıyor.") : _("Bu dil hazırlanıyor. Seviyeler ve sınav formatı aşağıda, denemeler eklendikçe açılacak.")}</p>${any ? examLinks(curLang) : ""}
     ${any ? "" : deckList(curLang)}<div class="lvls"${any || !LREADY(curLang) ? "" : ' style="margin-top:44px"'}>${Object.entries(L.levels).map(([lv, ex]) => { const ss = setsFor(curLang, lv); return ss.length
       ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill ok">${IC.ok}${_("{n} deneme hazır", { n: ss.length })}</span><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
       : `<div class="lvc off" aria-disabled="true"><b>${lv}</b><span class="mut">${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill">${_("Yakında")}</span></div>`; }).join("")}</div>
@@ -1508,6 +1511,7 @@ document.addEventListener("click", e => {
   if (a === "lpickopen") { window.scrollTo(0, 0); lmenuOpen(b.dataset.need || null); return; }
   if (a === "goto") { const id = b.dataset.to; if (view !== "start") { pendingScroll = id; location.hash = "#start"; } else { const el = document.getElementById(id); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
   if (a === "feat") { featIdx += +b.dataset.d; heroPanels(); return; }
+  if (a === "lastres") { st.cur = b.dataset.set; save(); location.hash = "#sonuc"; return; }
   if (a === "mode") { st.mode = b.dataset.v; save(); renderSet(); }
   else if (a === "fullstart") { if (b.dataset.sure) startFull(b); else prepWarn(() => startFull($('[data-act="fullstart"]') || b)); }
   else if (a === "fullnext") fullNext();
