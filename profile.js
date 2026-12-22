@@ -141,8 +141,8 @@
     else if (acc.status === "error") h += '<p class="alert no">' + _("Hesap servisine şu an ulaşılamıyor. İlerlemen bu cihazda saklanmaya devam ediyor.") + '</p><p><button class="btn gh" type="button" data-pact="retry">' + _("Tekrar dene") + '</button></p>';
     else if (acc.status === "in") {
       h += '<p>' + _("Giriş yapıldı:") + ' <b>' + esc(mail || "") + '</b></p>';
-      h += '<p class="mut">' + (acc.error ? _("Son eşitleme başarısız oldu, bağlantı gelince tekrar denenecek.") : acc.lastSync ? _("Son eşitleme: {t}", { t: new Date(acc.lastSync).toLocaleTimeString(window.PROVA_LOCALE || "tr-TR", { hour: "2-digit", minute: "2-digit" }) }) : _("Eşitleniyor…")) + '</p>';
-      h += '<div class="row"><button class="btn gh" type="button" data-pact="sync">' + _("Şimdi eşitle") + '</button><button class="btn gh" type="button" data-pact="signout">' + _("Çıkış yap") + '</button></div>';
+      if (acc.error) h += '<p class="mut">' + _("Son eşitleme başarısız oldu, bağlantı gelince tekrar denenecek.") + '</p>';
+      h += '<div class="row"><button class="btn gh" type="button" data-pact="signout">' + _("Çıkış yap") + '</button></div>';
     } else if (!(acc.providers || []).length) {
       h += '<p>' + _("Hesap açma çok yakında: giriş yapınca ilerlemen hesabına kaydedilecek ve telefonda, bilgisayarda aynı yerden devam edeceksin.") + '</p><p class="mut" style="font-size:15px">' + _("Şimdilik ilerlemen bu cihazda saklanıyor.") + '</p>';
     } else {
@@ -151,9 +151,6 @@
       h += '<p class="mut" style="font-size:15px">' + _("Giriş yapmadan da her şeyi kullanabilirsin; o zaman ilerlemen sadece bu cihazda kalır.") + ' <a href="#gizlilik">' + _("Gizlilik") + '</a></p>';
     }
     if (acc.error && acc.status !== "error") h += '<p class="mut" style="font-size:13px">' + esc(acc.error) + '</p>';
-    h += '<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">';
-    h += '<div class="row"><button class="btn gh" type="button" data-pact="export">' + _("Verilerimi indir") + '</button></div>';
-    if (acc.status === "in") h += '<p style="margin-top:6px"><button class="btn gh" type="button" data-pact="delete" style="color:var(--no)">' + _("Hesabımı sil") + '</button></p><p class="mut" style="font-size:14px">' + _("Hesabın ve hesaptaki bütün verilerin kalıcı olarak silinir. Bu cihazdaki ilerleme kalır.") + '</p>';
     return h + '</div>';
   }
 
@@ -267,12 +264,6 @@
     if (f !== "pen") { var fm = document.getElementById("pform"); if (fm) fm.scrollIntoView({ behavior: "smooth", block: "start" }); }
     el.focus({ preventScroll: f !== "pen" });
   }
-  function download(st) {
-    var acc = A(), data = { exportedAt: new Date().toISOString(), account: acc.user ? { id: acc.user.id, email: acc.user.email } : null, profile: st.profile || {}, history: st.hist || [], state: st };
-    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "prova-verilerim.json"; document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  }
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-pact]"); if (!b) return;
@@ -282,9 +273,7 @@
     else if (a === "board") { b.disabled = true; boardLoad(b.dataset.b); }
     else if (a === "signin") { b.disabled = true; acc.signIn("google"); }
     else if (a === "signout") { b.disabled = true; /* çıkan kişinin hatırlatması bu cihaza gelmesin */ (window.PROVA_PUSH ? window.PROVA_PUSH.out() : Promise.resolve()).then(function () { return acc.signOut(); }).then(render); }
-    else if (a === "sync") { b.disabled = true; acc.syncNow().then(render); }
     else if (a === "retry") { acc.status = "off"; window.PROVA_ACC_RETRY && window.PROVA_ACC_RETRY(); }
-    else if (a === "export") download(st);
     else if (a === "edit") { editing = !editing; focusOn = editing ? "name" : "pen"; render(); afterRender(); }
     else if (a === "pickav") { editing = true; focusOn = "av"; render(); afterRender(); }
     else if (a === "focusdate") { editing = true; focusOn = "date"; render(); afterRender(); }
@@ -293,10 +282,6 @@
       var fs = b.closest("fieldset"); if (!fs) return;
       fs.querySelectorAll(".avopt").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
       var hid = fs.querySelector("input[name=avatar]"); if (hid) hid.value = b.dataset.av || "";
-    }
-    else if (a === "delete") {
-      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = _("Emin misin? Hesabın kalıcı olarak silinir"); b.style.background = "var(--no)"; b.style.color = "var(--win)"; return; }
-      b.disabled = true; acc.deleteAccount().then(function (ok) { flash = ok ? _("Hesabın silindi.") : ""; render(); });
     }
   });
   document.addEventListener("submit", function (e) {
@@ -323,7 +308,7 @@
       + sec(_("Nerede"), [_("Veriler Supabase'in Frankfurt (Almanya) sunucularında tutulur. Her kullanıcı sadece kendi verisine erişebilir; bu, veritabanı kurallarıyla sağlanır.")])
       + sec(_("Haftalık XP listesi"), [_("Bu listeye sadece sen katılırsan girersin. Katılınca diğer kullanıcılar rastgele verilen takma adını, sıranı ve haftalık XP'ni görür; adın, e-postan, resmin ve profilin görünmez. Profilinden istediğin an çıkabilirsin.")])
       + sec(_("Hatırlatma"), [_("Günlük hatırlatmayı açarsan tarayıcının verdiği bildirim adresi, seçtiğin saat, saat dilimin, dilin ve siteyi son açtığın zaman hesabında saklanır; bunlar ve çalışma kayıtların (çalıştığın günler, zayıf kelime sayın) hatırlatmayı göndermek ve metnini seçmek için kullanılır. Kapatınca ya da hesabını silince silinir.")])
-      + sec(_("Senin hakların"), [_("Profil sayfasından verilerinin bir kopyasını indirebilir ve hesabını silebilirsin. Hesabını silince hesaptaki bütün verilerin kalıcı olarak silinir.")])
+      + sec(_("Senin hakların"), [_("Verilerinin bir kopyasını almak ya da hesabını sildirmek için omerucer21@gmail.com adresine yaz. Hesabın silinince hesaptaki bütün verilerin kalıcı olarak silinir.")])
       + sec(_("Claude ile puanlama"), [_("Site claude.ai içinde açıldığında yazma ve konuşma cevapların puanlanmak için Claude'a gönderilebilir. Bu sadece sen \"Claude ile puanla\" ya da partnerle konuşma düğmelerini kullanınca olur.")])
       + sec(_("Ziyaret ölçümü"), [_("Siteye kaç kişi geldiğini, hangi ülkeden ve hangi sayfadan gelindiğini görmek için Google Analytics kullanıyoruz. Google bunun için çerez kullanır; ziyaret ettiğin sayfaları, cihaz ve tarayıcı türünü ve yaklaşık konumunu işler. Adını, e-postanı, cevaplarını ve puanlarını Google Analytics'e göndermeyiz, reklam özellikleri kapalıdır."), _("Ölçülmek istemezsen tarayıcına Google'ın <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">Analytics devre dışı bırakma eklentisini</a> kurabilir ya da çerezleri engelleyebilirsin.")])
       + sec(_("Geri bildirim"), [_("Geri bildirim balonundan yazdığın mesaj, eklediysen e-posta adresin, bulunduğun sayfa ve sınav bilgisi, bize e-posta olarak ulaşması için Web3Forms hizmetine gönderilir. Bu sadece sen gönder düğmesine basınca olur.")])
@@ -343,11 +328,10 @@
     "Hesap": "Account", "Hesap açma çok yakında: giriş yapınca ilerlemen hesabına kaydedilecek ve telefonda, bilgisayarda aynı yerden devam edeceksin.": "Accounts are coming very soon: once you sign in, your progress will be saved to your account so you can continue on your phone or computer.", "Şimdilik ilerlemen bu cihazda saklanıyor.": "For now your progress is stored on this device.", "Hesaplar şu an kapalı. İlerlemen bu cihazda saklanıyor.": "Accounts are off right now. Your progress is stored on this device.",
     "Hesabına bağlanılıyor…": "Connecting to your account…", "Hesap servisine şu an ulaşılamıyor. İlerlemen bu cihazda saklanmaya devam ediyor.": "The account service can't be reached right now. Your progress is still stored on this device.",
     "Tekrar dene": "Try again", "Giriş yapıldı:": "Signed in:", "Son eşitleme başarısız oldu, bağlantı gelince tekrar denenecek.": "The last sync failed; it will retry when you're back online.",
-    "Son eşitleme: {t}": "Last synced: {t}", "Eşitleniyor…": "Syncing…", "Şimdi eşitle": "Sync now", "Çıkış yap": "Sign out",
+    "Çıkış yap": "Sign out",
     "Giriş yaparsan ilerlemen hesabına kaydedilir; telefonda ve bilgisayarda aynı yerden devam edersin.": "Sign in and your progress is saved to your account, so you can pick up where you left off on your phone or computer.",
     "Google ile giriş yap": "Sign in with Google", "Giriş yapmadan da her şeyi kullanabilirsin; o zaman ilerlemen sadece bu cihazda kalır.": "You can use everything without signing in; your progress then stays on this device only.",
-    "Gizlilik": "Privacy", "Verilerimi indir": "Download my data", "Hesabımı sil": "Delete my account",
-    "Hesabın ve hesaptaki bütün verilerin kalıcı olarak silinir. Bu cihazdaki ilerleme kalır.": "Your account and all data in it are permanently deleted. Progress on this device stays.",
+    "Gizlilik": "Privacy",
     "Hedefin ve ayarlar": "Your goal and settings", "Adın": "Your name", "Hedef sınav": "Target exam", "Sınav tarihi": "Exam date",
     "Haftalık hedef (deneme sayısı)": "Weekly goal (number of tests)", "Kaydet": "Save", "Hesabına kayıtlı": "Saved to your account", "Bu cihazda": "On this device",
     "Profilin": "Your profile", "Profili düzenle": "Edit profile", "Vazgeç": "Cancel", "Profil resmi": "Profile picture", "Baş harflerim": "My initials", "Google fotoğrafım": "My Google photo", "Karakter {n}": "Character {n}", "Seçtiğin resim profilinde görünür; giriş yaptıysan diğer cihazlarında da.": "The picture you choose shows on your profile, and on your other devices if you are signed in.", "Profil resmini değiştir": "Change profile picture", "Ücretsiz · ilerlemen telefonda ve bilgisayarda aynı yerden devam eder": "Free · pick up where you left off on your phone or computer", "Giriş yapmadın · ilerlemen sadece bu cihazda": "Not signed in · progress on this device only", "Hedef: {e}": "Goal: {e}",
@@ -361,7 +345,7 @@
     "Henüz yeterli veri yok. Okuma ya da dinleme bölümü teslim edince en çok zorlandığın soru tipleri burada görünür.": "Not enough data yet. Once you submit a reading or listening section, the question types you struggle with most appear here.",
     "Son denemelerinde en çok hata yaptığın soru tipleri.": "The question types you got wrong most in recent tests.", "{n} denemede öne çıktı": "Came up in {n} tests",
     "Son denemeler": "Recent tests", "Tüm geçmiş": "Full history", "modül": "modules", "Sınav": "Exam", "Gizlilik: hangi verileri saklıyoruz?": "Privacy: what data do we keep?",
-    "Emin misin? Hesabın kalıcı olarak silinir": "Are you sure? Your account will be permanently deleted", "Hesabın silindi.": "Your account has been deleted.", "Kaydedildi.": "Saved.",
+    "Kaydedildi.": "Saved.",
     "Prova'yı hesap açmadan kullanabilirsin. Hesap açarsan aşağıdaki veriler saklanır.": "You can use Prova without an account. If you create one, the data below is stored.",
     "Hesap açmadan": "Without an account", "İlerlemen, cevapların ve geçmişin sadece bu cihazın tarayıcısında saklanır. Bize hiçbir şey gelmez.": "Your progress, answers and history are stored only in this device's browser. Nothing is sent to us.",
     "Google ile giriş yaparsan": "If you sign in with Google", "Prova'yı kullanmak için Google ile giriş yaparsın. Aşağıdaki veriler saklanır.": "To use Prova you sign in with Google. The data below is stored.", "Bu cihazda": "On this device", "İlerlemen hızlı açılsın ve internetsiz de çalışsın diye bir kopyası bu cihazın tarayıcısında da tutulur.": "A copy of your progress is also kept in this device's browser so it opens quickly and works offline.", "Hesabında": "In your account",
@@ -369,7 +353,7 @@
     "Neden: Telefonda ve bilgisayarda aynı yerden devam edebilmen ve ilerlemeni profilinde görebilmen için. Hesabındaki bu verileri satmıyoruz, reklam için kullanmıyoruz, başkasıyla paylaşmıyoruz.": "Why: so you can continue where you left off on your phone or computer and see your progress in your profile. We don't sell this account data, use it for advertising or share it with anyone.",
     "Nerede": "Where", "Veriler Supabase'in Frankfurt (Almanya) sunucularında tutulur. Her kullanıcı sadece kendi verisine erişebilir; bu, veritabanı kurallarıyla sağlanır.": "Data is kept on Supabase servers in Frankfurt, Germany. Each user can access only their own data; database rules enforce this.",
     "Ziyaret ölçümü": "Visit statistics", "Siteye kaç kişi geldiğini, hangi ülkeden ve hangi sayfadan gelindiğini görmek için Google Analytics kullanıyoruz. Google bunun için çerez kullanır; ziyaret ettiğin sayfaları, cihaz ve tarayıcı türünü ve yaklaşık konumunu işler. Adını, e-postanı, cevaplarını ve puanlarını Google Analytics'e göndermeyiz, reklam özellikleri kapalıdır.": "We use Google Analytics to see how many people visit the site, from which countries, and which page or site they come from. Google uses cookies for this and processes the pages you visit, your device and browser type and your approximate location. We don't send your name, email, answers or scores to Google Analytics, and advertising features are off.", "Ölçülmek istemezsen tarayıcına Google'ın <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">Analytics devre dışı bırakma eklentisini</a> kurabilir ya da çerezleri engelleyebilirsin.": "If you don't want to be measured, you can install Google's <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">Analytics opt-out add-on</a> or block cookies in your browser.",
-    "Senin hakların": "Your rights", "Profil sayfasından verilerinin bir kopyasını indirebilir ve hesabını silebilirsin. Hesabını silince hesaptaki bütün verilerin kalıcı olarak silinir.": "From your profile page you can download a copy of your data and delete your account. Deleting your account permanently deletes all data in it.",
+    "Senin hakların": "Your rights", "Verilerinin bir kopyasını almak ya da hesabını sildirmek için omerucer21@gmail.com adresine yaz. Hesabın silinince hesaptaki bütün verilerin kalıcı olarak silinir.": "To get a copy of your data or have your account deleted, write to omerucer21@gmail.com. When your account is deleted, all data in it is permanently deleted.",
     "Claude ile puanlama": "Scoring with Claude", "Site claude.ai içinde açıldığında yazma ve konuşma cevapların puanlanmak için Claude'a gönderilebilir. Bu sadece sen \"Claude ile puanla\" ya da partnerle konuşma düğmelerini kullanınca olur.": "When the site is opened inside claude.ai, your writing and speaking answers can be sent to Claude for scoring. This only happens when you use the \"Score with Claude\" or partner buttons.",
     "İletişim": "Contact", "Gizlilikle ilgili soruların ve verilerinle ilgili isteklerin için bize yaz:": "For privacy questions or requests about your data, write to us:",
     "Bu metin bilgilendirme amaçlıdır ve hukuki danışmanlık yerine geçmez.": "This text is for information and is not legal advice."
