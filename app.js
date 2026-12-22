@@ -317,11 +317,12 @@ function studyLang() {
 }
 function setStudy(k) { if (!LANGS[k] || !LREADY(k) || (st.study && st.study.lang === k)) return; st.study = { lang: k, t: Date.now() }; save(); }
 const lvOrd = (a, b) => a.level < b.level ? -1 : a.level > b.level ? 1 : 0;
-/* Dilin destesi: en son çalışılan, yoksa profildeki hedef seviye, yoksa en alt seviye */
+/* Dilin destesi: en son çalışılan, yoksa profildeki hedef seviye, yoksa en alt seviye.
+   En son çalışılan seviye bitmiş ve sertifikası alınmışsa onun yerine bir üstteki bitmemiş seviye açılır; bitenler seviye listesinden yine açılabilir. */
 function deckFor(k) {
   const ds = Object.values(DECKS).filter(d => d.lang === k).sort(lvOrd); if (!ds.length) return null;
   const kd = (st.kel && st.kel.decks) || {}, last = ds.filter(d => kd[d.id] && kd[d.id].t).sort((a, b) => kd[b.id].t - kd[a.id].t)[0];
-  if (last) return last;
+  if (last) { const got = d => !!(kd[d.id] && kd[d.id].cert) && kPos(d).done; return ds.slice(ds.indexOf(last)).find(d => !got(d)) || last; }
   const p = st.profile || {}; return (p.lang === k && ds.find(d => d.level === p.level)) || ds[0];
 }
 /* Üstteki sabit düğme: Kelime Akademisi'nde kalınan ders (hiç başlanmadıysa ilk ders). Yarım kalmış bir ders açıksa ona dokunulmaz. */
@@ -641,6 +642,7 @@ function kCert(d) {
   if (!K.cert) {
     const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = crypto.getRandomValues(new Uint8Array(6));
     K.cert = { no: `PRV-${d.lang.toUpperCase()}-${d.level}-${[...r].map(x => A[x % 32]).join("")}`, ts: Math.max(...T.map(x => (x.last && x.last.ts) || 0)) || Date.now() }; save();
+    navUi(); /* üst menü artık sonraki seviyeye gitsin */
   }
   const m = (window.PROVA_ACC && window.PROVA_ACC.user && window.PROVA_ACC.user.user_metadata) || {}, dt = new Date(K.cert.ts), z = n => String(n).padStart(2, "0");
   return { lang: d.lang, level: d.level, name: ((st.profile && st.profile.name) || m.full_name || m.name || "").trim(), no: K.cert.no, ts: K.cert.ts, date: `${z(dt.getDate())}.${z(dt.getMonth() + 1)}.${dt.getFullYear()}`,
