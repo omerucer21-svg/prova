@@ -8,13 +8,14 @@
   if (window._add) window._add("en", {
     "{l} sertifikası": "{l} certificate", "Bütün konuları geçince açılır": "Unlocks when you pass every topic", "Sertifikan hazır": "Your certificate is ready", "Sertifikanı gör": "See your certificate", "LinkedIn'de paylaş": "Share on LinkedIn", "LinkedIn profiline ekle": "Add to LinkedIn profile", "Sertifikayı indir": "Download certificate",
     "Ad profilinden gelir.": "The name comes from your profile.", "Adı düzelt": "Edit name", "Sertifikada görünecek adı profiline yaz.": "Add the name for your certificate to your profile.", "Profile git": "Go to profile",
-    "{n} sertifikası: {l} seviyesi": "{n}'s certificate: {l} level", "Sertifika görseli kopyalandı. LinkedIn'de gönderi kutusuna yapıştır (Ctrl+V, Mac'te ⌘V) ve yayınla.": "Certificate image copied. Paste it into the LinkedIn post box (Ctrl+V, or ⌘V on a Mac) and post.",
-    "Sertifika görseli indirildi. LinkedIn'de gönderiye fotoğraf olarak ekle ve yayınla.": "Certificate image downloaded. Add it to your LinkedIn post as a photo and post.", "LinkedIn'i aç": "Open LinkedIn", "Sertifika indirildi.": "Certificate downloaded.",
+    "{n} sertifikası: {l} seviyesi": "{n}'s certificate: {l} level", "Sertifika görseli kopyalandı": "Certificate image copied", "Sertifika görseli indirildi": "Certificate image downloaded", "Vazgeç": "Cancel",
+    "LinkedIn'de gönderi kutusu açılınca içine tıkla ve <b>Ctrl+V</b> yap (Mac'te <b>⌘V</b>). Sertifikan gönderiye eklenir.": "When the LinkedIn post box opens, click inside it and press <b>Ctrl+V</b> (<b>⌘V</b> on a Mac). Your certificate is added to the post.",
+    "LinkedIn'de gönderi kutusu açılınca fotoğraf simgesine bas ve indirilen sertifikayı seç.": "When the LinkedIn post box opens, press the photo icon and choose the downloaded certificate.", "LinkedIn'i aç": "Open LinkedIn", "Sertifika indirildi.": "Certificate downloaded.",
     "Sertifika çizilemedi. Sayfayı yenileyip tekrar dene.": "The certificate could not be drawn. Refresh the page and try again.",
     "Prova – {l} Eğitimi": "Prova – {l} Course", "LinkedIn'e eklemek için önce Google ile giriş yap.": "Sign in with Google first to add it to LinkedIn.", "Doğrulama sayfan hazırlanıyor…": "Preparing your verification page…",
     "Doğrulama sayfası açılamadı. İnternetini kontrol edip tekrar dene.": "The verification page could not be created. Check your connection and try again.", "LinkedIn'de açılan formda Kaydet'e bas, sertifika profiline eklensin.": "Press Save in the LinkedIn form to add the certificate to your profile.",
-    "LinkedIn profiline ekleyince adın, seviyen, sonucun ve tarihin herkese açık bir doğrulama sayfasında görünür.": "When you add it to your LinkedIn profile, your name, level, result and date appear on a public verification page.",
-    "Prova Kelime Akademisi'nde {l} seviyesini tamamladım: {w} kelime, {t} konu.": "I completed the {l} level in the Prova Word Academy: {w} words, {t} topics."
+    "LinkedIn profiline ekleyince adın, seviyen ve tarihin herkese açık bir doğrulama sayfasında görünür.": "When you add it to your LinkedIn profile, your name, level and date appear on a public verification page.",
+    "Prova Kelime Akademisi'nde {l} seviyesini tamamladım.": "I completed the {l} level in the Prova Word Academy."
   });
   var NAMES = { de: ["Almanca", "German", "Deutsch"], en: ["İngilizce", "English", "English"], it: ["İtalyanca", "Italian", "Italiano"], fr: ["Fransızca", "French", "Français"], es: ["İspanyolca", "Spanish", "Español"] };
   var logo = null, cur = null;
@@ -47,7 +48,7 @@
     var lv = n[0] + " " + c.level + " · " + n[2]; x.font = "700 27px " + BC; var lw = Math.max(x.measureText(lv).width, 150) + 40;
     rr(1274 - lw, 66, lw, 73, 16, BL); tx(lv, 1294 - lw, 102, "700 27px " + BC, "#fff"); tx("Başarı sertifikası", 1294 - lw, 124, "400 14.5px " + B, "#e6ebfa");
     /* orta */
-    var M = W / 2;
+    var M = W / 2; x.save(); x.translate(0, 26);
     tx("Prova Ekibi gururla sunar · The Prova Team proudly presents", M, 208, "400 17px " + B, MU, "center");
     var fs = 88; do { x.font = "700 " + fs + "px " + BC; if (x.measureText(c.name).width <= 1080) break; fs -= 2; } while (fs > 30);
     tx(c.name, M, 298, "700 " + fs + "px " + BC, NV, "center");
@@ -58,12 +59,7 @@
     tx("Prova Kelime Akademisi’nde " + c.level + " seviyesinin bütün derslerini bitirdi", M, 440, "400 17px " + B, INK, "center");
     tx("ve bütün konu sonu testlerini geçti.", M, 465, "400 17px " + B, INK, "center");
     tx("Completed every " + c.level + " lesson and passed every end-of-topic test in the Prova Word Academy.", M, 489, "400 15px " + B, MU, "center");
-    var ch = [["Kelime: ", c.words + "/" + c.words], ["Konu: ", c.topics + "/" + c.topics], ["Test ortalaması: ", "%" + c.avg]].map(function (r) { x.font = "400 17px " + B; var p = x.measureText(r[0]).width; x.font = "600 17px " + B; return [r[0], r[1], p, p + x.measureText(r[1]).width + 59]; });
-    var cx = M - (ch.reduce(function (s, r) { return s + r[3]; }, 0) + 24) / 2;
-    ch.forEach(function (r) {
-      rr(cx, 508, r[3], 39, 19.5, "#eef2fb"); x.strokeStyle = BL; x.lineWidth = 2.6; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(cx + 17, 528); x.lineTo(cx + 21, 532); x.lineTo(cx + 29, 523.5); x.stroke();
-      tx(r[0], cx + 41, 533.5, "400 17px " + B, INK); tx(r[1], cx + 41 + r[2], 533.5, "600 17px " + B, INK); cx += r[3] + 12;
-    });
+    x.restore();
     /* mühür */
     var sy = 633, i, p = []; for (i = 0; i < 96; i++) { var r = (i % 4 < 2 ? 72 : 67), t = i / 96 * 2 * Math.PI; p.push(M + r * Math.cos(t), sy + r * Math.sin(t)); } poly(BL, p);
     x.strokeStyle = YE; x.lineWidth = 1.5; x.beginPath(); x.arc(M, sy, 61, 0, 7); x.stroke(); x.fillStyle = YE; x.beginPath(); x.arc(M, sy, 38, 0, 7); x.fill();
@@ -86,7 +82,7 @@
   function level(c) { var n = NAMES[c.lang] || [c.lang, c.lang]; return n[window.PROVA_UI === "en" ? 1 : 0] + " " + c.level; }
   function file(c) { return "Prova_" + (NAMES[c.lang] || [c.lang, c.lang])[1] + "_" + c.level + ".png"; }
   function download(c, blob) { var a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = file(c); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
-  function post(c) { return _("Prova Kelime Akademisi'nde {l} seviyesini tamamladım: {w} kelime, {t} konu.", { l: level(c), w: c.words, t: c.topics }) + "\n\nhttps://" + SITE + "/"; }
+  function post(c) { return _("Prova Kelime Akademisi'nde {l} seviyesini tamamladım.", { l: level(c) }) + "\n\nhttps://" + SITE + "/"; }
   /* LinkedIn "Lisanslar ve sertifikalar" formu dolu açılır; ORG, Prova'nın LinkedIn şirket sayfasıdır (logo ve ad oradan gelir). */
   function profileUrl(c) {
     var d = new Date(c.ts);
@@ -109,9 +105,16 @@
     if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })) {
       try { await navigator.share({ files: [f], text: text }); return; } catch (e) { if (e && e.name === "AbortError") return; }
     }
+    /* LinkedIn sekmesi öne geçince uyarı görülmüyordu: önce ne yapılacağı gösterilir, LinkedIn'i kişi açar. */
     var ok = false; try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); ok = true; } catch (e) { download(c, blob); }
-    var w = window.open(url, "_blank"); if (w) w.opener = null;
-    say(ok ? _("Sertifika görseli kopyalandı. LinkedIn'de gönderi kutusuna yapıştır (Ctrl+V, Mac'te ⌘V) ve yayınla.") : _("Sertifika görseli indirildi. LinkedIn'de gönderiye fotoğraf olarak ekle ve yayınla."), w ? null : url);
+    var w = document.createElement("dialog"), src = URL.createObjectURL(blob); w.className = "prepw kshw"; w.setAttribute("aria-labelledby", "kshwh");
+    w.innerHTML = '<h2 id="kshwh">' + (ok ? _("Sertifika görseli kopyalandı") : _("Sertifika görseli indirildi")) + '</h2><img alt="" width="1920" height="1080"><p>'
+      + (ok ? _("LinkedIn'de gönderi kutusu açılınca içine tıkla ve <b>Ctrl+V</b> yap (Mac'te <b>⌘V</b>). Sertifikan gönderiye eklenir.") : _("LinkedIn'de gönderi kutusu açılınca fotoğraf simgesine bas ve indirilen sertifikayı seç."))
+      + '</p><div class="prepb"><a class="btn" target="_blank" rel="noopener" autofocus>' + _("LinkedIn'i aç") + '</a><button class="btn gh" type="button">' + _("Vazgeç") + "</button></div>";
+    w.querySelector("img").src = src; w.querySelector("a").href = url;
+    w.addEventListener("close", function () { URL.revokeObjectURL(src); w.remove(); });
+    w.addEventListener("click", function (e) { if (e.target === w || e.target.closest("a,button")) w.close(); });
+    document.body.appendChild(w); w.showModal();
   }
   window.PROVA_CERT = {
     level: level,
@@ -120,7 +123,7 @@
       if (!c.name) return h + '<p class="mut">' + _("Sertifikada görünecek adı profiline yaz.") + '</p><p class="kgo"><a class="btn" href="#profil">' + _("Profile git") + "</a></p></section>";
       return h + '<canvas id="kcertcv" width="1920" height="1080" role="img" aria-label="' + esc(_("{n} sertifikası: {l} seviyesi", { n: c.name, l: level(c) })) + '"></canvas>'
         + '<p class="kgo"><button class="btn" type="button" data-cert="share" disabled><b class="lin" aria-hidden="true">in</b>' + _("LinkedIn'de paylaş") + '</button><button class="btn gh" type="button" data-cert="add" disabled>' + _("LinkedIn profiline ekle") + '</button><button class="btn gh" type="button" data-cert="dl" disabled>' + _("Sertifikayı indir") + "</button></p>"
-        + '<p class="kcm2" id="kcertmsg" role="status"></p><p class="ksm mut">' + _("Ad profilinden gelir.") + ' <a href="#profil">' + _("Adı düzelt") + "</a><br>" + _("LinkedIn profiline ekleyince adın, seviyen, sonucun ve tarihin herkese açık bir doğrulama sayfasında görünür.") + "</p></section>";
+        + '<p class="kcm2" id="kcertmsg" role="status"></p><p class="ksm mut">' + _("Ad profilinden gelir.") + ' <a href="#profil">' + _("Adı düzelt") + "</a><br>" + _("LinkedIn profiline ekleyince adın, seviyen ve tarihin herkese açık bir doğrulama sayfasında görünür.") + "</p></section>";
     },
     mount: function (c) {
       var cv = document.getElementById("kcertcv"); if (!cv) return; cur = null;

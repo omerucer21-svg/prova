@@ -353,8 +353,8 @@ $$;
 
 create or replace function public.prova_cert(p_no text)
 returns jsonb language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object('no', c.no, 'name', c.name, 'lang', c.lang, 'level', c.level, 'words', c.words,
-    'topics', c.topics, 'avg', c.avg, 'ts', (extract(epoch from c.issued_at) * 1000)::bigint)
+  select jsonb_build_object('no', c.no, 'name', c.name, 'lang', c.lang, 'level', c.level,
+    'ts', (extract(epoch from c.issued_at) * 1000)::bigint)
   from public.certificates c where c.no = upper(btrim(p_no));
 $$;
 
