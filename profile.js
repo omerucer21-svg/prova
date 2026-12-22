@@ -137,25 +137,12 @@
     return '<section class="pboard" id="pboard" aria-labelledby="pbh">' + boardInner() + '</section>';
   }
 
-  function accountBox(st) {
-    var acc = A(), mail = acc.user && acc.user.email;
-    var h = '<div class="card"><h3>' + _("Hesap") + '</h3>';
-    if (!acc.enabled) h += '<p class="mut">' + _("Hesaplar şu an kapalı. İlerlemen bu cihazda saklanıyor.") + '</p>';
-    else if (acc.status === "loading" || acc.status === "syncing") h += '<p class="mut">' + _("Hesabına bağlanılıyor…") + '</p>';
-    else if (acc.status === "error") h += '<p class="alert no">' + _("Hesap servisine şu an ulaşılamıyor. İlerlemen bu cihazda saklanmaya devam ediyor.") + '</p><p><button class="btn gh" type="button" data-pact="retry">' + _("Tekrar dene") + '</button></p>';
-    else if (acc.status === "in") {
-      h += '<p>' + _("Giriş yapıldı:") + ' <b>' + esc(mail || "") + '</b></p>';
-      if (acc.error) h += '<p class="mut">' + _("Son eşitleme başarısız oldu, bağlantı gelince tekrar denenecek.") + '</p>';
-      h += '<div class="row"><button class="btn gh" type="button" data-pact="signout">' + _("Çıkış yap") + '</button></div>';
-    } else if (!(acc.providers || []).length) {
-      h += '<p>' + _("Hesap açma çok yakında: giriş yapınca ilerlemen hesabına kaydedilecek ve telefonda, bilgisayarda aynı yerden devam edeceksin.") + '</p><p class="mut" style="font-size:15px">' + _("Şimdilik ilerlemen bu cihazda saklanıyor.") + '</p>';
-    } else {
-      h += '<p>' + _("Giriş yaparsan ilerlemen hesabına kaydedilir; telefonda ve bilgisayarda aynı yerden devam edersin.") + '</p>';
-      h += '<p><button class="btn" type="button" data-pact="signin">' + _("Google ile giriş yap") + '</button></p>';
-      h += '<p class="mut" style="font-size:15px">' + _("Giriş yapmadan da her şeyi kullanabilirsin; o zaman ilerlemen sadece bu cihazda kalır.") + ' <a href="#gizlilik">' + _("Gizlilik") + '</a></p>';
-    }
-    if (acc.error && acc.status !== "error") h += '<p class="mut" style="font-size:13px">' + esc(acc.error) + '</p>';
-    return h + '</div>';
+  /* Hesap bilgisi ve çıkış yukarıdaki bantta; burada sadece bağlantı sorunu varsa uyarı çıkar */
+  function accountAlert() {
+    var acc = A(); if (!acc.enabled) return "";
+    if (acc.status === "error") return '<div class="card"><p class="alert no">' + _("Hesap servisine şu an ulaşılamıyor. İlerlemen bu cihazda saklanmaya devam ediyor.") + '</p><p><button class="btn gh" type="button" data-pact="retry">' + _("Tekrar dene") + '</button></p></div>';
+    if (acc.status === "in" && acc.error) return '<p class="mut">' + _("Son eşitleme başarısız oldu, bağlantı gelince tekrar denenecek.") + '</p>';
+    return "";
   }
 
   function editPanel(st, tg, name) {
@@ -249,7 +236,7 @@
         var sc = x.m === "full" ? (x.mods ? Object.values(x.mods).filter(function (v) { return v != null; }).length + "/" + Object.keys(x.mods).length + " " + _("modül") : "") : (x.pts == null ? "–" : x.pts + "/" + (x.max || ""));
         return '<tr><td data-l="' + _("Tarih") + '">' + esc(fmtDate(x.ts)) + '</td><td data-l="' + _("Deneme") + '">' + esc(((L[x.lang] || {}).name || "") + " " + (x.level || "") + (s ? " · " + s.title : "")) + '</td><td data-l="' + _("Bölüm") + '">' + esc(mod) + '</td><td data-l="' + _("Mod") + '">' + (x.mode === "practice" ? _("Pratik") : _("Sınav")) + '</td><td data-l="' + _("Puan") + '"><b>' + esc(sc) + '</b></td></tr>';
       }).join("") + '</tbody></table></div></section>';
-    h += '</div><aside class="paside">' + accountBox(st) + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a></p></aside></div></div>';
+    h += accountAlert() + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a></p></div></div></div>';
     host.innerHTML = h;
   }
 
