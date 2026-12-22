@@ -34,12 +34,4 @@
       document.querySelectorAll("body [" + a + "]").forEach(function (el) { var v = el.getAttribute(a); if (Object.prototype.hasOwnProperty.call(D, v)) el.setAttribute(a, D[v]); });
     });
   }
-  var host = document.querySelector("header.top .tright");
-  if (host) {
-    var sel = document.createElement("select");
-    sel.id = "uilang"; sel.className = "langsel"; sel.setAttribute("aria-label", _("Site dili")); sel.title = _("Site dili");
-    Object.keys(LANGS_UI).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = LANGS_UI[k].name; if (k === lang) o.selected = true; sel.appendChild(o); });
-    sel.addEventListener("change", function () { try { localStorage.setItem("prova.lang", sel.value); } catch (e) {} location.reload(); });
-    var tb = document.getElementById("themebtn"); host.insertBefore(sel, tb || host.firstChild);
-  }
 })();
