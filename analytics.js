@@ -25,7 +25,7 @@
     if (v === "start") return ["", "Ana sayfa"];
     if (v === "hos") return ["giris", "Giriş sayfası"];
     if (v === "lvl") return ["dil/" + h, "Dil: " + h];
-    if (v === "kel") return ["kelime/" + h.slice(2), "Kelime Akademisi: " + h.slice(2)];
+    if (v === "kel") return ["kelime/" + h.slice(2), "Akademi: " + h.slice(2)];
     if (v === "set") return ["deneme/" + cur, "Deneme: " + cur];
     if (v === "mod") return ["deneme/" + cur + "/" + h.replace(/^m-/, ""), "Deneme: " + cur + " " + h.replace(/^m-/, "")];
     return [v, v.charAt(0).toUpperCase() + v.slice(1)];

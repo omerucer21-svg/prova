@@ -131,7 +131,7 @@
     return out;
   };
 
-  /* Kelime Akademisi ilerlemesi silinemez: s (canlı durum) yazılmadan önce kayıtlı kopyadaki (other) biten dersler, geçilen testler,
+  /* Akademi ilerlemesi silinemez: s (canlı durum) yazılmadan önce kayıtlı kopyadaki (other) biten dersler, geçilen testler,
      sertifika ve XP s'ye eklenir. Kelime kutularında ve tekrar listesinde en son çalışılan kopya geçerlidir. */
   ACC.guard = function (s, other) {
     if (!s || !other || s === other) return s;

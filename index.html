@@ -92,8 +92,8 @@ header.top{display:flex;align-items:center;gap:14px;padding:18px clamp(16px,2.6v
 .brand .ac{font-style:normal}
 nav.main{display:flex;gap:2px;background:var(--fill);border-radius:999px;padding:5px}
 nav.main a{color:var(--ink);text-decoration:none;padding:0 16px;min-height:40px;display:flex;align-items:center;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap}
-nav.main a.need{color:var(--mut)}nav.main .ns{display:none}
-/* çalışılan dil: üst menüde, denemeler ve Kelime Akademisi bu dile göre açılır */
+nav.main a.need{color:var(--mut)}
+/* çalışılan dil: üst menüde, denemeler ve Akademi bu dile göre açılır */
 .mnav{display:flex;align-items:center;gap:8px;margin-inline:auto;position:relative}
 .lpick{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:5px 14px 5px 5px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap}
 .lpick:hover{background:var(--fill2)}
@@ -119,7 +119,7 @@ nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .tright{display:flex;gap:8px;align-items:center}
 @media(max-width:1320px){header.top #inst{display:none}}
 @media(max-width:1180px){.mnav{order:3;width:100%;justify-content:center}.tright{margin-inline-start:auto}}
-@media(max-width:760px){.mnav{justify-content:flex-start}nav.main{flex:1;overflow-x:auto;scrollbar-width:none}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:1 0 auto;justify-content:center;padding:0 12px;font-size:15px}nav.main .nl{display:none}nav.main .ns{display:inline}.lpick{padding-inline-end:10px;gap:6px}.lpick .lnm{display:none}.lmenu{inset-inline-start:0}.tright{margin-inline-start:auto}.cta .lbl{display:none}.cta{padding:0 18px}#inst{display:none}}
+@media(max-width:760px){.mnav{justify-content:flex-start}nav.main{flex:1;overflow-x:auto;scrollbar-width:none}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:1 0 auto;justify-content:center;padding:0 12px;font-size:15px}.lpick{padding-inline-end:10px;gap:6px}.lpick .lnm{display:none}.lmenu{inset-inline-start:0}.tright{margin-inline-start:auto}.cta .lbl{display:none}.cta{padding:0 18px}#inst{display:none}}
 
 /* açılış */
 .view{display:none}.view.on{display:block}
@@ -326,7 +326,7 @@ nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .prepw h2{font-size:clamp(27px,5vw,34px);line-height:1.1;margin:0 0 12px}.prepw p{margin:0}.prepw .prepp{margin:18px 0 8px}.kshw img{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 14px}
 .prepb{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.prepb .btn{flex:1 1 190px}
 
-/* Kelime Akademisi: solda konu yolu, ortada soru alanı, sağda profil ve ilerleme */
+/* Akademi: solda konu yolu, ortada soru alanı, sağda profil ve ilerleme */
 .view[data-view=kel] .w{max-width:1380px}
 .kac{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr) minmax(260px,310px);gap:16px;align-items:start}
 .kl,.kc,.kcard{background:var(--fill);border-radius:26px}
@@ -658,7 +658,7 @@ th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:700px){.verdict{margin:0 8px}}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.brow{grid-template-columns:5.5em minmax(0,1fr) 4.5em}.tile .n{font-size:48px}}
-/* XP ve zayıf kelimeler (Kelime Akademisi) */
+/* XP ve zayıf kelimeler (Akademi) */
 .kxp{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:15px;color:var(--mut);padding:5px 12px 5px 9px;border-radius:999px;background:var(--win);white-space:nowrap;font-variant-numeric:tabular-nums}
 .kxp svg{width:17px;height:17px;color:var(--char)}.kxp.on{background:var(--oks);color:var(--ok)}.kxp.on svg{color:var(--ok)}
 .kfbh{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
@@ -741,7 +741,7 @@ footer .soc{display:grid;justify-items:start}footer .ig{display:inline-flex;alig
   <a class="brand" href="#start" aria-label="Prova, ana sayfa">Prova<span class="ac">.</span></a>
   <div class="mnav">
     <button class="lpick need" id="lpick" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lmenu"><span class="lcode" aria-hidden="true">?</span><span class="lnm">Dil seç</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <nav class="main" aria-label="Ana menü"><a href="#start" data-nav="exam">Denemeler</a><a href="#start" data-nav="kel"><span class="nl">Kelime Akademisi</span><span class="ns">Kelimeler</span></a><a href="#profil">Profil</a></nav>
+    <nav class="main" aria-label="Ana menü"><a href="#start" data-nav="exam">Denemeler</a><a href="#start" data-nav="kel">Akademi</a><a href="#profil">Profil</a></nav>
     <div class="lmenu" id="lmenu" role="menu" aria-labelledby="lpick" hidden></div>
   </div>
   <div class="tright">
@@ -763,7 +763,7 @@ footer .soc{display:grid;justify-items:start}footer .ig{display:inline-flex;alig
       <ul class="ldchk"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ücretsiz</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart gerekmez</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>İlerlemen telefonda ve bilgisayarda</li></ul>
     </div>
     <div class="ldvis">
-      <figure class="ldwin ldq"><div class="ldbar"><i></i><i></i><i></i><span>Kelime Akademisi · Almanca A1</span></div><img data-ld="k" width="1200" height="676" alt="Prova'da bir Almanca A1 cümle dersi: kelimelere sırayla dokunarak cümle kurma"></figure>
+      <figure class="ldwin ldq"><div class="ldbar"><i></i><i></i><i></i><span>Akademi · Almanca A1</span></div><img data-ld="k" width="1200" height="676" alt="Prova'da bir Almanca A1 cümle dersi: kelimelere sırayla dokunarak cümle kurma"></figure>
       <figure class="ldwin ldr"><div class="ldbar"><i></i><i></i><i></i><span>Deneme sonucu</span></div><img data-ld="r" width="1000" height="492" alt="Sonuç ekranı: toplam 86/100 ve dört bölümün puanları"></figure>
     </div>
   </div>
@@ -775,7 +775,7 @@ footer .soc{display:grid;justify-items:start}footer .ig{display:inline-flex;alig
   </section>
   <div class="w ldlangs"><h2 class="eb">Diller</h2><span class="ldchip" data-lang="de">Almanca<b>A1–C1 dersler · Goethe A1, B1 denemesi</b></span><span class="ldchip" data-lang="en">İngilizce<b>A1–C1 dersler · IELTS General Training denemesi</b></span><span class="ldchip" data-lang="it">İtalyanca<b>A1–C1 dersler · CILS A1 denemesi</b></span><span class="ldchip" data-lang="fr">Fransızca<b>A1–C1 dersler · DELF A1 denemesi</b></span><span class="ldchip" data-lang="es">İspanyolca<b>A1–C1 dersler · DELE A1 denemesi</b></span></div>
   <section class="w ldcert" aria-labelledby="ldch"><div class="ldcin">
-    <div class="ldct"><p class="eb">Sertifika</p><h2 id="ldch">Seviyeni bitir, sertifikanı al.</h2><p>Kelime Akademisi'nde bir seviyenin bütün derslerini bitirip konu testlerini geçince adına sertifika veriyoruz. İndirebilir, LinkedIn profiline ekleyebilirsin.</p><p class="ldcs">Ücretsizdir. Resmî dil sınavı sertifikası değildir.</p></div>
+    <div class="ldct"><p class="eb">Sertifika</p><h2 id="ldch">Seviyeni bitir, sertifikanı al.</h2><p>Akademi'de bir seviyenin bütün derslerini bitirip konu testlerini geçince adına sertifika veriyoruz. İndirebilir, LinkedIn profiline ekleyebilirsin.</p><p class="ldcs">Ücretsizdir. Resmî dil sınavı sertifikası değildir.</p></div>
     <img data-ld="c" width="1400" height="788" loading="lazy" alt="Örnek Prova sertifikası: İngilizce B1 seviyesi">
   </div></section>
   <section class="ldband"><div><h2>İlk dersine bugün başla.</h2><p>Hesap ücretsiz. Kaldığın yerden telefonda ve bilgisayarda devam edersin.</p></div><button class="btn hl ldgo" type="button" data-lact="login">Google ile devam et<span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></section>

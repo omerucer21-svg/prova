@@ -1,4 +1,4 @@
-/* Kelime Akademisi denetimi: node araclar/kelime-kontrol.js fr-a1
+/* Akademi denetimi: node araclar/kelime-kontrol.js fr-a1
    Tekrarlanan kelime, alt seviyeyle çakışma, eksik alan, konu anahtarları, cümlede bilinmeyen kelimeler, İngilizce karşılıklar. */
 const fs = require("fs"), R = require("path").join(__dirname, "..") + "/", ID = process.argv[2] || "fr-a1", [L, LV] = ID.split("-");
 global.window = global; const EN = {}, U = new Set(); global._add = (l, o) => Object.assign(EN, o); global._ = x => { U.add(x); return x; };

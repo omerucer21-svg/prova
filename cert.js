@@ -1,5 +1,5 @@
 /* Prova · seviye sertifikası.
-   Kelime Akademisi'nde bir seviyenin bütün konuları geçilince app.js burayı çağırır; sertifika tarayıcıda çizilir. "LinkedIn profiline ekle"ye basılırsa bilgileri herkese açık doğrulama sayfasına (sertifika.html) yazılır.
+   Akademi'de bir seviyenin bütün konuları geçilince app.js burayı çağırır; sertifika tarayıcıda çizilir. "LinkedIn profiline ekle"ye basılırsa bilgileri herkese açık doğrulama sayfasına (sertifika.html) yazılır.
    LinkedIn dışarıdan hazır görselle gönderi açılmasına izin vermez: telefonda paylaşım menüsüne görsel + metin verilir,
    bilgisayarda görsel panoya kopyalanır ve LinkedIn'in gönderi penceresi metin hazır hâlde açılır. */
 (function () {
@@ -15,7 +15,7 @@
     "Prova – {l} Eğitimi": "Prova – {l} Course", "LinkedIn'e eklemek için önce Google ile giriş yap.": "Sign in with Google first to add it to LinkedIn.", "Doğrulama sayfan hazırlanıyor…": "Preparing your verification page…",
     "Doğrulama sayfası açılamadı. İnternetini kontrol edip tekrar dene.": "The verification page could not be created. Check your connection and try again.", "LinkedIn'de açılan formda Kaydet'e bas, sertifika profiline eklensin.": "Press Save in the LinkedIn form to add the certificate to your profile.",
     "LinkedIn profiline ekleyince adın, seviyen ve tarihin herkese açık bir doğrulama sayfasında görünür.": "When you add it to your LinkedIn profile, your name, level and date appear on a public verification page.",
-    "Prova Kelime Akademisi'nde {l} seviyesini tamamladım.": "I completed the {l} level in the Prova Word Academy."
+    "Prova Akademi'de {l} seviyesini tamamladım.": "I completed the {l} level in the Prova Academy."
   });
   var NAMES = { de: ["Almanca", "German", "Deutsch"], en: ["İngilizce", "English", "English"], it: ["İtalyanca", "Italian", "Italiano"], fr: ["Fransızca", "French", "Français"], es: ["İspanyolca", "Spanish", "Español"] };
   var logo = null, cur = null;
@@ -44,7 +44,7 @@
     /* üst: logo ve seviye */
     x.drawImage(ic, 70, 69, 62, 62);
     var w = tx("Prova", 146, 107, "700 46px " + BC, BL); tx(".", 146 + w, 107, "700 46px " + BC, "#e8bd00");
-    tx("Kelime Akademisi · Word Academy", 146, 128, "400 15px " + B, MU);
+    tx("Akademi · Academy", 146, 128, "400 15px " + B, MU);
     var lv = n[0] + " " + c.level + " · " + n[2]; x.font = "700 27px " + BC; var lw = Math.max(x.measureText(lv).width, 150) + 40;
     rr(1274 - lw, 66, lw, 73, 16, BL); tx(lv, 1294 - lw, 102, "700 27px " + BC, "#fff"); tx("Başarı sertifikası", 1294 - lw, 124, "400 14.5px " + B, "#e6ebfa");
     /* orta */
@@ -56,9 +56,9 @@
     var a = x.measureText(h1).width, b = x.measureText(h2).width, x0 = M - (a + b) / 2;
     x.fillStyle = YE; x.fillRect(x0 - 6, 351, a + 12, 16); tx(h1, x0, 362, hf, INK); tx(h2, x0 + a, 362, hf, INK);
     tx("has successfully completed the " + n[1] + " " + c.level + " level", M, 401, "400 22px " + B, INK, "center");
-    tx("Prova Kelime Akademisi’nde " + c.level + " seviyesinin bütün derslerini bitirdi", M, 440, "400 17px " + B, INK, "center");
+    tx("Prova Akademi’de " + c.level + " seviyesinin bütün derslerini bitirdi", M, 440, "400 17px " + B, INK, "center");
     tx("ve bütün konu sonu testlerini geçti.", M, 465, "400 17px " + B, INK, "center");
-    tx("Completed every " + c.level + " lesson and passed every end-of-topic test in the Prova Word Academy.", M, 489, "400 15px " + B, MU, "center");
+    tx("Completed every " + c.level + " lesson and passed every end-of-topic test in the Prova Academy.", M, 489, "400 15px " + B, MU, "center");
     x.restore();
     /* mühür */
     var sy = 633, i, p = []; for (i = 0; i < 96; i++) { var r = (i % 4 < 2 ? 72 : 67), t = i / 96 * 2 * Math.PI; p.push(M + r * Math.cos(t), sy + r * Math.sin(t)); } poly(BL, p);
@@ -67,7 +67,7 @@
       x.font = "600 12.5px " + B; x.fillStyle = "#fff"; x.textAlign = "center"; var L = Array.from(s), ws = L.map(function (q) { return x.measureText(q).width + 1; }), tot = ws.reduce(function (q, z) { return q + z; }, 0), d = -tot / 2;
       L.forEach(function (q, j) { var g = (d + ws[j] / 2) / R; d += ws[j]; x.save(); x.translate(M, sy); x.rotate(top ? g : -g); x.fillText(q, 0, top ? -R : R); x.restore(); });
     }
-    arc("KELİME AKADEMİSİ", 45, true); arc("TAMAMLANDI", 54, false); tx(c.level, M, sy + 15, "700 44px " + BC, NV, "center");
+    arc("AKADEMİ", 45, true); arc("TAMAMLANDI", 54, false); tx(c.level, M, sy + 15, "700 44px " + BC, NV, "center");
     /* alt */
     var g4 = "400 16px " + B, g6 = "600 16px " + B;
     runs([["Sertifika no / Certificate no: ", g4, MU], [c.no, g6, INK]], 70, 636);
@@ -82,7 +82,7 @@
   function level(c) { var n = NAMES[c.lang] || [c.lang, c.lang]; return n[window.PROVA_UI === "en" ? 1 : 0] + " " + c.level; }
   function file(c) { return "Prova_" + (NAMES[c.lang] || [c.lang, c.lang])[1] + "_" + c.level + ".png"; }
   function download(c, blob) { var a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = file(c); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
-  function post(c) { return _("Prova Kelime Akademisi'nde {l} seviyesini tamamladım.", { l: level(c) }) + "\n\nhttps://" + SITE + "/"; }
+  function post(c) { return _("Prova Akademi'de {l} seviyesini tamamladım.", { l: level(c) }) + "\n\nhttps://" + SITE + "/"; }
   /* LinkedIn "Lisanslar ve sertifikalar" formu dolu açılır; ORG, Prova'nın LinkedIn şirket sayfasıdır (logo ve ad oradan gelir). */
   function profileUrl(c) {
     var d = new Date(c.ts);

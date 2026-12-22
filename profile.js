@@ -60,8 +60,8 @@
     var L = X.LANGS, lg = X.studyLang(), W = X.wordSummary(lg), xp = W.xp, dk = lg && X.deckFor(lg), IC = X.IC;
     /* Başlanmamış ya da ölçülmemiş şeyin ilerlemesi gösterilmez: sıfır olan kutu, satır ve bölüm hiç çizilmez */
     var any = xp.total > 0 || W.weak.length > 0 || W.decks.some(function (d) { return d.known > 0 || d.les > 0 || d.top > 0; });
-    var h = '<section class="pword" aria-labelledby="pwh"><div class="pwhd"><div><p class="eb">' + (lg ? esc(L[lg].name) + ' · ' + _("Kelime Akademisi") : _("Kelime Akademisi")) + '</p><h2 id="pwh" style="font-size:clamp(32px,3.6vw,44px)">' + _("Kelime ve XP") + '</h2></div>'
-      + (dk ? '<a class="btn gh" href="#k-' + esc(dk.id) + '">' + _("Kelime Akademisi'ne git") + IC.right + '</a>' : '') + '</div>';
+    var h = '<section class="pword" aria-labelledby="pwh"><div class="pwhd"><div><p class="eb">' + (lg ? esc(L[lg].name) + ' · ' + _("Akademi") : _("Akademi")) + '</p><h2 id="pwh" style="font-size:clamp(32px,3.6vw,44px)">' + _("Kelime ve XP") + '</h2></div>'
+      + (dk ? '<a class="btn gh" href="#k-' + esc(dk.id) + '">' + _("Akademi'ye git") + IC.right + '</a>' : '') + '</div>';
     if (!lg && !any) {
       return h + '<div class="pstart"><p class="lead">' + _("Önce çalışacağın dili seç. Kelime ilerlemen, XP'n ve zayıf kelimelerin burada görünür.") + '</p><p><button class="btn" type="button" data-act="lpickopen" data-need="kel">' + _("Dil seç") + '</button></p></div></section>';
     }

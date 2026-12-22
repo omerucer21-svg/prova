@@ -67,7 +67,7 @@ alter table public.push_subs add column if not exists last_seen timestamptz not 
   add column if not exists sent integer not null default 0,
   add column if not exists minute smallint not null default 0 check (minute between 0 and 59);
 
--- Kullanıcı o gün (kendi saatinde) çalıştı mı: XP, Kelime Akademisi ya da teslim edilen deneme
+-- Kullanıcı o gün (kendi saatinde) çalıştı mı: XP, Akademi ya da teslim edilen deneme
 create or replace function public.prova_studied(u uuid, d jsonb, g date, z text)
 returns boolean language sql stable set search_path = '' as $$
   select coalesce(d->'xp'->'days' ? g::text, false) or coalesce(d->'kel'->'days' ? g::text, false)
