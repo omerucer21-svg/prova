@@ -331,7 +331,7 @@ function deckFor(k) {
 /* Üstteki sabit düğme: Kelime Akademisi'nde kalınan ders (hiç başlanmadıysa ilk ders). Yarım kalmış bir ders açıksa ona dokunulmaz. */
 function goLesson(k) {
   const d = deckFor(k); if (!d) { location.hash = "#" + k; return; }
-  if (KV.deck !== d.id || !["q", "s"].includes(KV.mode)) { KV.sel = null; KV.mode = "home"; KV.s = null; KV.open = {}; }
+  if (KV.deck !== d.id || !["i", "q", "s"].includes(KV.mode)) { KV.sel = null; KV.mode = "home"; KV.s = null; KV.open = {}; }
   const to = "#k-" + d.id; if (location.hash === to) route(); else location.hash = to;
 }
 function navUi() {
@@ -586,6 +586,17 @@ function wordSummary(lang) {
 let pendingRev = null; /* profilden "zayıf kelimeleri çalış": desteyi açınca tekrar testi hemen başlar */
 function startReview(id) { if (!DECKS[id]) return; pendingRev = id; if (location.hash === "#k-" + id) route(); else location.hash = "#k-" + id; }
 
+/* Kelime dersi önce kartlarla başlar (kelime, anlam, örnek), son karttan sonra aynı kelimelerin soruları gelir. Kartlar ilerlemeyi ve XP'yi değiştirmez. */
+if (window._add) window._add("en", {"Kelimeleri tanı": "Meet the words", "Sıradaki kelime": "Next word", "Önceki kelime": "Previous word", "Sorulara başla": "Start the questions"});
+const K_INTRO = ["en"];
+function kIntro(d) {
+  const s = KV.s, n = s.intro.ids.length, i = s.intro.i, x = kWords(d)[s.intro.ids[i]];
+  return kTop(_("Kelimeleri tanı") + " · " + _("Ders {n}", { n: s.li + 1 }), (i + 1) / n * 100, `${i + 1} / ${n}`, true) + `<div class="kq">
+    <div class="fcard back"><div class="frow"><p class="fw" lang="${d.lang}">${esc(x.w)}</p>${kSay(x.w, "big")}</div>
+      <p class="ftr">${esc(kMean(x))}</p>${kTr() ? `<p class="fdef" lang="en">${esc(x.def)}</p>` : ""}<p class="fex" lang="${d.lang}">${esc(x.ex)} <button class="lnk" type="button" data-kact="say" data-t="${esc(x.ex)}">${_("Cümleyi dinle")}</button></p></div>
+    <p class="kgo">${i ? `<button class="btn gh" type="button" data-kact="iprev">${_("Önceki kelime")}</button>` : ""}<button class="btn" id="knext" type="button" data-kact="inext">${i + 1 < n ? _("Sıradaki kelime") : _("Sorulara başla")}${IC.right}</button></p></div>`;
+}
+
 /* Soru: dir "f" = kelime → anlam, "r" = anlam → kelime. 3 seçenek, çeldiriciler önce aynı konudan. */
 function kQ(d, id, dir) {
   const W = kWords(d), x = W[id], key = dir === "f" ? kMean : (y => y.w), all = deckWords(d);
@@ -608,6 +619,7 @@ function kStart(kind, ti, li) {
   if (!ids.length) return;
   KV.s = { kind, ti, li, q: kShuf(ids.map((id, i) => kQ(d, id, dirs[i]))), i: 0, ok: 0, n: ids.length, miss: [], res: null };
   KV.mode = "q"; stopAudio();
+  if (kind === "lesson" && K_INTRO.includes(d.lang)) { KV.s.intro = { ids: kLessons(d, t)[li].slice(), i: 0 }; KV.mode = "i"; }
 }
 function kAnswer(o) {
   const s = KV.s, q = s && s.q[s.i]; if (!q || q.pick) return;
@@ -740,6 +752,7 @@ if (window._add) window._add("en", {"Sesler": "Sounds", "Ses açık · sessize a
 let kMute = false, kSaid = null; try { kMute = localStorage.getItem("prova.kmute") === "1"; } catch (e) {}
 function kNow(d) {
   if (KV.mode === "q" && KV.s && KV.s.q[KV.s.i]) { const q = KV.s.q[KV.s.i]; return { on: q, w: q.dir === "f" || q.pick != null ? kWords(d)[q.id].w : "" }; }
+  if (KV.mode === "i" && KV.s) { const c = KV.s.intro; return { on: c, i: c.i, w: kWords(d)[c.ids[c.i]].w }; }
   if (KV.mode === "cards" && KS && KS.i < KS.q.length) return { on: KS.q, i: KS.i, w: kWords(d)[KS.q[KS.i]].w };
   return null;
 }
@@ -815,6 +828,7 @@ function kTop(label, p, count, exit) {
 }
 function kCenter(d) {
   if (KV.mode === "cards") return kCards(d);
+  if (KV.mode === "i" && KV.s) return kIntro(d);
   if (KV.mode === "q" && KV.s) return kQView(d);
   if (KV.mode === "s" && KV.s) return sView(d);
   if (KV.mode === "done" && KV.s && KV.s.res) return KV.s.kind === "sent" || KV.s.kind === "srev" ? sDone(d) : kDone(d);
@@ -977,6 +991,10 @@ document.addEventListener("click", e => {
     if (KV.mode !== "s" || !KV.s) return; const y0 = window.scrollY;
     if (a === "spick") sPick(+b.dataset.o); else if (!KV.s.r) KV.s.p.splice(+b.dataset.o, 1);
     renderKel(); window.scrollTo(0, y0); const f = $("#kelv #knext") || $("#kelv .stb .stw"); if (f) { f.focus({ preventScroll: true }); if (f.id === "knext") f.scrollIntoView({ block: "nearest" }); } return;
+  }
+  else if (a === "iprev" || a === "inext") {
+    if (KV.mode !== "i" || !KV.s) return; const c = KV.s.intro;
+    if (a === "iprev") c.i = Math.max(0, c.i - 1); else if (c.i + 1 < c.ids.length) c.i++; else KV.mode = "q";
   }
   else if (a === "ans") kAnswer(b.dataset.o);
   else if (a === "next") { KV.s.i++; if (KV.s.i >= KV.s.q.length) { kFinish(); KV.sel = null; } }
