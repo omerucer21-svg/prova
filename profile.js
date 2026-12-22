@@ -4,6 +4,7 @@
 (function () {
   var DAY = 86400000, trendMod = null, flash = "", editing = false, focusOn = null;
   var P = function () { return window.PROVA; }, A = function () { return window.PROVA_ACC || { enabled: false, status: "off" }; };
+  if (window._add) window._add("en", {"İlk dersini bitirince kelime ilerlemen ve XP'n burada görünür.": "Finish your first lesson and your word progress and XP will show up here.", "%{p}": "{p}%", "{n} / {a} kelime": "{n} / {a} words", "{n} / {a} ders": "{n} / {a} lessons", "{n} / {a} konu": "{n} / {a} topics"});
   function esc(s) { return P().esc(s); }
   function dayKey(ts) { var d = new Date(ts); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
   /* Seri: deneme çözülen ya da kelime çalışılan günler */
@@ -58,24 +59,27 @@
   function wordBox() {
     var X = P(); if (!X.wordSummary) return "";
     var L = X.LANGS, lg = X.studyLang(), W = X.wordSummary(lg), xp = W.xp, dk = lg && X.deckFor(lg), IC = X.IC;
-    var any = W.decks.some(function (d) { return d.started; }) || xp.total > 0;
+    /* Başlanmamış ya da ölçülmemiş şeyin ilerlemesi gösterilmez: sıfır olan kutu, satır ve bölüm hiç çizilmez */
+    var any = xp.total > 0 || W.weak.length > 0 || W.decks.some(function (d) { return d.known > 0 || d.les > 0 || d.top > 0; });
     var h = '<section class="pword" aria-labelledby="pwh"><div class="pwhd"><div><p class="eb">' + (lg ? esc(L[lg].name) + ' · ' + _("Kelime Akademisi") : _("Kelime Akademisi")) + '</p><h2 id="pwh" style="font-size:clamp(32px,3.6vw,44px)">' + _("Kelime ve XP") + '</h2></div>'
       + (dk ? '<a class="btn gh" href="#k-' + esc(dk.id) + '">' + _("Kelime Akademisi'ne git") + IC.right + '</a>' : '') + '</div>';
     if (!lg && !any) {
       return h + '<div class="pstart"><p class="lead">' + _("Önce çalışacağın dili seç. Kelime ilerlemen, XP'n ve zayıf kelimelerin burada görünür.") + '</p><p><button class="btn" type="button" data-act="lpickopen" data-need="kel">' + _("Dil seç") + '</button></p></div></section>';
     }
+    if (!any) return h + '<div class="pstart"><p class="lead">' + _("İlk dersini bitirince kelime ilerlemen ve XP'n burada görünür.") + '</p></div></section>';
     /* XP ve kelime kutuları */
     var wk = xp.week, mx = Math.max(xp.goal, Math.max.apply(null, wk.map(function (x) { return x.n; }))), wsum = wk.reduce(function (a, x) { return a + x.n; }, 0);
     var known = W.decks.reduce(function (a, d) { return a + d.known; }, 0), all = W.decks.reduce(function (a, d) { return a + d.all; }, 0), left = Math.max(0, xp.goal - xp.today);
     var wd = function (t) { try { return new Date(t).toLocaleDateString(window.PROVA_LOCALE || "tr-TR", { weekday: "narrow" }); } catch (e) { return ""; } };
-    h += '<div class="pxp">'
-      + '<div class="tile"><b>' + _("Toplam XP") + '</b><span class="n">' + num(xp.total) + '</span><div class="pxw" role="img" aria-label="' + esc(_("Bu hafta günlük XP: {v}", { v: wk.map(function (x) { return x.n; }).join(", ") })) + '">'
+    var xt = [];
+    if (xp.total) xt.push('<div class="tile"><b>' + _("Toplam XP") + '</b><span class="n">' + num(xp.total) + '</span>' + (wsum ? '<div class="pxw" role="img" aria-label="' + esc(_("Bu hafta günlük XP: {v}", { v: wk.map(function (x) { return x.n; }).join(", ") })) + '">'
         + wk.map(function (x) { return '<div class="' + (x.n ? "on" : "") + (x.today ? " now" : "") + '"><i style="height:' + (x.n ? Math.max(14, Math.round(x.n / mx * 100)) : 8) + '%"></i><span>' + esc(wd(x.t)) + '</span></div>'; }).join("") + '</div>'
-        + '<span class="mut">' + _("Bu hafta +{n} XP", { n: num(wsum) }) + '</span></div>'
-      + '<div class="tile"><b>' + _("Bugün") + '</b><span class="n">' + num(xp.today) + '<small>/' + xp.goal + ' XP</small></span><div class="meter"><i class="' + (left ? "" : "ok") + '" style="width:' + Math.min(100, Math.round(xp.today / xp.goal * 100)) + '%"></i></div>'
-        + '<span class="mut">' + (left ? _("Günlük hedefe {n} XP kaldı", { n: left }) : _("Günlük hedef tamam")) + '</span></div>'
-      + '<div class="tile"><b>' + _("Öğrenilen kelime") + '</b><span class="n">' + num(known) + (all ? '<small>/' + num(all) + '</small>' : '') + '</span><div class="meter"><i style="width:' + (all ? Math.round(known / all * 100) : 0) + '%"></i></div>'
-        + '<span class="mut">' + (lg ? _("{l}, bütün seviyeler", { l: esc(L[lg].name) }) : _("Çalıştığın bütün desteler")) + '</span></div></div>';
+        + '<span class="mut">' + _("Bu hafta +{n} XP", { n: num(wsum) }) + '</span>' : '') + '</div>');
+    if (xp.today) xt.push('<div class="tile"><b>' + _("Bugün") + '</b><span class="n">' + num(xp.today) + '<small>/' + xp.goal + ' XP</small></span><div class="meter"><i class="' + (left ? "" : "ok") + '" style="width:' + Math.min(100, Math.round(xp.today / xp.goal * 100)) + '%"></i></div>'
+        + '<span class="mut">' + (left ? _("Günlük hedefe {n} XP kaldı", { n: left }) : _("Günlük hedef tamam")) + '</span></div>');
+    if (known) xt.push('<div class="tile"><b>' + _("Öğrenilen kelime") + '</b><span class="n">' + num(known) + (all ? '<small>/' + num(all) + '</small>' : '') + '</span>' + (all && Math.round(known / all * 100) ? '<div class="meter"><i style="width:' + Math.round(known / all * 100) + '%"></i></div>' : '')
+        + '<span class="mut">' + (lg ? _("{l}, bütün seviyeler", { l: esc(L[lg].name) }) : _("Çalıştığın bütün desteler")) + '</span></div>');
+    if (xt.length) h += '<div class="pxp' + (xt.length < 3 ? ' few' : '') + '">' + xt.join("") + '</div>';
     /* zayıf kelimeler */
     var wk2 = W.weak, by = {};
     wk2.forEach(function (x) { by[x.deck] = (by[x.deck] || 0) + 1; });
@@ -89,11 +93,11 @@
     } else if (any) {
       h += '<div class="pweak ok"><div class="pwt"><span class="pwi">' + IC.ok + '</span><div><h3>' + _("Zayıf kelimen yok") + '</h3><p>' + _("Derslerde ve testlerde yanlış yaptığın kelimeler burada toplanır. Onları çalışmak 2 kat XP getirir.") + '</p></div></div></div>';
     }
-    /* desteler: sadece çalışmaya başlanan seviyeler */
-    var ds = W.decks.filter(function (d) { return d.started; });
+    /* desteler: sadece ilerleme olan seviyeler */
+    var ds = W.decks.filter(function (d) { return d.known > 0 || d.les > 0 || d.top > 0; });
     if (ds.length) h += '<ul class="pdecks">' + ds.map(function (d) {
-      return '<li><span class="pdl">' + esc(d.level) + '</span><div class="pdx"><b>' + (lg ? '' : esc(L[d.lang].name) + ' ') + esc(d.title) + '</b><div class="meter"><i style="width:' + d.pct + '%"></i></div>'
-        + '<span class="mut">' + _("%{p} · {k} / {a} kelime · {l} / {la} ders · {t} / {ta} konu", { p: d.pct, k: d.known, a: d.all, l: d.les, la: d.lesAll, t: d.top, ta: d.topAll }) + '</span></div>'
+      return '<li><span class="pdl">' + esc(d.level) + '</span><div class="pdx"><b>' + (lg ? '' : esc(L[d.lang].name) + ' ') + esc(d.title) + '</b>' + (d.pct ? '<div class="meter"><i style="width:' + d.pct + '%"></i></div>' : '')
+        + '<span class="mut">' + [d.pct ? _("%{p}", { p: d.pct }) : "", d.known ? _("{n} / {a} kelime", { n: d.known, a: d.all }) : "", d.les ? _("{n} / {a} ders", { n: d.les, a: d.lesAll }) : "", d.top ? _("{n} / {a} konu", { n: d.top, a: d.topAll }) : ""].filter(Boolean).join(" · ") + '</span></div>'
         + (d.rev ? '<button class="pdw" type="button" data-pact="weak" data-deck="' + esc(d.id) + '">' + _("{n} zayıf", { n: d.rev }) + '</button>' : '')
         + '<a class="btn gh" href="#k-' + esc(d.id) + '">' + _("Devam et") + '</a></li>';
     }).join("") + '</ul>';
@@ -193,67 +197,58 @@
       + '<div class="pcount">' + (dl != null && dl >= 0 ? '<p class="eb">' + _("Sınava kalan") + '</p><b>' + _("{n} gün", { n: dl }) + '</b><span>' + esc(fmtDate(p.examDate + "T00:00:00", { day: "numeric", month: "long", year: "numeric" })) + '</span>'
         : '<p class="eb">' + _("Sınav tarihi") + '</p><b style="font-size:32px">' + (dl != null ? _("Tarih geçti") : _("Eklenmedi")) + '</b><button class="btn" type="button" data-pact="focusdate" style="background:#141824;color:var(--hl);justify-self:start">' + _("Tarih ekle") + '</button>') + '</div></section>';
     if (editing) h += editPanel(st, tg, name);
-    h += '<div class="w"><div class="tiles" style="margin-top:14px">'
-      + '<div class="tile"><b>' + _("Teslim edilen bölüm") + '</b><span class="n">' + hist.filter(function (x) { return x.m !== "full"; }).length + '</span><span class="mut">' + _("{n} tam sınav", { n: full }) + '</span></div>'
-      + '<div class="tile"><b>' + _("Bu hafta") + '</b><span class="n">' + week + '<small>/' + goal + '</small></span><div class="meter"><i style="width:' + Math.min(100, goal ? Math.round(week / goal * 100) : 0) + '%"></i></div></div>'
-      + '<div class="tile"><b>' + _("Seri") + '</b><span class="n">' + streak(hist) + '</span><span class="mut">' + _("gün üst üste") + '</span></div>'
-      + '<div class="tile"><b>' + _("Son deneme") + '</b><span class="n" style="font-size:40px">' + (hist.length ? esc(fmtDate(hist[hist.length - 1].ts)) : "–") + '</span><span class="mut">' + (hist.length ? esc((L[hist[hist.length - 1].lang] || {}).name || "") + " " + esc(hist[hist.length - 1].level || "") : _("Henüz yok")) + '</span></div></div>';
+    /* Sadece ölçülmüş olanlar: hiç deneme yoksa kutular da yok */
+    var parts = hist.filter(function (x) { return x.m !== "full"; }).length, days = streak(hist), lastH = hist[hist.length - 1], tl = [];
+    if (parts) tl.push('<div class="tile"><b>' + _("Teslim edilen bölüm") + '</b><span class="n">' + parts + '</span>' + (full ? '<span class="mut">' + _("{n} tam sınav", { n: full }) + '</span>' : '') + '</div>');
+    if (week) tl.push('<div class="tile"><b>' + _("Bu hafta") + '</b><span class="n">' + week + (goal ? '<small>/' + goal + '</small></span><div class="meter"><i style="width:' + Math.min(100, Math.round(week / goal * 100)) + '%"></i></div>' : '</span>') + '</div>');
+    if (days) tl.push('<div class="tile"><b>' + _("Seri") + '</b><span class="n">' + days + '</span><span class="mut">' + _("gün üst üste") + '</span></div>');
+    if (lastH) tl.push('<div class="tile"><b>' + _("Son deneme") + '</b><span class="n" style="font-size:40px">' + esc(fmtDate(lastH.ts)) + '</span><span class="mut">' + esc((L[lastH.lang] || {}).name || "") + " " + esc(lastH.level || "") + '</span></div>');
+    h += '<div class="w">' + (tl.length ? '<div class="tiles ptl">' + tl.join("") + '</div>' : '');
 
     h += '<div class="pgrid"><div class="pmain">' + wordBox() + boardBox();
     /* modüller */
-    h += '<section><h2 class="big" style="font-size:clamp(32px,3.6vw,44px)">' + _("Modüllere göre hazırlık") + '</h2>';
-    if (!set) h += '<p class="lead">' + _("Hedef sınavını seç ya da bir deneme çöz; hazırlık burada görünür.") + '</p>';
-    else {
-      h += '<p class="mut" style="margin:6px 0 14px">' + _("Her modülde son puanın. Çizgi geçme sınırını gösterir.") + '</p><div class="pmods">';
-      set.order.forEach(function (m) {
+    var done = set ? set.order.filter(function (m) { return mine.some(function (x) { return x.m === m; }); }) : [];
+    if (done.length) {
+      h += '<section><h2 class="big" style="font-size:clamp(32px,3.6vw,44px)">' + _("Modüllere göre hazırlık") + '</h2><p class="mut" style="margin:6px 0 14px">' + _("Her modülde son puanın. Çizgi geçme sınırını gösterir.") + '</p><div class="pmods">';
+      done.forEach(function (m) {
         var last = mine.filter(function (x) { return x.m === m; }).pop(), M = set.mods[m];
-        if (!last) { h += '<div class="tile"><b>' + esc(M.name) + (M.tr ? ' · ' + esc(M.tr) : '') + '</b><span class="n" style="color:var(--mut)">–</span><span class="mut">' + _("Henüz çözülmedi") + '</span></div>'; return; }
         var band = set.scoring && set.scoring.type === "band", tg = band ? (set.scoring.target || 6.5) : 0, pct = Math.round(last.pts / (last.max || M.max) * 100), k = band ? (last.pts >= tg ? "ok" : last.pts >= tg - 1 ? "warn" : "no") : status(set, last.pts / (last.max || M.max) * 100);
         h += '<div class="tile"><b>' + esc(M.name) + (M.tr ? ' · ' + esc(M.tr) : '') + '</b><span class="n">' + last.pts + '<small>/' + (last.max || M.max) + '</small></span>' + P().pillFor(k, band)
           + '<div class="meter"><i style="width:' + pct + '%;background:' + color(k) + '"></i><u style="left:' + (band ? Math.round(tg / 9 * 100) : (set.scoring && set.scoring.type === "total") ? 60 : (set.scoring.pass || 60)) + '%"></u></div>'
           + '<span class="mut">' + esc(fmtDate(last.ts)) + ' · ' + (last.mode === "practice" ? _("pratik") : _("sınav modu")) + '</span></div>';
       });
-      h += '</div>';
+      h += '</div></section>';
     }
-    h += '</section>';
     /* grafik */
-    if (set) {
-      if (!trendMod || set.order.indexOf(trendMod) < 0) trendMod = set.order[0];
+    if (done.length) {
+      if (!trendMod || done.indexOf(trendMod) < 0) trendMod = done[0];
       var series = mine.filter(function (x) { return x.m === trendMod; }).slice(-6);
       h += '<section><div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="font-size:clamp(32px,3.6vw,44px)">' + _("Puan gelişimi") + '</h2><div class="seg" role="group" aria-label="' + _("Modül seç") + '" style="background:var(--fill)">'
-        + set.order.map(function (m) { return '<button type="button" data-pact="trend" data-m="' + m + '" aria-pressed="' + (m === trendMod) + '">' + esc(set.mods[m].name) + '</button>'; }).join("") + '</div></div>';
-      if (!series.length) h += '<p class="lead" style="margin-top:12px">' + _("Bu modülde henüz deneme yok. Bir deneme çözünce grafik burada çizilir.") + '</p>';
-      else {
-        h += '<div class="card" style="margin-top:12px"><div class="chart" role="img" aria-label="' + esc(_("{m} puanları: {v}", { m: set.mods[trendMod].name, v: series.map(function (x) { return Math.round(x.pts / (x.max || 100) * 100); }).join(", ") })) + '"><div class="line" aria-hidden="true"></div>'
-          + series.map(function (x) { var v = Math.round(x.pts / (x.max || set.mods[trendMod].max) * 100); return '<div class="col"><div class="bar" style="height:' + Math.max(v, 4) + '%;background:' + color(status(set, v)) + '">' + v + '</div></div>'; }).join("")
-          + '</div><div class="chart-x">' + series.map(function (x) { return '<span>' + esc(fmtDate(x.ts)) + '</span>'; }).join("") + '</div></div>'
-          + '<p class="mut" style="margin-top:8px">' + _("Puanlar 100 üzerinden. Kesikli çizgi: 60.") + '</p>';
-      }
+        + done.map(function (m) { return '<button type="button" data-pact="trend" data-m="' + m + '" aria-pressed="' + (m === trendMod) + '">' + esc(set.mods[m].name) + '</button>'; }).join("") + '</div></div>';
+      h += '<div class="card" style="margin-top:12px"><div class="chart" role="img" aria-label="' + esc(_("{m} puanları: {v}", { m: set.mods[trendMod].name, v: series.map(function (x) { return Math.round(x.pts / (x.max || 100) * 100); }).join(", ") })) + '"><div class="line" aria-hidden="true"></div>'
+        + series.map(function (x) { var v = Math.round(x.pts / (x.max || set.mods[trendMod].max) * 100); return '<div class="col"><div class="bar" style="height:' + Math.max(v, 4) + '%;background:' + color(status(set, v)) + '">' + v + '</div></div>'; }).join("")
+        + '</div><div class="chart-x">' + series.map(function (x) { return '<span>' + esc(fmtDate(x.ts)) + '</span>'; }).join("") + '</div></div>'
+        + '<p class="mut" style="margin-top:8px">' + _("Puanlar 100 üzerinden. Kesikli çizgi: 60.") + '</p>';
       h += '</section>';
     }
     /* zayıf noktalar */
     var cnt = {};
     hist.slice(-12).forEach(function (x) { (x.tags || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
     var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 3);
-    h += '<section><h2 style="font-size:clamp(32px,3.6vw,44px)">' + _("Zayıf noktaların") + '</h2>';
-    if (!top.length) h += '<p class="lead">' + _("Henüz yeterli veri yok. Okuma ya da dinleme bölümü teslim edince en çok zorlandığın soru tipleri burada görünür.") + '</p>';
-    else {
-      h += '<p class="mut" style="margin:6px 0 14px">' + _("Son denemelerinde en çok hata yaptığın soru tipleri.") + '</p><div class="cards">';
+    if (top.length) {
+      h += '<section><h2 style="font-size:clamp(32px,3.6vw,44px)">' + _("Zayıf noktaların") + '</h2><p class="mut" style="margin:6px 0 14px">' + _("Son denemelerinde en çok hata yaptığın soru tipleri.") + '</p><div class="cards">';
       top.forEach(function (t) { var T = TAGS[t] || [t, ""]; h += '<div class="card"><h3>' + esc(T[0]) + '</h3><p><b>' + _("{n} denemede öne çıktı", { n: cnt[t] }) + '</b></p><p class="mut">' + esc(T[1]) + '</p></div>'; });
-      h += '</div>';
+      h += '</div></section>';
     }
-    h += '</section>';
     /* son denemeler */
     var last = hist.slice(-6).reverse();
-    h += '<section><div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="font-size:clamp(32px,3.6vw,44px)">' + _("Son denemeler") + '</h2><a href="#gecmis">' + _("Tüm geçmiş") + '</a></div>';
-    if (!last.length) h += '<p class="lead">' + _("Henüz kayıt yok.") + ' <a href="#start">' + _("Dillere git") + '</a></p>';
-    else h += '<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>' + _("Tarih") + '</th><th>' + _("Deneme") + '</th><th>' + _("Bölüm") + '</th><th>' + _("Mod") + '</th><th>' + _("Puan") + '</th></tr></thead><tbody>'
+    if (last.length) h += '<section><div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="font-size:clamp(32px,3.6vw,44px)">' + _("Son denemeler") + '</h2><a href="#gecmis">' + _("Tüm geçmiş") + '</a></div><div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>' + _("Tarih") + '</th><th>' + _("Deneme") + '</th><th>' + _("Bölüm") + '</th><th>' + _("Mod") + '</th><th>' + _("Puan") + '</th></tr></thead><tbody>'
       + last.map(function (x) {
         var s = P().SETS[x.set], mod = x.m === "full" ? _("Tam sınav") : (s && s.mods[x.m] ? s.mods[x.m].name : x.m);
         var sc = x.m === "full" ? (x.mods ? Object.values(x.mods).filter(function (v) { return v != null; }).length + "/" + Object.keys(x.mods).length + " " + _("modül") : "") : (x.pts == null ? "–" : x.pts + "/" + (x.max || ""));
         return '<tr><td data-l="' + _("Tarih") + '">' + esc(fmtDate(x.ts)) + '</td><td data-l="' + _("Deneme") + '">' + esc(((L[x.lang] || {}).name || "") + " " + (x.level || "") + (s ? " · " + s.title : "")) + '</td><td data-l="' + _("Bölüm") + '">' + esc(mod) + '</td><td data-l="' + _("Mod") + '">' + (x.mode === "practice" ? _("Pratik") : _("Sınav")) + '</td><td data-l="' + _("Puan") + '"><b>' + esc(sc) + '</b></td></tr>';
-      }).join("") + '</tbody></table></div>';
-    h += '</section></div><aside class="paside">' + (window.PROVA_PUSH ? window.PROVA_PUSH.box() : "") + accountBox(st) + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a></p></aside></div></div>';
+      }).join("") + '</tbody></table></div></section>';
+    h += '</div><aside class="paside">' + (window.PROVA_PUSH ? window.PROVA_PUSH.box() : "") + accountBox(st) + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a></p></aside></div></div>';
     host.innerHTML = h;
   }
 

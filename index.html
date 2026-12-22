@@ -705,6 +705,8 @@ th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
 .pbc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pbc svg{width:20px;height:20px;color:var(--char)}
 .pstart{background:var(--fill);border-radius:24px;padding:22px;display:grid;gap:14px}
 @media(max-width:900px){.pxp{grid-template-columns:repeat(2,minmax(0,1fr))}.pxp .tile:first-child{grid-column:1/-1}}
+/* profil: sadece dolu kutular çizilir, kalanlar satırı doldurur */
+.tiles.ptl{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}.pxp.few{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}.pxp.few .tile:first-child{grid-column:auto}#profilv .pmods{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
 @media(max-width:600px){.pxp{grid-template-columns:1fr}.pwl{grid-template-columns:1fr}.pdecks li{gap:10px}.pdecks .btn.gh{flex:1}}
 /* Gelenler: sadece site sahibi görür */
 .nustats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
