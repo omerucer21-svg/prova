@@ -232,6 +232,17 @@
     if (!sb || !ACC.user) return Promise.reject(new Error("signed out"));
     return sb.rpc("prova_push_" + act, args || {}).then(function (r) { if (r.error) throw r.error; return r.data; });
   };
+  /* Sertifikanın herkese açık doğrulama sayfasını açar (cert.js). Kontrol hesaptaki ilerlemeden yapılır, bu yüzden önce eşitlenir. */
+  ACC.certPublish = async function (no, words) {
+    if (!sb || !ACC.user) throw new Error("signed out");
+    for (var i = 0; ; i++) {
+      await ACC.syncNow();
+      var r = await sb.rpc("prova_cert_publish", { p_no: no, p_words: words });
+      if (!r.error) return r.data;
+      if (i) throw r.error;
+      await new Promise(function (f) { setTimeout(f, 2500); }); /* o sırada başka bir eşitleme sürüyor olabilir */
+    }
+  };
   ACC.schedule = function () {
     if (!sb || !ACC.user || ACC.status === "syncing") return;
     clearTimeout(timer); timer = setTimeout(push, 1500);

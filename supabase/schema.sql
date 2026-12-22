@@ -302,3 +302,63 @@ revoke all on function public.prova_board_add(uuid), public.prova_board_new_user
 revoke all on function public.prova_week_xp(jsonb, date) from public, anon, authenticated;
 revoke all on function public.prova_board(), public.prova_board_join(), public.prova_board_nick(text) from public, anon;
 grant execute on function public.prova_board(), public.prova_board_join(), public.prova_board_nick(text) to authenticated;
+
+-- 7) Sertifika doğrulama (sertifika.html). Kayıt sadece kişi "LinkedIn profiline ekle"ye basınca oluşur; numara kişinin
+--    hesabındaki ilerlemede yoksa reddedilir. Tabloya doğrudan erişim yoktur; numarayı bilen tek bir sertifikayı görebilir, liste alınamaz.
+create table if not exists public.certificates (
+  no text primary key check (no ~ '^PRV-[A-Z]{2}-[ABC][12]-[A-Z2-9]{6}$'),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  name text not null check (char_length(name) between 1 and 60),
+  lang text not null check (char_length(lang) <= 8),
+  level text not null check (char_length(level) <= 4),
+  words integer not null check (words between 1 and 10000),
+  topics integer not null check (topics between 1 and 200),
+  avg smallint not null check (avg between 0 and 100),
+  issued_at timestamptz not null,
+  published_at timestamptz not null default now()
+);
+create index if not exists certificates_user on public.certificates (user_id);
+alter table public.certificates enable row level security;
+revoke all on public.certificates from public, anon, authenticated;
+
+create or replace function public.prova_cert_publish(p_no text, p_words integer)
+returns text language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := auth.uid();
+  k jsonb; nm text; tp integer; av integer;
+begin
+  if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  select d.value, coalesce(nullif(btrim(s.data->'profile'->>'name'), ''), nullif(btrim(p.display_name), ''))
+    into k, nm
+  from public.user_state s
+  left join public.profiles p on p.id = s.user_id
+  cross join lateral jsonb_each(case when jsonb_typeof(s.data->'kel'->'decks') = 'object' then s.data->'kel'->'decks' else '{}'::jsonb end) d
+  where s.user_id = me and d.value->'cert'->>'no' = p_no
+  limit 1;
+  if k is null then raise exception 'cert_not_found'; end if;
+  if nm is null then raise exception 'name_missing'; end if;
+  select count(*), round(avg(least(greatest((t.value->>'best')::numeric, 0), 100)))
+    into tp, av
+  from jsonb_each(k->'tst') t where t.value->>'pass' = 'true';
+  if coalesce(tp, 0) = 0 then raise exception 'cert_not_found'; end if;
+  insert into public.certificates as c (no, user_id, name, lang, level, words, topics, avg, issued_at)
+  values (p_no, me, left(nm, 60), lower(split_part(p_no, '-', 2)), split_part(p_no, '-', 3), p_words, tp, coalesce(av, 0),
+    to_timestamp((k->'cert'->>'ts')::numeric / 1000))
+  on conflict (no) do update set name = excluded.name, words = excluded.words, topics = excluded.topics, avg = excluded.avg
+    where c.user_id = me;
+  if not found then raise exception 'cert_not_found'; end if;
+  return p_no;
+end
+$$;
+
+create or replace function public.prova_cert(p_no text)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('no', c.no, 'name', c.name, 'lang', c.lang, 'level', c.level, 'words', c.words,
+    'topics', c.topics, 'avg', c.avg, 'ts', (extract(epoch from c.issued_at) * 1000)::bigint)
+  from public.certificates c where c.no = upper(btrim(p_no));
+$$;
+
+revoke all on function public.prova_cert_publish(text, integer) from public, anon;
+grant execute on function public.prova_cert_publish(text, integer) to authenticated;
+revoke all on function public.prova_cert(text) from public;
+grant execute on function public.prova_cert(text) to anon, authenticated;

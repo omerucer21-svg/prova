@@ -1,16 +1,19 @@
 /* Prova · seviye sertifikası.
-   Kelime Akademisi'nde bir seviyenin bütün konuları geçilince app.js burayı çağırır; sertifika tarayıcıda çizilir (sunucuya gitmez).
+   Kelime Akademisi'nde bir seviyenin bütün konuları geçilince app.js burayı çağırır; sertifika tarayıcıda çizilir. "LinkedIn profiline ekle"ye basılırsa bilgileri herkese açık doğrulama sayfasına (sertifika.html) yazılır.
    LinkedIn dışarıdan hazır görselle gönderi açılmasına izin vermez: telefonda paylaşım menüsüne görsel + metin verilir,
    bilgisayarda görsel panoya kopyalanır ve LinkedIn'in gönderi penceresi metin hazır hâlde açılır. */
 (function () {
   "use strict";
-  var SITE = "omerucer21-svg.github.io/prova", W = 1344, H = 756, S = 1920 / W;
+  var SITE = "omerucer21-svg.github.io/prova", W = 1344, H = 756, S = 1920 / W, ORG = "145623675";
   if (window._add) window._add("en", {
     "{l} sertifikası": "{l} certificate", "Bütün konuları geçince açılır": "Unlocks when you pass every topic", "Sertifikan hazır": "Your certificate is ready", "Sertifikanı gör": "See your certificate", "LinkedIn'de paylaş": "Share on LinkedIn", "LinkedIn profiline ekle": "Add to LinkedIn profile", "Sertifikayı indir": "Download certificate",
     "Ad profilinden gelir.": "The name comes from your profile.", "Adı düzelt": "Edit name", "Sertifikada görünecek adı profiline yaz.": "Add the name for your certificate to your profile.", "Profile git": "Go to profile",
     "{n} sertifikası: {l} seviyesi": "{n}'s certificate: {l} level", "Sertifika görseli kopyalandı. LinkedIn'de gönderi kutusuna yapıştır (Ctrl+V, Mac'te ⌘V) ve yayınla.": "Certificate image copied. Paste it into the LinkedIn post box (Ctrl+V, or ⌘V on a Mac) and post.",
     "Sertifika görseli indirildi. LinkedIn'de gönderiye fotoğraf olarak ekle ve yayınla.": "Certificate image downloaded. Add it to your LinkedIn post as a photo and post.", "LinkedIn'i aç": "Open LinkedIn", "Sertifika indirildi.": "Certificate downloaded.",
     "Sertifika çizilemedi. Sayfayı yenileyip tekrar dene.": "The certificate could not be drawn. Refresh the page and try again.",
+    "Prova – {l} Eğitimi": "Prova – {l} Course", "LinkedIn'e eklemek için önce Google ile giriş yap.": "Sign in with Google first to add it to LinkedIn.", "Doğrulama sayfan hazırlanıyor…": "Preparing your verification page…",
+    "Doğrulama sayfası açılamadı. İnternetini kontrol edip tekrar dene.": "The verification page could not be created. Check your connection and try again.", "LinkedIn'de açılan formda Kaydet'e bas, sertifika profiline eklensin.": "Press Save in the LinkedIn form to add the certificate to your profile.",
+    "LinkedIn profiline ekleyince adın, seviyen, sonucun ve tarihin herkese açık bir doğrulama sayfasında görünür.": "When you add it to your LinkedIn profile, your name, level, result and date appear on a public verification page.",
     "Prova Kelime Akademisi'nde {l} seviyesini tamamladım: {w} kelime, {t} konu.": "I completed the {l} level in the Prova Word Academy: {w} words, {t} topics."
   });
   var NAMES = { de: ["Almanca", "German", "Deutsch"], en: ["İngilizce", "English", "English"], it: ["İtalyanca", "Italian", "Italiano"], fr: ["Fransızca", "French", "Français"], es: ["İspanyolca", "Spanish", "Español"] };
@@ -84,9 +87,22 @@
   function file(c) { return "Prova_" + (NAMES[c.lang] || [c.lang, c.lang])[1] + "_" + c.level + ".png"; }
   function download(c, blob) { var a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = file(c); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
   function post(c) { return _("Prova Kelime Akademisi'nde {l} seviyesini tamamladım: {w} kelime, {t} konu.", { l: level(c), w: c.words, t: c.topics }) + "\n\nhttps://" + SITE + "/"; }
+  /* LinkedIn "Lisanslar ve sertifikalar" formu dolu açılır; ORG, Prova'nın LinkedIn şirket sayfasıdır (logo ve ad oradan gelir). */
   function profileUrl(c) {
     var d = new Date(c.ts);
-    return "https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=" + encodeURIComponent(level(c) + " · " + _("Kelime Akademisi")) + "&organizationName=Prova&issueYear=" + d.getFullYear() + "&issueMonth=" + (d.getMonth() + 1) + "&certId=" + encodeURIComponent(c.no);
+    return "https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=" + encodeURIComponent(_("Prova – {l} Eğitimi", { l: level(c) })) + "&organizationId=" + ORG + "&issueYear=" + d.getFullYear() + "&issueMonth=" + (d.getMonth() + 1)
+      + "&certUrl=" + encodeURIComponent("https://" + SITE + "/sertifika.html?no=" + c.no) + "&certId=" + encodeURIComponent(c.no);
+  }
+  /* Doğrulama sayfası sadece bu düğmeye basılınca açılır (supabase: prova_cert_publish). Pencere hemen açılmazsa tarayıcı engeller; adresi sonra verilir. */
+  async function addProfile(c, b) {
+    var A = window.PROVA_ACC;
+    if (!A || !A.user || !A.certPublish) { say(_("LinkedIn'e eklemek için önce Google ile giriş yap.")); return; }
+    var w = window.open("", "_blank"), url = profileUrl(c); b.disabled = true; say(_("Doğrulama sayfan hazırlanıyor…"));
+    try { await A.certPublish(c.no, c.words); }
+    catch (e) { if (w) w.close(); b.disabled = false; say(_("Doğrulama sayfası açılamadı. İnternetini kontrol edip tekrar dene.")); return; }
+    b.disabled = false;
+    if (w) { w.opener = null; w.location.href = url; }
+    say(_("LinkedIn'de açılan formda Kaydet'e bas, sertifika profiline eklensin."), url);
   }
   async function share(c, blob) {
     var f = new File([blob], file(c), { type: "image/png" }), text = post(c), url = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(text);
@@ -98,12 +114,13 @@
     say(ok ? _("Sertifika görseli kopyalandı. LinkedIn'de gönderi kutusuna yapıştır (Ctrl+V, Mac'te ⌘V) ve yayınla.") : _("Sertifika görseli indirildi. LinkedIn'de gönderiye fotoğraf olarak ekle ve yayınla."), w ? null : url);
   }
   window.PROVA_CERT = {
+    level: level,
     html: function (c, esc) {
       var h = '<section class="kcert" aria-labelledby="kcerth"><h3 id="kcerth">' + _("Sertifikan hazır") + "</h3>";
       if (!c.name) return h + '<p class="mut">' + _("Sertifikada görünecek adı profiline yaz.") + '</p><p class="kgo"><a class="btn" href="#profil">' + _("Profile git") + "</a></p></section>";
       return h + '<canvas id="kcertcv" width="1920" height="1080" role="img" aria-label="' + esc(_("{n} sertifikası: {l} seviyesi", { n: c.name, l: level(c) })) + '"></canvas>'
-        + '<p class="kgo"><button class="btn" type="button" data-cert="share" disabled><b class="lin" aria-hidden="true">in</b>' + _("LinkedIn'de paylaş") + '</button><a class="btn gh" target="_blank" rel="noopener" href="' + esc(profileUrl(c)) + '">' + _("LinkedIn profiline ekle") + '</a><button class="btn gh" type="button" data-cert="dl" disabled>' + _("Sertifikayı indir") + "</button></p>"
-        + '<p class="kcm2" id="kcertmsg" role="status"></p><p class="ksm mut">' + _("Ad profilinden gelir.") + ' <a href="#profil">' + _("Adı düzelt") + "</a></p></section>";
+        + '<p class="kgo"><button class="btn" type="button" data-cert="share" disabled><b class="lin" aria-hidden="true">in</b>' + _("LinkedIn'de paylaş") + '</button><button class="btn gh" type="button" data-cert="add" disabled>' + _("LinkedIn profiline ekle") + '</button><button class="btn gh" type="button" data-cert="dl" disabled>' + _("Sertifikayı indir") + "</button></p>"
+        + '<p class="kcm2" id="kcertmsg" role="status"></p><p class="ksm mut">' + _("Ad profilinden gelir.") + ' <a href="#profil">' + _("Adı düzelt") + "</a><br>" + _("LinkedIn profiline ekleyince adın, seviyen, sonucun ve tarihin herkese açık bir doğrulama sayfasında görünür.") + "</p></section>";
     },
     mount: function (c) {
       var cv = document.getElementById("kcertcv"); if (!cv) return; cur = null;
@@ -114,6 +131,6 @@
   };
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-cert]"); if (!b || !cur) return;
-    if (b.dataset.cert === "dl") { download(cur.c, cur.blob); say(_("Sertifika indirildi.")); } else share(cur.c, cur.blob);
+    if (b.dataset.cert === "dl") { download(cur.c, cur.blob); say(_("Sertifika indirildi.")); } else if (b.dataset.cert === "add") addProfile(cur.c, b); else share(cur.c, cur.blob);
   });
 })();

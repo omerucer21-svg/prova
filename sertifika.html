@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Prova · Sertifika doğrulama</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+@font-face{font-family:"Caveat";font-weight:600;font-display:swap;src:url(fonts/caveat-latin-600-normal.woff2) format("woff2")}
+body{margin:0;background:#fff;color:#141824;font:400 17px/1.6 Barlow,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 20px 64px}
+h1{font:700 clamp(34px,6vw,54px)/1.08 "Barlow Condensed",Barlow,sans-serif;margin:28px 0 8px;overflow-wrap:anywhere}
+a{color:#1d3fa8}.mut{color:#4f5972}[hidden]{display:none!important}
+.brand{font:700 28px "Barlow Condensed",sans-serif;color:#141824;text-decoration:none}.brand span{color:#1d3fa8}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;margin:24px 0}
+.btn{display:inline-block;background:#1d3fa8;color:#fff;font-weight:600;text-decoration:none;border-radius:999px;padding:12px 24px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="./">Prova<span>.</span></a>
+<h1 id="h" role="status">Sertifika kontrol ediliyor…</h1>
+<p id="p"></p>
+<div id="ok" hidden>
+<canvas id="kcertcv" width="1920" height="1080" role="img"></canvas>
+<p class="mut" id="note"></p>
+</div>
+<p><a class="btn" id="go" href="./">Prova'yı aç</a></p>
+</main>
+<script src="i18n.js"></script>
+<script src="config.js"></script>
+<script src="cert.js"></script>
+<script>
+/* Prova · herkese açık sertifika doğrulama (LinkedIn'deki "Kimlik bilgilerini göster" buraya gelir). Veri: supabase prova_cert */
+(function () {
+  _add("en", {
+    "Sertifika kontrol ediliyor…": "Checking the certificate…", "Prova · Sertifika doğrulama": "Prova · Certificate verification", "Prova'yı aç": "Open Prova", "Bu sertifika geçerli": "This certificate is valid",
+    "{n}, Prova'da {l} seviyesini {d} tarihinde tamamladı. Sertifika no: {no}": "{n} completed the {l} level on Prova on {d}. Certificate no: {no}",
+    "Bu belge Prova'daki kelime ve cümle eğitiminin tamamlandığını gösterir. Resmî bir dil sınavı sertifikası değildir.": "This document shows that the word and sentence course on Prova was completed. It is not an official language exam certificate.",
+    "Sertifika bulunamadı": "Certificate not found", "Bu numarayla yayınlanmış bir sertifika yok. Bağlantıyı kontrol et.": "There is no published certificate with this number. Check the link.",
+    "Şu an kontrol edilemedi": "Could not check right now", "Bağlantı kurulamadı. Biraz sonra sayfayı yenile.": "No connection. Refresh the page in a moment."
+  });
+  var $ = function (i) { return document.getElementById(i); }, C = window.PROVA_SUPABASE;
+  function show(h, p) { $("h").textContent = _(h); $("p").textContent = p; }
+  document.title = _("Prova · Sertifika doğrulama"); $("h").textContent = _("Sertifika kontrol ediliyor…"); $("go").textContent = _("Prova'yı aç");
+  var no = (new URLSearchParams(location.search).get("no") || "").trim().toUpperCase();
+  function none() { show("Sertifika bulunamadı", _("Bu numarayla yayınlanmış bir sertifika yok. Bağlantıyı kontrol et.")); }
+  if (!/^PRV-[A-Z]{2}-[ABC][12]-[A-Z2-9]{6}$/.test(no)) return none();
+  fetch(C.url + "/rest/v1/rpc/prova_cert", { method: "POST", headers: { apikey: C.anonKey, "Content-Type": "application/json" }, body: JSON.stringify({ p_no: no }) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (c) {
+      if (!c) return none();
+      var d = new Date(c.ts), z = function (n) { return String(n).padStart(2, "0"); };
+      c.date = z(d.getDate()) + "." + z(d.getMonth() + 1) + "." + d.getFullYear();
+      var l = PROVA_CERT.level(c), t = _("{n}, Prova'da {l} seviyesini {d} tarihinde tamamladı. Sertifika no: {no}", { n: c.name, l: l, d: c.date, no: c.no });
+      show("Bu sertifika geçerli", t); $("kcertcv").setAttribute("aria-label", t);
+      $("note").textContent = _("Bu belge Prova'daki kelime ve cümle eğitiminin tamamlandığını gösterir. Resmî bir dil sınavı sertifikası değildir.");
+      $("ok").hidden = false; PROVA_CERT.mount(c);
+    })
+    .catch(function () { show("Şu an kontrol edilemedi", _("Bağlantı kurulamadı. Biraz sonra sayfayı yenile.")); });
+})();
+</script>
+</body>
+</html>
