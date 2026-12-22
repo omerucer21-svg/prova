@@ -454,10 +454,9 @@ function renderLvl() {
   const L = LANGS[curLang], any = setsFor(curLang).length;
   $("#lvlv").innerHTML = crumb([[L.name]]) + `<h1>${esc(L.native)} <span class="mut" style="font-size:.55em">${esc(L.name)}</span></h1>
     <p class="lead">${any ? _("Seviyeni seç. Hazır olan seviyelerde tek modül ya da tam sınav çözebilirsin.") : LREADY(curLang) ? _("Kelime Akademisi hazır: kelimelerle ve cümle dersleriyle başla. Denemeler hazırlanıyor.") : _("Bu dil hazırlanıyor. Seviyeler ve sınav formatı aşağıda, denemeler eklendikçe açılacak.")}</p>${any ? examLinks(curLang) : ""}
-    ${any ? "" : deckList(curLang)}<div class="lvls"${any || !LREADY(curLang) ? "" : ' style="margin-top:44px"'}>${Object.entries(L.levels).map(([lv, ex]) => { const ss = setsFor(curLang, lv); return ss.length
+    <div class="lvls">${Object.entries(L.levels).map(([lv, ex]) => { const ss = setsFor(curLang, lv); return ss.length
       ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill ok">${IC.ok}${_("{n} deneme hazır", { n: ss.length })}</span><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
       : `<div class="lvc off" aria-disabled="true"><b>${lv}</b><span class="mut">${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill">${_("Yakında")}</span></div>`; }).join("")}</div>
-    ${any ? deckList(curLang) : ""}
     <div class="fmt"><div class="card"><h3>${_("Sınavın bölümleri")}</h3><div class="chips">${L.mods.map(m => `<span>${esc(m)}</span>`).join("")}</div>${L.modsNote ? `<p class="mut" style="margin-top:12px">${esc(L.modsNote)}</p>` : ""}</div>
     <div class="card"><h3>${esc(L.ruleTitle || _("Geçme kuralı"))}</h3><p>${esc(L.rule)}</p><p class="mut">${_("Sınavı yapan kurum:")} ${esc(L.org)}</p></div></div>`;
 }
@@ -469,12 +468,6 @@ const deckProg = d => {
   d.topics.forEach(t => ((K.les || {})[t.k] || []).forEach(i => (kLessons(d, t)[i] || []).forEach(id => les.add(id))));
   return { all: all.length, known: all.filter(x => !rev[x.id] && (les.has(x.id) || (b[x.id] || 0) >= 3)).length, k3: all.filter(x => (b[x.id] || 0) >= 3).length, seen: all.filter(x => x.id in b).length };
 };
-const deckCard = d => { const p = deckProg(d); return `<div class="lvc"><b>${esc(d.level)}</b><span>${esc(d.title)} · ${_("{n} kelime", { n: p.all })}</span><span class="mut">${_("{k} öğrenildi", { k: p.known })}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(p.known / p.all * 100)}%"></i></div><div><a class="btn" href="#k-${d.id}">${p.seen ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`; };
-function deckList(lg) {
-  const ds = Object.values(DECKS).filter(d => d.lang === lg); if (!ds.length) return "";
-  return `<h2 style="margin-top:44px">${_("Kelime kartları")}</h2><p class="mut">${_("Seviyene göre kelimeleri kartlarla çalış. Bilmediğin kelimeler daha sık karşına çıkar; ilerlemen hesabına kaydedilir.")}</p>
-    <div class="lvls" style="margin-top:18px">${ds.map(d => deckCard(d)).join("")}</div>`;
-}
 /* Ana sayfadaki kelime bölümü: her dil tek kart (bütün seviyelerin toplam ilerlemesiyle). Kart, üst menüdeki gibi deckFor'un seçtiği desteyi açar; seviye orada değiştirilir. */
 function langDeckCard(k) {
   const ds = Object.values(DECKS).filter(d => d.lang === k).sort(lvOrd), ps = ds.map(deckProg), sum = f => ps.reduce((n, p) => n + p[f], 0);
