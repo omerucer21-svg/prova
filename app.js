@@ -323,6 +323,12 @@ function deckFor(k) {
   if (last) return last;
   const p = st.profile || {}; return (p.lang === k && ds.find(d => d.level === p.level)) || ds[0];
 }
+/* Üstteki sabit düğme: Kelime Akademisi'nde kalınan ders (hiç başlanmadıysa ilk ders). Yarım kalmış bir ders açıksa ona dokunulmaz. */
+function goLesson(k) {
+  const d = deckFor(k); if (!d) { location.hash = "#" + k; return; }
+  if (KV.deck !== d.id || !["q", "s"].includes(KV.mode)) { KV.sel = null; KV.mode = "home"; KV.s = null; KV.open = {}; }
+  const to = "#k-" + d.id; if (location.hash === to) route(); else location.hash = to;
+}
 function navUi() {
   const lg = studyLang(), L = lg && LANGS[lg], b = $("#lpick"), dk = lg && deckFor(lg);
   if (b) {
@@ -1500,7 +1506,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act, m = b.dataset.m;
   if (a === "theme") { const d = document.documentElement, dark = d.dataset.theme !== "dark"; d.dataset.theme = dark ? "dark" : "light"; try { localStorage.setItem("prova.theme", d.dataset.theme); } catch (err) {} themeUi(); return; }
-  if (a === "startexam") { const lg = studyLang(); if (lg) location.hash = "#" + lg; else lmenuOpen("exam"); return; }
+  if (a === "startexam") { const lg = studyLang(); if (lg) goLesson(lg); else lmenuOpen("kel"); return; }
   if (a === "lpickopen") { window.scrollTo(0, 0); lmenuOpen(b.dataset.need || null); return; }
   if (a === "goto") { const id = b.dataset.to; if (view !== "start") { pendingScroll = id; location.hash = "#start"; } else { const el = document.getElementById(id); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
   if (a === "feat") { featIdx += +b.dataset.d; heroPanels(); return; }
