@@ -1,11 +1,11 @@
 /* Prova · İspanyolca A1 kelime kartları — bu site için hazırlanmış kendi listemiz (resmi bir listenin kopyası değildir).
    Her kelime: [kelime, Türkçe anlam, İngilizce karşılık, A1 örnek cümle]. Üst seviyelerde alt destelerdeki kelimeler tekrar edilmez. */
-if (window._add) window._add("en", {"Başlangıç seviyesinde en çok kullanılan İspanyolca kelimeler, konulara göre. İsimler artikel ve çoğuluyla, düzensiz fiiller yo biçimiyle, sıfatlar eril hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir.":"The most common Spanish words for beginners, by topic. Nouns come with article and plural, irregular verbs with the yo form, adjectives in the masculine. Listen to the word, guess the meaning, then flip the card."});
+if (window._add) window._add("en", {"Başlangıç seviyesinde en çok kullanılan İspanyolca kelimeler, konulara göre. İsimler artikeliyle, sıfatlar eril hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir.":"The most common Spanish words for beginners, by topic. Nouns come with their article, adjectives in the masculine. Listen to the word, guess the meaning, then flip the card."});
 window.PROVA_DECKS = window.PROVA_DECKS || [];
 window.PROVA_DECKS.push({
   id: "es-a1", lang: "es", level: "A1",
   title: _("A1 kelimeleri"),
-  note: _("Başlangıç seviyesinde en çok kullanılan İspanyolca kelimeler, konulara göre. İsimler artikel ve çoğuluyla, düzensiz fiiller yo biçimiyle, sıfatlar eril hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir."),
+  note: _("Başlangıç seviyesinde en çok kullanılan İspanyolca kelimeler, konulara göre. İsimler artikeliyle, sıfatlar eril hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir."),
   topics: [
     { k: "people", name: _("İnsanlar ve aile"), w: [
       ["la madre, las madres", "anne", "mother", "Mi madre trabaja en un hospital."],

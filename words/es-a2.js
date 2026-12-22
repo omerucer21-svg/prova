@@ -1,11 +1,11 @@
 /* Prova · İspanyolca A2 kelime kartları — bu site için hazırlanmış kendi listemiz (resmi bir listenin kopyası değildir).
    Her kelime: [kelime, Türkçe anlam, İngilizce karşılık, A2 örnek cümle]. Üst seviyelerde alt destelerdeki kelimeler tekrar edilmez. */
-if (window._add) window._add("en", {"Temel seviye İspanyolca kelimeler: ilişkiler, ev işleri, iş ve okul, yolculuk, sağlık ve duygular. Düzensiz fiiller yo biçimiyle verildi. A1 kelimeleri burada tekrar edilmez.":"Elementary Spanish: relationships, housework, work and school, travel, health and feelings. Irregular verbs come with the yo form. A1 words are not repeated here."});
+if (window._add) window._add("en", {"Temel seviye İspanyolca kelimeler: ilişkiler, ev işleri, iş ve okul, yolculuk, sağlık ve duygular. A1 kelimeleri burada tekrar edilmez.":"Elementary Spanish: relationships, housework, work and school, travel, health and feelings. A1 words are not repeated here."});
 window.PROVA_DECKS = window.PROVA_DECKS || [];
 window.PROVA_DECKS.push({
   id: "es-a2", lang: "es", level: "A2",
   title: _("A2 kelimeleri"),
-  note: _("Temel seviye İspanyolca kelimeler: ilişkiler, ev işleri, iş ve okul, yolculuk, sağlık ve duygular. Düzensiz fiiller yo biçimiyle verildi. A1 kelimeleri burada tekrar edilmez."),
+  note: _("Temel seviye İspanyolca kelimeler: ilişkiler, ev işleri, iş ve okul, yolculuk, sağlık ve duygular. A1 kelimeleri burada tekrar edilmez."),
   topics: [
     { k: "people", name: _("Kişiler, ilişkiler ve karakter"), w: [
       ["el novio, los novios", "erkek arkadaş, sevgili; damat", "boyfriend; groom", "Sale con su novio."],

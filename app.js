@@ -472,7 +472,10 @@ function renderLvl() {
     <div class="card"><h3>${esc(L.ruleTitle || _("Geçme kuralı"))}</h3><p>${esc(L.rule)}</p><p class="mut">${_("Sınavı yapan kurum:")} ${esc(L.org)}</p></div></div>`;
 }
 /* ---------- kelime kartları ---------- */
-const deckWords = d => d.topics.flatMap(t => t.w.map(([w, tr, def, ex]) => ({ id: t.k + "/" + w, t: t.k, w, tr, def, ex })));
+/* Ekranda ve seste her kelimenin yalnız tek hâli çıkar: çoğul, dişil ve çekimler ("die Mutter, die Mütter" → "die Mutter") atılır.
+   Kimlik (id) listedeki tam yazımdan kurulmaya devam eder, yoksa kayıtlı ilerleme kaybolur. "…" içeren kalıplar bölünmez. */
+const kTek = w => /…|^Madame, Monsieur$/.test(w) ? w.replace(/ \([^)]*, [^)]*\)$/, "") : w.replace(/ \((?!adjectif|en début|a disease)[^)]*\)$/, "").replace(/, .*$/, "");
+const deckWords = d => d.topics.flatMap(t => t.w.map(([w, tr, def, ex]) => ({ id: t.k + "/" + w, t: t.k, w: kTek(w), tr, def, ex })));
 /* Öğrenilen kelime: bitirilen derslerin bütün kelimeleri (ve kartlarda 3 kez bilinenler), zayıf kelime listesindekiler hariç. */
 const deckProg = d => {
   const b = (st.words && st.words[d.id]) || {}, all = deckWords(d), K = (st.kel && st.kel.decks && st.kel.decks[d.id]) || {}, rev = K.rev || {}, les = new Set();

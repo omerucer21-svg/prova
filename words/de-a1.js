@@ -5,7 +5,7 @@ window.PROVA_DECKS = window.PROVA_DECKS || [];
 window.PROVA_DECKS.push({
   id: "de-a1", lang: "de", level: "A1",
   title: _("A1 kelimeleri"),
-  note: _("Goethe A1 (Start Deutsch 1) seviyesinde en çok kullanılan kelimeler, konulara göre. İsimler artikel ve çoğuluyla, düzensiz fiiller Perfekt hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir."),
+  note: _("Goethe A1 (Start Deutsch 1) seviyesinde en çok kullanılan kelimeler, konulara göre. İsimler artikeliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir."),
   topics: [
     { k: "people", name: _("İnsanlar ve aile"), w: [
       ["die Mutter, die Mütter", "anne", "mother", "Meine Mutter arbeitet im Krankenhaus."],

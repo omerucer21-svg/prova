@@ -1,11 +1,11 @@
 /* Prova · İtalyanca A1 kelime kartları — bu site için hazırlanmış kendi listemiz (resmi bir listenin kopyası değildir).
    Her kelime: [kelime, Türkçe anlam, İngilizce karşılık, A1 örnek cümle]. Üst seviyelerde alt destelerdeki kelimeler tekrar edilmez. */
-if (window._add) window._add("en", {"Başlangıç seviyesinde en çok kullanılan İtalyanca kelimeler, konulara göre. İsimler artikel ve çoğuluyla, düzensiz fiiller io biçimi ve geçmiş zamanıyla, sıfatlar eril hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir.": "The most common Italian words for beginners, by topic. Nouns come with article and plural, irregular verbs with the io form and past, adjectives in the masculine. Listen to the word, guess the meaning, then flip the card.", "Ulaşım ve seyahat": "Transport and travel"});
+if (window._add) window._add("en", {"Başlangıç seviyesinde en çok kullanılan İtalyanca kelimeler, konulara göre. İsimler artikeliyle, sıfatlar eril hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir.": "The most common Italian words for beginners, by topic. Nouns come with their article, adjectives in the masculine. Listen to the word, guess the meaning, then flip the card.", "Ulaşım ve seyahat": "Transport and travel"});
 window.PROVA_DECKS = window.PROVA_DECKS || [];
 window.PROVA_DECKS.push({
   id: "it-a1", lang: "it", level: "A1",
   title: _("A1 kelimeleri"),
-  note: _("Başlangıç seviyesinde en çok kullanılan İtalyanca kelimeler, konulara göre. İsimler artikel ve çoğuluyla, düzensiz fiiller io biçimi ve geçmiş zamanıyla, sıfatlar eril hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir."),
+  note: _("Başlangıç seviyesinde en çok kullanılan İtalyanca kelimeler, konulara göre. İsimler artikeliyle, sıfatlar eril hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir."),
   topics: [
     { k: "people", name: _("İnsanlar ve aile"), w: [
       ["la madre, le madri", "anne", "mother", "Mia madre lavora in ospedale."],

@@ -1,12 +1,12 @@
 /* Prova · Fransızca A1 kelime kartları — bu site için hazırlanmış kendi listemiz (resmi bir listenin kopyası değildir).
    Her kelime: [kelime, Türkçe anlam, İngilizce karşılık, A1 örnek cümle]. Üst seviyelerde alt destelerdeki kelimeler tekrar edilmez.
    Yazım: kesme işareti ’, ? ! : ; önünde bölünmez boşluk (U+00A0). */
-if (window._add) window._add("en", {"Başlangıç seviyesinde en çok kullanılan Fransızca kelimeler, konulara göre. İsimler artikeliyle verildi; l' ile başlayanlarda cinsiyet görünsün diye un / une yazıldı. Düzenli çoğullar -s aldığı için sadece farklı olanlar eklendi. Sıfatlar ve meslekler eril, dişil sırasıyla, düzensiz fiiller je biçimiyle. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir.":"The most common French words for beginners, by topic. Nouns come with their article; words that would take l' are shown with un / une so you can see the gender. Regular plurals just add -s, so only different ones are listed. Adjectives and jobs are masculine then feminine, irregular verbs with the je form. Listen to the word, guess the meaning, then flip the card.","Ulaşım ve seyahat":"Transport and travel"});
+if (window._add) window._add("en", {"Başlangıç seviyesinde en çok kullanılan Fransızca kelimeler, konulara göre. İsimler artikeliyle verildi; l' ile başlayanlarda cinsiyet görünsün diye un / une yazıldı. Sıfatlar ve meslekler eril hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir.":"The most common French words for beginners, by topic. Nouns come with their article; words that would take l' are shown with un / une so you can see the gender. Adjectives and jobs are given in the masculine. Listen to the word, guess the meaning, then flip the card.","Ulaşım ve seyahat":"Transport and travel"});
 window.PROVA_DECKS = window.PROVA_DECKS || [];
 window.PROVA_DECKS.push({
   id: "fr-a1", lang: "fr", level: "A1",
   title: _("A1 kelimeleri"),
-  note: _("Başlangıç seviyesinde en çok kullanılan Fransızca kelimeler, konulara göre. İsimler artikeliyle verildi; l' ile başlayanlarda cinsiyet görünsün diye un / une yazıldı. Düzenli çoğullar -s aldığı için sadece farklı olanlar eklendi. Sıfatlar ve meslekler eril, dişil sırasıyla, düzensiz fiiller je biçimiyle. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir."),
+  note: _("Başlangıç seviyesinde en çok kullanılan Fransızca kelimeler, konulara göre. İsimler artikeliyle verildi; l' ile başlayanlarda cinsiyet görünsün diye un / une yazıldı. Sıfatlar ve meslekler eril hâliyle verildi. Kelimeyi dinle, anlamını tahmin et, sonra kartı çevir."),
   topics: [
     { k: "people", name: _("İnsanlar ve aile"), w: [
       ["la mère", "anne", "mother", "Ma mère travaille dans un hôpital."],

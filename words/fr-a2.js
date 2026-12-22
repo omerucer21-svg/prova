@@ -1,12 +1,12 @@
 /* Prova · Fransızca A2 kelime kartları — bu site için hazırlanmış kendi listemiz (resmi bir listenin kopyası değildir).
    Her kelime: [kelime, Türkçe anlam, İngilizce karşılık, A2 örnek cümle]. Üst seviyelerde alt destelerdeki kelimeler tekrar edilmez.
    Yazım: kesme işareti ’, ? ! : ; önünde bölünmez boşluk (U+00A0). */
-if (window._add) window._add("en", {"Temel seviye Fransızca kelimeler: ilişkiler, ev işleri, iş ve okul, yolculuk, sağlık ve duygular. Düzensiz fiiller je biçimiyle verildi. A1 kelimeleri burada tekrar edilmez.":"Elementary French: relationships, housework, work and school, travel, health and feelings. Irregular verbs come with the je form. A1 words are not repeated here.","Yol, trafik ve tatil":"Roads, traffic and holidays","Sık fiiller":"Common verbs"});
+if (window._add) window._add("en", {"Temel seviye Fransızca kelimeler: ilişkiler, ev işleri, iş ve okul, yolculuk, sağlık ve duygular. A1 kelimeleri burada tekrar edilmez.":"Elementary French: relationships, housework, work and school, travel, health and feelings. A1 words are not repeated here.","Yol, trafik ve tatil":"Roads, traffic and holidays","Sık fiiller":"Common verbs"});
 window.PROVA_DECKS = window.PROVA_DECKS || [];
 window.PROVA_DECKS.push({
   id: "fr-a2", lang: "fr", level: "A2",
   title: _("A2 kelimeleri"),
-  note: _("Temel seviye Fransızca kelimeler: ilişkiler, ev işleri, iş ve okul, yolculuk, sağlık ve duygular. Düzensiz fiiller je biçimiyle verildi. A1 kelimeleri burada tekrar edilmez."),
+  note: _("Temel seviye Fransızca kelimeler: ilişkiler, ev işleri, iş ve okul, yolculuk, sağlık ve duygular. A1 kelimeleri burada tekrar edilmez."),
   topics: [
     { k: "people", name: _("Kişiler, ilişkiler ve karakter"), w: [
       ["le petit ami, la petite amie", "sevgili, erkek / kız arkadaş", "boyfriend, girlfriend", "Son petit ami est très drôle."],
