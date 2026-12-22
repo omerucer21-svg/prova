@@ -29,7 +29,12 @@ const PAGES = [
     desc: "İspanyolca DELE A1 sınavının dört bölümü, süreleri ve geçme puanı. Çözümlü örnek okuma soruları ve ücretsiz tam deneme.",
     lead: "DELE A1 dört bölümden oluşur: okuma, dinleme, yazma ve konuşma. Aşağıda yapıyı, geçme kuralını ve açıklamalı beş örnek soruyu bulursun.",
     q: "Bir fırının hikâyesi (Comprensión de lectura, Tarea 4)", ask: "Metni oku, doğru şıkkı seç. Sonra cevabı aç.", deck: "es-a1",
-    faq: [["DELE A1'i geçmek için kaç puan gerekir?", "İki grupta da 50 üzerinden en az 30: okuma + yazma ve dinleme + konuşma. Bir grubun yüksek puanı diğerini kurtarmaz."], ["Dinleme kayıtları kaç kez çalınır?", "Her kayıt iki kez çalınır. Bölüm 25 dakika sürer ve 25 soru vardır."], ["Konuşma sınavında hazırlık süresi var mı?", "Evet, 10 dakika. Kendini tanıtmayı ve seçtiğin konuyu bu sürede hazırlarsın, not alabilirsin."]] }
+    faq: [["DELE A1'i geçmek için kaç puan gerekir?", "İki grupta da 50 üzerinden en az 30: okuma + yazma ve dinleme + konuşma. Bir grubun yüksek puanı diğerini kurtarmaz."], ["Dinleme kayıtları kaç kez çalınır?", "Her kayıt iki kez çalınır. Bölüm 25 dakika sürer ve 25 soru vardır."], ["Konuşma sınavında hazırlık süresi var mı?", "Evet, 10 dakika. Kendini tanıtmayı ve seçtiğin konuyu bu sürede hazırlarsın, not alabilirsin."]] },
+  { slug: "delf-a1-deneme", set: "fr-a1-1", nm: "DELF A1", l: "fr", part: 4, take: 5, text: true, h1: "DELF A1 deneme sınavı", title: "DELF A1 deneme sınavı: örnek sorular, süre ve puanlama | Prova",
+    desc: "Fransızca DELF A1 sınavının dört bölümü, süreleri ve geçme puanı. Çözümlü örnek okuma soruları ve ücretsiz tam deneme.",
+    lead: "DELF A1 dört bölümden oluşur: dinleme, okuma, yazma ve konuşma. Aşağıda yapıyı, geçme kuralını ve açıklamalı beş örnek soruyu bulursun.",
+    q: "Kitap dolu bir otobüs (Compréhension des écrits, Exercice 4)", ask: "Metni oku, doğru şıkkı seç. Sonra cevabı aç.", deck: "fr-a1",
+    faq: [["DELF A1'i geçmek için kaç puan gerekir?", "100 üzerinden en az 50. Ayrıca her bölümden 25 üzerinden en az 5 almalısın; bir bölümde 5'in altında kalırsan toplamın yetse de geçemezsin."], ["Yazmada ne istenir?", "10 bilgilik bir form doldurursun, sonra en az 40 kelimelik kısa bir mesaj yazarsın. Süre 30 dakikadır."], ["Konuşma sınavında hazırlık süresi var mı?", "Evet, 10 dakika. Konuşma 5–7 dakika sürer: soruları cevaplarsın, kartlardaki kelimelerle soru sorarsın ve bir alışveriş sahnesi canlandırırsın."]] }
 ];
 const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const nl = s => e(s).replace(/\n/g, "<br>");
