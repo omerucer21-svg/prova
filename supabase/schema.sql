@@ -153,8 +153,8 @@ grant execute on function public.prova_is_admin() to authenticated;
 revoke all on function public.prova_new_users(integer) from public, anon;
 grant execute on function public.prova_new_users(integer) to authenticated;
 
--- 6) Haftalık XP listesi (sadece profil sayfasında). Giriş yapan herkes otomatik girer, isteyen çıkar (hidden); listede sadece hazır listeden verilen
---    takma ad, sıra ve o haftaki XP görünür. Takma ad üç sayıdır (sıfat, hayvan, numara); site kendi dilinde yazar.
+-- 6) Haftalık XP listesi (sadece profil sayfasında). Giriş yapan herkes otomatik girer; listede sadece
+--    takma ad (hazır listeden rastgele ya da kişinin kendi yazdığı), sıra ve o haftaki XP görünür. Hazır takma ad üç sayıdır (sıfat, hayvan, numara); site kendi dilinde yazar.
 --    Tabloya doğrudan erişim yoktur, her şey aşağıdaki fonksiyonlardan geçer; kimsenin kimliği dışarı verilmez.
 create table if not exists public.board_members (
   user_id uuid primary key references auth.users (id) on delete cascade,
@@ -166,7 +166,10 @@ create table if not exists public.board_members (
 );
 alter table public.board_members enable row level security;
 revoke all on public.board_members from public, anon, authenticated;
-alter table public.board_members add column if not exists hidden boolean not null default false;
+alter table public.board_members drop column if exists hidden;
+-- Kişinin kendi yazdığı ad; nick_key aynı adın büyük/küçük harf ya da noktalamayla ikinci kez alınmasını engeller
+alter table public.board_members add column if not exists nick text check (char_length(nick) between 3 and 20);
+alter table public.board_members add column if not exists nick_key text unique;
 
 -- Bir haftanın XP'si: günde en fazla 2000 sayılır, gelecekteki günler sayılmaz
 create or replace function public.prova_week_xp(d jsonb, wk date)
@@ -203,25 +206,24 @@ begin
   with m as (
     select b.*, public.prova_week_xp(s.data, wk) as xp, public.prova_week_xp(s.data, wk - 7) as prev
     from public.board_members b left join public.user_state s on s.user_id = b.user_id
-    where not b.hidden
   ), r as (
     select m.*, rank() over (order by m.xp desc) as rk, row_number() over (order by m.xp desc, m.joined_at) as pos from m where m.xp > 0
   )
   select jsonb_build_object(
     'joined', exists (select 1 from m where m.user_id = me),
-    'nick', (select jsonb_build_array(m.a, m.b, m.n) from m where m.user_id = me),
+    'nick', (select coalesce(to_jsonb(m.nick), jsonb_build_array(m.a, m.b, m.n)) from m where m.user_id = me),
     'xp', (select m.xp from m where m.user_id = me),
     'rank', (select r.rk from r where r.user_id = me),
     'count', (select count(*) from r),
-    'top', coalesce((select jsonb_agg(jsonb_build_object('r', r.rk, 'nick', jsonb_build_array(r.a, r.b, r.n), 'xp', r.xp, 'me', r.user_id = me) order by r.pos) from r where r.pos <= 10), '[]'::jsonb),
-    'champ', (select jsonb_build_object('nick', jsonb_build_array(m.a, m.b, m.n), 'xp', m.prev, 'me', m.user_id = me) from m
+    'top', coalesce((select jsonb_agg(jsonb_build_object('r', r.rk, 'nick', coalesce(to_jsonb(r.nick), jsonb_build_array(r.a, r.b, r.n)), 'xp', r.xp, 'me', r.user_id = me) order by r.pos) from r where r.pos <= 10), '[]'::jsonb),
+    'champ', (select jsonb_build_object('nick', coalesce(to_jsonb(m.nick), jsonb_build_array(m.a, m.b, m.n)), 'xp', m.prev, 'me', m.user_id = me) from m
               where m.prev > 0 and (m.joined_at at time zone 'Europe/Istanbul')::date < wk order by m.prev desc, m.joined_at limit 1)
   ) into res;
   return res;
 end
 $$;
 
--- Yeni takma ad al (ad rastgele seçilir, aynı ad iki kişide olmaz)
+-- Rastgele yeni takma ad al (ad rastgele seçilir, aynı ad iki kişide olmaz)
 create or replace function public.prova_board_join()
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid();
@@ -231,7 +233,7 @@ begin
     begin
       insert into public.board_members as t (user_id, a, b, n)
       values (me, floor(random() * 20)::int, floor(random() * 20)::int, 10 + floor(random() * 90)::int)
-      on conflict (user_id) do update set a = excluded.a, b = excluded.b, n = excluded.n, hidden = false;
+      on conflict (user_id) do update set a = excluded.a, b = excluded.b, n = excluded.n, nick = null, nick_key = null;
       return public.prova_board();
     exception when unique_violation then null;
     end;
@@ -240,21 +242,40 @@ begin
 end
 $$;
 
-create or replace function public.prova_board_leave()
-returns jsonb language plpgsql security definer set search_path = '' as $$
-begin
-  if auth.uid() is null then raise exception 'not signed in' using errcode = '42501'; end if;
-  perform public.prova_board_add(auth.uid());
-  update public.board_members set hidden = true where user_id = auth.uid();
-  return public.prova_board();
-end
-$$;
+drop function if exists public.prova_board_leave();
+drop function if exists public.prova_board_back();
 
-create or replace function public.prova_board_back()
+-- Kendi yazdığı takma ad. Hatalar: nick_form (biçim), nick_blocked (küfür ya da site adı), nick_taken (kullanılıyor)
+create or replace function public.prova_board_nick(nm text)
 returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := auth.uid();
+  v text := regexp_replace(btrim(normalize(coalesce(nm, ''), NFC)), '\s+', ' ', 'g');
+  f text; k text; w text;
+  bad text := 'sik|sikis|amk|aq|got|pic|oc|ibne|pust|yavsak|shit|dick|cock|pussy|sex|porn|nazi|rape|admin|moderator|prova|destek|support';
 begin
-  if auth.uid() is null then raise exception 'not signed in' using errcode = '42501'; end if;
-  update public.board_members set hidden = false where user_id = auth.uid();
+  if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  if char_length(v) not between 3 and 20 or v !~ '^[[:alnum:]][[:alnum:] ._-]*$' then raise exception 'nick_form'; end if;
+  f := lower(translate(v, 'İIı', 'iii'));
+  -- "şık" temiz bir kelime; harfler sadeleşince küfür sanılmasın
+  w := regexp_replace(translate(replace(f, 'şik', 'xxx'), 'çğöşüâîû', 'cgosuaiu'), '[^[:alpha:]]+', ' ', 'g');
+  f := translate(f, 'çğöşüâîû', 'cgosuaiu');
+  k := regexp_replace(f, '[^[:alnum:]]+', '', 'g');
+  if char_length(k) < 3 then raise exception 'nick_form'; end if;
+  if w ~ ('(^| )(' || bad || ')( |$)') or replace(w, ' ', '') ~ ('^(' || bad || ')$')
+    or translate(k, '013457', 'oieast') ~ 'orospu|amcik|yarrak|siktir|sikeyim|sikerim|gotveren|pezevenk|kahpe|kaltak|fuck|bitch|nigger|nigga|faggot|whore|hitler|porno' then
+    raise exception 'nick_blocked';
+  end if;
+  -- Sitenin verdiği adların biçimi (renk/sıfat + hayvan + iki rakam) taklit edilemesin
+  if k ~ '^(mavi|sari|yesil|turuncu|mor|gumus|altin|hizli|sakin|cesur|neseli|merakli|caliskan|akilli|sabirli|parlak|guclu|uykusuz|gezgin|kararli)(baykus|tilki|yunus|kartal|panda|kaplan|serce|penguen|kirpi|sincap|leylek|balina|kurt|geyik|tavsan|vasak|marti|sahin|aslan|kedi)[0-9]{2}$'
+    or k ~ '^(blue|yellow|green|orange|purple|silver|golden|swift|calm|brave|cheerful|curious|diligent|clever|patient|bright|strong|sleepless|wandering|steady)(owl|fox|dolphin|eagle|panda|tiger|sparrow|penguin|hedgehog|squirrel|stork|whale|wolf|deer|rabbit|lynx|seagull|falcon|lion|cat)[0-9]{2}$' then
+    raise exception 'nick_taken';
+  end if;
+  perform public.prova_board_add(me);
+  begin
+    update public.board_members set nick = v, nick_key = k where user_id = me;
+  exception when unique_violation then raise exception 'nick_taken';
+  end;
   return public.prova_board();
 end
 $$;
@@ -279,5 +300,5 @@ select public.prova_board_add(u.id) from auth.users u;
 
 revoke all on function public.prova_board_add(uuid), public.prova_board_new_user() from public, anon, authenticated;
 revoke all on function public.prova_week_xp(jsonb, date) from public, anon, authenticated;
-revoke all on function public.prova_board(), public.prova_board_join(), public.prova_board_leave(), public.prova_board_back() from public, anon;
-grant execute on function public.prova_board(), public.prova_board_join(), public.prova_board_leave(), public.prova_board_back() to authenticated;
+revoke all on function public.prova_board(), public.prova_board_join(), public.prova_board_nick(text) from public, anon;
+grant execute on function public.prova_board(), public.prova_board_join(), public.prova_board_nick(text) to authenticated;

@@ -222,10 +222,10 @@
     if (!sb || !ACC.user || !ACC.isAdmin) return Promise.resolve(null);
     return sb.rpc("prova_new_users", { lim: lim || 50 }).then(function (r) { if (r.error) throw r.error; return r.data || []; });
   };
-  /* Haftalık XP listesi: sadece takma ad, sıra ve XP döner. act: "" (oku), "_join" (yeni ad), "_leave" (ayrıl), "_back" (geri dön) */
-  ACC.board = function (act) {
+  /* Haftalık XP listesi: sadece takma ad, sıra ve XP döner. act: "" (oku), "_join" (rastgele yeni ad), "_nick" (kendi yazdığı ad: nm) */
+  ACC.board = function (act, nm) {
     if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
-    return sb.rpc("prova_board" + (act || "")).then(function (r) { if (r.error) throw r.error; return r.data; });
+    return sb.rpc("prova_board" + (act || ""), act === "_nick" ? { nm: nm } : undefined).then(function (r) { if (r.error) throw r.error; return r.data; });
   };
   /* Günlük hatırlatma (hatirlat.js): act "key" | "save" | "off" */
   ACC.push = function (act, args) {
