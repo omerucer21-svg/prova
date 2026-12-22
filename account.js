@@ -9,7 +9,7 @@
     providers: CFG.providers || ["google"],
     status: "off", user: null, error: null, lastSync: null, dirty: false, isAdmin: false
   };
-  var sb = null, timer = null, busy = false, lastProfile = "", listeners = [];
+  var sb = null, timer = null, busy = false, lastProfile = "", stamp = null, listeners = []; /* stamp: hesaptaki kopyanın bu sekmenin bildiği son updated_at değeri */
   function emit() { listeners.forEach(function (f) { try { f(ACC); } catch (e) {} }); }
   function msg(e) { return String((e && (e.message || e.error_description || e.code)) || e || "error").slice(0, 160); }
   ACC.on = function (f) { listeners.push(f); };
@@ -46,7 +46,7 @@
     var u = (session && session.user) || null;
     var same = (u && u.id) === (ACC.user && ACC.user.id);
     if (same && ACC.status !== "loading") return Promise.resolve();
-    ACC.user = u;
+    ACC.user = u; stamp = null;
     if (!u) { ACC.status = "out"; ACC.isAdmin = false; lastProfile = ""; cleanUrl(); emit(); return Promise.resolve(); }
     ACC.status = "syncing"; emit();
     return pullAndMerge().then(function () {
@@ -105,6 +105,11 @@
     });
     return out;
   }
+  function mergeXp(a, b) {
+    var lx = a || {}, rx = b || {}, days = {};
+    [lx.days || {}, rx.days || {}].forEach(function (d) { Object.keys(d).forEach(function (k) { days[k] = Math.max(days[k] || 0, d[k] || 0); }); });
+    return { total: Math.max(lx.total || 0, rx.total || 0), days: days, t: Math.max(lx.t || 0, rx.t || 0) };
+  }
   ACC.merge = function (local, remote) {
     if (!remote || !remote.v) return local;
     var out = JSON.parse(JSON.stringify(local));
@@ -122,12 +127,24 @@
     /* üst menüde seçilen dil: en son seçilen kalır */
     if (local.study || remote.study) out.study = copy(((remote.study || {}).t || 0) > ((local.study || {}).t || 0) ? remote.study : local.study);
     /* XP: iki kopyadan büyük olan; günlük XP her gün için büyük olan */
-    if (local.xp || remote.xp) {
-      var lx = local.xp || {}, rx = remote.xp || {}, days = {};
-      [lx.days || {}, rx.days || {}].forEach(function (d) { Object.keys(d).forEach(function (k) { days[k] = Math.max(days[k] || 0, d[k] || 0); }); });
-      out.xp = { total: Math.max(lx.total || 0, rx.total || 0), days: days, t: Math.max(lx.t || 0, rx.t || 0) };
-    }
+    if (local.xp || remote.xp) out.xp = mergeXp(local.xp, remote.xp);
     return out;
+  };
+
+  /* Kelime Akademisi ilerlemesi silinemez: s (canlı durum) yazılmadan önce kayıtlı kopyadaki (other) biten dersler, geçilen testler,
+     sertifika ve XP s'ye eklenir. Kelime kutularında ve tekrar listesinde en son çalışılan kopya geçerlidir. */
+  ACC.guard = function (s, other) {
+    if (!s || !other || s === other) return s;
+    if (other.words) {
+      var sd = (s.kel && s.kel.decks) || {}, od = (other.kel && other.kel.decks) || {}, w = s.words || {}, out = Object.assign({}, w);
+      Object.keys(other.words).forEach(function (d) {
+        out[d] = ((sd[d] || {}).t || 0) >= ((od[d] || {}).t || 0) ? Object.assign({}, other.words[d], w[d]) : Object.assign({}, w[d], other.words[d]);
+      });
+      s.words = out;
+    }
+    if (other.kel) s.kel = mergeKel(s.kel, other.kel);
+    if (other.xp) s.xp = mergeXp(s.xp, other.xp);
+    return s;
   };
 
   function pullAndMerge() {
@@ -167,8 +184,20 @@
     var prof = { id: uid, display_name: (p.name || "").slice(0, 60) || null, target_lang: p.lang || null, target_level: p.level || null,
       exam_date: p.examDate || null, weekly_goal: p.weeklyGoal == null ? 3 : p.weeklyGoal, ui_lang: window.PROVA_UI || null };
     var pj = JSON.stringify(prof);
-    return sb.from("user_state").upsert({ user_id: uid, data: s }).then(function (r) {
+    /* Hesaptaki kopya başka bir cihazda ya da sekmede değiştiyse önce o okunur ve birleştirilir; ilerlemenin üstüne yazılmaz. */
+    return sb.from("user_state").select("updated_at").eq("user_id", uid).maybeSingle().then(function (r) {
       if (r.error) throw r.error;
+      if (!r.data || (stamp && r.data.updated_at === stamp)) return null;
+      return sb.from("user_state").select("data").eq("user_id", uid).maybeSingle();
+    }).then(function (r) {
+      if (r && r.error) throw r.error;
+      if (!ACC.user || ACC.user.id !== uid) throw new Error("signed out");
+      s = window.PROVA.getState();
+      if (r && r.data) ACC.guard(s, r.data.data);
+      return sb.from("user_state").upsert({ user_id: uid, data: s }).select("updated_at").maybeSingle();
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      stamp = (r.data && r.data.updated_at) || null;
       var rows = (s.hist || []).slice(-30).map(toRow);
       return rows.length ? sb.from("attempts").upsert(rows, { onConflict: "user_id,client_id" }) : { error: null };
     }).then(function (r) {

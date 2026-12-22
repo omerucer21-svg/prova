@@ -77,8 +77,11 @@ function migrate(x) {
   n.hist = (x.hist || []).map(h => ({ ...h, set: h.set === "b1-1" ? "de-b1-1" : h.set, lang: h.lang || "de", level: h.level || "B1" }));
   return n;
 }
-const save = () => { st.updatedAt = Date.now(); if (st.cur && st.sets[st.cur]) st.sets[st.cur].touched = st.updatedAt; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} if (window.PROVA_ACC && window.PROVA_ACC.schedule) window.PROVA_ACC.schedule(); };
-const load = () => { try { return migrate(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } };
+/* Başka bir sekme bu arada kaydettiyse Kelime Akademisi ilerlemesi ondan da alınır; eski kalmış sekme ilerlemeyi silemez. */
+let lastRaw = null;
+function keepKel() { try { const raw = localStorage.getItem(KEY); if (raw && raw !== lastRaw && window.PROVA_ACC && window.PROVA_ACC.guard) window.PROVA_ACC.guard(st, migrate(JSON.parse(raw))); } catch (e) {} }
+const save = () => { st.updatedAt = Date.now(); if (st.cur && st.sets[st.cur]) st.sets[st.cur].touched = st.updatedAt; keepKel(); try { localStorage.setItem(KEY, lastRaw = JSON.stringify(st)); } catch (e) {} if (window.PROVA_ACC && window.PROVA_ACC.schedule) window.PROVA_ACC.schedule(); };
+const load = () => { try { return migrate(JSON.parse(lastRaw = localStorage.getItem(KEY))); } catch (e) { return null; } };
 const S = () => SETS[st.cur] || null;
 const SS = (id = st.cur) => st.sets[id] || (st.sets[id] = { run: {}, full: null });
 const R = (m, id = st.cur) => { const ss = SS(id); return ss.run[m] || (ss.run[m] = { ans: {}, plays: {}, text: {}, chat: {}, partner: {}, self: {}, grade: null }); };
@@ -1575,7 +1578,7 @@ function boot(d) {
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (view === "mod" && st.curMod === "hoeren") render(); }; }
   window.claude?.hot?.snapshot?.(() => st);
   langCards(); heroPanels(); themeUi();
-  window.PROVA = { getState: () => st, setState: n => { st = migrate(n) || st; save(); render(); navUi(); }, save, rerender: () => render(), esc, IC, LANGS, SETS, TAGS, pillFor, DECKS, studyLang, deckFor, wordSummary, startReview, kelDays: () => Object.keys((st.kel && st.kel.days) || {}) };
+  window.PROVA = { getState: () => st, setState: n => { const old = st; st = migrate(n) || st; if (window.PROVA_ACC && window.PROVA_ACC.guard) window.PROVA_ACC.guard(st, old); save(); render(); navUi(); }, save, rerender: () => render(), esc, IC, LANGS, SETS, TAGS, pillFor, DECKS, studyLang, deckFor, wordSummary, startReview, kelDays: () => Object.keys((st.kel && st.kel.days) || {}) };
   addEventListener("hashchange", route);
   route(); caps();
   const A = window.PROVA_ACC;
