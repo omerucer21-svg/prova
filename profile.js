@@ -47,8 +47,7 @@
   }
   function status(s, pct) {
     var pass = (s && s.scoring && s.scoring.pass) || 60;
-    if (s && s.scoring && s.scoring.type === "total") return pct >= 60 ? "ok" : pct >= 50 ? "warn" : "no";
-    return pct >= pass ? "ok" : pct >= pass - 10 ? "warn" : "no";
+        return pct >= pass ? "ok" : pct >= pass - 10 ? "warn" : "no";
   }
   function color(k) { return k === "ok" ? "var(--ok)" : k === "warn" ? "#a07a1c" : "var(--no)"; }
 
@@ -214,7 +213,7 @@
         var last = mine.filter(function (x) { return x.m === m; }).pop(), M = set.mods[m];
         var band = set.scoring && set.scoring.type === "band", tg = band ? (set.scoring.target || 6.5) : 0, pct = Math.round(last.pts / (last.max || M.max) * 100), k = band ? (last.pts >= tg ? "ok" : last.pts >= tg - 1 ? "warn" : "no") : status(set, last.pts / (last.max || M.max) * 100);
         h += '<div class="tile"><b>' + esc(M.name) + (M.tr ? ' · ' + esc(M.tr) : '') + '</b><span class="n">' + last.pts + '<small>/' + (last.max || M.max) + '</small></span>' + P().pillFor(k, band)
-          + '<div class="meter"><i style="width:' + pct + '%;background:' + color(k) + '"></i><u style="left:' + (band ? Math.round(tg / 9 * 100) : (set.scoring && set.scoring.type === "total") ? 60 : (set.scoring.pass || 60)) + '%"></u></div>'
+          + '<div class="meter"><i style="width:' + pct + '%;background:' + color(k) + '"></i><u style="left:' + (band ? Math.round(tg / 9 * 100) : (set.scoring && set.scoring.pass) || 60) + '%"></u></div>'
           + '<span class="mut">' + esc(fmtDate(last.ts)) + ' · ' + (last.mode === "practice" ? _("pratik") : _("sınav modu")) + '</span></div>';
       });
       h += '</div></section>';
