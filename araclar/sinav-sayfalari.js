@@ -61,6 +61,7 @@ function page(c) {
 <meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}img/og-dersler.jpg">
 <meta name="theme-color" content="#e6eaf3">
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <link rel="stylesheet" href="../sinav.css">
 </head>
 <body>
