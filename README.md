@@ -4,7 +4,7 @@ Almanca, İtalyanca, Fransızca ve İspanyolca dil sınavları için deneme site
 Önce dil, sonra seviye seçilir; tek modül ya da tam sınav gerçek sürelerle çözülür,
 sonunda puan, geçme sınırına uzaklık ve hata analizi verilir. Geçmiş tarayıcıda saklanır.
 
-- Şu an hazır: Almanca A1 · Deneme 1 (Start Deutsch 1 formatı) ve Almanca B1 · Deneme 1 (Goethe-Zertifikat B1 formatı), ikisinde de tam sınav
+- Şu an hazır: Almanca, İngilizce, İtalyanca ve İspanyolca Kelime Akademisi (A1–C1); Goethe A1 ve B1, IELTS General Training, CILS A1 ve DELE A1 denemeleri
 - Telefona ve bilgisayara uygulama olarak kurulabilir (PWA)
 
 Prova bağımsız bir alıştırma sitesidir. Goethe-Institut, France Éducation international,

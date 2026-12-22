@@ -108,6 +108,7 @@ function optsOf(it, p, s = S()) {
 }
 const label = (it, p, v) => { if (v == null || v === "") return _("boş"); if (isGap(it)) return v; if (it.ptype === "list") { const o = p.list.items.find(x => x[0] === v); return o ? v + ") " + o[1] : v; } const o = optsOf(it, p).find(x => x[0] === v); return o && o[1] ? v + ") " + o[1] : v; };
 /* ---------- IELTS: typed answers and band scores ---------- */
+/* scoring.type "groups" (DELE): bölümler ikili gruplarda toplanır, her grupta en az groupPass puan gerekir. */
 /* scoring.dec: puanlar bir ondalıkla tutulur (CILS: 12 üzerinden, geçme 7). parts[].pts: bölümdeki bir doğru cevabın puanı. */
 const rnd = (x, s) => s.scoring.dec ? Math.round(x * 10 + 1e-6) / 10 : Math.round(x);
 const passOf = s => s.scoring.pass || 60;
@@ -178,7 +179,7 @@ function modStatus(m, id = st.cur) {
   const max = s.mods[m].max, f = p / max;
   if (isBand(s)) { const tg = s.scoring.target || 6.5; return p >= tg ? "ok" : p >= tg - 1 ? "warn" : "no"; }
   if (s.scoring.type === "perModule") return f >= s.scoring.pass / 100 ? "ok" : f >= (s.scoring.pass - 10) / 100 ? "warn" : "no";
-  if (s.scoring.type === "total") return f >= .6 ? "ok" : f >= .5 ? "warn" : "no";
+  if (s.scoring.type === "total" || s.scoring.type === "groups") return f >= .6 ? "ok" : f >= .5 ? "warn" : "no";
   return null;
 }
 
@@ -649,14 +650,15 @@ function kCert(d) {
    Konunun kelime derslerinden sonra gelir (veri: words/<deste>-cumle.js). Üstte cümlenin anlamı, altında boş yer, altta o cümlenin kelimeleri;
    dokunulan kelime sıradaki boş yere gider. Yanlış cümle kırmızı olur ve ders sonunda 3 hakla yeniden sorulur;
    3 hakta da yanlışsa "Tekrarlanacak cümleler" listesine (K.srev) girer, sonraki cümle dersinin başında sorulur, doğru yapılınca çıkar. */
-if (window._add) window._add("en", {"Kelime Akademisi hazır: kelimelerle ve cümle dersleriyle başla. Denemeler hazırlanıyor.": "The Word Academy is ready: start with words and sentence lessons. Mock exams are on the way.", "Cümle dersi": "Sentence lesson", "{n} cümle": "{n} sentences", "Önce kuralı oku, sonra cümleleri kur.": "Read the rule first, then build the sentences.", "Cümle kurmaya başla": "Start building sentences", "Kelimeleri doğru sıraya koy": "Put the words in the right order", "Kelimelere sırayla dokun": "Tap the words in order", "Kurduğun cümle": "Your sentence", "geri al": "take back", "Bu cümle ders sonunda tekrar sorulacak.": "You'll get this sentence again at the end of the lesson.", "Bu cümle birazdan tekrar sorulacak.": "You'll get this sentence again shortly.", "{n} hakkın kaldı.": "Tries left: {n}.", "Hakkın bitti. Cümle tekrarlanacak cümlelere eklendi.": "No tries left. The sentence was added to your review list.", "Tekrar dene": "Try again", "Tekrar {a} / {b} · kalan hak: {n}": "Retry {a} / {b} · tries left: {n}", "{n} cümle · {f} tanesini ilk denemede kurdun.": "{n} sentences · {f} right first time.", "Tekrarlanacak cümleler": "Sentences to review", "Bunlar sonraki cümle dersinin başında tekrar sorulacak.": "You'll get these again at the start of your next sentence lesson.", "Cümleleri çalış": "Practise sentences", "Cümle tekrarı": "Sentence review", "Cümle tekrarı bitti": "Sentence review complete", "Henüz tekrarlanacak cümlen yok.": "No sentences to review yet.", "Doğru yaptığın cümle listeden çıkar.": "A sentence leaves the list when you get it right.", "Cümle dersi seni bekliyor": "Sentence lesson available"});
+if (window._add) window._add("en", {"{g}: bölüm eksik": "{g}: section missing", "{g} için {k} puan daha lazım": "{g}: {k} more points needed", "Her grupta en az {n} puan gerekir": "You need at least {n} points in each group", "Geçmek için puan eksik.": "Not enough points to pass yet.", "İki grupta da geçme sınırının üstündesin.": "You are above the pass mark in both groups.", "Kelime Akademisi hazır: kelimelerle ve cümle dersleriyle başla. Denemeler hazırlanıyor.": "The Word Academy is ready: start with words and sentence lessons. Mock exams are on the way.", "Cümle dersi": "Sentence lesson", "{n} cümle": "{n} sentences", "Önce kuralı oku, sonra cümleleri kur.": "Read the rule first, then build the sentences.", "Cümle kurmaya başla": "Start building sentences", "Kelimeleri doğru sıraya koy": "Put the words in the right order", "Kelimelere sırayla dokun": "Tap the words in order", "Kurduğun cümle": "Your sentence", "geri al": "take back", "Bu cümle ders sonunda tekrar sorulacak.": "You'll get this sentence again at the end of the lesson.", "Bu cümle birazdan tekrar sorulacak.": "You'll get this sentence again shortly.", "{n} hakkın kaldı.": "Tries left: {n}.", "Hakkın bitti. Cümle tekrarlanacak cümlelere eklendi.": "No tries left. The sentence was added to your review list.", "Tekrar dene": "Try again", "Tekrar {a} / {b} · kalan hak: {n}": "Retry {a} / {b} · tries left: {n}", "{n} cümle · {f} tanesini ilk denemede kurdun.": "{n} sentences · {f} right first time.", "Tekrarlanacak cümleler": "Sentences to review", "Bunlar sonraki cümle dersinin başında tekrar sorulacak.": "You'll get these again at the start of your next sentence lesson.", "Cümleleri çalış": "Practise sentences", "Cümle tekrarı": "Sentence review", "Cümle tekrarı bitti": "Sentence review complete", "Henüz tekrarlanacak cümlen yok.": "No sentences to review yet.", "Doğru yaptığın cümle listeden çıkar.": "A sentence leaves the list when you get it right.", "Cümle dersi seni bekliyor": "Sentence lesson available"});
 const K_TRY = 3, K_OLD = 3, K_SREV = 10, KSN = {};
 const sClean = x => x.replace(/^\^/, "").replace(/\s*\|\s*/g, " ").replace(/_/g, " ");
-const sNorm = x => sClean(x).toLowerCase().replace(/[.,?!]/g, "").replace(/\s+/g, " ").trim();
+const sNorm = x => sClean(x).toLowerCase().replace(/[.,?!¿¡]/g, "").replace(/\s+/g, " ").trim();
 function kSen(d, id) {
   const key = d.id + "/" + id; if (key in KSN) return KSN[key];
   const [k, i] = id.split("#"), t = d.topics.find(x => x.k === k), L = t && kSentOf(d, t), row = L && L.s[+i]; if (!row) return (KSN[key] = null);
   const raw = row[0], w = raw.replace(/\|/g, " ").trim().split(/\s+/).map(x => x.replace(/[.,?!]+$/, "").replace(/_/g, " "));
+  if (d.lang === "es") w.forEach((x, i) => { w[i] = x.replace(/^[¿¡]+/, ""); }); /* ¿ ve ¡ kutuda görünmez, sırayı ele vermesin */
   w[0] = w[0][0] === "^" ? w[0].slice(1) : d.lang === "en" && /^I(\b|')/.test(w[0]) ? w[0] : w[0][0].toLowerCase() + w[0].slice(1);
   const ok = new Set([raw].concat(row.slice(2)).map(sNorm)), b = raw.split("|"); if (b.length === 2) ok.add(sNorm(b[1] + " " + b[0]));
   return (KSN[key] = { id, w, ok, en: sClean(raw), tr: row[1], end: raw.slice(-1) });
@@ -1451,6 +1453,12 @@ function verdict(s) {
     const sum = measured.reduce((a, m) => a + pts[m], 0);
     if (measured.length < s.order.length) return [`${_("Şimdiye kadar")} ${sum} ${_("puan:")} ${s.order.length - measured.length} ${_("bölüm eksik.")}`, `${_("Geçmek için dört bölümün toplamı en az")} ${s.scoring.pass}${_("/100 olmalı.")}`];
     return [sum >= s.scoring.pass ? `${_("Toplam")} ${sum}${_("/100: geçme sınırının üstündesin.")}` : `${_("Toplam")} ${sum}${_("/100: geçmek için")} ${s.scoring.pass - sum} ${_("puan eksik.")}`, `${_("Bu sınavda dört bölümün toplamına bakılır, en az")} ${s.scoring.pass}${_(" gerekir.")}`];
+  }
+  if (s.scoring.type === "groups") {
+    const gs = s.scoring.groups.map(g => ({ nm: g.map(m => s.mods[m].tr).join(" + "), max: g.reduce((a, m) => a + s.mods[m].max, 0), full: g.every(m => pts[m] != null), sum: rnd(g.reduce((a, m) => a + (pts[m] || 0), 0), s) })), need = s.scoring.groupPass;
+    const line = gs.map(g => g.full ? `${g.nm}: ${g.sum}/${g.max}` : _("{g}: bölüm eksik", { g: g.nm })).join(" · "), low = gs.filter(g => g.full && g.sum < need), all = gs.every(g => g.full);
+    const why = low.length ? low.map(g => _("{g} için {k} puan daha lazım", { g: g.nm, k: rnd(need - g.sum, s) })).join(". ") : _("Her grupta en az {n} puan gerekir", { n: need });
+    return [low.length ? _("Geçmek için puan eksik.") : all ? _("İki grupta da geçme sınırının üstündesin.") : _("Şimdiye kadar: {l}", { l: measured.map(m => MOD(m).name + " " + pts[m]).join(" · ") }), line + ". " + why];
   }
   const passed = measured.filter(m => modStatus(m) === "ok");
   if (s.scoring.dec) return [measured.length === s.order.length && passed.length === measured.length ? _("Bütün modülleri geçtin.") : _("{n} modülden {p} tanesi geçme puanına ulaştı.", { n: measured.length, p: passed.length }), measured.filter(m => !passed.includes(m)).map(m => _("{m} için {k} puan daha lazım", { m: MOD(m).name, k: rnd(s.scoring.passPts - pts[m], s) })).join(". ")];
