@@ -7,7 +7,7 @@ const LV = window.SEVIYE; let app = null, H = null; const live = { set textConte
 const KEY = "prova.ders", OPEN = /[?&]acik=1/.test(location.search);
 /* dile bağlı her şey burada: ses, konuşma tanıma, yazılar, cevap karşılaştırma */
 /* Ders ekranının yazıları: kaynak Türkçe, İngilizce arayüzde EN sözlüğü (ders içeriğinin İngilizcesi ders/<seviye>/en.js) */
-const UI = window.PROVA_UI === "en" ? "en" : "tr", EN = {"İngilizcesi hangisi?":"Which is the English?",
+const UI = window.PROVA_UI === "tr" ? "tr" : "en", EN = {"İngilizcesi hangisi?":"Which is the English?",
   "Bu cümleyi İngilizce kur":"Build this sentence in English",
   "İngilizcesini kendin yaz":"Write it in English yourself",
   "Cümleyi İngilizce yaz · Yazma":"Write the sentence in English · Writing",
@@ -166,7 +166,7 @@ const UI = window.PROVA_UI === "en" ? "en" : "tr", EN = {"İngilizcesi hangisi?"
   "Konuşma adımları puanlanmadı.":"The speaking steps were not scored.",
   "Konu sonu testine geç":"Go to the topic test",
   "Dersler yükleniyor…":"Loading lessons…"};
-const tx = (s, v) => { let t = UI === "en" && EN[s] || s; if (v) t = t.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); return t; }, yz = p => UI === "en" ? p + "%" : "%" + p;
+const tx = (s, v) => { let t = UI === "en" ? (window._ && _(s) !== s ? _(s) : EN[s] || s) : s; if (v) t = t.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); return t; }, yz = p => UI === "en" ? p + "%" : "%" + p;
 /* İçerik çevirisi: konu dosyası Türkçe kurulur, sonra bütün Türkçe metinler sözlükten değişir; kelime anlamı desteden gelir */
 let TRM = null; const swap = (o, m) => typeof o === "string" ? (Object.prototype.hasOwnProperty.call(m, o) ? m[o] : o) : Array.isArray(o) ? o.map(x => swap(x, m)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, x]) => [k, swap(x, m)])) : o;
 const toEn = (o, k) => { if (!TRM) return o; const r = swap(o, TRM.t[k] || {}); if (r.words) Object.keys(r.words).forEach(w => { if (TRM.w[w]) r.words[w][1] = TRM.w[w]; }); return r; };

@@ -6,12 +6,12 @@ if (/[?&]shot\b/.test(location.search)) document.documentElement.classList.add("
 const SETS = Object.fromEntries((window.PROVA_SETS || []).map(s => [s.id, s]));
 const DECKS = Object.fromEntries((window.PROVA_DECKS || []).map(d => [d.id, d]));
 const kTek = w => /…|^Madame, Monsieur$/.test(w) ? w.replace(/ \([^)]*, [^)]*\)$/, "") : w.replace(/ \((?!adjectif|en début|a disease)[^)]*\)$/, "").replace(/, .*$/, "");
-/* Dört beceri dersleri (ders/): dizini hazır olan seviyelerde Akademi bu dersleri gösterir. İngilizce arayüzde yalnız İngilizce anlatımı hazır olan seviyeler (DIZIN_EN) yeni düzende açılır, diğerleri eski derslerle kalır.
+/* Dört beceri dersleri (ders/): dizini hazır olan seviyelerde Akademi bu dersleri gösterir. Arapça arayüzde yeni düzen henüz yok, eski dersler açılır. İngilizce arayüzde yalnız İngilizce anlatımı hazır olan seviyeler (DIZIN_EN) yeni düzende açılır, diğerleri eski derslerle kalır.
    Konunun kelimeleri yeni dağılıma göre toplanır; listelerden gelen kelimelerin eski kimliği w[4] içindedir (kelime kutusu taşınsın diye). */
 if (window._add) window._add("en", {"{l} dersleri": "{l} lessons", "Ders alanı": "Lesson area", "Dersler yüklenemedi": "The lessons could not be loaded", "İnternet bağlantını kontrol edip sayfayı yenile.": "Check your internet connection and reload the page.", "{l} denemesi {n}": "{l} mock exam {n}", "{n} dk": "{n} min", "Günlük tekrar": "Daily review", "Bugün {n} kelime ve cümle seni bekliyor, yaklaşık 10 dakika.": "{n} words and sentences are waiting for you today, about 10 minutes.", "Bugünün tekrarı bitti. Yarın yenileri gelir.": "Today's review is done. New ones come tomorrow.", "Bitirdiğin derslerin kelimeleri ve cümleleri ertesi günden başlayarak buraya gelir.": "Words and sentences from the lessons you finish appear here from the next day.", "Tekrara başla": "Start the review"});
 const YNI = d => (d && d.yeni) || null;
 if (window.DERS && window.SEVIYE && window.DIZIN) Object.keys(window.SEVIYE).forEach(id => {
-  const d = DECKS[id], z = (window.PROVA_UI === "en" ? window.DIZIN_EN || {} : window.DIZIN)[id]; if (!d || !z) return; const all = {}; d.topics.forEach(t => t.w.forEach(w => { [...new Set([w[0], kTek(w[0])])].forEach(n => (all[n] = all[n] || []).push([t.k, w])); }));
+  const d = DECKS[id], z = (window.PROVA_UI === "tr" ? window.DIZIN : window.PROVA_UI === "en" ? window.DIZIN_EN || {} : {})[id]; if (!d || !z) return; const all = {}; d.topics.forEach(t => t.w.forEach(w => { [...new Set([w[0], kTek(w[0])])].forEach(n => (all[n] = all[n] || []).push([t.k, w])); }));
   d.eski = d.topics;
   d.topics = window.SEVIYE[id].topics.map(k => { const old = d.topics.find(t => t.k === k) || {}, names = z.t[k].l.flatMap(l => l[3] || []);
     return Object.assign({}, old, { k, name: z.t[k].n, w: names.map(n => { const c = all[n]; if (!c) return null; const [ok, w] = c.find(x => x[0] === k) || c[0]; return Object.assign(w.slice(0, 4), { old: ok === k ? null : ok }); }).filter(Boolean) }); });
@@ -441,7 +441,7 @@ function nuRender() {
     + (R ? `<p class="mut nunote">${_("Güncellendi: {t} · 30 saniyede bir yenilenir · son 50 kişi", { t: tm })}</p>` : "");
 }
 function renderHos() {
-  const L = window.PROVA_UI === "en" ? "en" : "tr";
+  const L = window.PROVA_UI !== "tr" ? "en" : "tr";
   $$("[data-ld]").forEach(im => { const f = `img/land/${im.dataset.ld}-desk-${L}.jpg`; if (!im.getAttribute("src")) im.src = f; });
   /* Etiketler gerçek içerikten üretilir: yeni seviye ya da deneme eklenince kendiliğinden güncellenir. */
   const EX = { de: "Goethe", en: "IELTS", it: "CILS", fr: "DELF", es: "DELE" }, uniq = a => [...new Set(a)].sort();
@@ -527,8 +527,10 @@ const KI = {
 };
 const kShuf = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const kDay = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-const kTr = () => window.PROVA_UI !== "en";
-const kMean = x => kTr() ? x.tr : x.def;
+const kTr = () => window.PROVA_UI === "tr";
+/* Arapça anlamlar dil/ar-kelime.js içindedir: İngilizce destelerde kelimeye, diğerlerinde İngilizce karşılığa göre */
+const kAr = window.PROVA_UI === "ar" && window.PROVA_AR || null;
+const kMean = x => kTr() ? x.tr : (kAr && (kAr.en[x.w] || kAr.g[x.def])) || x.def;
 const kPct = p => kTr() ? "%" + p : p + "%";
 const kNorm = s => String(s || "").toLowerCase().trim();
 const KW = {}, KL = {};
@@ -1488,7 +1490,7 @@ function aiLang() {
   let v = null; try { v = localStorage.getItem("prova.ailang"); } catch (e) {}
   if (ok(v)) return v;
   const H = document.documentElement; if (/\btranslated-/.test(H.className) && ok(base(H.lang))) return base(H.lang);
-  if (window.PROVA_UI !== "en") return "tr";
+  if (window.PROVA_UI === "tr" || window.PROVA_UI === "ar") return window.PROVA_UI;
   return (navigator.languages && navigator.languages.length ? [...navigator.languages] : [navigator.language]).map(base).find(ok) || "en";
 }
 function aiBox() {

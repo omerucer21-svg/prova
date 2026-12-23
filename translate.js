@@ -46,7 +46,7 @@
   var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
   var first = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase().split("-")[0];
   /* Sitede olan dil, elle dil seçmiş ziyaretçi, Türkçe açılan site, kurulu uygulama (tarayıcı menüsü yok): not gerekmez */
-  if (!first || first === "en" || window.PROVA_UI === "tr" || get("prova.lang") || get("prova.trnote")) return;
+  if (!first || first === "en" || window.PROVA_UI === "tr" || window.PROVA_UI === first || get("prova.lang") || get("prova.trnote")) return;
   if (navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) return;
   var head = document.querySelector("header.top"); if (!head) return;
   var k = NOTE[first] ? first : "en", box = document.createElement("div"), p = document.createElement("p"), b = document.createElement("button");

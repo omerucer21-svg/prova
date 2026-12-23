@@ -86,7 +86,7 @@
     var m = document.getElementById("kcertmsg"); if (!m) return; m.textContent = t;
     if (href) { var a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = _("LinkedIn'i aç"); m.append(" ", a); }
   }
-  function level(c) { var n = NAMES[c.lang] || [c.lang, c.lang]; return n[window.PROVA_UI === "en" ? 1 : 0] + " " + c.level; }
+  function level(c) { var n = NAMES[c.lang] || [c.lang, c.lang]; return (window.PROVA_UI === "tr" ? n[0] : window.PROVA_UI === "ar" ? _(n[0]) : n[1]) + " " + c.level; }
   function file(c) { return "Prova_" + (NAMES[c.lang] || [c.lang, c.lang])[1] + "_" + c.level + ".png"; }
   function download(c, blob) { var a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = file(c); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
   function post(c) { return _("Prova Akademi'de {l} seviyesini tamamladım.", { l: level(c) }) + "\n\nhttps://" + SITE + "/"; }
