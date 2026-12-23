@@ -833,7 +833,7 @@ const yTop = (label, p, count, exit) => kTop(label, p, count, exit).replace('<bu
 /* ders kelimesi tek hâliyle gelir ("die Mutter"), kutudaki kimlik destedeki hâldir ("die Mutter, die Mütter") */
 const kTekId = (d, k) => Object.fromEntries((d.topics.find(t => t.k === k) || { w: [] }).w.map(w => [kTek(w[0]), k + "/" + w[0]]));
 const yHooks = d => ({
-  IC, muted: () => kMute, tone: kTone, top: yTop,
+  IC, muted: () => kMute, tone: kTone, pick: g => { loadVoices(); return pickVoice(g); }, top: yTop,
   head: k => { const ti = d.topics.findIndex(t => t.k === k), t = d.topics[ti], L = kLessons(d, t); return kTop(_("Konu {a} / {b}", { a: ti + 1, b: d.topics.length }) + " · " + esc(t.name), Math.round(L.filter((x, i) => kLesDone(d, t, i)).length / L.length * 100)); },
   open: (k, i) => { const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; return i >= n ? kTestOpen(d, ti) : kLesOpen(d, ti, i); },
   at: (k, i) => { const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; KV.sel = { ti, li: i >= n ? -1 : i }; KV.open[ti] = true; ySides(d); },

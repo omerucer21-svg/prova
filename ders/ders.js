@@ -224,6 +224,10 @@ const FEM = /female|zira|hazel|susan|libby|sonia|samantha|karen|moira|tessa|fion
 const pick = g => { const m = voices.filter(v => MAL.test(v.name) && !FEM.test(v.name)), f = voices.filter(v => FEM.test(v.name)), two = /2/.test(g);
   if (g[0] === "m") return two ? (m[1] ? [m[1], 1] : [m[0] || voices[0], m[0] ? .82 : .62]) : m[0] ? [m[0], 1] : [voices[0], .74];
   return two ? (f[1] ? [f[1], 1] : [f[0] || voices[0], 1.3]) : f[0] ? [f[0], 1.02] : [voices[0], 1.15]; };
+/* Almancada eski derslerin (B1 ve üstü) sesi kullanılır. Bilgisayarda hiç başlamayan ses BAD'e yazılır, sıradaki denenir. */
+const BAD = new Set(), MOB = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+const choose = g => { const x = LG === "de" && H && H.pick ? H.pick(g) : null, a = x && x.v ? [x.v, x.pitch] : pick(g);
+  if (!a[0] || !BAD.has(a[0].name)) return a; const o = voices.find(v => !BAD.has(v.name)); return o ? [o, a[1]] : a; };
 const hush = () => { tok++; try { speechSynthesis.cancel(); } catch (e) {} };
 function say(lines, rate = 1, on) { /* lines: [[g, metin]] */
   hush(); const my = tok;
@@ -231,9 +235,12 @@ function say(lines, rate = 1, on) { /* lines: [[g, metin]] */
     if (!("speechSynthesis" in window)) return res(false);
     let i = 0; const next = () => {
       if (my !== tok) return res(false); if (i >= lines.length) { on && on(-1); return res(true); }
-      const [g, t] = lines[i], u = new SpeechSynthesisUtterance(t), [v, p] = pick(g); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = X().loc;
-      u.pitch = p; u.rate = rate * .92; on && on(i); i++; let fin = false; const go = () => { if (!fin) { fin = true; setTimeout(next, 380); } };
-      u.onend = go; u.onerror = go; window.__u = u; speechSynthesis.speak(u);
+      const [g, t] = lines[i], u = new SpeechSynthesisUtterance(t), [v, p] = choose(g); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = X().loc;
+      u.pitch = p; u.rate = rate * .92; on && on(i); i++; let fin = false, began = false, tm = 0; const t0 = Date.now(), go = () => { if (!fin) { fin = true; clearTimeout(tm); setTimeout(next, 380); } };
+      const fail = () => { if (fin) return; if (my !== tok || began || MOB || !v || BAD.has(v.name)) return go(); fin = true; clearTimeout(tm); BAD.add(v.name); i--; try { speechSynthesis.cancel(); } catch (e) {} setTimeout(next, 80); };
+      u.onstart = () => { began = true; clearTimeout(tm); }; u.onend = () => !began && Date.now() - t0 < 150 ? fail() : go();
+      u.onerror = e => /interrupted|canceled|not-allowed/.test(e.error || "") ? go() : fail(); if (!MOB) tm = setTimeout(fail, 4000);
+      window.__u = u; speechSynthesis.speak(u);
     }; lv_(); if (voices.length) next(); else ready().then(next);
   });
 }
