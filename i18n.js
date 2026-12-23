@@ -40,6 +40,6 @@
   /* Ek diller ayrı dosyadan gelir; document.write sırayı korur, sonraki dosyalar sözlüğü hazır bulur */
   window.PROVA_DIL = function (l, obj) { if (l !== lang) return; for (var k in obj) if (has(obj, k)) OWN[k] = D[k] = obj[k]; };
   window.PROVA_SAYFA = page;
-  if (X) document.write('<script src="dil/' + lang + '.js"><\/script><script src="dil/' + lang + '-kelime.js"><\/script><script>PROVA_SAYFA()<\/script>');
+  if (X) document.write('<script src="dil/' + lang + '.js"><\/script><script src="dil/' + lang + '-kelime.js"><\/script><script src="dil/' + lang + '-kural.js"><\/script><script>PROVA_SAYFA()<\/script>');
   else if (lang !== "tr") page();
 })();

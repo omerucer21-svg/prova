@@ -531,6 +531,8 @@ const kTr = () => window.PROVA_UI === "tr";
 /* Arapça anlamlar dil/ar-kelime.js içindedir: İngilizce destelerde kelimeye, diğerlerinde İngilizce karşılığa göre */
 const kAr = window.PROVA_UI === "ar" && window.PROVA_AR || null;
 const kMean = x => kTr() ? x.tr : (kAr && (kAr.en[x.w] || kAr.g[x.def])) || x.def;
+/* Sağdan sola metinde yabancı örnek cümlenin sonundaki nokta ve soru işareti cümlenin yanında kalsın (U+200E) */
+const kRul = s => { const a = kAr && kAr.r && kAr.r[s]; return a ? a.replace(/([A-ZÀ-Þ¿¡“][A-Za-zÀ-ÿœŒ'’“” ,;/()-]*[A-Za-zÀ-ÿ”])(\s?[.!?…]+)/g, "$1$2\u200e") : s; };
 const kPct = p => kTr() ? "%" + p : p + "%";
 const kNorm = s => String(s || "").toLowerCase().trim();
 const KW = {}, KL = {};
@@ -745,8 +747,8 @@ function sNext() {
 const sRow = (d, id) => { const x = kSen(d, id); return `<li><span><b lang="${d.lang}">${esc(x.en)}</b>${kTr() ? `<span>${esc(x.tr)}</span>` : ""}</span>${kSay(x.en)}</li>`; };
 function sHome(d, sel, L, head) {
   const t = d.topics[sel.ti], dn = kLesDone(d, t, sel.li), op = kLesOpen(d, sel.ti, sel.li), gr = !!L.q;
-  return head + `<div class="khome"><p class="eb">${dn ? _("Tamamlanan ders") : gr ? _("Gramer dersi") : _("Cümle dersi")} · ${_("{n} cümle", { n: L.s.length + (gr ? L.q.length : 0) })}</p><h2>${esc(kTr() ? L.g : L.ge)}<span>${esc(t.name)}</span></h2>
-    <p class="strule">${esc(kTr() ? L.tr : L.en)}</p><ul class="kwl">${L.ex.map(([e, tr]) => `<li><span><b lang="${d.lang}">${esc(e)}</b>${kTr() ? `<span>${esc(tr)}</span>` : ""}</span>${kSay(e)}</li>`).join("")}</ul>
+  return head + `<div class="khome"><p class="eb">${dn ? _("Tamamlanan ders") : gr ? _("Gramer dersi") : _("Cümle dersi")} · ${_("{n} cümle", { n: L.s.length + (gr ? L.q.length : 0) })}</p><h2>${esc(kTr() ? L.g : kRul(L.ge))}<span>${esc(t.name)}</span></h2>
+    <p class="strule">${esc(kTr() ? L.tr : kRul(L.en))}</p><ul class="kwl">${L.ex.map(([e, tr]) => `<li><span><b lang="${d.lang}">${esc(e)}</b>${kTr() ? `<span>${esc(tr)}</span>` : ""}</span>${kSay(e)}</li>`).join("")}</ul>
     <p class="mut">${gr ? _("Önce kuralı oku, sonra boşlukları doldur ve cümleleri kur.") : _("Önce kuralı oku, sonra cümleleri kur.")}</p>
     <p class="kgo">${op ? `<button class="btn" type="button" data-kact="go" data-ti="${sel.ti}" data-li="${sel.li}">${dn ? _("Dersi tekrar et") : gr ? _("Derse başla") : _("Cümle kurmaya başla")}${IC.right}</button>` : `<span class="note">${_("Bu ders, önceki ders bitince açılır.")}</span>`}</p></div>`;
 }

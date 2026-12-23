@@ -14,7 +14,7 @@ Instituto Cervantes ya da İtalyan üniversiteleriyle bağlantısı yoktur; soru
 
 - `index.html` — sayfa ve görünüm
 - `app.js` — sınav motoru (formattan bağımsız)
-- `dil/ar.js` — Arapça arayüz sözlüğü, `dil/ar-kelime.js` — Arapça kelime anlamları (yalnızca site Arapçayken yüklenir; denetim: `node araclar/dil-ar.js`)
+- `dil/ar.js` — Arapça arayüz sözlüğü, `dil/ar-kelime.js` — Arapça kelime anlamları, `dil/ar-kural.js` — Arapça gramer kuralları (yalnızca site Arapçayken yüklenir; denetim: `node araclar/dil-ar.js`)
 - `i18n.js` — site dili (Türkçe, İngilizce ve Arapça; cihaz dilinden seçilir). Arayüz metinleri `_("Türkçe metin")` ile yazılır; sözlükte karşılığı yoksa Türkçe görünür. Sınavın kendisi kendi dilinde kalır.
 - `feedback.js` — her ekranda duran geri bildirim balonu; ayarı `config.js` içinde
 - `analytics.js` — Google Analytics 4 ziyaret ölçümü; kimliği `config.js` içinde

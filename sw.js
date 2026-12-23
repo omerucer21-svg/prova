@@ -67,6 +67,7 @@ const SHELL = [
   "./i18n.js",
   "./dil/ar.js",
   "./dil/ar-kelime.js",
+  "./dil/ar-kural.js",
   "./translate.js",
   "./config.js",
   "./analytics.js",
