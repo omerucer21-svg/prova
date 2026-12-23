@@ -1,0 +1,57 @@
+E({n:3,title:"Sayılar, sokaklar, kararlar",r:[
+{t:["Every ten years, somebody in our town hall discovers the bicycle. In 1994 there was a plan for forty kilometres of cycle lanes. In 2004 it was twenty-five. The latest version promises eleven, of which three already exist, if you count the one that ends at a cemetery.","Meanwhile, congestion has become considerably worse. The average commuter now needs 47 minutes for a journey that took 31 minutes at the turn of the century. The number of cars has risen by a fifth, whereas the number of parking spaces has remained stable, which explains the language you hear in Market Street at half past eight.","The council insists that a cycle lane costs £200,000 per kilometre. That is true. A kilometre of the new ring road cost fourteen million. By the time the last section opens, the town will have spent as much on seven kilometres of asphalt as it would need for bicycles until the year 2300. I do understand that figures can be used to prove anything. I just wish somebody would try to disprove these."],q:`Bisiklet yolu planları yıllar içinde nasıl değişti?|They became smaller each time.|They were extended every ten years as promised.;They were all completed.
+Trafik neden kötüleşti?|There are more cars in the same space.|The ring road was closed for several years.;People work longer hours.
+Yazar çevre yolu rakamını neden veriyor?|To show that cycle lanes are cheap|To prove that the council has no money left;To support the ring road
+Son cümle ne anlama geliyor?|He believes his figures are correct.|He would like to be given different figures soon.;He has made a mistake.`},
+{t:["The chart in front of you shows how the 1,900 residents of Little Marlow voted on the wind farm in 2012, and how they would vote today. In 2012, 68% opposed it. In the latest survey, the figure is 19%.","What happened? Not a campaign. The politician who had promoted the project lost her seat and moved to Spain. There were no new laws either. The turbines were simply built, and people got used to them. “I was afraid of the noise,” one respondent wrote. “I now have a neighbour with a leaf blower, and I miss the turbines.”","There is a second, less poetic reason. Since 2015, each household has been receiving £340 a year from the profits. In the neighbouring village, which can see the same turbines but gets nothing, opposition has fallen only slightly, from 70 to 61%. It would be tempting to conclude that people can be bought. It might be fairer to say that a view looks different when it belongs to you."],q:`Köydeki görüş nasıl değişti?|Opposition fell sharply.|The majority still oppose the wind farm today.;Support has declined.
+Değişimin ilk nedeni ne?|People became used to the turbines.|A politician convinced them in a long campaign.;The turbines were made quieter.
+Komşu köy neyi gösteriyor?|Sharing the money made a difference.|The turbines can only be seen from one side.;Nobody there likes change.
+Yazarın sonuç cümlesindeki tutumu nasıl?|Understanding|Angry about the greed of the residents;Completely undecided`},
+{t:["Dear Councillor Webb, thank you for your letter of 8 June, in which you explain that the public toilets in Station Road have been closed “in order to improve the visitor experience”. I have read this sentence several times, and I would be grateful if you could tell me what it means.","I am seventy-six. My doctor wants me to walk for an hour a day, which I did, until June. Now I walk for twenty-five minutes and turn round. I am told that toilets are not a priority and that visitors can use the cafés. A coffee costs £3.80. If I walk every day, by next June I will have paid almost fourteen hundred pounds for something that used to be free, and I don't even like coffee.","You write that the building costs taxpayers £9,000 a year. There are thirty thousand of us. I have done the sum, and I enclose thirty pence, in case it helps. Yours sincerely, Margaret Boyle"],q:`Bayan Boyle belediyenin gerekçesini nasıl buluyor?|Meaningless|Convincing, although it is badly written;Too technical
+Kapanış onun hayatını nasıl etkiledi?|She walks less.|She has started to spend the whole day in cafés.;She had to change her doctor.
+Yıllık kahve hesabını neden yapıyor?|To show who really pays|To ask the council to pay back what she spent;To recommend a cheap café
+Mektuba neden otuz peni koyuyor?|To show how small the cost is|To pay for the letter that she received in June;To buy a coffee for the councillor`}],
+l:[{t:`Agent m: As you can see, it's a vibrant area.|Gördüğünüz gibi canlı bir bölge.
+Lin f: Is that music from the flat below?|Bu müzik alt kattan mı geliyor?
+Agent m: That's the club. It closes at three.|O kulüp. Üçte kapanıyor.
+Lin f: In the afternoon?|Öğleden sonra üçte mi?
+Agent m: In the morning. But by next year they'll have moved out.|Sabaha karşı üçte. Ama gelecek yıla kadar taşınmış olacaklar.
+Lin f: Have they said so?|Öyle mi dediler?
+Agent m: It's been discussed. You also get your own parking space.|Konuşuldu. Ayrıca kendi park yeriniz var.
+Lin f: I haven't got a car. I've got a baby.|Benim arabam yok. Benim bebeğim var.`,q:`“Vibrant” burada gerçekte ne demek?|Noisy at night|Full of families with small children;Recently renovated
+Kulübün taşınması ne kadar kesin?|Not certain at all|It has already been signed and announced.;It happened last year.
+Daire neden Lin'e uygun değil?|A baby needs quiet.|She needs two parking spaces for her cars.;It is too far from the centre.`},
+{t:`Clerk f2: You'd like to protest. Have you filled in form seven?|Protesto etmek istiyorsunuz. Yedi numaralı formu doldurdunuz mu?
+Gus m2: I was told I needed form four.|Bana dört numaralı form gerektiği söylendi.
+Clerk f2: Four is for processions with animals.|Dört, hayvanlı yürüyüşler için.
+Gus m2: There might be a dog.|Bir köpek olabilir.
+Clerk f2: How many people are you expecting?|Kaç kişi bekliyorsunuz?
+Gus m2: Between ten and two thousand. It depends on whether it rains.|On ile iki bin arası. Yağıp yağmayacağına bağlı.
+Clerk f2: I'll write “fifty”. Below a hundred, you're allowed to use the square without paying.|“Elli” yazıyorum. Yüzün altında meydanı ödemeden kullanmanıza izin var.
+Gus m2: You're on our side!|Siz bizden yanasınız!
+Clerk f2: I'm a public servant. I'm on nobody's side. My mother's coming, by the way.|Ben kamu görevlisiyim. Kimseden yana değilim. Bu arada annem geliyor.`,q:`Form dört ne için?|Marches with animals|Protests with more than a hundred people;Small meetings
+Katılımcı sayısı neye bağlı?|The weather|The number of dogs that are allowed;The price of the square
+Görevli “elli” yazarak ne yapıyor?|She helps him quietly.|She makes a mistake that will cost him money.;She refuses his request.`},
+{t:`Presenter f: In your book you call the shopping centre “the biggest mistake of the nineties”.|Kitabınızda alışveriş merkezine “doksanların en büyük hatası” diyorsunuz.
+Author m: One of them. The town centre lost forty per cent of its shops in only five years.|Hatalardan biri. Şehir merkezi yalnız beş yılda dükkânlarının yüzde kırkını kaybetti.
+Presenter f: But it created jobs.|Ama iş yarattı.
+Author m: Eight hundred. And about nine hundred disappeared in the centre. The former were on every front page. The latter weren't.|Sekiz yüz. Merkezde de yaklaşık dokuz yüzü yok oldu. İlki her manşetteydi. İkincisi değildi.
+Presenter f: Would you pull it down?|Yıkar mıydınız?
+Author m: No, no. It's empty now, so why not use it? Put a school in it. There are enough toilets.|Yok yok. Artık boş, neden kullanmayalım? İçine okul koyun. Yeterince tuvalet var.
+Presenter f: Are you serious?|Ciddi misiniz?
+Author m: They've done it in Finland. The children eat in the old food court, and the car park has become a garden.|Finlandiya'da yaptılar. Çocuklar eski yemek katında yiyor, otopark da bahçe oldu.`,q:`Alışveriş merkezi istihdamı nasıl etkiledi?|More jobs were lost than created.|It created nine hundred jobs in the town centre.;Nothing changed.
+Yazar gazeteleri neden eleştiriyor?|They told only half the story.|They refused to print anything about the project.;They were against the centre.
+Yazarın önerisi ne?|To turn it into a school|To pull it down and plant a garden there instead;To open more shops
+Finlandiya örneği ne işe yarıyor?|It shows that the idea works.|It explains why Finnish shopping centres are empty.;It is a joke.`}],
+y:`Rakam yüzde yirmi düştü.|The figure fell by twenty per cent.;The figure dropped by twenty per cent.;The figure decreased by twenty per cent.;The figure fell by 20%.;The figure dropped by 20%.;The figure fell by twenty percent.;The figure has fallen by twenty per cent.;The figure went down by twenty per cent.
+Gelecek hafta bu saatte çalışıyor olacağız.|This time next week we will be working.;This time next week, we'll be working.;This time next week we'll be working.;We will be working this time next week.;We'll be working this time next week.
+Keşke belediye bizi dinlese. (would)|I wish the council would listen to us.;If only the council would listen to us.
+Bu yol eskisinin iki katı uzunluğunda.|This road is twice as long as the old one.;This road is twice as long as the old road.
+Bizi beklettiler. (make)|They made us wait.`,
+m:{task:"Veri: Kütüphane ziyaretleri (aylık). 2005: 9.000, 2010: 6.000, 2015: 3.000, 2020: 3.000, 2025: 7.500. 2025'te ziyaretçilerin %60'ı 25 yaş altı, 2005'te %20. Bunu betimle ve sonuna bir cümle olası neden ekle. En az 8 cümle, 120 kelime civarı.",points:["Grafik neyi gösteriyor","Genel eğilim","Düşüş ve sabit dönem","Artış, sayıyla","Yaş oranı karşılaştırması ve olası neden"],must:[["\\b(fell|dropped|declined|decreased|halved|decline|fall)\\b","Düşüşü anlattın"],["\\b(rose|increased|grew|doubled|went up|climbed|recovered)\\b","Artışı anlattın"],["\\b(compared|whereas|in contrast|while|three times|twice)\\b","Karşılaştırma yaptın"]],sample:"The data show how many people visited a public library each month between 2005 and 2025, and what proportion of them were under twenty-five.\n\nOverall, the number of visits fell sharply in the first ten years but had largely recovered by the end of the period.\n\nIn 2005, the figure stood at 9,000. Over the next five years it dropped by a third, and by 2015 it had halved again, to only 3,000. After that, it remained stable for five years. What happened next? Between 2020 and 2025, the number of visits rose to 7,500, which is two and a half times as many as before.\n\nThe visitors have changed as well. In 2005, only one in five was younger than twenty-five, whereas in 2025 young people accounted for 60% of the total. This might be because the library now offers quiet rooms and free wireless internet, but the data do not prove it."},
+s:`Kiraların ikiye katlandığını söyle.|Rents have doubled.;Rents doubled.;The rents have doubled.
+Oylamanın ne zaman olacağını bilip bilmediğini sor. (Do you know …)|Do you know when the vote will be?;Do you know when the vote is?
+Keşke daha fazla yeşil alanımız olsa de.|I wish we had more green space.;I wish we had more green spaces.
+2030'a kadar köprüyü bitirmiş olacaklarını söyle.|They will have finished the bridge by 2030.;By 2030 they will have finished the bridge.
+Bunun açık ara en iyi çözüm olduğunu söyle.|This is by far the best solution.;It is by far the best solution.
+İçeri girmene izin vermediklerini söyle.|They didn't let me in.;They didn't let me go in.;They didn't let me enter.;They didn't allow me to enter.;They wouldn't let me in.`});
