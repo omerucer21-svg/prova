@@ -598,7 +598,7 @@ window.TASLAK = {
    "type": "dinleme",
    "title": "Kursta ilk gün",
    "min": 9,
-   "intro": "Önce soruları okumadan bir kez dinle. Sonra soruları çözerken istediğin kadar tekrar dinle.",
+   "intro": "Dinlerken metni takip et, okunan cümle işaretlenir. Bir cümleyi tek başına dinlemek için yanındaki hoparlöre dokun.",
    "lines": [
     [
      "Anna",
@@ -873,49 +873,9 @@ window.TASLAK = {
   {
    "type": "test",
    "title": "Konu testi",
-   "min": 12,
+   "min": 5,
    "pass": 60,
    "parts": {
-    "temel": [
-     {
-      "k": "mc",
-      "q": "wife",
-      "o": "karı, eş (kadın)",
-      "x": [
-       "kız evlat",
-       "teyze, hala"
-      ]
-     },
-     {
-      "k": "mc",
-      "q": "komşu",
-      "o": "neighbour",
-      "x": [
-       "guest",
-       "cousin"
-      ]
-     },
-     {
-      "k": "gap",
-      "q": "The guests ___ here.",
-      "o": "are",
-      "x": [
-       "is",
-       "am"
-      ],
-      "tr": "Misafirler burada."
-     },
-     {
-      "k": "gap",
-      "q": "This is my aunt. ___ name is Eva.",
-      "o": "Her",
-      "x": [
-       "His",
-       "She"
-      ],
-      "tr": "Bu teyzem. Adı Eva."
-     }
-    ],
     "okuma": {
      "text": [
       "Hi Mert! This is a photo from Filip's birthday. The man is my husband, Adam. The woman is my mother. She is here from Poland. The two girls are our neighbour's children. Their names are Amy and Kate."
@@ -1032,7 +992,8 @@ window.TASLAK = {
      ]
     ]
    },
-   "scene": "Filip'in doğum günündesin. Öğrendiklerinle yeni insanlarla tanışacaksın."
+   "scene": "Filip'in doğum günündesin. Öğrendiklerinle yeni insanlarla tanışacaksın.",
+   "per": 2
   }
  ],
  "story": "Mert 24 yaşında, Bursalı. Londra'da ablası Elif'in yanında kalıyor ve bugün İngilizce kursuna başlıyor. Bu konuda onunla birlikte kendini ve aileni tanıtmayı öğreneceksin."
