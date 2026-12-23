@@ -1070,7 +1070,7 @@ document.addEventListener("click", e => {
   if (a === "say") { stopAudio(); speak([{ t: b.dataset.t, g: "f" }], AU.rate || 1).catch(() => {}); return; }
   if (a === "mute") {
     kMute = !kMute; try { localStorage.setItem("prova.kmute", kMute ? "1" : "0"); } catch (err) {}
-    if (kMute) stopAudio(); else kAuto(d, true);
+    if (kMute) { stopAudio(); if (window.DERS && YNI(d)) window.DERS.hush(); } else kAuto(d, true);
     b.outerHTML = kMuteBtn(); const m = $("#kelv .kmute"); if (m) m.focus({ preventScroll: true }); return;
   }
   if (a === "topen") { const p = kPos(d), cur = !p.done && p.ti === ti; KV.open[ti] = !(KV.open[ti] ?? cur); focus = false; }
