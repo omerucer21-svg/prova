@@ -5,11 +5,12 @@
 if (/[?&]shot\b/.test(location.search)) document.documentElement.classList.add("shot");
 const SETS = Object.fromEntries((window.PROVA_SETS || []).map(s => [s.id, s]));
 const DECKS = Object.fromEntries((window.PROVA_DECKS || []).map(d => [d.id, d]));
+const kTek = w => /…|^Madame, Monsieur$/.test(w) ? w.replace(/ \([^)]*, [^)]*\)$/, "") : w.replace(/ \((?!adjectif|en début|a disease)[^)]*\)$/, "").replace(/, .*$/, "");
 /* Dört beceri dersleri (ders/): dizini hazır olan seviyelerde Akademi bu dersleri gösterir. Anlatım Türkçe olduğu için yalnızca Türkçe arayüzde.
    Konunun kelimeleri yeni dağılıma göre toplanır; listelerden gelen kelimelerin eski kimliği w[4] içindedir (kelime kutusu taşınsın diye). */
 const YNI = d => (d && d.yeni) || null;
 if (window.PROVA_UI !== "en" && window.DERS && window.SEVIYE && window.DIZIN) Object.keys(window.SEVIYE).forEach(id => {
-  const d = DECKS[id], z = window.DIZIN[id]; if (!d || !z) return; const all = {}; d.topics.forEach(t => t.w.forEach(w => { (all[w[0]] = all[w[0]] || []).push([t.k, w]); }));
+  const d = DECKS[id], z = window.DIZIN[id]; if (!d || !z) return; const all = {}; d.topics.forEach(t => t.w.forEach(w => { [...new Set([w[0], kTek(w[0])])].forEach(n => (all[n] = all[n] || []).push([t.k, w])); }));
   d.eski = d.topics;
   d.topics = window.SEVIYE[id].topics.map(k => { const old = d.topics.find(t => t.k === k) || {}, names = z.t[k].l.flatMap(l => l[3] || []);
     return Object.assign({}, old, { k, name: z.t[k].n, w: names.map(n => { const c = all[n]; if (!c) return null; const [ok, w] = c.find(x => x[0] === k) || c[0]; return Object.assign(w.slice(0, 4), { old: ok === k ? null : ok }); }).filter(Boolean) }); });
@@ -486,7 +487,6 @@ function renderLvl() {
 /* ---------- kelime kartları ---------- */
 /* Ekranda ve seste her kelimenin yalnız tek hâli çıkar: çoğul, dişil ve çekimler ("die Mutter, die Mütter" → "die Mutter") atılır.
    Kimlik (id) listedeki tam yazımdan kurulmaya devam eder, yoksa kayıtlı ilerleme kaybolur. "…" içeren kalıplar bölünmez. */
-const kTek = w => /…|^Madame, Monsieur$/.test(w) ? w.replace(/ \([^)]*, [^)]*\)$/, "") : w.replace(/ \((?!adjectif|en début|a disease)[^)]*\)$/, "").replace(/, .*$/, "");
 const deckWords = d => d.topics.flatMap(t => t.w.map(([w, tr, def, ex]) => ({ id: t.k + "/" + w, t: t.k, w: kTek(w), tr, def, ex })));
 /* Öğrenilen kelime: bitirilen derslerin bütün kelimeleri (ve kartlarda 3 kez bilinenler), zayıf kelime listesindekiler hariç. */
 const deckProg = d => {
@@ -825,6 +825,8 @@ function renderKel() {
 }
 /* ---------- dört beceri dersleri: ders/ders.js ortadaki alana yerleşir, sol yol ve sağ sütun aynı kalır ---------- */
 const yTop = (label, p, count, exit) => kTop(label, p, count, exit).replace('<button class="rnd kexit" type="button" data-kact="exit"', m => kMuteBtn() + m);
+/* ders kelimesi tek hâliyle gelir ("die Mutter"), kutudaki kimlik destedeki hâldir ("die Mutter, die Mütter") */
+const kTekId = (d, k) => Object.fromEntries((d.topics.find(t => t.k === k) || { w: [] }).w.map(w => [kTek(w[0]), k + "/" + w[0]]));
 const yHooks = d => ({
   IC, muted: () => kMute, tone: kTone, top: yTop,
   head: k => { const ti = d.topics.findIndex(t => t.k === k), t = d.topics[ti], L = kLessons(d, t); return kTop(_("Konu {a} / {b}", { a: ti + 1, b: d.topics.length }) + " · " + esc(t.name), Math.round(L.filter((x, i) => kLesDone(d, t, i)).length / L.length * 100)); },
@@ -832,7 +834,7 @@ const yHooks = d => ({
   at: (k, i) => { const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; KV.sel = { ti, li: i >= n ? -1 : i }; KV.open[ti] = true; ySides(d); },
   goto: (k, i) => { const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; window.DERS.exit(); KV.sel = { ti, li: i >= n ? -1 : i }; KV.open[ti] = true; renderKel(); yView(); },
   ans: ok => { kLog(); return ok ? xpAdd(XP.ok) : 0; }, won: xp => kXpWon({ xp }), view: yView, sides: () => ySides(d),
-  done: r => { const K = KD(d); let xp = 0; if (r.topic && r.words) { const b = (st.words = st.words || {})[d.id] = (st.words || {})[d.id] || {}; r.words.forEach(w => { const id = r.topic + "/" + w; if (kWords(d)[id]) b[id] = Math.max(b[id] || 0, 3); }); }
+  done: r => { const K = KD(d); let xp = 0; if (r.topic && r.words) { const b = (st.words = st.words || {})[d.id] = (st.words || {})[d.id] || {}; r.words.forEach(w => { const id = (kTekId(d, r.topic) || {})[w] || r.topic + "/" + w; if (kWords(d)[id]) b[id] = Math.max(b[id] || 0, 3); }); }
     if (r.test) { const p = K.tst[r.topic] || {}; K.tst[r.topic] = { pass: !!p.pass || r.pass, best: Math.max(p.best || 0, r.pct), tries: (p.tries || 0) + 1, last: { c: r.ok, n: r.n, pct: r.pct, ts: Date.now() }, need: [] }; if (r.first) xp = xpAdd(XP.topic); }
     else if (r.first || r.rev) xp = xpAdd(XP.les);
     K.t = Date.now(); KV.sel = null; save(); return xp; }

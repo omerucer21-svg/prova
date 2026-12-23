@@ -6,3 +6,4 @@
 - Denemek için bütün kilitleri açan adres: `/prova/?acik=1#k-en-a1` (dersler Akademi'nin içinde, app.js `renderYeni`)
 - İlerleme `prova.ders` anahtarında durur; app.js `syncDers` ile hesaba gider (account.js `mergeDers`).
 - Yeni konu ya da seviye ekleyince `seviyeler.js`'e yaz, `node araclar/ders-dizin.js` çalıştır (soldaki ders listesi `dizin.js`'ten gelir) ve sw.js `CACHE` sayısını artır.
+- Dile bağlı ayarlar (ses, konuşma tanıma, yazılar, cevap karşılaştırma) `ders.js` içindeki `LX`, `normEn` / `normDe`. Almancada isimler artikeliyle yazılır (`die Mutter|anne|…`); kelime, `words/de-*.js` destesindeki tek hâliyle aynı olmalı ki eski ilerleme taşınsın.
