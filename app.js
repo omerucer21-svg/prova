@@ -6,11 +6,12 @@ if (/[?&]shot\b/.test(location.search)) document.documentElement.classList.add("
 const SETS = Object.fromEntries((window.PROVA_SETS || []).map(s => [s.id, s]));
 const DECKS = Object.fromEntries((window.PROVA_DECKS || []).map(d => [d.id, d]));
 const kTek = w => /…|^Madame, Monsieur$/.test(w) ? w.replace(/ \([^)]*, [^)]*\)$/, "") : w.replace(/ \((?!adjectif|en début|a disease)[^)]*\)$/, "").replace(/, .*$/, "");
-/* Dört beceri dersleri (ders/): dizini hazır olan seviyelerde Akademi bu dersleri gösterir. Anlatım Türkçe olduğu için yalnızca Türkçe arayüzde.
+/* Dört beceri dersleri (ders/): dizini hazır olan seviyelerde Akademi bu dersleri gösterir. İngilizce arayüzde yalnız İngilizce anlatımı hazır olan seviyeler (DIZIN_EN) yeni düzende açılır, diğerleri eski derslerle kalır.
    Konunun kelimeleri yeni dağılıma göre toplanır; listelerden gelen kelimelerin eski kimliği w[4] içindedir (kelime kutusu taşınsın diye). */
+if (window._add) window._add("en", {"{l} dersleri": "{l} lessons", "Ders alanı": "Lesson area", "Dersler yüklenemedi": "The lessons could not be loaded", "İnternet bağlantını kontrol edip sayfayı yenile.": "Check your internet connection and reload the page.", "{l} denemesi {n}": "{l} mock exam {n}", "{n} dk": "{n} min", "Günlük tekrar": "Daily review", "Bugün {n} kelime ve cümle seni bekliyor, yaklaşık 10 dakika.": "{n} words and sentences are waiting for you today, about 10 minutes.", "Bugünün tekrarı bitti. Yarın yenileri gelir.": "Today's review is done. New ones come tomorrow.", "Bitirdiğin derslerin kelimeleri ve cümleleri ertesi günden başlayarak buraya gelir.": "Words and sentences from the lessons you finish appear here from the next day.", "Tekrara başla": "Start the review"});
 const YNI = d => (d && d.yeni) || null;
-if (window.PROVA_UI !== "en" && window.DERS && window.SEVIYE && window.DIZIN) Object.keys(window.SEVIYE).forEach(id => {
-  const d = DECKS[id], z = window.DIZIN[id]; if (!d || !z) return; const all = {}; d.topics.forEach(t => t.w.forEach(w => { [...new Set([w[0], kTek(w[0])])].forEach(n => (all[n] = all[n] || []).push([t.k, w])); }));
+if (window.DERS && window.SEVIYE && window.DIZIN) Object.keys(window.SEVIYE).forEach(id => {
+  const d = DECKS[id], z = (window.PROVA_UI === "en" ? window.DIZIN_EN || {} : window.DIZIN)[id]; if (!d || !z) return; const all = {}; d.topics.forEach(t => t.w.forEach(w => { [...new Set([w[0], kTek(w[0])])].forEach(n => (all[n] = all[n] || []).push([t.k, w])); }));
   d.eski = d.topics;
   d.topics = window.SEVIYE[id].topics.map(k => { const old = d.topics.find(t => t.k === k) || {}, names = z.t[k].l.flatMap(l => l[3] || []);
     return Object.assign({}, old, { k, name: z.t[k].n, w: names.map(n => { const c = all[n]; if (!c) return null; const [ok, w] = c.find(x => x[0] === k) || c[0]; return Object.assign(w.slice(0, 4), { old: ok === k ? null : ok }); }).filter(Boolean) }); });
@@ -861,16 +862,16 @@ function renderYeni(d, host) {
   const L = LANGS[d.lang]; pendingRev = null; yMove(d);
   if (host.dataset.y === d.id && $("#dersm")) { ySides(d); if (host.dataset.ok && !window.DERS.busy()) yShow(d); return; }
   host.dataset.y = d.id; delete host.dataset.ok;
-  host.innerHTML = crumb([[L.name, "#" + d.lang], [d.level + " dersleri"]]) + `<h1 class="sr">${_("Akademi")} · ${esc(L.name)} ${esc(d.level)}</h1>
-    <div class="kac">${kLeft(d)}<section class="kc" aria-label="Ders alanı"><div class="ders" id="dersm"></div></section>${kRight(d)}</div>`;
-  const el = $("#dersm"); window.DERS.mount(el, d.id, yHooks(d)).then(() => { if (el.isConnected) { host.dataset.ok = "1"; yShow(d); ySides(d); } }, () => { if (el.isConnected) { delete host.dataset.y; el.innerHTML = `<div class="khome"><h2>Dersler yüklenemedi</h2><p class="mut">İnternet bağlantını kontrol edip sayfayı yenile.</p></div>`; } });
+  host.innerHTML = crumb([[L.name, "#" + d.lang], [_("{l} dersleri", { l: d.level })]]) + `<h1 class="sr">${_("Akademi")} · ${esc(L.name)} ${esc(d.level)}</h1>
+    <div class="kac">${kLeft(d)}<section class="kc" aria-label="${_("Ders alanı")}"><div class="ders" id="dersm"></div></section>${kRight(d)}</div>`;
+  const el = $("#dersm"); window.DERS.mount(el, d.id, yHooks(d)).then(() => { if (el.isConnected) { host.dataset.ok = "1"; yShow(d); ySides(d); } }, () => { if (el.isConnected) { delete host.dataset.y; el.innerHTML = `<div class="khome"><h2>${_("Dersler yüklenemedi")}</h2><p class="mut">${_("İnternet bağlantını kontrol edip sayfayı yenile.")}</p></div>`; } });
 }
 function kFocus() { const el = $("#kelv #knext") || $("#kelv .stb .stw") || $("#kelv .kopt:not([disabled])") || $("#kelv .kc .btn"); if (el) el.focus({ preventScroll: true }); }
 
 /* seviye sonu denemeleri: bütün konular geçilince açılır */
 function yExams(d, pos) {
   const ex = window.DERS.db.ex || {}, op = pos.done || yAcik;
-  return YNI(d).ex.map((n, i) => { const r = ex[d.id + "-" + (i + 1)], ok = r && r.pass; return `<li class="kt ${ok ? "done" : op ? "" : "lock"}"><button type="button" class="ktb" data-kact="yex" data-n="${i + 1}"${op ? "" : " disabled"}><span class="kn">${ok ? IC.ok : KI.flag}</span><span class="kx"><b>${esc(d.level)} denemesi ${i + 1}</b><small>${r ? `En iyi: %${r.best}` : op ? esc(n) : "Bütün konuları geçince açılır"}</small></span>${op ? "" : `<span class="klk">${KI.lock}</span>`}</button></li>`; }).join("");
+  return YNI(d).ex.map((n, i) => { const r = ex[d.id + "-" + (i + 1)], ok = r && r.pass; return `<li class="kt ${ok ? "done" : op ? "" : "lock"}"><button type="button" class="ktb" data-kact="yex" data-n="${i + 1}"${op ? "" : " disabled"}><span class="kn">${ok ? IC.ok : KI.flag}</span><span class="kx"><b>${_("{l} denemesi {n}", { l: esc(d.level), n: i + 1 })}</b><small>${r ? _("En iyi: %{p}", { p: r.best }) : op ? esc(n) : _("Bütün konuları geçince açılır")}</small></span>${op ? "" : `<span class="klk">${KI.lock}</span>`}</button></li>`; }).join("");
 }
 function kLeft(d) {
   const L = LANGS[d.lang], S2 = kStats(d), pos = kPos(d), others = Object.values(DECKS).filter(x => x.lang === d.lang);
@@ -881,7 +882,7 @@ function kLeft(d) {
     const tst = kTest(d, t), tOpen = kTestOpen(d, ti);
     const sel = KV.sel || (pos.done ? {} : pos), now = (ti2, li2) => sel.ti === ti2 && sel.li === li2;
     const les = exp ? `<ol class="kls">${Ls.map((ids, li) => { const dn = kLesDone(d, t, li), op = kLesOpen(d, ti, li);
-        return `<li><button type="button" class="kli${dn ? " done" : !op ? " lock" : ""}${now(ti, li) ? " on" : ""}" data-kact="les" data-ti="${ti}" data-li="${li}"${op ? "" : " disabled"}${now(ti, li) ? ' aria-current="step"' : ""}><span class="kd">${dn ? IC.ok : op ? li + 1 : KI.lock}</span><span class="kx">${kLesName(d, t, li)}<small>${dn ? _("Tamamlandı") : ids.yeni ? `${window.DERS_TUR[ids.yeni[0]]} · ${ids.yeni[2]} dk` : ids.sent ? _("{n} cümle", { n: ids.length }) : _("{n} kelime", { n: ids.length })}</small></span></button></li>`; }).join("")}
+        return `<li><button type="button" class="kli${dn ? " done" : !op ? " lock" : ""}${now(ti, li) ? " on" : ""}" data-kact="les" data-ti="${ti}" data-li="${li}"${op ? "" : " disabled"}${now(ti, li) ? ' aria-current="step"' : ""}><span class="kd">${dn ? IC.ok : op ? li + 1 : KI.lock}</span><span class="kx">${kLesName(d, t, li)}<small>${dn ? _("Tamamlandı") : ids.yeni ? `${window.DERS_TUR[ids.yeni[0]]} · ${_("{n} dk", { n: ids.yeni[2] })}` : ids.sent ? _("{n} cümle", { n: ids.length }) : _("{n} kelime", { n: ids.length })}</small></span></button></li>`; }).join("")}
         <li><button type="button" class="kli kte${done ? " done" : !tOpen ? " lock" : ""}${now(ti, -1) ? " on" : ""}" data-kact="test" data-ti="${ti}"${tOpen ? "" : " disabled"}${now(ti, -1) ? ' aria-current="step"' : ""}><span class="kd">${done ? IC.ok : tOpen ? KI.flag : KI.lock}</span><span class="kx">${_("Konu sonu testi")}<small>${tst ? _("En iyi: %{p}", { p: tst.best }) : _("%{p} ile geçilir", { p: K_PASS })}</small></span></button></li></ol>` : "";
     return `<li class="kt ${cls}"><button type="button" class="ktb" data-kact="topen" data-ti="${ti}"${open ? ` aria-expanded="${!!exp}"` : ' disabled'}>
         <span class="kn">${done ? IC.ok : ti + 1}</span><span class="kx"><b>${esc(t.name)}</b><small>${esc(sub)}${done ? " " + IC.ok : ""}</small></span>${cur ? `<em class="know">${_("Şimdi")}</em>` : ""}${!open ? `<span class="klk">${KI.lock}</span>` : `<span class="kcv">${KI.down}</span>`}</button>${les}</li>`;
@@ -1023,8 +1024,8 @@ function kRevCards(d, rev, shown) {
 }
 function yRev(d) {
   const n = window.DERS.due(d.id), all = window.DERS.learned(d.id);
-  return `<section class="kcard${n ? " krev" : ""}"><h2 class="kch2">${KI.rep}<span>Günlük tekrar</span><em${n ? "" : ' class="okb"'}>${n}</em></h2>
-      <p class="mut">${n ? `Bugün ${Math.min(n, 25)} kelime ve cümle seni bekliyor, yaklaşık 10 dakika.` : all ? "Bugünün tekrarı bitti. Yarın yenileri gelir." : "Bitirdiğin derslerin kelimeleri ve cümleleri ertesi günden başlayarak buraya gelir."}</p>${n ? `<p class="kgo"><button class="btn" type="button" data-kact="yrev">Tekrara başla</button></p>` : ""}</section>`;
+  return `<section class="kcard${n ? " krev" : ""}"><h2 class="kch2">${KI.rep}<span>${_("Günlük tekrar")}</span><em${n ? "" : ' class="okb"'}>${n}</em></h2>
+      <p class="mut">${n ? _("Bugün {n} kelime ve cümle seni bekliyor, yaklaşık 10 dakika.", { n: Math.min(n, 25) }) : all ? _("Bugünün tekrarı bitti. Yarın yenileri gelir.") : _("Bitirdiğin derslerin kelimeleri ve cümleleri ertesi günden başlayarak buraya gelir.")}</p>${n ? `<p class="kgo"><button class="btn" type="button" data-kact="yrev">${_("Tekrara başla")}</button></p>` : ""}</section>`;
 }
 function kRight(d) {
   const p = st.profile || {}, A = window.PROVA_ACC, m = (A && A.user && A.user.user_metadata) || {}, name = p.name || m.full_name || m.name || "";

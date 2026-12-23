@@ -7,3 +7,4 @@
 - İlerleme `prova.ders` anahtarında durur; app.js `syncDers` ile hesaba gider (account.js `mergeDers`).
 - Yeni konu ya da seviye ekleyince `seviyeler.js`'e yaz, `node araclar/ders-dizin.js` çalıştır (soldaki ders listesi `dizin.js`'ten gelir) ve sw.js `CACHE` sayısını artır.
 - Dile bağlı ayarlar (ses, konuşma tanıma, yazılar, cevap karşılaştırma) `ders.js` içindeki `LX`, `normEn` / `normDe`. Almancada isimler artikeliyle yazılır (`die Mutter|anne|…`); kelime, `words/de-*.js` destesindeki tek hâliyle aynı olmalı ki eski ilerleme taşınsın.
+- İngilizce anlatım: `ders/<seviye>/en.json` (konu → {Türkçe metin: İngilizcesi}). Konuda Türkçe bir metni değiştirirsen en.json'daki karşılığını da değiştir, sonra `node araclar/ders-en.js` ve `node araclar/ders-dizin.js` çalıştır. en.json'u olan seviye İngilizce arayüzde yeni düzende açılır, olmayan eski derslerle kalır.

@@ -12,5 +12,8 @@ for (const [lv, L] of Object.entries(w.SEVIYE)) {
   const E = x => { o.ex[x.n - 1] = x.title; };
   for (const f of L.topics.concat(Array.from({ length: L.exams }, (_, i) => "deneme" + (i + 1)))) new Function("K", "KX", "E", fs.readFileSync(`${root}/${lv}/${f}.js`, "utf8"))(K, KX, E);
 }
-fs.writeFileSync(root + "/dizin.js", "/* araclar/ders-dizin.js üretir, elle değiştirme */\nwindow.DIZIN = " + JSON.stringify(out) + ";\n");
+/* İngilizce anlatımı (en.json) hazır seviyeler: aynı dizin, adlar İngilizce */
+const en = {}; for (const lv of Object.keys(out)) { const f = `${root}/${lv}/en.json`; if (!fs.existsSync(f)) continue; const T = JSON.parse(fs.readFileSync(f, "utf8")), tr = (k, s) => (T[k] || {})[s] || s;
+  en[lv] = { t: Object.fromEntries(Object.entries(out[lv].t).map(([k, t]) => [k, { n: tr(k, t.n), l: t.l.map(l => [l[0], tr(k, l[1]), ...l.slice(2)]) }])), ex: out[lv].ex.map((n, i) => tr("deneme" + (i + 1), n)) }; }
+fs.writeFileSync(root + "/dizin.js", "/* araclar/ders-dizin.js üretir, elle değiştirme */\nwindow.DIZIN = " + JSON.stringify(out) + ";\nwindow.DIZIN_EN = " + JSON.stringify(en) + ";\n");
 console.log(Object.entries(out).map(([k, v]) => `${k}: ${Object.keys(v.t).length} konu, ${Object.values(v.t).reduce((n, t) => n + t.l.length + 1, 0)} ders, ${v.ex.length} deneme`).join("\n"));

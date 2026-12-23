@@ -6,9 +6,174 @@
 const LV = window.SEVIYE; let app = null, H = null; const live = { set textContent(t) {} };
 const KEY = "prova.ders", OPEN = /[?&]acik=1/.test(location.search);
 /* dile bağlı her şey burada: ses, konuşma tanıma, yazılar, cevap karşılaştırma */
+/* Ders ekranının yazıları: kaynak Türkçe, İngilizce arayüzde EN sözlüğü (ders içeriğinin İngilizcesi ders/<seviye>/en.js) */
+const UI = window.PROVA_UI === "en" ? "en" : "tr", EN = {"İngilizcesi hangisi?":"Which is the English?",
+  "Bu cümleyi İngilizce kur":"Build this sentence in English",
+  "İngilizcesini kendin yaz":"Write it in English yourself",
+  "Cümleyi İngilizce yaz · Yazma":"Write the sentence in English · Writing",
+  "Almancası hangisi?":"What is it in German?",
+  "Bu cümleyi Almanca kur":"Build this sentence in German",
+  "Almancasını kendin yaz":"Write it in German yourself",
+  "Cümleyi Almanca yaz · Yazma":"Write the sentence in German · Writing",
+  "{l} denemesi {n}":"{l} mock exam {n}",
+  "Konu {n}":"Topic {n}",
+  "{n} kelime. Önce kartlarla tanı, sonra sorularla pekiştir. Yanlış yaptığın kelime dersin sonunda yeniden sorulur.":"{n} words. Meet them on cards first, then practise with questions. Words you get wrong come back at the end of the lesson.",
+  "{n} soru: okuma, dinleme, yazma ve konuşma. %{p} ile geçilir, her beceriden en az 1 doğru gerekir.":"{n} questions: reading, listening, writing and speaking. The pass mark is {p}%, with at least 1 correct answer in each skill.",
+  "yaklaşık {n} dk":"about {n} min",
+  "Ders {a} / {b}":"Lesson {a} / {b}",
+  "Rolün: {w}":"Your role: {w}",
+  "{n} kelime":"{n} words",
+  "En az {a} cümle (sende {b})":"At least {a} sentences (you have {b})",
+  "{a} kelime civarı (sende {b})":"About {a} words (you have {b})",
+  "Asıl cümle: {s}":"The sentence: {s}",
+  "Duyulan:":"I heard:",
+  "Doğrusu:":"Correct:",
+  "Doğru cevap:":"Correct answer:",
+  "{n} tekrarın {k} tanesini ilk denemede bildin. Yanlışlar yarın yeniden gelir.":"You got {k} of {n} right first time. The ones you missed come back tomorrow.",
+  "{l} denemesini geçtin":"You passed the {l} mock exam",
+  "{n} dakika":"{n} min",
+  "Geçmek için toplamda %{p} ve her beceriden en az 1 doğru gerekir. Sorular her denemede değişir.":"To pass you need {p}% overall and at least 1 correct answer in each skill. The questions change every time.",
+  "{d} dersine dön":"Back to the {d} lesson",
+  "{n} adımın {k} tanesini ilk denemede bildin.":"You got {k} of {n} steps right first time.",
+  "Kontrol listesinin %{p}'i tamam.":"You completed {p}% of the checklist.",
+  "Sıradaki: {d}":"Next: {d}",
+  "Cümleler ve “I” büyük harfle":"Capital letters at the start of sentences and for “I”",
+  "Cümle büyük harfle başlar, sonuna nokta ya da soru işareti konur.":"A sentence starts with a capital letter and ends with a full stop or question mark.",
+  "Cümleler büyük harfle başlıyor":"Sentences start with a capital letter",
+  "Cümle ve bütün isimler büyük harfle başlar, cümlenin sonuna nokta ya da soru işareti konur.":"The sentence and every noun start with a capital letter, and the sentence ends with a full stop or question mark.",
+  "Dinlerken metni takip et, okunan cümle işaretlenir. Bir cümleyi tek başına dinlemek için yanındaki hoparlöre dokun.":"Follow the text while you listen; the line being read is highlighted. To hear one line on its own, tap the speaker next to it.",
+  "Önce metne bakmadan dinle. Takılırsan metni aç.":"Listen without the text first. If you get stuck, open it.",
+  "Isınma: Karışan mesajın cümlelerini sırayla seç.":"Warm-up: tap the sentences of the mixed-up message in order.",
+  "Konu testi":"Topic test",
+  "Kelime":"Words",
+  "Gramer":"Grammar",
+  "Cümle kurma":"Sentence building",
+  "Okuma":"Reading",
+  "Dinleme":"Listening",
+  "Konuşma":"Speaking",
+  "Yazma":"Writing",
+  "Günlük tekrar":"Daily review",
+  "Seviye denemesi":"Mock exam",
+  "Mikrofona izin verilmedi. Adres çubuğundan izin ver ya da bu adımı geç.":"The microphone is blocked. Allow it in the address bar or skip this step.",
+  "Bu tarayıcı konuşma tanımaya izin vermiyor. Chrome'da dene ya da geç.":"This browser doesn't allow speech recognition. Try Chrome or skip.",
+  "Konuşma tanıma için internet gerekiyor.":"Speech recognition needs an internet connection.",
+  "Mikrofon bulunamadı.":"No microphone found.",
+  "Ses duyulmadı. Düğmeye basıp biraz daha yüksek sesle söyle.":"I didn't hear anything. Press the button and speak a little louder.",
+  "Ne demek?":"What does it mean?",
+  "Dinle, hangisi?":"Listen. Which one is it?",
+  "Boşluğu doldur":"Fill in the gap",
+  "Tekrar: önceki kelimeler":"Review: earlier words",
+  "Cümlede kullan":"Use it in a sentence",
+  "Artikeli hangisi?":"Which article?",
+  "Metne göre cevapla":"Answer from the text",
+  "Dinlediğine göre cevapla":"Answer from what you heard",
+  "Mesaj yaz":"Write a message",
+  "Devam et":"Continue",
+  "Doğru!":"Correct!",
+  "Yanlış":"Wrong",
+  "Dinle":"Play",
+  "Seçenekler":"Options",
+  "Almanca harfler":"German letters",
+  "Cümle başlangıçları":"Sentence starters",
+  "Önce kuralı oku, sonra boşlukları doldur.":"Read the rule first, then fill in the gaps.",
+  "Kelimeleri dizerek cümle kur, sonra kendi cümleni yaz.":"Put the words in order to build sentences, then write your own.",
+  "Kısa metni oku, soruları cevapla.":"Read the short text and answer the questions.",
+  "Diyaloğu metniyle birlikte dinle, soruları cevapla.":"Listen to the dialogue with its text and answer the questions.",
+  "Dinleyip tekrar et, sonra karşılıklı konuş, en son kendini anlat.":"Listen and repeat, then have a conversation, and finally talk about yourself.",
+  "Kendi metnini yaz, kontrol listesi ve örnekle karşılaştır.":"Write your own text and compare it with the checklist and the example.",
+  "Tamamlandı":"Completed",
+  "Sıradaki hedef":"Next goal",
+  "Konu sonu testi":"Topic test",
+  "Bu dersin kelimelerine göz at":"See the words in this lesson",
+  "Testi başlat":"Start the test",
+  "Derse başla":"Start the lesson",
+  "Bu ders, önceki ders bitince açılır.":"This lesson opens when you finish the one before it.",
+  "Cümleyi dinle":"Hear the sentence",
+  "Sıradaki":"Next",
+  "Alıştırmaya geç":"Go to the practice",
+  "Bütün mesajı göster":"Show the whole text",
+  "Diyaloğu dinle":"Play the dialogue",
+  "Yavaş dinle":"Play slowly",
+  "Metni göster":"Show the text",
+  "Metinde işaretli.":"Highlighted in the text.",
+  "Dinlediğin metin":"What you heard",
+  "Kurduğun cümle":"Your sentence",
+  "Kelimelere sırayla dokun":"Tap the words in order",
+  "Cümlen":"Your sentence",
+  "Cümleni yaz":"Write your sentence",
+  "İpucu":"Hint",
+  "Kontrol et":"Check",
+  "Yardımcı kelimeler":"Helpful words",
+  "Sesli dinle":"Listen",
+  "Sorulara geç":"Go to the questions",
+  "Yavaş":"Slow",
+  "Durdur":"Stop",
+  "Türkçesini gizle":"Hide English",
+  "Türkçesini göster":"Show English",
+  "Cümleyi sesli söyle · Konuşma":"Say the sentence out loud · Speaking",
+  "Cümleyi göster (puan yarıya iner)":"Show the sentence (half marks)",
+  "Dinle ve tekrar et":"Listen and repeat",
+  "Yeniden dinle":"Listen again",
+  "Sen":"You",
+  "Cümleyi göster":"Show the sentence",
+  "Kendin anlat":"Your turn to talk",
+  "Kaydet":"Record",
+  "Örneği oku ve dinle":"Read and hear the example",
+  "Dersi bitir":"Finish the lesson",
+  "Kaydını dinle ve söylediklerini yukarıda işaretle.":"Play your recording and tick what you said above.",
+  "Isınma":"Warm-up",
+  "Mesajın cümlelerini sırayla seç":"Tap the sentences of the message in order",
+  "Mesaj burada oluşacak.":"The message will appear here.",
+  "Bu cümle sıradaki değil. Selam başta, isim sonda olur.":"That isn't the next sentence. The greeting comes first and the name last.",
+  "Kendi mesajına geç":"Go to your own message",
+  "Metnin":"Your text",
+  "Buraya yaz":"Write here",
+  "Bir soru sordun":"You asked a question",
+  "Kontrol listesi":"Checklist",
+  "Bu liste gramer hatalarını yakalamaz. Metnini aşağıdaki örnekle karşılaştır.":"This list doesn't catch grammar mistakes. Compare your text with the example below.",
+  "Örnek":"Example",
+  "Yeniden kontrol et":"Check again",
+  "Bu tarayıcı ses kaydedemiyor. Yine de sesli söyle, sonra örnekle karşılaştır.":"This browser can't record sound. Say it out loud anyway, then compare with the example.",
+  "Yeniden kaydet":"Record again",
+  "Kaydı bitir":"Stop recording",
+  "Kayıt sürüyor. Kayıt yalnızca bu cihazda kalır, sayfayı kapatınca silinir.":"Recording. It stays on this device only and is deleted when you close the page.",
+  "Konuşma tanımayı tarayıcın yapar, sesin onun hizmetine gönderilebilir.":"Your browser does the speech recognition and may send your voice to its own service.",
+  "Mikrofonsuz geç":"Skip without microphone",
+  "Geç":"Skip",
+  "Bu tarayıcıda konuşma tanıma yok. Kendini kaydet ve asıl cümleyle karşılaştır. Puan verilmez.":"This browser has no speech recognition. Record yourself and compare with the sentence. No marks are given.",
+  "Yeniden söyle":"Say it again",
+  "Konuş":"Speak",
+  "Dinliyorum…":"Listening…",
+  "Duyamadım":"I didn't hear you",
+  "Konuşma tanıma çalışmadı. Yeniden dene ya da geç.":"Speech recognition didn't work. Try again or skip.",
+  "Anlaşıldı":"Understood",
+  "Tam anlaşılmadı":"Not quite clear",
+  "Doğrusunu dinle":"Hear it correctly",
+  "Yola dön":"Back to the path",
+  "Tekrar bitti":"Review finished",
+  "Geçme sınırının altındasın":"You are below the pass mark",
+  "Toplam":"Total",
+  "Geçmek için toplamda %60 ve her beceride en az %50 gerekir.":"To pass you need 60% overall and at least 50% in each skill.",
+  "Ölçülmeyen beceriler mikrofonla çözülünce ölçülür.":"Skills that were not measured are scored when you use a microphone.",
+  "Bu, Prova'nın kendi denemesidir, resmî sınav sonucu değildir. Yazmada yalnızca uzunluk, noktalama ve istenen konular ölçülür.":"This is Prova's own mock exam, not an official exam result. For writing, only length, punctuation and the required points are measured.",
+  "Tebrikler, konuyu geçtin!":"Well done, you passed the topic!",
+  "Bu sefer baraja ulaşamadın":"Not quite this time",
+  "Konuşma ölçülmedi. Testi mikrofonla çözersen dört beceri de tamamlanır.":"Speaking was not measured. Take the test with a microphone to complete all four skills.",
+  "Dört beceriyi de kazandın.":"You have all four skills.",
+  "Sıradaki konuya geç":"Go to the next topic",
+  "Testi yeniden çöz":"Take the test again",
+  "Ders tamamlandı!":"Lesson complete!",
+  "Konuşma adımları puanlanmadı.":"The speaking steps were not scored.",
+  "Konu sonu testine geç":"Go to the topic test",
+  "Dersler yükleniyor…":"Loading lessons…"};
+const tx = (s, v) => { let t = UI === "en" && EN[s] || s; if (v) t = t.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); return t; }, yz = p => UI === "en" ? p + "%" : "%" + p;
+/* İçerik çevirisi: konu dosyası Türkçe kurulur, sonra bütün Türkçe metinler sözlükten değişir; kelime anlamı desteden gelir */
+let TRM = null; const swap = (o, m) => typeof o === "string" ? (Object.prototype.hasOwnProperty.call(m, o) ? m[o] : o) : Array.isArray(o) ? o.map(x => swap(x, m)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, x]) => [k, swap(x, m)])) : o;
+const toEn = (o, k) => { if (!TRM) return o; const r = swap(o, TRM.t[k] || {}); if (r.words) Object.keys(r.words).forEach(w => { if (TRM.w[w]) r.words[w][1] = TRM.w[w]; }); return r; };
+window.KT = x => { TRM = x; };
 let LG = "en"; const LX = {
-  en: { loc: "en-GB", gb: /gb/i, say: "İngilizce", poss: "İngilizcesi", caps: "Cümleler ve “I” büyük harfle", low: /(^|\s)i(\s|')/, nit: "Cümle büyük harfle başlar, sonuna nokta ya da soru işareti konur." },
-  de: { loc: "de-DE", gb: /de-de/i, say: "Almanca", poss: "Almancası", caps: "Cümleler büyük harfle başlıyor", low: /(?!)/, nit: "Cümle ve bütün isimler büyük harfle başlar, cümlenin sonuna nokta ya da soru işareti konur." } };
+  en: { loc: "en-GB", gb: /gb/i, ask: "İngilizcesi hangisi?", mk: "Bu cümleyi İngilizce kur", ty: "İngilizcesini kendin yaz", tyt: "Cümleyi İngilizce yaz · Yazma", caps: "Cümleler ve “I” büyük harfle", low: /(^|\s)i(\s|')/, nit: "Cümle büyük harfle başlar, sonuna nokta ya da soru işareti konur." },
+  de: { loc: "de-DE", gb: /de-de/i, ask: "Almancası hangisi?", mk: "Bu cümleyi Almanca kur", ty: "Almancasını kendin yaz", tyt: "Cümleyi Almanca yaz · Yazma", caps: "Cümleler büyük harfle başlıyor", low: /(?!)/, nit: "Cümle ve bütün isimler büyük harfle başlar, cümlenin sonuna nokta ya da soru işareti konur." } };
 const X = () => LX[LG], AR = /^(der|die|das) /, LT = "A-Za-zÄÖÜäöüß";
 const bare = w => LG === "de" ? w.replace(AR, "") : w;
 let DB = { t: {}, rev: {}, ex: {}, days: {} }, D = null, W = null, P = null, V0 = null, VK = "", TOP = {}, EXM = {};
@@ -23,18 +188,18 @@ function expand(x) { /* kısa biçim -> dersler */
   const words = {}, les = [], groups = x.w.trim().split(/\n\s*\n/).map(g => { const R = rows(g), h = R.shift(); R.forEach(q => { words[q[0]] = q; }); return { type: "kelime", title: h[0], scene: h[1], min: 8, w: R.map(q => q[0]) }; });
   const g = Object.assign({ type: "gramer", min: 10 }, x.g), c = { type: "cumle", title: x.c.title, scene: x.c.scene, min: 10, build: rows(x.c.b), write: rows(x.c.y).map(q => [q[0], q[1].split(";").map(z => z.trim()), q[2]]) };
   const rd = Object.assign({}, x.r, { type: "okuma", min: x.r.min || 8, gloss: x.r.gloss.split(";").map(z => z.split("=")), qs: qrows(x.r.qs) }), ln = lineRows(x.l.lines);
-  const li = { type: "dinleme", title: x.l.title, scene: x.l.scene, min: x.l.min || 9, lines: ln, qs: qrows(x.l.qs).map(q => [q[0], q[1], q[2], +q[3]]), intro: x.l.intro || (V0.listen === "acik" ? "Dinlerken metni takip et, okunan cümle işaretlenir. Bir cümleyi tek başına dinlemek için yanındaki hoparlöre dokun." : "Önce metne bakmadan dinle. Takılırsan metni aç.") };
+  const li = { type: "dinleme", title: x.l.title, scene: x.l.scene, min: x.l.min || 9, lines: ln, qs: qrows(x.l.qs).map(q => [q[0], q[1], q[2], +q[3]]), intro: x.l.intro || (V0.listen === "acik" ? tx("Dinlerken metni takip et, okunan cümle işaretlenir. Bir cümleyi tek başına dinlemek için yanındaki hoparlöre dokun.") : tx("Önce metne bakmadan dinle. Takılırsan metni aç.")) };
   const s0 = x.s, sp = { type: "konusma", title: s0.title, scene: s0.scene, min: 12, repeat: rows(s0.rep), role: { who: s0.me, other: s0.other, g: s0.g || "f", say: rows(s0.role) }, own: { task: s0.own[0], points: s0.own[1], starts: s0.own[2], sample: s0.own[3] } };
-  const wr = { type: "yazma", title: x.y.title, scene: x.y.scene, min: x.y.min || 12, order: x.y.order && { task: "Isınma: Karışan mesajın cümlelerini sırayla seç.", lines: x.y.order }, task: x.y.task, points: x.y.points, starts: x.y.starts, must: x.y.must, sample: x.y.sample, min_w: x.y.min_w || V0.words, min_s: x.y.min_s || 5 };
+  const wr = { type: "yazma", title: x.y.title, scene: x.y.scene, min: x.y.min || 12, order: x.y.order && { task: tx("Isınma: Karışan mesajın cümlelerini sırayla seç."), lines: x.y.order }, task: x.y.task, points: x.y.points, starts: x.y.starts, must: x.y.must, sample: x.y.sample, min_w: x.y.min_w || V0.words, min_s: x.y.min_s || 5 };
   const clip = z => z.split("~").map(k => { const m = k.trim().match(/^(f2|m2|f|m): (.+)$/); return [m[1], m[2].trim()]; });
-  const te = { type: "test", title: "Konu testi", scene: x.t.scene, min: 5, pass: 60, per: V0.per, parts: { okuma: { qs: rows(x.t.r).map(q => [q[1], q[2], q[3].split(";").map(z => z.trim()), [q[0]]]) }, dinleme: rows(x.t.l).map(q => ({ say: clip(q[0]), q: q[1], o: q[2], x: q[3].split(";").map(z => z.trim()) })), yazma: rows(x.t.y).map(q => [q[0], q[1].split(";").map(z => z.trim())]), konusma: rows(x.t.s) } };
+  const te = { type: "test", title: tx("Konu testi"), scene: x.t.scene, min: 5, pass: 60, per: V0.per, parts: { okuma: { qs: rows(x.t.r).map(q => [q[1], q[2], q[3].split(";").map(z => z.trim()), [q[0]]]) }, dinleme: rows(x.t.l).map(q => ({ say: clip(q[0]), q: q[1], o: q[2], x: q[3].split(";").map(z => z.trim()) })), yazma: rows(x.t.y).map(q => [q[0], q[1].split(";").map(z => z.trim())]), konusma: rows(x.t.s) } };
   groups.forEach((z, n) => { if (n) z.review = shuf(groups.slice(0, n).flatMap(q => q.w)).slice(0, 3); });
   les.push(groups[0], g, c); if (groups[1]) les.push(groups[1]); les.push(rd, li, ...groups.slice(2), sp, wr, te);
   return { id: VK + "-" + x.k, k: x.k, name: x.name, story: x.story, can: { okuma: x.can[0], dinleme: x.can[1], konusma: x.can[2], yazma: x.can[3] }, words, lessons: les };
 }
-window.K = x => { TOP[x.k] = expand(x); };
+window.K = x => { TOP[x.k] = toEn(expand(x), x.k); };
 window.KX = x => { const g = x.lessons.find(l => l.type === "gramer"); if (g.gaps) { g.rules[0].gaps = g.gaps.slice(0, 6); g.rules[1].gaps = g.gaps.slice(6); } x.lessons.forEach(l => { if (l.type === "yazma") l.must = [["\\bmy name\\b", "Kendini tanıttın"], ["\\b(mother|father|parents|brother|sister|husband|wife|son|daughter|children|uncle|aunt|cousin|grandmother|grandfather)\\b", "Ailenden söz ettin"]]; }); TOP[x.k] = x; };
-window.E = x => { EXM[x.n] = Object.assign(x, { r: x.r.map(z => ({ t: z.t, q: qrows(z.q) })), l: x.l.map(z => ({ t: lineRows(z.t), q: qrows(z.q) })), y: rows(x.y).map(q => [q[0], q[1].split(";").map(z => z.trim())]), s: rows(x.s) }); };
+window.E = x => { EXM[x.n] = toEn(Object.assign(x, { r: x.r.map(z => ({ t: z.t, q: qrows(z.q) })), l: x.l.map(z => ({ t: lineRows(z.t), q: qrows(z.q) })), y: rows(x.y).map(q => [q[0], q[1].split(";").map(z => z.trim())]), s: rows(x.s) }), "deneme" + x.n); };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const $ = (s, r = app) => r.querySelector(s), $$ = (s, r = app) => [...r.querySelectorAll(s)];
@@ -43,7 +208,7 @@ const I = (() => { const s = p => `<svg viewBox="0 0 24 24" aria-hidden="true">$
   okuma: s('<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>'), dinleme: s('<path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/>'),
   konusma: s('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'), yazma: s('<path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/>'), test: s('<path d="M6 21V4h11l-2 4 2 4H6"/>'),
   ok: s('<path d="m5 12.5 4.5 4.5L19 7.5"/>'), no: s('<path d="M6 6l12 12M18 6 6 18"/>'), spk: s('<path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'), x: s('<path d="M6 6l12 12M18 6 6 18"/>'), right: s('<path d="M5 12h14M13 6l6 6-6 6"/>') }; })();
-const TN = window.DERS_TUR = { kelime: "Kelime", gramer: "Gramer", cumle: "Cümle kurma", okuma: "Okuma", dinleme: "Dinleme", konusma: "Konuşma", yazma: "Yazma", test: "Konu testi", tekrar: "Günlük tekrar", deneme: "Seviye denemesi" };
+const TN = window.DERS_TUR = { kelime: tx("Kelime"), gramer: tx("Gramer"), cumle: tx("Cümle kurma"), okuma: tx("Okuma"), dinleme: tx("Dinleme"), konusma: tx("Konuşma"), yazma: tx("Yazma"), test: tx("Konu testi"), tekrar: tx("Günlük tekrar"), deneme: tx("Seviye denemesi") };
 const SK = ["okuma", "dinleme", "konusma", "yazma"];
 
 /* ---------- ses ---------- */
@@ -67,7 +232,7 @@ function say(lines, rate = 1, on) { /* lines: [[g, metin]] */
     }; next();
   });
 }
-const spk = (t, l, big) => `<button class="ksay${big ? " big" : ""}" type="button" data-say="${esc(t)}" aria-label="Dinle${l ? "" : ": " + esc(t)}">${H.IC.spk}</button>`;
+const spk = (t, l, big) => `<button class="ksay${big ? " big" : ""}" type="button" data-say="${esc(t)}" aria-label="${tx("Dinle")}${l ? "" : ": " + esc(t)}">${H.IC.spk}</button>`;
 
 /* ---------- konuşma tanıma ve kayıt ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -94,35 +259,35 @@ function hear(target) {
     r.onerror = e => end({ err: e.error }); r.onend = () => end({ err: "no-speech" }); try { r.start(); } catch (e) { end({ err: "start" }); }
   });
 }
-const ERR = { "not-allowed": "Mikrofona izin verilmedi. Adres çubuğundan izin ver ya da bu adımı geç.", "service-not-allowed": "Bu tarayıcı konuşma tanımaya izin vermiyor. Chrome'da dene ya da geç.", network: "Konuşma tanıma için internet gerekiyor.", "audio-capture": "Mikrofon bulunamadı.", "no-speech": "Ses duyulmadı. Düğmeye basıp biraz daha yüksek sesle söyle." };
+const ERR = { "not-allowed": tx("Mikrofona izin verilmedi. Adres çubuğundan izin ver ya da bu adımı geç."), "service-not-allowed": tx("Bu tarayıcı konuşma tanımaya izin vermiyor. Chrome'da dene ya da geç."), network: tx("Konuşma tanıma için internet gerekiyor."), "audio-capture": tx("Mikrofon bulunamadı."), "no-speech": tx("Ses duyulmadı. Düğmeye basıp biraz daha yüksek sesle söyle.") };
 
 /* ---------- ders kurulumu ---------- */
 let S = null;
 const parts = k => W[k][1].replace(/\(.*?\)/g, "").split(/[,;]/).map(z => z.trim());
 const near = (a, b) => parts(a).some(z => parts(b).includes(z)); /* aynı anlama gelen iki kelime aynı soruda şık olmasın */
 const wq = (k, pool, dir) => { const others = shuf(pool.filter(x => x !== k && !near(x, k))).slice(0, 3); const x = W[k];
-  if (dir === "e") return { t: "mc", k: "Ne demek?", q: x[0], sayq: x[0], o: x[1], x: others.map(o => W[o][1]), key: k, big: 1 };
-  if (dir === "l") return { t: "mc", k: "Dinle, hangisi?", listen: x[0], o: x[0], x: others.map(o => W[o][0]), key: k, after: x[1] };
-  return { t: "mc", k: X().poss + " hangisi?", q: x[1], o: x[0], x: others.map(o => W[o][0]), key: k, big: 1, sayo: 1 }; };
-const gapStep = (g, tr) => ({ t: "gap", k: "Boşluğu doldur", s: g[0], o: g[1], x: g[2], tr: g[3], why: g[4] });
+  if (dir === "e") return { t: "mc", k: tx("Ne demek?"), q: x[0], sayq: x[0], o: x[1], x: others.map(o => W[o][1]), key: k, big: 1 };
+  if (dir === "l") return { t: "mc", k: tx("Dinle, hangisi?"), listen: x[0], o: x[0], x: others.map(o => W[o][0]), key: k, after: x[1] };
+  return { t: "mc", k: tx(X().ask), q: x[1], o: x[0], x: others.map(o => W[o][0]), key: k, big: 1, sayo: 1 }; };
+const gapStep = (g, tr) => ({ t: "gap", k: tx("Boşluğu doldur"), s: g[0], o: g[1], x: g[2], tr: g[3], why: g[4] });
 function build(i) {
   const L = D.lessons[i], a = [];
   if (!V0) return a;
   if (L.type === "kelime") {
-    if (L.review) L.review.forEach((k, n) => a.push(Object.assign(wq(k, D.lessons.slice(0, i).flatMap(l => l.w || []), n % 2 ? "t" : "e"), { k: "Tekrar: önceki kelimeler" })));
+    if (L.review) L.review.forEach((k, n) => a.push(Object.assign(wq(k, D.lessons.slice(0, i).flatMap(l => l.w || []), n % 2 ? "t" : "e"), { k: tx("Tekrar: önceki kelimeler") })));
     for (let n = 0; n < L.w.length; n += 4) { const part = L.w.slice(n, n + 4); part.forEach(k => a.push({ t: "card", w: k })); shuf(part).forEach((k, m) => a.push(wq(k, L.w, ["e", "l", "t"][m % 3]))); }
     shuf(L.w).slice(0, 5).forEach(k => { const s = W[k][2], e = bare(W[k][0]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), re = LG === "de" ? new RegExp(`(?<![${LT}])${e}(?![${LT}])`, AR.test(k) ? "" : "i") : new RegExp("\\b" + e + "\\b", "i"), m = s.match(re), same = o => AR.test(o) === AR.test(k); if (!m) return;
-      const x = shuf(L.w.filter(o => o !== k && !near(o, k))).sort((p, q) => same(q) - same(p)).slice(0, 2).map(o => bare(W[o][0])); a.push({ t: "gap", k: "Cümlede kullan", s: s.replace(re, "___"), o: m[0], x: m.index === 0 && LG === "de" ? x.map(z => z[0].toUpperCase() + z.slice(1)) : x, tr: W[k][3] }); });
-    if (LG === "de") shuf(L.w.filter(k => AR.test(k) && !/çoğul/.test(W[k][1]))).slice(0, 4).forEach(k => { const o = k.slice(0, 3); a.push({ t: "mc", k: "Artikeli hangisi?", q: bare(k), o, x: ["der", "die", "das"].filter(z => z !== o), key: k, big: 1, sayo: k, fix: ["der", "die", "das"] }); });
+      const x = shuf(L.w.filter(o => o !== k && !near(o, k))).sort((p, q) => same(q) - same(p)).slice(0, 2).map(o => bare(W[o][0])); a.push({ t: "gap", k: tx("Cümlede kullan"), s: s.replace(re, "___"), o: m[0], x: m.index === 0 && LG === "de" ? x.map(z => z[0].toUpperCase() + z.slice(1)) : x, tr: W[k][3] }); });
+    if (LG === "de") shuf(L.w.filter(k => AR.test(k) && !/çoğul|plural/.test(W[k][1]))).slice(0, 4).forEach(k => { const o = k.slice(0, 3); a.push({ t: "mc", k: tx("Artikeli hangisi?"), q: bare(k), o, x: ["der", "die", "das"].filter(z => z !== o), key: k, big: 1, sayo: k, fix: ["der", "die", "das"] }); });
   } else if (L.type === "gramer") { L.rules.forEach(r => { a.push({ t: "rule", r }); r.gaps.forEach(g => a.push(gapStep(g))); }); }
   else if (L.type === "cumle") { L.build.forEach(b => a.push({ t: "build", s: b[0], tr: b[1] })); L.write.forEach(b => a.push({ t: "type", tr: b[0], ok: b[1], hint: b[2] })); }
-  else if (L.type === "okuma") { a.push({ t: "read", L }); L.qs.forEach(q => a.push({ t: "mc", k: "Metne göre cevapla", q: q[0], o: q[1], x: q[2], text: L.text.filter(t => t.includes(q[3])), full: L.text, proof: q[3], sk: "okuma" })); }
-  else if (L.type === "dinleme") { a.push({ t: "listen", L }); L.qs.forEach(q => a.push({ t: "mc", k: "Dinlediğine göre cevapla", q: q[0], o: q[1], x: q[2], lines: L.lines, line: q[3], sk: "dinleme" })); }
+  else if (L.type === "okuma") { a.push({ t: "read", L }); L.qs.forEach(q => a.push({ t: "mc", k: tx("Metne göre cevapla"), q: q[0], o: q[1], x: q[2], text: L.text.filter(t => t.includes(q[3])), full: L.text, proof: q[3], sk: "okuma" })); }
+  else if (L.type === "dinleme") { a.push({ t: "listen", L }); L.qs.forEach(q => a.push({ t: "mc", k: tx("Dinlediğine göre cevapla"), q: q[0], o: q[1], x: q[2], lines: L.lines, line: q[3], sk: "dinleme" })); }
   else if (L.type === "konusma") { L.repeat.forEach((r, n) => a.push({ t: "rep", s: r[0], tr: r[1], n: n + 1, of: L.repeat.length, sk: "konusma" })); L.role.say.forEach((r, n) => a.push({ t: "role", p: r[0], s: r[1], tr: r[2], who: L.role, n: n + 1, of: L.role.say.length, sk: "konusma" })); a.push({ t: "own", o: L.own }); }
   else if (L.type === "yazma") { if (L.order) a.push({ t: "order", o: L.order }); a.push({ t: "write", L }); }
   else { const p = L.parts, T = x => Object.assign(x, { test: 1 }), few = x => shuf(x).slice(0, L.per);
-    few(p.okuma.qs).forEach(q => a.push(T({ t: "mc", k: "Okuma", q: q[0], o: q[1], x: q[2], text: q[3], sk: "okuma" })));
-    few(p.dinleme).forEach(q => a.push(T({ t: "mc", k: "Dinleme", q: q.q, o: q.o, x: q.x, clip: q.say, sk: "dinleme" })));
+    few(p.okuma.qs).forEach(q => a.push(T({ t: "mc", k: tx("Okuma"), q: q[0], o: q[1], x: q[2], text: q[3], sk: "okuma" })));
+    few(p.dinleme).forEach(q => a.push(T({ t: "mc", k: tx("Dinleme"), q: q.q, o: q.o, x: q.x, clip: q.say, sk: "dinleme" })));
     few(p.yazma).forEach(q => a.push(T({ t: "type", tr: q[0], ok: q[1], sk: "yazma" })));
     few(p.konusma).forEach(q => a.push(T({ t: "rep", tr: q[0], s: q[1], hide: 1, sk: "konusma" }))); }
   return a;
@@ -145,137 +310,137 @@ function startReview() {
 /* ---------- seviye sonu denemesi ---------- */
 function startExam(n) {
   const x = EXM[n], a = [], T = z => Object.assign(z, { test: 1, exam: 1 }); W = {};
-  x.r.forEach(p => p.q.forEach(q => a.push(T({ t: "mc", k: "Okuma", q: q[0], o: q[1], x: q[2], text: p.t, sk: "okuma" }))));
-  x.l.forEach(p => p.q.forEach(q => a.push(T({ t: "mc", k: "Dinleme", q: q[0], o: q[1], x: q[2], clip: p.t.map(l => [l[1], l[2]]), sk: "dinleme" }))));
-  x.y.forEach(q => a.push(T({ t: "type", tr: q[0], ok: q[1], sk: "yazma" }))); a.push(T({ t: "write", L: Object.assign({ title: "Mesaj yaz", starts: [], min_s: 5, min_w: V0.words }, x.m), sk: "yazma" }));
+  x.r.forEach(p => p.q.forEach(q => a.push(T({ t: "mc", k: tx("Okuma"), q: q[0], o: q[1], x: q[2], text: p.t, sk: "okuma" }))));
+  x.l.forEach(p => p.q.forEach(q => a.push(T({ t: "mc", k: tx("Dinleme"), q: q[0], o: q[1], x: q[2], clip: p.t.map(l => [l[1], l[2]]), sk: "dinleme" }))));
+  x.y.forEach(q => a.push(T({ t: "type", tr: q[0], ok: q[1], sk: "yazma" }))); a.push(T({ t: "write", L: Object.assign({ title: tx("Mesaj yaz"), starts: [], min_s: 5, min_w: V0.words }, x.m), sk: "yazma" }));
   x.s.forEach(q => a.push(T({ t: "rep", tr: q[0], s: q[1], hide: 1, sk: "konusma" })));
   S = { ex: n, L: { type: "deneme", title: x.title, scene: x.scene }, q: a, n: 0, r: [], xp: 0, t0: Date.now() }; draw();
 }
 
 /* ---------- görünüm ---------- */
-const label = () => S.rev ? "Günlük tekrar" : S.ex ? `${V0.level} denemesi ${S.ex}` : `Konu ${V0.topics.indexOf(D.k) + 1} · ${TN[S.L.type]}`;
+const label = () => S.rev ? tx("Günlük tekrar") : S.ex ? `${tx("{l} denemesi {n}", { l: V0.level, n: S.ex })}` : `${tx("Konu {n}", { n: V0.topics.indexOf(D.k) + 1 })} · ${TN[S.L.type]}`;
 function shell(html, cls = "kq") {
   const pct = S.q.length ? S.n / S.q.length * 100 : 0;
   app.innerHTML = H.top(label(), pct, S.n < S.q.length ? `${S.n + 1} / ${S.q.length}` : "", true) + `<div class="${cls}">${S.n === 0 && S.L.scene ? `<p class="dsc">${esc(S.L.scene)}</p>` : ""}${html}</div>`;
   H.view();
 }
-const nextBtn = (t = "Devam et") => `<p class="kgo"><button class="btn" id="knext" type="button" data-next>${t}${H.IC.right}</button></p>`;
+const nextBtn = (t = tx("Devam et")) => `<p class="kgo"><button class="btn" id="knext" type="button" data-next>${t}${H.IC.right}</button></p>`;
 function next() { hush(); stopRec(); const c = S.q[S.n]; if (c && c.exam && c.t === "write") { const k = Math.round((c.sc || 0) * 4); for (let z = 0; z < 4; z++) S.r.push({ ok: z < k, sk: "yazma" }); } S.n++; S.n >= S.q.length ? finish() : draw(); }
 const gain = ok => { const x = H.ans(ok); S.xp += x; return x; };
 function result(ok, html, st) {
   if (st.rk && !st.again) revMark(st.rk, ok);
   const x = gain(ok && !st.again); H.tone(ok);
   if (!st.again) S.r.push({ ok, sk: st.sk, t: st.t }); if (!ok && !st.test && !st.again2 && ["mc", "gap", "build", "type"].includes(st.t)) S.q.push(Object.assign({}, st, { again: 1, again2: st.again }));
-  const f = $("#fb"); f.innerHTML = `<div class="kfb ${ok ? "ok" : "bad"}" id="kfb" role="status"><span class="kfi">${ok ? H.IC.ok : H.IC.no}</span><div><span class="kfbh"><b>${ok ? "Doğru!" : "Yanlış"}</b>${x ? `<em class="kxpg">+${x} XP</em>` : ""}</span>${html || ""}</div></div>${nextBtn()}`;
+  const f = $("#fb"); f.innerHTML = `<div class="kfb ${ok ? "ok" : "bad"}" id="kfb" role="status"><span class="kfi">${ok ? H.IC.ok : H.IC.no}</span><div><span class="kfbh"><b>${ok ? tx("Doğru!") : tx("Yanlış")}</b>${x ? `<em class="kxpg">+${x} XP</em>` : ""}</span>${html || ""}</div></div>${nextBtn()}`;
   const b = $("#knext"); b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest" });
 }
 const paper = (t, proof) => `<div class="dpaper" lang="${LG}">${t.map(x => { let h = esc(x); if (proof) { const p = esc(proof); h = h.replace(p, `<mark>${p}</mark>`); } return `<p>${h}</p>`; }).join("")}</div>`;
 const more = (t, h, open) => `<details class="kpre"${open ? " open" : ""}><summary>${t}</summary>${h}</details>`;
-const dlg = (ls, notr) => `<ul class="ddlg${notr ? " notr" : ""}">${ls.map((l, i) => `<li class="${/m/.test(l[1]) ? "r" : ""}" data-l="${i}"><button class="ksay" type="button" data-say="${esc(l[2])}" data-g="${l[1]}" aria-label="Dinle: ${esc(l[2])}">${H.IC.spk}</button><div><small>${esc(l[0])}</small><b lang="${LG}">${esc(l[2])}</b><small class="dtr">${esc(l[3])}</small></div></li>`).join("")}</ul>`;
+const dlg = (ls, notr) => `<ul class="ddlg${notr ? " notr" : ""}">${ls.map((l, i) => `<li class="${/m/.test(l[1]) ? "r" : ""}" data-l="${i}"><button class="ksay" type="button" data-say="${esc(l[2])}" data-g="${l[1]}" aria-label="${tx("Dinle")}: ${esc(l[2])}">${H.IC.spk}</button><div><small>${esc(l[0])}</small><b lang="${LG}">${esc(l[2])}</b><small class="dtr">${esc(l[3])}</small></div></li>`).join("")}</ul>`;
 /* okunan satırı işaretle ve ekranda tut */
 const mark = n => { $$(".ddlg li").forEach(x => x.classList.toggle("on", +x.dataset.l === n)); const c = $(".ddlg li.on"); if (c && c.offsetParent) c.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
-const optsHtml = (o, en) => `<div class="kopts" role="group" aria-label="Seçenekler">${o.map((x, i) => `<button type="button" class="kopt" data-o="${esc(x)}"${en ? ` lang="${LG}"` : ""}><span class="kk" aria-hidden="true">${i + 1}</span><span class="kot">${esc(x)}</span></button>`).join("")}</div>`;
+const optsHtml = (o, en) => `<div class="kopts" role="group" aria-label="${tx("Seçenekler")}">${o.map((x, i) => `<button type="button" class="kopt" data-o="${esc(x)}"${en ? ` lang="${LG}"` : ""}><span class="kk" aria-hidden="true">${i + 1}</span><span class="kot">${esc(x)}</span></button>`).join("")}</div>`;
 /* Türkçe klavyede olmayan harfler */
-const UML = () => LG === "de" ? `<p class="duml" role="group" aria-label="Almanca harfler">${[..."äöüßÄÖÜ"].map(c => `<button type="button" class="kchip" data-ch="${c}" lang="de">${c}</button>`).join("")}</p>` : "";
+const UML = () => LG === "de" ? `<p class="duml" role="group" aria-label="${tx("Almanca harfler")}">${[..."äöüßÄÖÜ"].map(c => `<button type="button" class="kchip" data-ch="${c}" lang="de">${c}</button>`).join("")}</p>` : "";
 const shut = (b, ans) => $$(".kopt").forEach(x => { x.disabled = true; const ok = x.dataset.o === ans; x.classList.add(ok ? "ok" : x === b ? "bad" : "dim"); if (ok || x === b) x.insertAdjacentHTML("beforeend", `<span class="kmk">${ok ? H.IC.ok : H.IC.no}</span>`); });
 const lines = a => `<ul class="kwl">${a.map(e => `<li><span><b lang="${LG}">${esc(e[0])}</b><span>${esc(e[1])}</span></span>${spk(e[0])}</li>`).join("")}</ul>`;
-const starts = a => a && a.length ? more("Cümle başlangıçları", `<ul class="kchips">${a.map(x => `<li class="kchip" lang="${LG}">${esc(x)}</li>`).join("")}</ul>`) : "";
+const starts = a => a && a.length ? more(tx("Cümle başlangıçları"), `<ul class="kchips">${a.map(x => `<li class="kchip" lang="${LG}">${esc(x)}</li>`).join("")}</ul>`) : "";
 
 /* Ders seçilince ortada çıkan tanıtım (bugünkü "Sıradaki hedef" ekranı) */
 function show(k, i) {
   D = TOP[k]; if (!D) return; P = pOf(D.id); W = D.words; S = null; const L = D.lessons[i], n = D.lessons.length, done = !!P.done[i], open = H.open(k, i);
-  const facts = { kelime: `${(L.w || []).length} kelime. Önce kartlarla tanı, sonra sorularla pekiştir. Yanlış yaptığın kelime dersin sonunda yeniden sorulur.`, gramer: "Önce kuralı oku, sonra boşlukları doldur.", cumle: "Kelimeleri dizerek cümle kur, sonra kendi cümleni yaz.", okuma: "Kısa metni oku, soruları cevapla.", dinleme: "Diyaloğu metniyle birlikte dinle, soruları cevapla.", konusma: "Dinleyip tekrar et, sonra karşılıklı konuş, en son kendini anlat.", yazma: "Kendi metnini yaz, kontrol listesi ve örnekle karşılaştır.", test: `${V0.per * 4} soru: okuma, dinleme, yazma ve konuşma. %${L.pass} ile geçilir, her beceriden en az 1 doğru gerekir.` }[L.type];
+  const facts = { kelime: `${tx("{n} kelime. Önce kartlarla tanı, sonra sorularla pekiştir. Yanlış yaptığın kelime dersin sonunda yeniden sorulur.", { n: (L.w || []).length })}`, gramer: tx("Önce kuralı oku, sonra boşlukları doldur."), cumle: tx("Kelimeleri dizerek cümle kur, sonra kendi cümleni yaz."), okuma: tx("Kısa metni oku, soruları cevapla."), dinleme: tx("Diyaloğu metniyle birlikte dinle, soruları cevapla."), konusma: tx("Dinleyip tekrar et, sonra karşılıklı konuş, en son kendini anlat."), yazma: tx("Kendi metnini yaz, kontrol listesi ve örnekle karşılaştır."), test: `${tx("{n} soru: okuma, dinleme, yazma ve konuşma. %{p} ile geçilir, her beceriden en az 1 doğru gerekir.", { n: V0.per * 4, p: L.pass })}` }[L.type];
   const sk = SK.map(x => [x, skillState(x)]);
-  app.innerHTML = H.head(k) + `<div class="khome"><p class="eb">${done ? "Tamamlandı" : "Sıradaki hedef"} · yaklaşık ${L.min} dk</p><h2>${L.type === "test" ? "Konu sonu testi" : `Ders ${i + 1} / ${n - 1}`}<span>${L.type === "test" ? esc(D.name) : `${TN[L.type]} · ${esc(L.title)}`}</span></h2>
+  app.innerHTML = H.head(k) + `<div class="khome"><p class="eb">${done ? tx("Tamamlandı") : tx("Sıradaki hedef")} · ${tx("yaklaşık {n} dk", { n: L.min })}</p><h2>${L.type === "test" ? tx("Konu sonu testi") : `${tx("Ders {a} / {b}", { a: i + 1, b: n - 1 })}`}<span>${L.type === "test" ? esc(D.name) : `${TN[L.type]} · ${esc(L.title)}`}</span></h2>
     ${L.scene ? `<p class="dsc">${esc(L.scene)}</p>` : ""}<p class="mut">${facts}</p>
-    ${L.type === "kelime" ? more("Bu dersin kelimelerine göz at", lines(L.w.map(w => [W[w][0], W[w][1]]))) : ""}
-    ${L.type === "test" ? `<ul class="kfacts">${sk.map(([x, s]) => `<li><span><b>${TN[x]}</b>${s && !s.none ? ` · %${s.pct}` : ""}<br><span class="mut">${esc(D.can[x])}</span></span></li>`).join("")}</ul>` : ""}
-    <p class="kgo">${open ? `<button class="btn" type="button" data-go="${i}">${L.type === "test" ? "Testi başlat" : "Derse başla"}${H.IC.right}</button>` : `<span class="note">Bu ders, önceki ders bitince açılır.</span>`}</p></div>`;
+    ${L.type === "kelime" ? more(tx("Bu dersin kelimelerine göz at"), lines(L.w.map(w => [W[w][0], W[w][1]]))) : ""}
+    ${L.type === "test" ? `<ul class="kfacts">${sk.map(([x, s]) => `<li><span><b>${TN[x]}</b>${s && !s.none ? " · " + yz(s.pct) : ""}<br><span class="mut">${esc(D.can[x])}</span></span></li>`).join("")}</ul>` : ""}
+    <p class="kgo">${open ? `<button class="btn" type="button" data-go="${i}">${L.type === "test" ? tx("Testi başlat") : tx("Derse başla")}${H.IC.right}</button>` : `<span class="note">${tx("Bu ders, önceki ders bitince açılır.")}</span>`}</p></div>`;
 }
 function skillState(k) { const t = P.test && P.test.sk[k]; if (t) return t.n ? { pct: Math.round(t.ok / t.n * 100) } : { none: 1 }; return null; }
 
 function draw() {
   const s = S.q[S.n]; if (s.W) W = s.W; const V = {
-    card() { const x = W[s.w]; shell(`<div class="fcard back"><div class="frow"><p class="fw" lang="${LG}">${esc(x[0])}</p>${spk(x[0], 0, 1)}</div><p class="ftr">${esc(x[1])}</p><p class="fex"><span lang="${LG}">${esc(x[2])}</span> <button class="lnk" type="button" data-say="${esc(x[2])}">Cümleyi dinle</button></p><p class="mut">${esc(x[3])}</p></div>${nextBtn("Sıradaki")}`); auto([["f", x[0]]]); },
-    rule() { const r = s.r; shell(`<h2 class="stq">${esc(r.h)}</h2><p class="strule">${esc(r.p)}</p><table class="dtab" lang="${LG}"><tbody>${r.t.map(x => `<tr>${x.filter(Boolean).map((c, i, a) => `<td${i === a.length - 1 ? ' lang="tr"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>${lines(r.ex)}${nextBtn("Alıştırmaya geç")}`); },
+    card() { const x = W[s.w]; shell(`<div class="fcard back"><div class="frow"><p class="fw" lang="${LG}">${esc(x[0])}</p>${spk(x[0], 0, 1)}</div><p class="ftr">${esc(x[1])}</p><p class="fex"><span lang="${LG}">${esc(x[2])}</span> <button class="lnk" type="button" data-say="${esc(x[2])}">${tx("Cümleyi dinle")}</button></p><p class="mut">${esc(x[3])}</p></div>${nextBtn(tx("Sıradaki"))}`); auto([["f", x[0]]]); },
+    rule() { const r = s.r; shell(`<h2 class="stq">${esc(r.h)}</h2><p class="strule">${esc(r.p)}</p><table class="dtab" lang="${LG}"><tbody>${r.t.map(x => `<tr>${x.filter(Boolean).map((c, i, a) => `<td${i === a.length - 1 ? ` lang="${UI}"` : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>${lines(r.ex)}${nextBtn(tx("Alıştırmaya geç"))}`); },
     mc() {
       const o = s.fix || shuf([s.o, ...s.x]), q = s.listen ? "" : s.q;
-      shell(`${s.text ? paper(s.text) : ""}${s.full ? more("Bütün mesajı göster", paper(s.full)) : ""}${s.lines ? `<p class="kgo dl"><button class="btn gh" type="button" data-play="1">${H.IC.spk}Diyaloğu dinle</button><button class="btn gh" type="button" data-play="0.7">Yavaş dinle</button></p>${more("Metni göster", dlg(s.lines, V0.level !== "A1"))}` : ""}
-      <div class="kqh"><div><p class="kqk">${esc(s.k)}</p>${s.listen ? `<h2 class="kqw">?</h2>` : s.big ? `<h2 class="kqw">${esc(q)}</h2>` : `<h2 class="stq">${esc(q)}</h2>`}</div>${s.listen ? spk(s.listen, 1, 1) : s.sayq ? spk(s.sayq, 0, 1) : s.clip ? `<button class="ksay big" type="button" data-clip aria-label="Dinle">${H.IC.spk}</button>` : ""}</div>
+      shell(`${s.text ? paper(s.text) : ""}${s.full ? more(tx("Bütün mesajı göster"), paper(s.full)) : ""}${s.lines ? `<p class="kgo dl"><button class="btn gh" type="button" data-play="1">${H.IC.spk}${tx("Diyaloğu dinle")}</button><button class="btn gh" type="button" data-play="0.7">${tx("Yavaş dinle")}</button></p>${more(tx("Metni göster"), dlg(s.lines, V0.level !== "A1"))}` : ""}
+      <div class="kqh"><div><p class="kqk">${esc(s.k)}</p>${s.listen ? `<h2 class="kqw">?</h2>` : s.big ? `<h2 class="kqw">${esc(q)}</h2>` : `<h2 class="stq">${esc(q)}</h2>`}</div>${s.listen ? spk(s.listen, 1, 1) : s.sayq ? spk(s.sayq, 0, 1) : s.clip ? `<button class="ksay big" type="button" data-clip aria-label="${tx("Dinle")}">${H.IC.spk}</button>` : ""}</div>
       ${optsHtml(o)}<div id="fb" class="dfb"></div>`);
       if (s.listen) auto([["f", s.listen]]); else if (s.sayq) auto([["f", s.sayq]]); else if (s.clip) auto(s.clip);
       $$(".kopt").forEach(b => b.onclick = () => { const ok = b.dataset.o === s.o; shut(b, s.o);
         if (s.proof) $(".dpaper").outerHTML = paper(s.text, s.proof); if (s.sayo) auto([["f", s.sayo === 1 ? s.o : s.sayo]]);
-        const ln = s.line != null && s.lines[s.line], ex = ln ? `<p lang="${LG}">“${esc(ln[2])}”</p><p class="ksm">${esc(ln[3])}</p>` : s.proof ? `<p>Metinde işaretli.</p>` : s.clip ? more("Dinlediğin metin", `<p lang="${LG}">${s.clip.map(c => esc(c[1])).join("<br>")}</p>`, s.clip.length < 4) : s.after ? `<p>${esc(s.o)} = ${esc(s.after)}</p>` : s.key ? `<p>${esc(W[s.key][0])} = ${esc(W[s.key][1])}</p><p class="ksm" lang="${LG}">${esc(W[s.key][2])}</p>` : ""; result(ok, ex, s); });
+        const ln = s.line != null && s.lines[s.line], ex = ln ? `<p lang="${LG}">“${esc(ln[2])}”</p><p class="ksm">${esc(ln[3])}</p>` : s.proof ? `<p>${tx("Metinde işaretli.")}</p>` : s.clip ? more(tx("Dinlediğin metin"), `<p lang="${LG}">${s.clip.map(c => esc(c[1])).join("<br>")}</p>`, s.clip.length < 4) : s.after ? `<p>${esc(s.o)} = ${esc(s.after)}</p>` : s.key ? `<p>${esc(W[s.key][0])} = ${esc(W[s.key][1])}</p><p class="ksm" lang="${LG}">${esc(W[s.key][2])}</p>` : ""; result(ok, ex, s); });
     },
     gap() { const o = shuf([s.o, ...s.x]), h = w => { const [a, b] = s.s.split("___"); return `${esc(a)}<span>${w ? esc(w) : "&nbsp;"}</span>${esc(b)}`; };
       shell(`<div><p class="kqk">${esc(s.k)}</p><p class="mut">${esc(s.tr || "")}</p></div><h2 class="stq stg" id="gs" lang="${LG}">${h("")}</h2>${optsHtml(o, 1)}<div id="fb" class="dfb"></div>`);
       $$(".kopt").forEach(b => b.onclick = () => { const ok = b.dataset.o === s.o; shut(b, s.o); $("#gs").innerHTML = h(s.o); $("#gs").classList.add(ok ? "ok" : "bad"); auto([["f", s.s.replace("___", s.o)]]); result(ok, s.why ? `<p>${esc(s.why)}</p>` : "", s); }); },
     build() { const words = s.s.replace(/[.,?!]/g, "").split(" "), end = /\?$/.test(s.s) ? "?" : "."; let T = shuf(words.map((w, i) => ({ w, i }))), A = []; if (T.map(x => x.w).join() === words.join()) T.reverse();
-      shell(`<div><p class="kqk">Bu cümleyi ${X().say} kur</p><h2 class="stq">${esc(s.tr)}</h2></div><div class="sts" id="sl" role="group" aria-label="Kurduğun cümle" lang="${LG}"></div><p class="mut ksm" id="hint">Kelimelere sırayla dokun</p><div class="stb" id="tl" lang="${LG}"></div><div id="fb" class="dfb"></div>`, "kq stl");
+      shell(`<div><p class="kqk">${tx(X().mk)}</p><h2 class="stq">${esc(s.tr)}</h2></div><div class="sts" id="sl" role="group" aria-label="${tx("Kurduğun cümle")}" lang="${LG}"></div><p class="mut ksm" id="hint">${tx("Kelimelere sırayla dokun")}</p><div class="stb" id="tl" lang="${LG}"></div><div id="fb" class="dfb"></div>`, "kq stl");
       const paint = () => { $("#sl").innerHTML = words.map((_, k) => A[k] ? `<button type="button" class="stw" data-i="${A[k].i}">${esc(A[k].w)}</button>` : "<i></i>").join(""); $("#tl").innerHTML = T.map(x => `<button type="button" class="stw" data-i="${x.i}">${esc(x.w)}</button>`).join("");
         $$("#sl .stw").forEach(b => b.onclick = () => { const k = A.findIndex(x => x.i == b.dataset.i); T.push(A.splice(k, 1)[0]); paint(); });
         $$("#tl .stw").forEach(b => b.onclick = () => { const k = T.findIndex(x => x.i == b.dataset.i); A.push(T.splice(k, 1)[0]); paint(); if (!T.length) check(); }); };
-      const check = () => { const ok = A.map(x => x.w).join(" ") === words.join(" "); $("#sl").classList.add(ok ? "ok" : "bad"); $$(".stw").forEach(b => b.disabled = true); $("#hint").remove(); $("#tl").remove(); auto([["f", s.s]]); result(ok, `<p>${ok ? "" : "Doğru cevap: "}<strong lang="${LG}">${esc(s.s)}</strong></p>`, s); }; paint(); },
-    type() { shell(`<div><p class="kqk">${s.test ? `Cümleyi ${X().say} yaz · Yazma` : `${X().poss}nı kendin yaz`.replace("sinı", "sini")}</p><h2 class="stq">${esc(s.tr)}</h2></div>${s.test && !s.exam && V0.show === 2 ? `<ul class="kwl"><li><span><b lang="${LG}">${esc(s.ok[0])}</b></span>${spk(s.ok[0])}</li></ul>` : ""}<label class="sr" for="ty">Cümlen</label><input type="text" class="din" id="ty" lang="${LG}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cümleni yaz">${UML()}${s.hint && !s.test ? more("İpucu", `<p>${esc(s.hint)}</p>`) : ""}<div id="fb" class="dfb"><p class="kgo"><button class="btn" type="button" id="ck">Kontrol et</button></p></div>`, "kq stl");
-      const t = $("#ty"); t.focus({ preventScroll: true }); const go = () => { if (!t.value.trim()) return; const v = t.value.trim(), ok = s.ok.some(x => norm(x) === norm(v)); t.readOnly = true; const nit = ok && (/^[a-zışğçöü]/.test(v) || X().low.test(v) || !/[.?!]$/.test(v) || (LG === "de" && !s.ok.some(z => (z.match(/[A-ZÄÖÜ]/g) || []).length === (v.match(/[A-ZÄÖÜ]/g) || []).length))); auto([["f", s.ok[0]]]); result(ok, `<p>${ok ? "" : "Doğru cevap: "}<strong lang="${LG}">${esc(s.ok[0])}</strong></p>${nit ? `<p class="ksm">${X().nit}</p>` : ""}`, s); };
+      const check = () => { const ok = A.map(x => x.w).join(" ") === words.join(" "); $("#sl").classList.add(ok ? "ok" : "bad"); $$(".stw").forEach(b => b.disabled = true); $("#hint").remove(); $("#tl").remove(); auto([["f", s.s]]); result(ok, `<p>${ok ? "" : tx("Doğru cevap:") + " "}<strong lang="${LG}">${esc(s.s)}</strong></p>`, s); }; paint(); },
+    type() { shell(`<div><p class="kqk">${tx(s.test ? X().tyt : X().ty)}</p><h2 class="stq">${esc(s.tr)}</h2></div>${s.test && !s.exam && V0.show === 2 ? `<ul class="kwl"><li><span><b lang="${LG}">${esc(s.ok[0])}</b></span>${spk(s.ok[0])}</li></ul>` : ""}<label class="sr" for="ty">${tx("Cümlen")}</label><input type="text" class="din" id="ty" lang="${LG}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${tx("Cümleni yaz")}">${UML()}${s.hint && !s.test ? more(tx("İpucu"), `<p>${esc(s.hint)}</p>`) : ""}<div id="fb" class="dfb"><p class="kgo"><button class="btn" type="button" id="ck">${tx("Kontrol et")}</button></p></div>`, "kq stl");
+      const t = $("#ty"); t.focus({ preventScroll: true }); const go = () => { if (!t.value.trim()) return; const v = t.value.trim(), ok = s.ok.some(x => norm(x) === norm(v)); t.readOnly = true; const nit = ok && (/^[a-zışğçöü]/.test(v) || X().low.test(v) || !/[.?!]$/.test(v) || (LG === "de" && !s.ok.some(z => (z.match(/[A-ZÄÖÜ]/g) || []).length === (v.match(/[A-ZÄÖÜ]/g) || []).length))); auto([["f", s.ok[0]]]); result(ok, `<p>${ok ? "" : tx("Doğru cevap:") + " "}<strong lang="${LG}">${esc(s.ok[0])}</strong></p>${nit ? `<p class="ksm">${tx(X().nit)}</p>` : ""}`, s); };
       $("#ck").onclick = go; t.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (!t.readOnly) { e.stopPropagation(); go(); } } }; },
-    read() { const L = s.L; shell(`<p>${esc(L.intro)}</p>${paper(L.text)}${more("Yardımcı kelimeler", `<ul class="kwl">${L.gloss.map(g => `<li><span><b lang="${LG}">${esc(g[0])}</b><span>${esc(g[1])}</span></span>${spk(g[0])}</li>`).join("")}</ul>`)}<p class="kgo"><button class="btn gh" type="button" id="rd">${H.IC.spk}Sesli dinle</button><button class="btn" id="knext" type="button" data-next>Sorulara geç${H.IC.right}</button></p>`); $("#rd").onclick = () => say(L.text.map(t => ["m", t])); },
-    listen() { const L = s.L; s.lines = L.lines; const a1 = V0.level === "A1", d = dlg(L.lines, !a1); shell(`<p>${esc(L.intro)}</p><p class="kgo dl dstick"><button class="btn" type="button" data-play="1">${H.IC.spk}Dinle</button><button class="btn gh" type="button" data-play="0.7">Yavaş</button><button class="btn gh" type="button" data-stop>Durdur</button><button class="btn gh" type="button" id="trb">${a1 ? "Türkçesini gizle" : "Türkçesini göster"}</button></p>${V0.listen === "acik" ? d : more("Metni göster", d)}${nextBtn("Sorulara geç")}`);
-      $("#trb").onclick = e => { const h = $(".ddlg").classList.toggle("notr"); e.currentTarget.textContent = h ? "Türkçesini göster" : "Türkçesini gizle"; }; },
-    rep() { speakStep(s, s.hide ? `<div class="kqh"><div><p class="kqk">Cümleyi sesli söyle · Konuşma</p><h2 class="stq">${esc(s.tr)}</h2>${!s.exam && V0.show === 2 ? `<p class="dsay" lang="${LG}">${esc(s.s)}</p>` : ""}</div>${!s.exam && V0.show === 2 ? spk(s.s, 0, 1) : ""}</div>${(s.exam || V0.show < 2) && V0.show ? `<details class="kpre" id="peek"><summary>Cümleyi göster (puan yarıya iner)</summary><p class="dsay" lang="${LG}">${esc(s.s)}</p></details>` : ""}` : `<div class="kqh"><div><p class="kqk">Dinle ve tekrar et</p><h2 class="stq" lang="${LG}">${esc(s.s)}</h2><p class="mut">${esc(s.tr)}</p></div>${spk(s.s, 0, 1)}</div>`); if (!s.hide) auto([["f", s.s]]); const pk = $("#peek"); if (pk) pk.ontoggle = () => { if (pk.open) s.half = 1; }; },
-    role() { speakStep(s, `<p class="kqk">Rolün: ${esc(s.who.who)}</p><ul class="ddlg"><li><button class="ksay" type="button" data-say="${esc(s.p)}" data-g="${s.who.g || "f"}" aria-label="Yeniden dinle">${H.IC.spk}</button><div><small>${esc(s.who.other)}</small><b lang="${LG}">${esc(s.p)}</b></div></li><li class="r"><div><small>Sen</small><b>${esc(s.tr)}</b></div></li></ul>${more("Cümleyi göster", `<p class="dsay" lang="${LG}">${esc(s.s)}</p>`)}`); auto([[s.who.g || "f", s.p]]); },
-    own() { const o = s.o; shell(`<h2 class="stq">Kendin anlat</h2><p>${esc(o.task)}</p><ul class="dchk">${o.points.map((p, i) => `<li><label><input type="checkbox" id="c${i}">${esc(p)}</label></li>`).join("")}</ul>${starts(o.starts)}<p class="kgo dl"><button class="btn" type="button" id="rc">Kaydet</button></p><p id="rs" class="mut"></p><div id="ra"></div>${more("Örneği oku ve dinle", `<p class="dsay" lang="${LG}">${esc(o.sample)}</p><p class="kgo dl"><button class="btn gh" type="button" data-say="${esc(o.sample)}">${H.IC.spk}Dinle</button></p>`)}${nextBtn("Dersi bitir")}`); recorder($("#rc"), $("#rs"), $("#ra"), "Kaydını dinle ve söylediklerini yukarıda işaretle."); },
+    read() { const L = s.L; shell(`<p>${esc(L.intro)}</p>${paper(L.text)}${more(tx("Yardımcı kelimeler"), `<ul class="kwl">${L.gloss.map(g => `<li><span><b lang="${LG}">${esc(g[0])}</b><span>${esc(g[1])}</span></span>${spk(g[0])}</li>`).join("")}</ul>`)}<p class="kgo"><button class="btn gh" type="button" id="rd">${H.IC.spk}${tx("Sesli dinle")}</button><button class="btn" id="knext" type="button" data-next>${tx("Sorulara geç")}${H.IC.right}</button></p>`); $("#rd").onclick = () => say(L.text.map(t => ["m", t])); },
+    listen() { const L = s.L; s.lines = L.lines; const a1 = V0.level === "A1", d = dlg(L.lines, !a1); shell(`<p>${esc(L.intro)}</p><p class="kgo dl dstick"><button class="btn" type="button" data-play="1">${H.IC.spk}${tx("Dinle")}</button><button class="btn gh" type="button" data-play="0.7">${tx("Yavaş")}</button><button class="btn gh" type="button" data-stop>${tx("Durdur")}</button><button class="btn gh" type="button" id="trb">${a1 ? tx("Türkçesini gizle") : tx("Türkçesini göster")}</button></p>${V0.listen === "acik" ? d : more(tx("Metni göster"), d)}${nextBtn(tx("Sorulara geç"))}`);
+      $("#trb").onclick = e => { const h = $(".ddlg").classList.toggle("notr"); e.currentTarget.textContent = h ? tx("Türkçesini göster") : tx("Türkçesini gizle"); }; },
+    rep() { speakStep(s, s.hide ? `<div class="kqh"><div><p class="kqk">${tx("Cümleyi sesli söyle · Konuşma")}</p><h2 class="stq">${esc(s.tr)}</h2>${!s.exam && V0.show === 2 ? `<p class="dsay" lang="${LG}">${esc(s.s)}</p>` : ""}</div>${!s.exam && V0.show === 2 ? spk(s.s, 0, 1) : ""}</div>${(s.exam || V0.show < 2) && V0.show ? `<details class="kpre" id="peek"><summary>${tx("Cümleyi göster (puan yarıya iner)")}</summary><p class="dsay" lang="${LG}">${esc(s.s)}</p></details>` : ""}` : `<div class="kqh"><div><p class="kqk">${tx("Dinle ve tekrar et")}</p><h2 class="stq" lang="${LG}">${esc(s.s)}</h2><p class="mut">${esc(s.tr)}</p></div>${spk(s.s, 0, 1)}</div>`); if (!s.hide) auto([["f", s.s]]); const pk = $("#peek"); if (pk) pk.ontoggle = () => { if (pk.open) s.half = 1; }; },
+    role() { speakStep(s, `<p class="kqk">${tx("Rolün: {w}", { w: esc(s.who.who) })}</p><ul class="ddlg"><li><button class="ksay" type="button" data-say="${esc(s.p)}" data-g="${s.who.g || "f"}" aria-label="${tx("Yeniden dinle")}">${H.IC.spk}</button><div><small>${esc(s.who.other)}</small><b lang="${LG}">${esc(s.p)}</b></div></li><li class="r"><div><small>${tx("Sen")}</small><b>${esc(s.tr)}</b></div></li></ul>${more(tx("Cümleyi göster"), `<p class="dsay" lang="${LG}">${esc(s.s)}</p>`)}`); auto([[s.who.g || "f", s.p]]); },
+    own() { const o = s.o; shell(`<h2 class="stq">${tx("Kendin anlat")}</h2><p>${esc(o.task)}</p><ul class="dchk">${o.points.map((p, i) => `<li><label><input type="checkbox" id="c${i}">${esc(p)}</label></li>`).join("")}</ul>${starts(o.starts)}<p class="kgo dl"><button class="btn" type="button" id="rc">${tx("Kaydet")}</button></p><p id="rs" class="mut"></p><div id="ra"></div>${more(tx("Örneği oku ve dinle"), `<p class="dsay" lang="${LG}">${esc(o.sample)}</p><p class="kgo dl"><button class="btn gh" type="button" data-say="${esc(o.sample)}">${H.IC.spk}${tx("Dinle")}</button></p>`)}${nextBtn(tx("Dersi bitir"))}`); recorder($("#rc"), $("#rs"), $("#ra"), tx("Kaydını dinle ve söylediklerini yukarıda işaretle.")); },
     order() { const L = s.o.lines; let T = shuf(L.map((w, i) => i)), A = []; if (T.join() === L.map((_, i) => i).join()) T.reverse();
-      shell(`<div><p class="kqk">Isınma</p><h2 class="stq">Mesajın cümlelerini sırayla seç</h2></div><div class="dpaper" id="sl" lang="${LG}"></div><div class="kopts" id="tl" lang="${LG}"></div><div id="fb" class="dfb"></div>`);
-      const paint = () => { $("#sl").innerHTML = A.length ? A.map(i => `<p>${esc(L[i])}</p>`).join("") : `<p class="mut" lang="tr">Mesaj burada oluşacak.</p>`; $("#tl").innerHTML = T.map((i, n) => `<button type="button" class="kopt" data-i="${i}"><span class="kk" aria-hidden="true">${n + 1}</span><span class="kot">${esc(L[i])}</span></button>`).join("");
-        $$("#tl .kopt").forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i !== A.length) { b.classList.add("bad"); $("#fb").innerHTML = `<p class="mut">Bu cümle sıradaki değil. Selam başta, isim sonda olur.</p>`; return; } A.push(i); T = T.filter(x => x !== i); $("#fb").innerHTML = ""; paint(); if (!T.length) $("#fb").innerHTML = nextBtn("Kendi mesajına geç"); }); }; paint(); },
-    write() { const L = s.L, tk = S.ex ? "e" + VK + S.ex : D.id, txt = DB.txt || (DB.txt = {}); shell(`<h2 class="stq">${esc(L.title)}</h2><p>${esc(L.task)}</p><ul class="kfacts">${L.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>${starts(L.starts)}<label class="sr" for="wr">Metnin</label><textarea class="din" id="wr" lang="${LG}" spellcheck="false" placeholder="Buraya yaz">${esc(txt[tk] || "")}</textarea>${UML()}<p class="mut ksm" id="wc"></p><div id="fb" class="dfb"><p class="kgo"><button class="btn" type="button" id="ck">Kontrol et</button></p></div>`);
-      const t = $("#wr"), cnt = () => (t.value.match(/[A-Za-zÇĞİÖŞÜÄçğıöşüäß']+/g) || []).length, up = () => { txt[tk] = t.value; $("#wc").textContent = cnt() + " kelime"; }; t.oninput = up; t.onchange = save; up();
+      shell(`<div><p class="kqk">${tx("Isınma")}</p><h2 class="stq">${tx("Mesajın cümlelerini sırayla seç")}</h2></div><div class="dpaper" id="sl" lang="${LG}"></div><div class="kopts" id="tl" lang="${LG}"></div><div id="fb" class="dfb"></div>`);
+      const paint = () => { $("#sl").innerHTML = A.length ? A.map(i => `<p>${esc(L[i])}</p>`).join("") : `<p class="mut" lang="${UI}">${tx("Mesaj burada oluşacak.")}</p>`; $("#tl").innerHTML = T.map((i, n) => `<button type="button" class="kopt" data-i="${i}"><span class="kk" aria-hidden="true">${n + 1}</span><span class="kot">${esc(L[i])}</span></button>`).join("");
+        $$("#tl .kopt").forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i !== A.length) { b.classList.add("bad"); $("#fb").innerHTML = `<p class="mut">${tx("Bu cümle sıradaki değil. Selam başta, isim sonda olur.")}</p>`; return; } A.push(i); T = T.filter(x => x !== i); $("#fb").innerHTML = ""; paint(); if (!T.length) $("#fb").innerHTML = nextBtn(tx("Kendi mesajına geç")); }); }; paint(); },
+    write() { const L = s.L, tk = S.ex ? "e" + VK + S.ex : D.id, txt = DB.txt || (DB.txt = {}); shell(`<h2 class="stq">${esc(L.title)}</h2><p>${esc(L.task)}</p><ul class="kfacts">${L.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>${starts(L.starts)}<label class="sr" for="wr">${tx("Metnin")}</label><textarea class="din" id="wr" lang="${LG}" spellcheck="false" placeholder="${tx("Buraya yaz")}">${esc(txt[tk] || "")}</textarea>${UML()}<p class="mut ksm" id="wc"></p><div id="fb" class="dfb"><p class="kgo"><button class="btn" type="button" id="ck">${tx("Kontrol et")}</button></p></div>`);
+      const t = $("#wr"), cnt = () => (t.value.match(/[A-Za-zÇĞİÖŞÜÄçğıöşüäß']+/g) || []).length, up = () => { txt[tk] = t.value; $("#wc").textContent = tx("{n} kelime", { n: cnt() }); }; t.oninput = up; t.onchange = save; up();
       const ck = () => { const v = t.value.trim(), sen = v.replace(/\n+/g, " ").match(/[^.?!]+[.?!]/g) || [], low = sen.filter(x => /^\s*[a-zçğıöşüä]/.test(x));
-        const c = [[sen.length >= L.min_s, `En az ${L.min_s} cümle (sende ${sen.length})`], [cnt() >= L.min_w * .8, `${L.min_w} kelime civarı (sende ${cnt()})`], ...(L.must || []).map(m => [new RegExp(m[0], "i").test(v), m[1]]), ...((L.points || []).some(p => /soru(?![nm])/i.test(p)) ? [[/\?/.test(v), "Bir soru sordun"]] : []), [!!v && !low.length && !X().low.test(v), X().caps]];
-        S.wr = c.filter(x => x[0]).length / c.length; s.sc = S.wr; save(); $("#fb").innerHTML = `<h3 class="kh3">Kontrol listesi</h3><ul class="dchk">${c.map(x => `<li class="${x[0] ? "y" : "n"}">${x[0] ? H.IC.ok : H.IC.no}<span>${esc(x[1])}</span></li>`).join("")}</ul><p class="mut">Bu liste gramer hatalarını yakalamaz. Metnini aşağıdaki örnekle karşılaştır.</p><h3 class="kh3">Örnek</h3><p class="dpaper pre" lang="${LG}">${esc(L.sample)}</p><p class="kgo"><button class="btn gh" type="button" id="ck2">Yeniden kontrol et</button><button class="btn" id="knext" type="button" data-next>${S.ex ? "Devam et" : "Dersi bitir"}${H.IC.right}</button></p>`; $("#ck2").onclick = ck; }; $("#ck").onclick = ck; }
+        const c = [[sen.length >= L.min_s, `${tx("En az {a} cümle (sende {b})", { a: L.min_s, b: sen.length })}`], [cnt() >= L.min_w * .8, `${tx("{a} kelime civarı (sende {b})", { a: L.min_w, b: cnt() })}`], ...(L.must || []).map(m => [new RegExp(m[0], "i").test(v), m[1]]), ...((L.points || []).some(p => /soru(?![nm])|question/i.test(p)) ? [[/\?/.test(v), tx("Bir soru sordun")]] : []), [!!v && !low.length && !X().low.test(v), tx(X().caps)]];
+        S.wr = c.filter(x => x[0]).length / c.length; s.sc = S.wr; save(); $("#fb").innerHTML = `<h3 class="kh3">${tx("Kontrol listesi")}</h3><ul class="dchk">${c.map(x => `<li class="${x[0] ? "y" : "n"}">${x[0] ? H.IC.ok : H.IC.no}<span>${esc(x[1])}</span></li>`).join("")}</ul><p class="mut">${tx("Bu liste gramer hatalarını yakalamaz. Metnini aşağıdaki örnekle karşılaştır.")}</p><h3 class="kh3">${tx("Örnek")}</h3><p class="dpaper pre" lang="${LG}">${esc(L.sample)}</p><p class="kgo"><button class="btn gh" type="button" id="ck2">${tx("Yeniden kontrol et")}</button><button class="btn" id="knext" type="button" data-next>${S.ex ? tx("Devam et") : tx("Dersi bitir")}${H.IC.right}</button></p>`; $("#ck2").onclick = ck; }; $("#ck").onclick = ck; }
   }; V[s.t]();
 }
 function recorder(btn, st, out, msg) {
-  if (!navigator.mediaDevices || !window.MediaRecorder) { btn.disabled = true; st.textContent = "Bu tarayıcı ses kaydedemiyor. Yine de sesli söyle, sonra örnekle karşılaştır."; return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { btn.disabled = true; st.textContent = tx("Bu tarayıcı ses kaydedemiyor. Yine de sesli söyle, sonra örnekle karşılaştır."); return; }
   let mr = null; btn.onclick = async () => {
     if (mr && mr.state === "recording") return mr.stop(); hush();
     try { const str = await navigator.mediaDevices.getUserMedia({ audio: true }), ch = []; mr = new MediaRecorder(str); rec = mr; mr.ondataavailable = e => ch.push(e.data);
-      mr.onstop = () => { str.getTracks().forEach(t => t.stop()); if (rec === mr) rec = null; if (!btn.isConnected) return; btn.className = "btn gh"; btn.textContent = "Yeniden kaydet"; out.innerHTML = `<audio controls src="${URL.createObjectURL(new Blob(ch, { type: mr.mimeType }))}"></audio>`; st.textContent = msg; };
-      mr.start(); btn.className = "btn drec"; btn.textContent = "Kaydı bitir"; st.textContent = "Kayıt sürüyor. Kayıt yalnızca bu cihazda kalır, sayfayı kapatınca silinir."; } catch (e) { st.textContent = ERR["not-allowed"]; } };
+      mr.onstop = () => { str.getTracks().forEach(t => t.stop()); if (rec === mr) rec = null; if (!btn.isConnected) return; btn.className = "btn gh"; btn.textContent = tx("Yeniden kaydet"); out.innerHTML = `<audio controls src="${URL.createObjectURL(new Blob(ch, { type: mr.mimeType }))}"></audio>`; st.textContent = msg; };
+      mr.start(); btn.className = "btn drec"; btn.textContent = tx("Kaydı bitir"); st.textContent = tx("Kayıt sürüyor. Kayıt yalnızca bu cihazda kalır, sayfayı kapatınca silinir."); } catch (e) { st.textContent = ERR["not-allowed"]; } };
 }
 function speakStep(s, html) {
   let tries = 0; const scored = x => { const v = x ? (s.half ? .5 : 1) : 0; S.r.push({ ok: v, sk: s.sk, t: s.t }); H.tone(!!x); return gain(!!x); };
-  shell(`${html}<div id="out" class="dfb" aria-live="polite"></div><p class="kgo" id="ac"></p>${SR ? `<p class="mut ksm">Konuşma tanımayı tarayıcın yapar, sesin onun hizmetine gönderilebilir.</p>` : ""}`);
-  const ac = $("#ac"), out = $("#out"), skip = `<button class="btn gh" type="button" id="sk">${s.test ? "Mikrofonsuz geç" : "Geç"}</button>`, nx = `<button class="btn" id="knext" type="button" data-next>Devam et${H.IC.right}</button>`;
-  if (!SR) { ac.innerHTML = `<button class="btn gh" type="button" id="rc">Kaydet</button>${nx}`; out.innerHTML = `<p id="rs" class="mut">Bu tarayıcıda konuşma tanıma yok. Kendini kaydet ve asıl cümleyle karşılaştır. Puan verilmez.</p><div id="ra"></div>`; recorder($("#rc"), $("#rs"), $("#ra"), `Asıl cümle: ${s.s}`); return; }
-  const idle = () => { ac.innerHTML = `${skip}<button class="btn" type="button" id="mc">${tries ? "Yeniden söyle" : "Konuş"}</button>`; $("#mc").onclick = go; $("#sk").onclick = next; };
+  shell(`${html}<div id="out" class="dfb" aria-live="polite"></div><p class="kgo" id="ac"></p>${SR ? `<p class="mut ksm">${tx("Konuşma tanımayı tarayıcın yapar, sesin onun hizmetine gönderilebilir.")}</p>` : ""}`);
+  const ac = $("#ac"), out = $("#out"), skip = `<button class="btn gh" type="button" id="sk">${s.test ? tx("Mikrofonsuz geç") : tx("Geç")}</button>`, nx = `<button class="btn" id="knext" type="button" data-next>${tx("Devam et")}${H.IC.right}</button>`;
+  if (!SR) { ac.innerHTML = `<button class="btn gh" type="button" id="rc">${tx("Kaydet")}</button>${nx}`; out.innerHTML = `<p id="rs" class="mut">${tx("Bu tarayıcıda konuşma tanıma yok. Kendini kaydet ve asıl cümleyle karşılaştır. Puan verilmez.")}</p><div id="ra"></div>`; recorder($("#rc"), $("#rs"), $("#ra"), `${tx("Asıl cümle: {s}", { s: s.s })}`); return; }
+  const idle = () => { ac.innerHTML = `${skip}<button class="btn" type="button" id="mc">${tries ? tx("Yeniden söyle") : tx("Konuş")}</button>`; $("#mc").onclick = go; $("#sk").onclick = next; };
   const box = (ok, t, h) => `<div class="kfb ${ok ? "ok" : "bad"}" role="status"><span class="kfi">${ok ? H.IC.ok : H.IC.no}</span><div><span class="kfbh"><b>${t}</b></span>${h}</div></div>`;
-  const go = async () => { ac.innerHTML = `<button class="btn drec" type="button" disabled>Dinliyorum…</button>`; const r = await hear(s.s); if (!ac.isConnected) return;
-    if (r.err) { out.innerHTML = box(false, "Duyamadım", `<p>${ERR[r.err] || "Konuşma tanıma çalışmadı. Yeniden dene ya da geç."}</p>`); return idle(); }
-    tries++; const ok = r.pct >= .7, wd = `<p class="dwd" lang="${LG}">${r.w.map(([w, h]) => `<span class="${h ? "y" : "n"}">${esc(w === "i" ? "I" : w)}</span>`).join(" ")}</p><p class="ksm">Duyulan: <span lang="${LG}">${esc(r.heard)}</span></p>`, end = ok || tries >= (s.test ? 2 : 3);
-    const x = end ? scored(ok) : 0; out.innerHTML = box(ok, (ok ? "Anlaşıldı" : "Tam anlaşılmadı") + (x ? ` <em class="kxpg">+${x} XP</em>` : ""), wd + (end && !ok ? `<p>Doğrusu: <strong lang="${LG}">${esc(s.s)}</strong></p>` : ""));
-    if (end) { ac.innerHTML = `<button class="btn gh" type="button" data-say="${esc(s.s)}">${H.IC.spk}Doğrusunu dinle</button>${nx}`; $("#knext").focus({ preventScroll: true }); } else idle(); };
+  const go = async () => { ac.innerHTML = `<button class="btn drec" type="button" disabled>${tx("Dinliyorum…")}</button>`; const r = await hear(s.s); if (!ac.isConnected) return;
+    if (r.err) { out.innerHTML = box(false, tx("Duyamadım"), `<p>${ERR[r.err] || tx("Konuşma tanıma çalışmadı. Yeniden dene ya da geç.")}</p>`); return idle(); }
+    tries++; const ok = r.pct >= .7, wd = `<p class="dwd" lang="${LG}">${r.w.map(([w, h]) => `<span class="${h ? "y" : "n"}">${esc(w === "i" ? "I" : w)}</span>`).join(" ")}</p><p class="ksm">${tx("Duyulan:")} <span lang="${LG}">${esc(r.heard)}</span></p>`, end = ok || tries >= (s.test ? 2 : 3);
+    const x = end ? scored(ok) : 0; out.innerHTML = box(ok, (ok ? tx("Anlaşıldı") : tx("Tam anlaşılmadı")) + (x ? ` <em class="kxpg">+${x} XP</em>` : ""), wd + (end && !ok ? `<p>${tx("Doğrusu:")} <strong lang="${LG}">${esc(s.s)}</strong></p>` : ""));
+    if (end) { ac.innerHTML = `<button class="btn gh" type="button" data-say="${esc(s.s)}">${H.IC.spk}${tx("Doğrusunu dinle")}</button>${nx}`; $("#knext").focus({ preventScroll: true }); } else idle(); };
   idle();
 }
 function finish() {
   const L = S.L, i = S.i, r = S.r, n = r.length, ok = r.reduce((a, x) => a + +x.ok, 0), pct = n ? Math.round(ok / n * 100) : 0; let html = ""; S.n = S.q.length;
-  const back = `<button class="btn gh" type="button" data-kact="exit">Yola dön</button>`, big = g => `<span class="kbig ${g ? "ok" : "no"}">${g ? H.IC.ok : H.IC.no}</span>`;
+  const back = `<button class="btn gh" type="button" data-kact="exit">${tx("Yola dön")}</button>`, big = g => `<span class="kbig ${g ? "ok" : "no"}">${g ? H.IC.ok : H.IC.no}</span>`;
   const sum = () => { const sk = {}; SK.forEach(k => { const a = r.filter(x => x.sk === k); sk[k] = { n: a.length, ok: a.reduce((q, x) => q + +x.ok, 0) }; }); return sk; };
-  const board = sk => `<div class="ktiles">${SK.map(k => { const s = sk[k], p = s.n ? Math.round(s.ok / s.n * 100) : null; return `<div class="${p === null ? "" : p >= 50 ? "ok" : "no"}"><span>${TN[k]}</span><b>${p === null ? "–" : "%" + p}</b></div>`; }).join("")}</div>`;
-  if (S.rev) { const xp = H.done({ rev: 1 }); html = `${big(true)}<h2>Tekrar bitti</h2>${H.won(S.xp + xp)}<p class="mut">${n} tekrarın ${ok} tanesini ilk denemede bildin. Yanlışlar yarın yeniden gelir.</p><p class="kgo">${back}</p>`; }
+  const board = sk => `<div class="ktiles">${SK.map(k => { const s = sk[k], p = s.n ? Math.round(s.ok / s.n * 100) : null; return `<div class="${p === null ? "" : p >= 50 ? "ok" : "no"}"><span>${TN[k]}</span><b>${p === null ? "–" : yz(p)}</b></div>`; }).join("")}</div>`;
+  if (S.rev) { const xp = H.done({ rev: 1 }); html = `${big(true)}<h2>${tx("Tekrar bitti")}</h2>${H.won(S.xp + xp)}<p class="mut">${tx("{n} tekrarın {k} tanesini ilk denemede bildin. Yanlışlar yarın yeniden gelir.", { n, k: ok })}</p><p class="kgo">${back}</p>`; }
   else if (S.ex) {
     const sk = sum(), low = SK.filter(k => sk[k].n && sk[k].ok / sk[k].n < .5), none = SK.filter(k => !sk[k].n), pass = pct >= 60 && !low.length && !none.length, id = VK + "-" + S.ex, o = DB.ex[id] || { best: 0 }; DB.ex[id] = { best: Math.max(o.best, pct), pass: o.pass || pass }; const xp = H.done({ ex: 1, first: pass && !o.pass });
-    html = `${big(pass)}<h2>${pass ? `${V0.level} denemesini geçtin` : "Geçme sınırının altındasın"}</h2>${H.won(S.xp + xp)}<p>Toplam <b>%${pct}</b> · ${Math.max(1, Math.round((Date.now() - S.t0) / 6e4))} dakika</p>${board(sk)}<p class="mut">Geçmek için toplamda %60 ve her beceride en az %50 gerekir.${none.length ? " Ölçülmeyen beceriler mikrofonla çözülünce ölçülür." : ""} Bu, Prova'nın kendi denemesidir, resmî sınav sonucu değildir. Yazmada yalnızca uzunluk, noktalama ve istenen konular ölçülür.</p><p class="kgo">${back}</p>`;
+    html = `${big(pass)}<h2>${pass ? tx("{l} denemesini geçtin", { l: V0.level }) : tx("Geçme sınırının altındasın")}</h2>${H.won(S.xp + xp)}<p>${tx("Toplam")} <b>${yz(pct)}</b> · ${tx("{n} dakika", { n: Math.max(1, Math.round((Date.now() - S.t0) / 6e4)) })}</p>${board(sk)}<p class="mut">${tx("Geçmek için toplamda %60 ve her beceride en az %50 gerekir.")}${none.length ? " " + tx("Ölçülmeyen beceriler mikrofonla çözülünce ölçülür.") : ""} ${tx("Bu, Prova'nın kendi denemesidir, resmî sınav sonucu değildir. Yazmada yalnızca uzunluk, noktalama ve istenen konular ölçülür.")}</p><p class="kgo">${back}</p>`;
   } else if (L.type === "test") {
     const sk = sum(), low = SK.filter(k => sk[k].n && sk[k].ok / sk[k].n < .5), none = SK.filter(k => !sk[k].n), pass = pct >= L.pass && !low.length, first = pass && !P.pass; P.test = { pct, sk }; if (pass) { P.done[i] = 1; P.pass = 1; }
     const xp = H.done({ topic: D.k, test: 1, pass, first, pct, n, ok: Math.round(ok) }), nt = V0.topics[V0.topics.indexOf(D.k) + 1], bad = low[0] || (!pass ? null : none[0]);
-    html = `${big(pass)}<h2>${pass ? "Tebrikler, konuyu geçtin!" : "Bu sefer baraja ulaşamadın"}</h2>${H.won(S.xp + xp)}<p>Toplam <b>%${pct}</b></p>${board(sk)}<p class="mut">${pass ? none.length ? "Konuşma ölçülmedi. Testi mikrofonla çözersen dört beceri de tamamlanır." : "Dört beceriyi de kazandın." : `Geçmek için toplamda %${L.pass} ve her beceriden en az 1 doğru gerekir. Sorular her denemede değişir.`}</p>
-      <p class="kgo">${pass && nt ? `<button class="btn" type="button" data-open="${nt}">Sıradaki konuya geç${H.IC.right}</button>` : !pass ? `<button class="btn" type="button" data-go="${i}">Testi yeniden çöz${H.IC.right}</button>` : ""}${bad ? `<button class="btn gh" type="button" data-les="${D.lessons.findIndex(l => l.type === bad)}">${TN[bad]} dersine dön</button>` : ""}${back}</p>`;
+    html = `${big(pass)}<h2>${pass ? tx("Tebrikler, konuyu geçtin!") : tx("Bu sefer baraja ulaşamadın")}</h2>${H.won(S.xp + xp)}<p>${tx("Toplam")} <b>${yz(pct)}</b></p>${board(sk)}<p class="mut">${pass ? none.length ? tx("Konuşma ölçülmedi. Testi mikrofonla çözersen dört beceri de tamamlanır.") : tx("Dört beceriyi de kazandın.") : `${tx("Geçmek için toplamda %{p} ve her beceriden en az 1 doğru gerekir. Sorular her denemede değişir.", { p: L.pass })}`}</p>
+      <p class="kgo">${pass && nt ? `<button class="btn" type="button" data-open="${nt}">${tx("Sıradaki konuya geç")}${H.IC.right}</button>` : !pass ? `<button class="btn" type="button" data-go="${i}">${tx("Testi yeniden çöz")}${H.IC.right}</button>` : ""}${bad ? `<button class="btn gh" type="button" data-les="${D.lessons.findIndex(l => l.type === bad)}">${tx("{d} dersine dön", { d: TN[bad] })}</button>` : ""}${back}</p>`;
   } else { const first = !P.done[i]; P.done[i] = 1; const nx = D.lessons[i + 1]; if (L.type === "kelime") learn("w", L.w); if (L.type === "cumle") learn("c", L.build.map((_, q) => q));
     const xp = H.done({ topic: D.k, li: i, first, words: L.w });
-    html = `${big(true)}<h2>Ders tamamlandı!</h2>${H.won(S.xp + xp)}<p class="mut">${n ? `${n} adımın ${Math.round(ok)} tanesini ilk denemede bildin.` : L.type === "yazma" ? `Kontrol listesinin %${Math.round((S.wr || 0) * 100)}'i tamam.` : "Konuşma adımları puanlanmadı."}</p><p class="kgo"><button class="btn" type="button" data-go="${i + 1}">${nx.type === "test" ? "Konu sonu testine geç" : `Sıradaki: ${TN[nx.type]}`}${H.IC.right}</button>${back}</p>`; }
+    html = `${big(true)}<h2>${tx("Ders tamamlandı!")}</h2>${H.won(S.xp + xp)}<p class="mut">${n ? `${tx("{n} adımın {k} tanesini ilk denemede bildin.", { n, k: Math.round(ok) })}` : L.type === "yazma" ? `${tx("Kontrol listesinin %{p}'i tamam.", { p: Math.round((S.wr || 0) * 100) })}` : tx("Konuşma adımları puanlanmadı.")}</p><p class="kgo"><button class="btn" type="button" data-go="${i + 1}">${nx.type === "test" ? tx("Konu sonu testine geç") : `${tx("Sıradaki: {d}", { d: TN[nx.type] })}`}${H.IC.right}</button>${back}</p>`; }
   save(); shell(html, "khome kwin"); S = null; H.sides();
 }
 function clicks(e) {
@@ -291,12 +456,13 @@ addEventListener("keydown", keys);
 const LOADED = {};
 function load(lv) {
   const get = () => LOADED[lv] || (LOADED[lv] = (async () => { VK = lv; LG = lv.slice(0, 2); lv_(); V0 = LV[lv]; TOP = {}; EXM = {}; const v = window.DERS_V || "";
-    for (const f of V0.topics.concat(Array.from({ length: V0.exams }, (_, i) => "deneme" + (i + 1)))) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "ders/" + lv + "/" + f + ".js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); return { TOP, EXM }; })());
+    TRM = null; const en = UI === "en" && window.DIZIN_EN && window.DIZIN_EN[lv] ? ["en"] : [];
+    for (const f of en.concat(V0.topics, Array.from({ length: V0.exams }, (_, i) => "deneme" + (i + 1)))) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "ders/" + lv + "/" + f + ".js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); return { TOP, EXM }; })());
   return (load.q = (load.q || Promise.resolve()).catch(() => {}).then(get)).then(x => { VK = lv; LG = lv.slice(0, 2); lv_(); V0 = LV[lv]; TOP = x.TOP; EXM = x.EXM; }, e => { delete LOADED[lv]; throw e; });
 }
 window.DERS = {
   get db() { return DB; }, set(x) { DB = Object.assign({ t: {}, rev: {}, ex: {}, days: {} }, x); if (D) P = pOf(D.id); },
-  async mount(el, lv, hooks) { S = null; D = null; hush(); app = el; H = hooks; app.addEventListener("click", clicks); app.innerHTML = `<p class="mut">Dersler yükleniyor…</p>`; await load(lv); },
+  async mount(el, lv, hooks) { S = null; D = null; hush(); app = el; H = hooks; app.addEventListener("click", clicks); app.innerHTML = `<p class="mut">${tx("Dersler yükleniyor…")}</p>`; await load(lv); },
   show, start(k, i) { D = TOP[k]; P = pOf(D.id); W = D.words; start(i); }, exam: startExam, review: startReview, busy: () => !!S,
   exit() { S = null; hush(); stopRec(); }, due: lv => Object.keys(DB.rev).filter(k => k.startsWith(lv + "/") && DB.rev[k].d <= today()).length, learned: lv => Object.keys(DB.rev).filter(k => k.startsWith(lv + "/")).length
 };
