@@ -317,6 +317,8 @@ create table if not exists public.certificates (
   issued_at timestamptz not null,
   published_at timestamptz not null default now()
 );
+-- Dört temel beceri ibaresi: ilerlemedeki cert.sk'den gelir, bir kez kazanılınca kalır (app.js kCert)
+alter table public.certificates add column if not exists skills boolean not null default false;
 create index if not exists certificates_user on public.certificates (user_id);
 alter table public.certificates enable row level security;
 revoke all on public.certificates from public, anon, authenticated;
@@ -341,10 +343,11 @@ begin
     into tp, av
   from jsonb_each(k->'tst') t where t.value->>'pass' = 'true';
   if coalesce(tp, 0) = 0 then raise exception 'cert_not_found'; end if;
-  insert into public.certificates as c (no, user_id, name, lang, level, words, topics, avg, issued_at)
+  insert into public.certificates as c (no, user_id, name, lang, level, words, topics, avg, issued_at, skills)
   values (p_no, me, left(nm, 60), lower(split_part(p_no, '-', 2)), split_part(p_no, '-', 3), p_words, tp, coalesce(av, 0),
-    to_timestamp((k->'cert'->>'ts')::numeric / 1000))
-  on conflict (no) do update set name = excluded.name, words = excluded.words, topics = excluded.topics, avg = excluded.avg
+    to_timestamp((k->'cert'->>'ts')::numeric / 1000), coalesce(k->'cert'->>'sk' = '1', false))
+  on conflict (no) do update set name = excluded.name, words = excluded.words, topics = excluded.topics, avg = excluded.avg,
+    skills = c.skills or excluded.skills
     where c.user_id = me;
   if not found then raise exception 'cert_not_found'; end if;
   return p_no;
@@ -354,7 +357,7 @@ $$;
 create or replace function public.prova_cert(p_no text)
 returns jsonb language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('no', c.no, 'name', c.name, 'lang', c.lang, 'level', c.level,
-    'ts', (extract(epoch from c.issued_at) * 1000)::bigint)
+    'ts', (extract(epoch from c.issued_at) * 1000)::bigint, 'sk', c.skills)
   from public.certificates c where c.no = upper(btrim(p_no));
 $$;
 

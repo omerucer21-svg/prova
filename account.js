@@ -101,6 +101,7 @@
         if (q.pass) q.need = [];
       });
       if (x.cert && y.cert) o.cert = copy(x.cert.ts <= y.cert.ts ? x.cert : y.cert); else if (x.cert || y.cert) o.cert = copy(x.cert || y.cert); /* sertifika numarası değişmesin */
+      if (o.cert && ((x.cert && x.cert.sk) || (y.cert && y.cert.sk))) o.cert.sk = 1; /* dört beceri ibaresi eşitlemede kaybolmasın */
       out.decks[id] = o;
     });
     return out;

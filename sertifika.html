@@ -45,6 +45,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px
     "Sertifika kontrol ediliyor…": "Checking the certificate…", "Prova · Sertifika doğrulama": "Prova · Certificate verification", "Prova'yı aç": "Open Prova", "Bu sertifika geçerli": "This certificate is valid",
     "{n}, Prova'da {l} seviyesini {d} tarihinde tamamladı. Sertifika no: {no}": "{n} completed the {l} level on Prova on {d}. Certificate no: {no}",
     "Bu belge Prova'daki kelime ve cümle eğitiminin tamamlandığını gösterir. Resmî bir dil sınavı sertifikası değildir.": "This document shows that the word and sentence course on Prova was completed. It is not an official language exam certificate.",
+    "Bu belge Prova Akademi'deki okuma, dinleme, konuşma ve yazma eğitiminin tamamlandığını gösterir. Resmî bir dil sınavı sertifikası değildir.": "This document shows that the reading, listening, speaking and writing course in the Prova Academy was completed. It is not an official language exam certificate.",
     "Sertifika bulunamadı": "Certificate not found", "Bu numarayla yayınlanmış bir sertifika yok. Bağlantıyı kontrol et.": "There is no published certificate with this number. Check the link.",
     "Şu an kontrol edilemedi": "Could not check right now", "Bağlantı kurulamadı. Biraz sonra sayfayı yenile.": "No connection. Refresh the page in a moment."
   });
@@ -62,7 +63,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px
       c.date = z(d.getDate()) + "." + z(d.getMonth() + 1) + "." + d.getFullYear();
       var l = PROVA_CERT.level(c), t = _("{n}, Prova'da {l} seviyesini {d} tarihinde tamamladı. Sertifika no: {no}", { n: c.name, l: l, d: c.date, no: c.no });
       show("Bu sertifika geçerli", t); $("kcertcv").setAttribute("aria-label", t);
-      $("note").textContent = _("Bu belge Prova'daki kelime ve cümle eğitiminin tamamlandığını gösterir. Resmî bir dil sınavı sertifikası değildir.");
+      $("note").textContent = c.sk ? _("Bu belge Prova Akademi'deki okuma, dinleme, konuşma ve yazma eğitiminin tamamlandığını gösterir. Resmî bir dil sınavı sertifikası değildir.") : _("Bu belge Prova'daki kelime ve cümle eğitiminin tamamlandığını gösterir. Resmî bir dil sınavı sertifikası değildir.");
       $("ok").hidden = false; PROVA_CERT.mount(c);
     })
     .catch(function () { show("Şu an kontrol edilemedi", _("Bağlantı kurulamadı. Biraz sonra sayfayı yenile.")); });
