@@ -87,6 +87,10 @@ const UI = window.PROVA_UI === "tr" ? "tr" : "en", EN = {"İngilizcesi hangisi?"
   "Bu dersin kelimelerine göz at":"See the words in this lesson",
   "Testi başlat":"Start the test",
   "Derse başla":"Start the lesson",
+  "Kaldığın yerden devam et":"Continue where you left off",
+  "Baştan başla":"Start over",
+  "Zayıf kelimeler":"Weak words",
+  "{n} kelimenin {k} tanesini bildin. Üst üste 2 kez bildiğin kelime listeden çıkar.":"You got {k} of {n} words right. A word leaves the list after 2 correct answers in a row.",
   "Bu ders, önceki ders bitince açılır.":"This lesson opens when you finish the one before it.",
   "Cümleyi dinle":"Hear the sentence",
   "Sıradaki":"Next",
@@ -295,7 +299,7 @@ function build(i) {
     if (L.review) L.review.forEach((k, n) => a.push(Object.assign(wq(k, D.lessons.slice(0, i).flatMap(l => l.w || []), n % 2 ? "t" : "e"), { k: tx("Tekrar: önceki kelimeler") })));
     for (let n = 0; n < L.w.length; n += 4) { const part = L.w.slice(n, n + 4); part.forEach(k => a.push({ t: "card", w: k })); shuf(part).forEach((k, m) => a.push(wq(k, L.w, ["e", "l", "t"][m % 3]))); }
     shuf(L.w).slice(0, 5).forEach(k => { const s = W[k][2], e = bare(W[k][0]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), re = LG === "de" ? new RegExp(`(?<![${LT}])${e}(?![${LT}])`, AR.test(k) ? "" : "i") : new RegExp("\\b" + e + "\\b", "i"), m = s.match(re), same = o => AR.test(o) === AR.test(k); if (!m) return;
-      const x = shuf(L.w.filter(o => o !== k && !near(o, k))).sort((p, q) => same(q) - same(p)).slice(0, 2).map(o => bare(W[o][0])); a.push({ t: "gap", k: tx("Cümlede kullan"), s: s.replace(re, "___"), o: m[0], x: m.index === 0 && LG === "de" ? x.map(z => z[0].toUpperCase() + z.slice(1)) : x, tr: W[k][3] }); });
+      const x = shuf(L.w.filter(o => o !== k && !near(o, k))).sort((p, q) => same(q) - same(p)).slice(0, 2).map(o => bare(W[o][0])); a.push({ t: "gap", k: tx("Cümlede kullan"), s: s.replace(re, "___"), o: m[0], x: m.index === 0 && LG === "de" ? x.map(z => z[0].toUpperCase() + z.slice(1)) : x, tr: W[k][3], key: k }); });
     if (LG === "de") shuf(L.w.filter(k => AR.test(k) && !/çoğul|plural/.test(W[k][1]))).slice(0, 4).forEach(k => { const o = k.slice(0, 3); a.push({ t: "mc", k: tx("Artikeli hangisi?"), q: bare(k), tq: 1, to: 1, o, x: ["der", "die", "das"].filter(z => z !== o), key: k, big: 1, sayo: k, fix: ["der", "die", "das"] }); });
   } else if (L.type === "gramer") { L.rules.forEach(r => { a.push({ t: "rule", r }); r.gaps.forEach(g => a.push(gapStep(g))); }); }
   else if (L.type === "cumle") { L.build.forEach(b => a.push({ t: "build", s: b[0], tr: b[1] })); L.write.forEach(b => a.push({ t: "type", tr: b[0], ok: b[1], hint: b[2] })); }
@@ -310,7 +314,13 @@ function build(i) {
     few(p.konusma).forEach(q => a.push(T(Object.assign({ t: "rep", tr: q[0], hide: 1, sk: "konusma" }, alts(q[1]))))); }
   return a;
 }
-function start(i) { S = { i, L: D.lessons[i], q: build(i), n: 0, r: [], xp: 0 }; H.at(D.k, i); draw(); }
+/* Yarım kalan ders: her cevapta bu cihaza yazılır, ders bitince silinir */
+const HALF = "prova.yarim";
+const half = i => { try { const x = JSON.parse(localStorage.getItem(HALF) || "null"); return x && x.id === D.id && x.i === i && x.n > 0 && x.q.every(q => [q.w, q.key].every(w => !w || W[w])) ? x : null; } catch (e) { return null; } };
+const keep = n => { if (!S || S.i == null) return; try { localStorage.setItem(HALF, JSON.stringify({ id: D.id, i: S.i, n, q: S.q, r: S.r, xp: S.xp, miss: S.miss, hit: S.hit })); } catch (e) {} };
+const drop = () => { try { localStorage.removeItem(HALF); } catch (e) {} };
+function resume(i) { const x = half(i); if (!x) return start(i); S = { i, L: D.lessons[i], q: x.q, n: x.n, r: x.r, xp: x.xp, miss: x.miss, hit: x.hit }; H.at(D.k, i); S.n >= S.q.length ? finish() : draw(); }
+function start(i) { drop(); S = { i, L: D.lessons[i], q: build(i), n: 0, r: [], xp: 0 }; H.at(D.k, i); draw(); }
 
 /* ---------- günlük tekrar: 1, 3, 7, 14, 30 gün aralıkla ---------- */
 const DAY = 864e5, GAP = [1, 3, 7, 14, 30], today = () => new Date(new Date().setHours(0, 0, 0, 0)).getTime();
@@ -325,6 +335,11 @@ function startReview() {
     else { const c = T.lessons.find(l => l.type === "cumle"), b = c.build[+id]; if (b) q.push({ t: "build", s: b[0], tr: b[1], rk: k }); } });
   S = { rev: 1, L: { type: "tekrar" }, q: shuf(q), n: 0, r: [], xp: 0 }; draw();
 }
+/* Zayıf kelimeler: ids = ["konu/kelime"] (yanlış yapılanlar listesi app.js'te tutulur) */
+function startWeak(ids) {
+  const q = []; ids.slice(0, 25).forEach((id, n) => { const c = id.indexOf("/"), tk = id.slice(0, c), k = id.slice(c + 1), T = TOP[tk]; if (!T || !T.words[k]) return; W = T.words; q.push(Object.assign(wq(k, Object.keys(W), ["e", "t", "l"][n % 3]), { tk, W: T.words })); });
+  if (!q.length) return; S = { rev: 1, weak: 1, L: { type: "tekrar" }, q: shuf(q), n: 0, r: [], xp: 0 }; draw();
+}
 /* ---------- seviye sonu denemesi ---------- */
 function startExam(n) {
   const x = EXM[n], a = [], T = z => Object.assign(z, { test: 1, exam: 1 }); W = {};
@@ -336,19 +351,25 @@ function startExam(n) {
 }
 
 /* ---------- görünüm ---------- */
-const label = () => S.rev ? tx("Günlük tekrar") : S.ex ? `${tx("{l} denemesi {n}", { l: V0.level, n: S.ex })}` : `${tx("Konu {n}", { n: V0.topics.indexOf(D.k) + 1 })} · ${TN[S.L.type]}`;
+const label = () => S.weak ? tx("Zayıf kelimeler") : S.rev ? tx("Günlük tekrar") : S.ex ? `${tx("{l} denemesi {n}", { l: V0.level, n: S.ex })}` : `${tx("Konu {n}", { n: V0.topics.indexOf(D.k) + 1 })} · ${TN[S.L.type]}`;
 function shell(html, cls = "kq") {
   const pct = S.q.length ? S.n / S.q.length * 100 : 0;
   app.innerHTML = H.top(label(), pct, S.n < S.q.length ? `${S.n + 1} / ${S.q.length}` : "", true) + `<div class="${cls}">${S.n === 0 && S.L.scene ? `<p class="dsc">${tg(S.L.scene)}</p>` : ""}${html}</div>`;
   H.view();
 }
 const nextBtn = (t = tx("Devam et")) => `<p class="kgo"><button class="btn" id="knext" type="button" data-next>${t}${H.IC.right}</button></p>`;
-function next() { hush(); stopRec(); const c = S.q[S.n]; if (c && c.exam && c.t === "write") { const k = Math.round((c.sc || 0) * 4); for (let z = 0; z < 4; z++) S.r.push({ ok: z < k, sk: "yazma" }); } S.n++; S.n >= S.q.length ? finish() : draw(); }
-const gain = ok => { const x = H.ans(ok); S.xp += x; return x; };
+function next() { hush(); stopRec(); const c = S.q[S.n]; if (c && c.exam && c.t === "write") { const k = Math.round((c.sc || 0) * 4); for (let z = 0; z < 4; z++) S.r.push({ ok: z < k, sk: "yazma" }); } S.n++; S.n >= S.q.length ? finish() : (keep(S.n), draw()); }
+const gain = (ok, w) => { const x = H.ans(ok, w); S.xp += x; return x; };
+/* Sorulan kelime listeye işlenir: yanlışsa eklenir; aynı derste yanlış yapılan kelime o derste listeden düşmez, bir derste en çok bir kez doğru sayılır */
+function word(ok, st) {
+  if (!st.key || S.ex) return null; const t = st.tk || (st.rk ? st.rk.split("/")[1] : D.k), id = t + "/" + st.key, m = S.miss = S.miss || [], h = S.hit = S.hit || [];
+  if (m.includes(id) || (ok && h.includes(id))) return null; (ok ? h : m).push(id); return { t, w: st.key };
+}
 function result(ok, html, st) {
   if (st.rk && !st.again) revMark(st.rk, ok);
-  const x = gain(ok && !st.again); H.tone(ok);
+  const x = gain(ok && !st.again, word(ok, st)); H.tone(ok);
   if (!st.again) S.r.push({ ok, sk: st.sk, t: st.t }); if (!ok && !st.test && !st.again2 && ["mc", "gap", "build", "type"].includes(st.t)) S.q.push(Object.assign({}, st, { again: 1, again2: st.again }));
+  keep(S.n + 1);
   const f = $("#fb"); f.innerHTML = `<div class="kfb ${ok ? "ok" : "bad"}" id="kfb" role="status"><span class="kfi">${ok ? H.IC.ok : H.IC.no}</span><div><span class="kfbh"><b>${ok ? tx("Doğru!") : tx("Yanlış")}</b>${x ? `<em class="kxpg">+${x} XP</em>` : ""}</span>${html || ""}</div></div>${nextBtn()}`;
   const b = $("#knext"); b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest" });
 }
@@ -366,14 +387,14 @@ const starts = a => a && a.length ? more(tx("Cümle başlangıçları"), `<ul cl
 
 /* Ders seçilince ortada çıkan tanıtım (bugünkü "Sıradaki hedef" ekranı) */
 function show(k, i) {
-  D = TOP[k]; if (!D) return; P = pOf(D.id); W = D.words; S = null; const L = D.lessons[i], n = D.lessons.length, done = !!P.done[i], open = H.open(k, i);
+  D = TOP[k]; if (!D) return; P = pOf(D.id); W = D.words; S = null; const L = D.lessons[i], n = D.lessons.length, done = !!P.done[i], open = H.open(k, i), hf = open && half(i);
   const facts = { kelime: `${tx("{n} kelime. Önce kartlarla tanı, sonra sorularla pekiştir. Yanlış yaptığın kelime dersin sonunda yeniden sorulur.", { n: (L.w || []).length })}`, gramer: tx("Önce kuralı oku, sonra boşlukları doldur."), cumle: tx("Kelimeleri dizerek cümle kur, sonra kendi cümleni yaz."), okuma: tx("Kısa metni oku, soruları cevapla."), dinleme: tx("Diyaloğu metniyle birlikte dinle, soruları cevapla."), konusma: tx("Dinleyip tekrar et, sonra karşılıklı konuş, en son kendini anlat."), yazma: tx("Kendi metnini yaz, kontrol listesi ve örnekle karşılaştır."), test: `${tx("{n} soru: okuma, dinleme, yazma ve konuşma. %{p} ile geçilir, her beceriden en az 1 doğru gerekir.", { n: V0.per * 4, p: L.pass })}` }[L.type];
   const sk = SK.map(x => [x, skillState(x)]);
   app.innerHTML = H.head(k) + `<div class="khome"><p class="eb">${done ? tx("Tamamlandı") : tx("Sıradaki hedef")} · ${tx("yaklaşık {n} dk", { n: L.min })}</p><h2>${L.type === "test" ? tx("Konu sonu testi") : `${tx("Ders {a} / {b}", { a: i + 1, b: n - 1 })}`}<span>${L.type === "test" ? esc(D.name) : `${TN[L.type]} · ${tg(L.title)}`}</span></h2>
     ${L.scene ? `<p class="dsc">${tg(L.scene)}</p>` : ""}<p class="mut">${facts}</p>
     ${L.type === "kelime" ? more(tx("Bu dersin kelimelerine göz at"), lines(L.w.map(w => [W[w][0], W[w][1]]))) : ""}
     ${L.type === "test" ? `<ul class="kfacts">${sk.map(([x, s]) => `<li><span><b>${TN[x]}</b>${s && !s.none ? " · " + yz(s.pct) : ""}<br><span class="mut">${esc(D.can[x])}</span></span></li>`).join("")}</ul>` : ""}
-    <p class="kgo">${open ? `<button class="btn" type="button" data-go="${i}">${L.type === "test" ? tx("Testi başlat") : tx("Derse başla")}${H.IC.right}</button>` : `<span class="note">${tx("Bu ders, önceki ders bitince açılır.")}</span>`}</p></div>`;
+    <p class="kgo">${hf ? `<button class="btn" type="button" data-res="${i}">${tx("Kaldığın yerden devam et")} · ${Math.min(hf.n + 1, hf.q.length)} / ${hf.q.length}${H.IC.right}</button><button class="btn gh" type="button" data-go="${i}">${tx("Baştan başla")}</button>` : open ? `<button class="btn" type="button" data-go="${i}">${L.type === "test" ? tx("Testi başlat") : tx("Derse başla")}${H.IC.right}</button>` : `<span class="note">${tx("Bu ders, önceki ders bitince açılır.")}</span>`}</p></div>`;
 }
 function skillState(k) { const t = P.test && P.test.sk[k]; if (t) return t.n ? { pct: Math.round(t.ok / t.n * 100) } : { none: 1 }; return null; }
 
@@ -414,7 +435,7 @@ function draw() {
       const paint = () => { $("#sl").innerHTML = A.length ? A.map(i => `<p>${esc(L[i])}</p>`).join("") : `<p class="mut" lang="${UI}" translate="yes">${tx("Mesaj burada oluşacak.")}</p>`; $("#tl").innerHTML = T.map((i, n) => `<button type="button" class="kopt" data-i="${i}"><span class="kk" aria-hidden="true">${n + 1}</span><span class="kot">${esc(L[i])}</span></button>`).join("");
         $$("#tl .kopt").forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i !== A.length) { b.classList.add("bad"); $("#fb").innerHTML = `<p class="mut">${tx("Bu cümle sıradaki değil. Selam başta, isim sonda olur.")}</p>`; return; } A.push(i); T = T.filter(x => x !== i); $("#fb").innerHTML = ""; paint(); if (!T.length) $("#fb").innerHTML = nextBtn(tx("Kendi mesajına geç")); }); }; paint(); },
     write() { const L = s.L, tk = S.ex ? "e" + VK + S.ex : D.id, txt = DB.txt || (DB.txt = {}); shell(`<h2 class="stq">${esc(L.title)}</h2><p>${esc(L.task)}</p><ul class="kfacts">${L.points.map(p => `<li>${tg(p)}</li>`).join("")}</ul>${starts(L.starts)}<label class="sr" for="wr">${tx("Metnin")}</label><textarea class="din" id="wr" lang="${LG}" spellcheck="false" placeholder="${tx("Buraya yaz")}">${esc(txt[tk] || "")}</textarea>${UML()}<p class="mut ksm" id="wc"></p><div id="fb" class="dfb"><p class="kgo"><button class="btn" type="button" id="ck">${tx("Kontrol et")}</button></p></div>`);
-      const t = $("#wr"), cnt = () => (t.value.match(/[A-Za-zÇĞİÖŞÜÄçğıöşüäß']+/g) || []).length, up = () => { txt[tk] = t.value; $("#wc").textContent = tx("{n} kelime", { n: cnt() }); }; t.oninput = up; t.onchange = save; up();
+      const t = $("#wr"), cnt = () => (t.value.match(/[A-Za-zÇĞİÖŞÜÄçğıöşüäß']+/g) || []).length, up = () => { (DB.txt || (DB.txt = {}))[tk] = t.value; $("#wc").textContent = tx("{n} kelime", { n: cnt() }); }; t.oninput = up; t.onchange = save; up();
       const ck = () => { const v = t.value.trim(), sen = v.replace(/\n+/g, " ").match(/[^.?!]+[.?!]/g) || [], low = sen.filter(x => /^\s*[a-zçğıöşüä]/.test(x));
         const c = [[sen.length >= L.min_s, `${tx("En az {a} cümle (sende {b})", { a: L.min_s, b: sen.length })}`], [cnt() >= L.min_w * .8, `${tx("{a} kelime civarı (sende {b})", { a: L.min_w, b: cnt() })}`], ...(L.must || []).map(m => [new RegExp(m[0], "i").test(v), m[1]]), ...((L.points || []).some(p => /soru(?![nm])|question/i.test(p)) ? [[/\?/.test(v), tx("Bir soru sordun")]] : []), [!!v && !low.length && !X().low.test(v), tx(X().caps)]];
         S.wr = c.filter(x => x[0]).length / c.length; s.sc = S.wr; save(); $("#fb").innerHTML = `<h3 class="kh3">${tx("Kontrol listesi")}</h3><ul class="dchk">${c.map(x => `<li class="${x[0] ? "y" : "n"}">${x[0] ? H.IC.ok : H.IC.no}<span>${tg(x[1])}</span></li>`).join("")}</ul><p class="mut">${tx("Bu liste gramer hatalarını yakalamaz. Metnini aşağıdaki örnekle karşılaştır.")}</p><h3 class="kh3">${tx("Örnek")}</h3><p class="dpaper pre" lang="${LG}">${esc(L.sample)}</p><p class="kgo"><button class="btn gh" type="button" id="ck2">${tx("Yeniden kontrol et")}</button><button class="btn" id="knext" type="button" data-next>${S.ex ? tx("Devam et") : tx("Dersi bitir")}${H.IC.right}</button></p>`; $("#ck2").onclick = ck; }; $("#ck").onclick = ck; }
@@ -443,11 +464,12 @@ function speakStep(s, html) {
   idle();
 }
 function finish() {
-  const L = S.L, i = S.i, r = S.r, n = r.length, ok = r.reduce((a, x) => a + +x.ok, 0), pct = n ? Math.round(ok / n * 100) : 0; let html = ""; S.n = S.q.length;
+  const L = S.L, i = S.i, r = S.r, n = r.length, ok = r.reduce((a, x) => a + +x.ok, 0), pct = n ? Math.round(ok / n * 100) : 0; let html = ""; S.n = S.q.length; if (S.i != null) drop();
   const back = `<button class="btn gh" type="button" data-kact="exit">${tx("Yola dön")}</button>`, big = g => `<span class="kbig ${g ? "ok" : "no"}">${g ? H.IC.ok : H.IC.no}</span>`;
   const sum = () => { const sk = {}; SK.forEach(k => { const a = r.filter(x => x.sk === k); sk[k] = { n: a.length, ok: a.reduce((q, x) => q + +x.ok, 0) }; }); return sk; };
   const board = sk => `<div class="ktiles">${SK.map(k => { const s = sk[k], p = s.n ? Math.round(s.ok / s.n * 100) : null; return `<div class="${p === null ? "" : p >= 50 ? "ok" : "no"}"><span>${TN[k]}</span><b>${p === null ? "–" : yz(p)}</b></div>`; }).join("")}</div>`;
-  if (S.rev) { const xp = H.done({ rev: 1 }); html = `${big(true)}<h2>${tx("Tekrar bitti")}</h2>${H.won(S.xp + xp)}<p class="mut">${tx("{n} tekrarın {k} tanesini ilk denemede bildin. Yanlışlar yarın yeniden gelir.", { n, k: ok })}</p><p class="kgo">${back}</p>`; }
+  if (S.weak) { H.done({ weak: 1 }); html = `${big(true)}<h2>${tx("Tekrar bitti")}</h2>${H.won(S.xp)}<p class="mut">${tx("{n} kelimenin {k} tanesini bildin. Üst üste 2 kez bildiğin kelime listeden çıkar.", { n, k: ok })}</p><p class="kgo">${back}</p>`; }
+  else if (S.rev) { const xp = H.done({ rev: 1 }); html = `${big(true)}<h2>${tx("Tekrar bitti")}</h2>${H.won(S.xp + xp)}<p class="mut">${tx("{n} tekrarın {k} tanesini ilk denemede bildin. Yanlışlar yarın yeniden gelir.", { n, k: ok })}</p><p class="kgo">${back}</p>`; }
   else if (S.ex) {
     const sk = sum(), low = SK.filter(k => sk[k].n && sk[k].ok / sk[k].n < .5), none = SK.filter(k => !sk[k].n), pass = pct >= 60 && !low.length && !none.length, id = VK + "-" + S.ex, o = DB.ex[id] || { best: 0 }; DB.ex[id] = { best: Math.max(o.best, pct), pass: o.pass || pass }; const xp = H.done({ ex: 1, first: pass && !o.pass });
     html = `${big(pass)}<h2>${pass ? tx("{l} denemesini geçtin", { l: V0.level }) : tx("Geçme sınırının altındasın")}</h2>${H.won(S.xp + xp)}<p>${tx("Toplam")} <b>${yz(pct)}</b> · ${tx("{n} dakika", { n: Math.max(1, Math.round((Date.now() - S.t0) / 6e4)) })}</p>${board(sk)}<p class="mut">${tx("Geçmek için toplamda %60 ve her beceride en az %50 gerekir.")}${none.length ? " " + tx("Ölçülmeyen beceriler mikrofonla çözülünce ölçülür.") : ""} ${tx("Bu, Prova'nın kendi denemesidir, resmî sınav sonucu değildir. Yazmada yalnızca uzunluk, noktalama ve istenen konular ölçülür.")}</p><p class="kgo">${back}</p>`;
@@ -464,7 +486,7 @@ function finish() {
 function clicks(e) {
   const b = e.target.closest("button"); if (!b || !app.contains(b)) return; const d = b.dataset;
   if (d.ch) { const t = $("#ty") || $("#wr"); if (t && !t.readOnly) { t.setRangeText(d.ch, t.selectionStart, t.selectionEnd, "end"); t.focus({ preventScroll: true }); t.oninput && t.oninput(); } return; }
-  if (d.open) H.goto(d.open, 0); else if (d.les) H.goto(D.k, +d.les); else if (d.go != null) start(+d.go); else if ("next" in d) next();
+  if (d.open) H.goto(d.open, 0); else if (d.les) H.goto(D.k, +d.les); else if (d.go != null) start(+d.go); else if (d.res != null) resume(+d.res); else if ("next" in d) next();
   else if (d.say) { mark(-1); say([[d.g || "f", d.say]]); } else if (d.play) { const s = S.q[S.n]; say(s.lines.map(l => [l[1], l[2]]), +d.play, mark); }
   else if ("clip" in d) say(S.q[S.n].clip); else if ("stop" in d) { hush(); mark(-1); }
 }
@@ -481,7 +503,7 @@ function load(lv) {
 window.DERS = {
   get db() { return DB; }, set(x) { DB = Object.assign({ t: {}, rev: {}, ex: {}, days: {} }, x); if (D) P = pOf(D.id); },
   async mount(el, lv, hooks) { S = null; D = null; hush(); app = el; H = hooks; app.addEventListener("click", clicks); app.innerHTML = `<p class="mut">${tx("Dersler yükleniyor…")}</p>`; await load(lv); },
-  show, start(k, i) { D = TOP[k]; P = pOf(D.id); W = D.words; start(i); }, exam: startExam, review: startReview, busy: () => !!S,
+  show, start(k, i) { D = TOP[k]; P = pOf(D.id); W = D.words; start(i); }, exam: startExam, review: startReview, weak: startWeak, busy: () => !!S,
   exit() { S = null; hush(); stopRec(); }, hush() { hush(); mark(-1); }, due: lv => Object.keys(DB.rev).filter(k => k.startsWith(lv + "/") && DB.rev[k].d <= today()).length, learned: lv => Object.keys(DB.rev).filter(k => k.startsWith(lv + "/")).length
 };
 window.PD = { get s() { return S && S.q[S.n]; }, get top() { return TOP; }, get ex() { return EXM; } };

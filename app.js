@@ -842,7 +842,9 @@ const yHooks = d => ({
   open: (k, i) => { const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; return i >= n ? kTestOpen(d, ti) : kLesOpen(d, ti, i); },
   at: (k, i) => { const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; KV.sel = { ti, li: i >= n ? -1 : i }; KV.open[ti] = true; ySides(d); },
   goto: (k, i) => { const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; window.DERS.exit(); KV.sel = { ti, li: i >= n ? -1 : i }; KV.open[ti] = true; renderKel(); yView(); },
-  ans: ok => { kLog(); return ok ? xpAdd(XP.ok) : 0; }, won: xp => kXpWon({ xp }), view: yView, sides: () => ySides(d),
+  ans: (ok, w) => { kLog(); const K = KD(d), id = w && ((kTekId(d, w.t) || {})[w.w] || w.t + "/" + w.w), r = id && K.rev[id]; let xp = ok ? xpAdd(r ? XP.weak : XP.ok) : 0;
+    if (id && kWords(d)[id]) { if (!ok) K.rev[id] = { n: ((r || {}).n || 0) + 1, s: 0, ts: Date.now() }; else if (r) { r.s = (r.s || 0) + 1; if (r.s >= K_REV_OK) delete K.rev[id]; } }
+    K.t = Date.now(); save(); return xp; }, won: xp => kXpWon({ xp }), view: yView, sides: () => ySides(d),
   done: r => { const K = KD(d); let xp = 0; if (r.topic && r.words) { const b = (st.words = st.words || {})[d.id] = (st.words || {})[d.id] || {}; r.words.forEach(w => { const id = (kTekId(d, r.topic) || {})[w] || r.topic + "/" + w; if (kWords(d)[id]) b[id] = Math.max(b[id] || 0, 3); }); }
     if (r.test) { const p = K.tst[r.topic] || {}; K.tst[r.topic] = { pass: !!p.pass || r.pass, best: Math.max(p.best || 0, r.pct), tries: (p.tries || 0) + 1, last: { c: r.ok, n: r.n, pct: r.pct, ts: Date.now() }, need: [] }; if (r.first) xp = xpAdd(XP.topic); }
     else if (r.first || r.rev) xp = xpAdd(XP.les);
@@ -855,7 +857,7 @@ function yShow(d) {
   if (!sel || KV.cert) { el.innerHTML = kHome(d); if ($("#kcertcv")) window.PROVA_CERT.mount(kCert(d)); return; }
   window.DERS.show(d.topics[sel.ti].k, sel.li < 0 ? kLessons(d, d.topics[sel.ti]).length : sel.li);
 }
-function yMove(d) { /* eski düzenden gelenler: geçilmiş konu geçilmiş kalır, listelerden dağılan kelimelerin kutusu taşınır */
+function yMove(d) { /* eski düzenden gelenler: yanlış kelimeler ve geçilmiş konu geçilmiş kalır, listelerden dağılan kelimelerin kutusu taşınır */
   const K = KD(d), db = window.DERS.db;
   if (!K.yeni) { K.yeni = 1; /* eski kelime derslerinde öğrenilen kelimeler öğrenilmiş sayılmaya devam eder */
     const box = (st.words = st.words || {})[d.id] = st.words[d.id] || {}, done = new Set();
@@ -864,15 +866,18 @@ function yMove(d) { /* eski düzenden gelenler: geçilmiş konu geçilmiş kalı
   const b = (st.words || {})[d.id]; d.topics.forEach(t => { const x = K.tst[t.k], id = d.id + "-" + t.k;
     if (x && x.pass && !(db.t[id] || {}).pass) { db.t[id] = db.t[id] || { done: {}, test: null }; db.t[id].pass = 1; }
     if (!(x && x.pass) && (db.t[id] || {}).pass) { const p = (db.t[id].test || {}).pct || 60; K.tst[t.k] = { pass: true, best: p, tries: 1, last: { c: p, n: 100, pct: p, ts: Date.now() }, need: [] }; }
+    t.w.forEach(w => { const o = w.old && w.old + "/" + w[0]; if (o && K.rev[o]) { K.rev[t.k + "/" + w[0]] = K.rev[t.k + "/" + w[0]] || K.rev[o]; delete K.rev[o]; } });
     if (b) t.w.forEach(w => { if (w.old && b[w.old + "/" + w[0]] && !b[t.k + "/" + w[0]]) b[t.k + "/" + w[0]] = b[w.old + "/" + w[0]]; }); });
 }
+/* yanlış yapılan kelimeleri dersin içinde sor */
+const yWeak = d => window.DERS.weak(kRevIds(d).map(id => { const c = id.indexOf("/"); return id.slice(0, c + 1) + kTek(id.slice(c + 1)); }));
 function renderYeni(d, host) {
-  const L = LANGS[d.lang]; pendingRev = null; yMove(d);
-  if (host.dataset.y === d.id && $("#dersm")) { ySides(d); if (host.dataset.ok && !window.DERS.busy()) yShow(d); return; }
+  const L = LANGS[d.lang], pr = pendingRev === d.id; pendingRev = null; yMove(d);
+  if (host.dataset.y === d.id && $("#dersm")) { if (pr && host.dataset.ok) { window.DERS.exit(); yWeak(d); } ySides(d); if (host.dataset.ok && !window.DERS.busy()) yShow(d); return; }
   host.dataset.y = d.id; delete host.dataset.ok;
   host.innerHTML = crumb([[L.name, "#" + d.lang], [_("{l} dersleri", { l: d.level })]]) + `<h1 class="sr">${_("Akademi")} · ${esc(L.name)} ${esc(d.level)}</h1>
     <div class="kac">${kLeft(d)}<section class="kc" aria-label="${_("Ders alanı")}"><div class="ders" id="dersm"></div></section>${kRight(d)}</div>`;
-  const el = $("#dersm"); window.DERS.mount(el, d.id, yHooks(d)).then(() => { if (el.isConnected) { host.dataset.ok = "1"; yShow(d); ySides(d); } }, () => { if (el.isConnected) { delete host.dataset.y; el.innerHTML = `<div class="khome"><h2>${_("Dersler yüklenemedi")}</h2><p class="mut">${_("İnternet bağlantını kontrol edip sayfayı yenile.")}</p></div>`; } });
+  const el = $("#dersm"); window.DERS.mount(el, d.id, yHooks(d)).then(() => { if (el.isConnected) { host.dataset.ok = "1"; if (pr) yWeak(d); if (!window.DERS.busy()) yShow(d); ySides(d); } }, () => { if (el.isConnected) { delete host.dataset.y; el.innerHTML = `<div class="khome"><h2>${_("Dersler yüklenemedi")}</h2><p class="mut">${_("İnternet bağlantını kontrol edip sayfayı yenile.")}</p></div>`; } });
 }
 function kFocus() { const el = $("#kelv #knext") || $("#kelv .stb .stw") || $("#kelv .kopt:not([disabled])") || $("#kelv .kc .btn"); if (el) el.focus({ preventScroll: true }); }
 
@@ -1028,7 +1033,7 @@ function kRevCards(d, rev, shown) {
       ${rev.length ? `<ul class="kwl">${shown.map(id => kWordRow(d, id)).join("")}</ul>${rev.length > 5 ? `<button class="lnk kmore" type="button" data-kact="revall">${KV.revAll ? _("Daha az göster") : _("Tümünü göster ({n})", { n: rev.length })}</button>` : ""}
         <p class="kgo"><button class="btn" type="button" data-kact="rev">${_("Tekrar testini çöz")}<span class="x2">2× XP</span></button></p><p class="ksm mut">${_("Bir kelime üst üste 2 kez doğru bilinince listeden çıkar. Her doğru cevap 2 kat XP getirir.")}</p>`
         : `<p class="mut">${_("Henüz yanlış yaptığın kelime yok. Derslerde ve testlerde yanlış cevapladığın kelimeler buraya gelir.")}</p>`}</section>
-    ${window.PROVA_SENT && window.PROVA_SENT[d.id] ? (sv => `<section class="kcard${sv.length ? " krev" : ""}"><h2 class="kch2">${KI.rep}<span>${_("Tekrarlanacak cümleler")}</span><em${sv.length ? "" : ' class="okb"'}>${sv.length}</em></h2>
+    ${!YNI(d) && window.PROVA_SENT && window.PROVA_SENT[d.id] ? (sv => `<section class="kcard${sv.length ? " krev" : ""}"><h2 class="kch2">${KI.rep}<span>${_("Tekrarlanacak cümleler")}</span><em${sv.length ? "" : ' class="okb"'}>${sv.length}</em></h2>
       ${sv.length ? `<ul class="kwl">${sv.slice(0, 5).map(id => sRow(d, id)).join("")}</ul><p class="kgo"><button class="btn" type="button" data-kact="srev">${_("Cümleleri çalış")}<span class="x2">2× XP</span></button></p><p class="ksm mut">${_("Doğru yaptığın cümle listeden çıkar.")}</p>` : `<p class="mut">${_("Henüz tekrarlanacak cümlen yok.")}</p>`}</section>`)(kSrevIds(d)) : ""}`;
 }
 function yRev(d) {
@@ -1053,7 +1058,7 @@ function kRight(d) {
       <dl class="kdl"><div><dt>${_("Tamamlanan ders")}</dt><dd>${S2.les} / ${S2.all}</dd></div><div><dt>${_("Tamamlanan konu")}</dt><dd>${S2.top} / ${S2.topAll}</dd></div>
         <div><dt>${_("Seviye")}</dt><dd>${esc(d.level)}</dd></div><div><dt>${_("Aktif konu")}</dt><dd>${pos.done ? _("Hepsi tamamlandı") : esc(d.topics[pos.ti].name)}</dd></div>
         <div class="kfull"><dt>${_("Sıradaki hedef")}</dt><dd>${pos.done ? "—" : pos.li < 0 ? _("Konu sonu testi") : kLesName(d, d.topics[pos.ti], pos.li)}</dd></div></dl></section>
-    ${YNI(d) ? yRev(d) : kRevCards(d, rev, shown)}
+    ${YNI(d) ? yRev(d) : ""}${kRevCards(d, rev, shown)}
     <section class="kcard kweek"><h2 class="kch2"><span>${_("Bu hafta")}</span><em class="okb">${act} / 7</em></h2>
       <div class="kdays">${wk.map(x => `<div class="${x.n ? "on" : ""}${x.today ? " now" : ""}" title="${_("{n} cevap", { n: x.n })}"><i style="height:${x.n ? Math.max(18, Math.round(x.n / mx * 100)) : 10}%"></i><span>${esc(wd(x.t))}</span></div>`).join("")}</div></section>
   </aside>`;
@@ -1063,11 +1068,11 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-kact]"); if (!b || view !== "kel") return;
   const a = b.dataset.kact, d = DECKS[curDeck]; if (!d) return;
   const ti = b.dataset.ti == null ? null : +b.dataset.ti, li = b.dataset.li == null ? null : +b.dataset.li;
-  if (!["say", "mute", "topen"].includes(a)) KV.cert = a === "cert"; /* sertifika görünümü: seviye bitmemişken de açılır */
-  if (YNI(d) && !["say", "mute", "topen"].includes(a)) {
+  if (!["say", "mute", "topen", "revall"].includes(a)) KV.cert = a === "cert"; /* sertifika görünümü: seviye bitmemişken de açılır */
+  if (YNI(d) && !["say", "mute", "topen", "revall"].includes(a)) {
     window.DERS.exit();
     if (a === "les" || a === "test") { KV.sel = { ti, li: a === "test" ? -1 : li }; KV.open[ti] = true; } else KV.sel = null;
-    if (a === "yrev") window.DERS.review(); else if (a === "yex") window.DERS.exam(+b.dataset.n);
+    if (a === "yrev") window.DERS.review(); else if (a === "rev") yWeak(d); else if (a === "yex") window.DERS.exam(+b.dataset.n);
     renderKel(); yView(); return;
   }
   let focus = true;
