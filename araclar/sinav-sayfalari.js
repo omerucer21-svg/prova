@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
 global.window = global; global._ = x => x;
 fs.readdirSync(root + "/sets").forEach(f => (0, eval)(fs.readFileSync(root + "/sets/" + f, "utf8")));
-const SITE = "https://omerucer21-svg.github.io/prova/", DAY = new Date().toISOString().slice(0, 10);
+const SITE = "https://provaday.com/", DAY = new Date().toISOString().slice(0, 10);
 const PAGES = [
   { slug: "goethe-a1-deneme", set: "de-a1-1", nm: "Goethe A1", l: "de", part: 3, h1: "Goethe A1 deneme sınavı", title: "Goethe A1 deneme sınavı: örnek sorular, süre ve puanlama | Prova",
     desc: "Goethe-Zertifikat A1 (Start Deutsch 1) sınavının bölümleri, süreleri ve geçme puanı. Çözümlü örnek Lesen soruları ve ücretsiz tam deneme.",

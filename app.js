@@ -1855,7 +1855,7 @@ setInterval(() => {
 let installEvt = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; ["#inst", "#inst2"].forEach(q => { const b = $(q); if (b) b.hidden = false; }); });
 addEventListener("appinstalled", () => { ["#inst", "#inst2"].forEach(q => { const b = $(q); if (b) b.hidden = true; }); installEvt = null; });
-try { if ("serviceWorker" in navigator && location.protocol === "https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+try { if ("serviceWorker" in navigator && location.protocol === "https:" && /(github\.io|provaday\.com)$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
 
 /* ---------- boot ---------- */
 function boot(d) {

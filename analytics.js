@@ -1,12 +1,12 @@
 /* Prova · Google Analytics 4. Ölçüm kimliği config.js içinde (PROVA_GA_ID); boşsa hiçbir şey yüklenmez.
-   Site tek sayfa olduğu için her ekran ayrı bir adresle bildirilir (ör. /prova/kelime/de-a1).
+   Site tek sayfa olduğu için her ekran ayrı bir adresle bildirilir (ör. /kelime/de-a1).
    Ad, e-posta, cevap ve giriş kodu gönderilmez; adresten sadece kampanya (utm) bilgisi alınır. */
 (function () {
-  var ID = window.PROVA_GA_ID, HOST = "omerucer21-svg.github.io";
+  var ID = window.PROVA_GA_ID, HOST = "provaday.com";
   window.PROVA_GA = function () {};
   if (!ID || location.hostname !== HOST) return; /* yerel denemeler ve claude.ai içi sayılmaz */
 
-  var BASE = location.origin + "/prova/", last = null, timer = null;
+  var BASE = location.origin + "/", last = null, timer = null;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
 

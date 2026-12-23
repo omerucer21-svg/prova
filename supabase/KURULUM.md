@@ -9,14 +9,14 @@ Tablolar: `profiles`, `user_state`, `attempts`. Hepsinde Row Level Security aç�
 
 ## 2. Giriş dönüş adresleri
 Supabase › Authentication › URL Configuration
-- Site URL: `https://omerucer21-svg.github.io/prova/`
-- Redirect URLs: `https://omerucer21-svg.github.io/prova/**`
+- Site URL: `https://provaday.com/`
+- Redirect URLs: `https://provaday.com/**`
 
 ## 3. Google ile giriş
 1. console.cloud.google.com › yeni proje “Prova”.
 2. Google Auth Platform (OAuth consent screen): uygulama adı Prova, destek e-postası, kitle **External**.
 3. Clients › Create client › **Web application**
-   - Authorized JavaScript origins: `https://omerucer21-svg.github.io`
+   - Authorized JavaScript origins: `https://provaday.com`
    - Authorized redirect URIs: `https://genxykymagiytlnckppg.supabase.co/auth/v1/callback`
 4. Client ID ve Client Secret'ı Supabase › Authentication › Sign In / Providers › **Google** içine yapıştır, aç, kaydet.
    Client Secret'ı kimseyle paylaşma, sadece Supabase'e gir.
