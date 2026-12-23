@@ -877,10 +877,6 @@ window.TASLAK = {
    "pass": 60,
    "parts": {
     "okuma": {
-     "text": [
-      "Hi Mert! This is a photo from Filip's birthday. The man is my husband, Adam. The woman is my mother. She is here from Poland. The two girls are our neighbour's children. Their names are Amy and Kate."
-     ],
-     "who": "Anna'nın mesajı",
      "qs": [
       [
        "Adam kim?",
@@ -888,22 +884,31 @@ window.TASLAK = {
        [
         "Anna's brother",
         "Anna's neighbour"
+       ],
+       [
+        "I am Anna. This is my husband, Adam."
        ]
       ],
       [
-       "Fotoğraftaki kadın kim?",
-       "Anna's mother",
+       "Eva nereli?",
+       "Poland",
        [
-        "Anna's sister",
-        "Adam's aunt"
+        "Turkey",
+        "England"
+       ],
+       [
+        "This is my mother, Eva. She is from Poland."
        ]
       ],
       [
-       "Amy ve Kate kim?",
-       "The neighbour's daughters",
+       "Amy kim?",
+       "The neighbour's daughter",
        [
-        "Anna's daughters",
-        "Adam's cousins"
+        "Anna's daughter",
+        "Adam's cousin"
+       ],
+       [
+        "This girl is Amy. She is our neighbour's daughter."
        ]
       ]
      ]
@@ -913,7 +918,7 @@ window.TASLAK = {
       "say": [
        [
         "f",
-        "This is my cousin, Paul. He is twenty and he is single."
+        "This is my cousin, Paul. He is single."
        ]
       ],
       "q": "Paul evli mi?",
@@ -945,7 +950,7 @@ window.TASLAK = {
       "say": [
        [
         "f",
-        "Our neighbour is from France. She is married and she has two daughters."
+        "Our neighbour is from France."
        ]
       ],
       "q": "Komşu nereli?",

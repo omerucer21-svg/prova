@@ -75,12 +75,12 @@ function build(i) {
     shuf(L.w).slice(0, 5).forEach(k => { const s = W[k][2], re = new RegExp("\\b" + W[k][0] + "\\b", "i"); if (re.test(s)) a.push({ t: "gap", k: "Cümlede kullan", s: s.replace(re, "___"), o: W[k][0], x: shuf(L.w.filter(o => o !== k && !(k === "man" && o === "person"))).slice(0, 2).map(o => W[o][0]), tr: W[k][3] }); });
   } else if (L.type === "gramer") { L.rules.forEach((r, n) => { a.push({ t: "rule", r }); (n ? L.gaps.slice(6) : L.gaps.slice(0, 6)).forEach(g => a.push(gapStep(g))); }); }
   else if (L.type === "cumle") { L.build.forEach(b => a.push({ t: "build", s: b[0], tr: b[1] })); L.write.forEach(b => a.push({ t: "type", tr: b[0], ok: b[1], hint: b[2] })); }
-  else if (L.type === "okuma") { a.push({ t: "read", L }); L.qs.forEach(q => a.push({ t: "mc", k: "Metne göre cevapla", q: q[0], o: q[1], x: q[2], text: L.text, proof: q[3], sk: "okuma" })); }
+  else if (L.type === "okuma") { a.push({ t: "read", L }); L.qs.forEach(q => a.push({ t: "mc", k: "Metne göre cevapla", q: q[0], o: q[1], x: q[2], text: L.text.filter(t => t.includes(q[3])), full: L.text, proof: q[3], sk: "okuma" })); }
   else if (L.type === "dinleme") { a.push({ t: "listen", L }); L.qs.forEach(q => a.push({ t: "mc", k: "Dinlediğine göre cevapla", q: q[0], o: q[1], x: q[2], lines: L.lines, line: q[3], sk: "dinleme" })); }
   else if (L.type === "konusma") { L.repeat.forEach((r, n) => a.push({ t: "rep", s: r[0], tr: r[1], n: n + 1, of: L.repeat.length, sk: "konusma" })); L.role.say.forEach((r, n) => a.push({ t: "role", p: r[0], s: r[1], tr: r[2], who: L.role, n: n + 1, of: L.role.say.length, sk: "konusma" })); a.push({ t: "own", o: L.own }); }
   else if (L.type === "yazma") { a.push({ t: "order", o: L.order }); a.push({ t: "write", L }); }
   else { const p = L.parts, T = x => Object.assign(x, { test: 1 }), few = x => shuf(x).slice(0, L.per);
-    few(p.okuma.qs).forEach(q => a.push(T({ t: "mc", k: "Okuma", q: q[0], o: q[1], x: q[2], text: p.okuma.text, sk: "okuma" })));
+    few(p.okuma.qs).forEach(q => a.push(T({ t: "mc", k: "Okuma", q: q[0], o: q[1], x: q[2], text: q[3], sk: "okuma" })));
     few(p.dinleme).forEach(q => a.push(T({ t: "mc", k: "Dinleme", q: q.q, o: q.o, x: q.x, clip: q.say, sk: "dinleme" })));
     few(p.yazma).forEach(q => a.push(T({ t: "type", tr: q[0], ok: q[1], sk: "yazma" })));
     few(p.konusma).forEach(q => a.push(T({ t: "rep", tr: q[0], s: q[1], hide: 1, sk: "konusma" }))); }
@@ -123,7 +123,7 @@ function draw() {
     rule() { const r = s.r; shell(`<p class="k">Kural</p><h2>${esc(r.h)}</h2><p>${esc(r.p)}</p><table lang="en"><tbody>${r.t.map(x => `<tr>${x.filter(Boolean).map((c, i, a) => `<td${i === a.length - 1 ? ' lang="tr"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table><ul class="ex">${r.ex.map(e => `<li>${spk(e[0])}<span><b lang="en">${esc(e[0])}</b><span>${esc(e[1])}</span></span></li>`).join("")}</ul>${nextBtn("Alıştırmaya geç")}`); },
     mc() {
       const o = shuf([s.o, ...s.x]);
-      shell(`${s.text ? paper(s.text) : ""}${s.lines ? `<div class="row"><button class="btn gh" data-play="1">${I.spk}Diyaloğu dinle</button><button class="btn gh" data-play="0.7">Yavaş dinle</button></div><details><summary>Metni göster</summary>${dlg(s.lines)}</details>` : ""}${s.clip ? `<div class="row"><button class="btn gh" data-clip>${I.spk}Dinle</button></div>` : ""}
+      shell(`${s.text ? paper(s.text) : ""}${s.full ? `<details><summary>Bütün mesajı göster</summary>${paper(s.full)}</details>` : ""}${s.lines ? `<div class="row"><button class="btn gh" data-play="1">${I.spk}Diyaloğu dinle</button><button class="btn gh" data-play="0.7">Yavaş dinle</button></div><details><summary>Metni göster</summary>${dlg(s.lines)}</details>` : ""}${s.clip ? `<div class="row"><button class="btn gh" data-clip>${I.spk}Dinle</button></div>` : ""}
       <p class="k">${esc(s.k)}</p>${s.listen ? `<div class="big"><p class="w">?</p>${spk(s.listen, 1)}</div>` : s.big ? `<div class="big"><p class="w">${esc(s.q)}</p>${s.sayq ? spk(s.sayq) : ""}</div>` : `<h2 style="font-size:30px">${esc(s.q)}</h2>`}
       <div class="opts">${o.map(x => `<button class="opt" data-o="${esc(x)}">${esc(x)}</button>`).join("")}</div><div id="fb" class="ex"></div>`);
       if (s.listen) say([["f", s.listen]]); else if (s.sayq) say([["f", s.sayq]]); else if (s.clip) say(s.clip);
