@@ -217,7 +217,9 @@ const SK = ["okuma", "dinleme", "konusma", "yazma"];
 /* ---------- ses ---------- */
 let voices = [], tok = 0;
 const lv_ = () => { try { voices = speechSynthesis.getVoices().filter(v => v.lang.slice(0, 2).toLowerCase() === LG).sort((a, b) => X().gb.test(b.lang.replace('_', '-')) - X().gb.test(a.lang.replace('_', '-'))); } catch (e) {} };
-if ("speechSynthesis" in window) { lv_(); speechSynthesis.onvoiceschanged = lv_; }
+if ("speechSynthesis" in window) { lv_(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", lv_); }
+/* Edge internet seslerini geç yükler: liste her okumadan önce tazelenir, o dilin sesi yoksa kısa süre beklenir */
+const ready = async () => { lv_(); for (let k = 0; !voices.length && k < 10; k++) { await new Promise(r => setTimeout(r, 150)); lv_(); } };
 const FEM = /female|zira|hazel|susan|libby|sonia|samantha|karen|moira|tessa|fiona|kate|serena|martha|aria|jenny|google uk english female|google us|anna|hedda|katja|marlene|petra|vicki|helena|seraphina|amala|gisela|google deutsch/i, MAL = /\bmale|daniel|george|ryan|david|mark|arthur|oliver|guy|alex|fred|thomas|stefan|conrad|florian|killian|hans|yannick|viktor|martin|jonas/i;
 const pick = g => { const m = voices.filter(v => MAL.test(v.name) && !FEM.test(v.name)), f = voices.filter(v => FEM.test(v.name)), two = /2/.test(g);
   if (g[0] === "m") return two ? (m[1] ? [m[1], 1] : [m[0] || voices[0], m[0] ? .82 : .62]) : m[0] ? [m[0], 1] : [voices[0], .74];
@@ -232,7 +234,7 @@ function say(lines, rate = 1, on) { /* lines: [[g, metin]] */
       const [g, t] = lines[i], u = new SpeechSynthesisUtterance(t), [v, p] = pick(g); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = X().loc;
       u.pitch = p; u.rate = rate * .92; on && on(i); i++; let fin = false; const go = () => { if (!fin) { fin = true; setTimeout(next, 380); } };
       u.onend = go; u.onerror = go; window.__u = u; speechSynthesis.speak(u);
-    }; next();
+    }; lv_(); if (voices.length) next(); else ready().then(next);
   });
 }
 const spk = (t, l, big) => `<button class="ksay${big ? " big" : ""}" type="button" data-say="${esc(t)}" aria-label="${tx("Dinle")}${l ? "" : ": " + esc(t)}">${H.IC.spk}</button>`;
