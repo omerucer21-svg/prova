@@ -1,0 +1,98 @@
+K({k:"science",name:"Bilim ve teknoloji",story:"Novacura bir çalışma yayımlıyor: “Vier Minuten: Emma verkürzt die Reaktionszeit.” Melike dipnotları okuyor. Kırk bir gece eksik ve bunun nedeni küçücük bir harfle yazılmış.",
+can:["Popüler bir bilim yazısında yöntem hatasını bulursun.","Bir uzman toplantısında kimin ne iddia ettiğini ayırırsın.","Bir çalışmayı özetler, sonucunu sorgularsın.","Bir bulguyu tarafsız dille aktaran bir özet yazarsın."],
+w:`Laboratuvar|Emma'nın hangar gibi bir odası var, kapısında “Forschung” yazıyor.
+die Wissenschaft|bilim|Wissenschaft lebt vom Zweifel.|Bilim şüpheyle yaşar.
+der Wissenschaftler|bilim insanı|Ein guter Wissenschaftler misstraut seinen eigenen Zahlen.|İyi bir bilim insanı kendi rakamlarına güvenmez.
+die Forschung|araştırma|Diese Forschung wird von der Firma bezahlt.|Bu araştırmayı şirket finanse ediyor.
+forschen|araştırma yapmak|Wer unabhängig forschen will, braucht Geld vom Staat.|Bağımsız araştırma yapmak isteyen devletten para bulmalı.
+der Forscher|araştırmacı|Der junge Forscher hat zwei Verträge und keinen Schlaf.|Genç araştırmacının iki sözleşmesi var, uykusu yok.
+das Experiment|deney|Das Experiment lief drei Monate.|Deney üç ay sürdü.
+die Methode|yöntem|Die Methode steht erst auf Seite 19.|Yöntem ancak 19. sayfada yazıyor.
+die Theorie|teori|Die Theorie klingt überzeugend.|Teori kulağa ikna edici geliyor.
+in der Praxis|uygulamada|Was in der Praxis passiert, steht auf einem anderen Blatt.|Uygulamada olan bambaşka bir konu.
+durchführen|uygulamak, yürütmek|Man müsste den Test noch einmal durchführen.|Testi bir kez daha yapmak gerekirdi.
+beobachten|gözlemlemek|Nachts kann man Emma gut beobachten.|Geceleri Emma iyi gözlemlenebilir.
+das Kriterium|ölçüt|Als einziges Kriterium galt die Zeit.|Tek ölçüt süreydi.
+
+Kanıt|Bir dipnot, sekiz punto, sayfanın en altında.
+die Studie|bilimsel çalışma|Die Studie umfasst 120 Nächte.|Çalışma 120 geceyi kapsıyor.
+das Ergebnis|sonuç|Das Ergebnis war fast zu schön.|Sonuç neredeyse fazla güzeldi.
+die Erkenntnis|bulgu, kavrayış|Die wichtigste Erkenntnis fehlt im Bericht.|En önemli bulgu raporda yok.
+der Zusammenhang|bağlantı, bağlam|Ein Zusammenhang ist noch keine Ursache.|Bir bağlantı henüz neden demek değildir.
+nachweisen|kanıtlamak, belgelemek|Den Fehler muss sie erst nachweisen.|Hatayı önce kanıtlaması gerekiyor.
+eindeutig|kesin, açık|Die Daten sind nicht eindeutig.|Veriler kesin değil.
+vergleichbar|karşılaştırılabilir|Die beiden Gruppen sind kaum vergleichbar.|İki grup pek karşılaştırılamaz.
+sich ergeben|ortaya çıkmak, doğmak|Aus den Tabellen kann sich ein anderes Bild ergeben.|Tablolardan başka bir tablo ortaya çıkabilir.
+sich herausstellen|ortaya çıkmak (anlaşılmak)|Es wird sich herausstellen, wer recht hat.|Kimin haklı olduğu ortaya çıkacak.
+entdecken|keşfetmek|Lücken kann man nur entdecken, wenn man sie sucht.|Boşlukları ancak ararsan keşfedersin.
+die Entdeckung|keşif|Melikes Entdeckung passt auf einen Bierdeckel.|Melike'nin keşfi bir bardak altlığına sığıyor.
+
+Makine|Emma'nın kırk iki kamerası var, kulağı yok.
+die Technik|teknik, teknoloji|Die Technik ist nicht das Problem.|Sorun teknoloji değil.
+technisch|teknik|Rein technisch läuft alles normal.|Salt teknik açıdan her şey normal çalışıyor.
+der Roboter|robot|Der Roboter wiegt neunzig Kilo.|Robot doksan kilo.
+die künstliche Intelligenz|yapay zekâ|Auch die künstliche Intelligenz braucht Strom.|Yapay zekânın da elektriğe ihtiyacı var.
+der Algorithmus|algoritma|Der Algorithmus erkennt liegende Menschen.|Algoritma yatan insanları tanıyor.
+die Automatisierung|otomasyon|Die Automatisierung soll Personal sparen.|Otomasyonun personelden tasarruf etmesi bekleniyor.
+die Digitalisierung|dijitalleşme|Die Digitalisierung der Klinik begann mit einem Drucker.|Kliniğin dijitalleşmesi bir yazıcıyla başladı.
+digital|dijital|Die Akte gibt es nur noch digital.|Dosya artık yalnız dijital.
+die Überwachung|gözetim, izleme|Manche nennen es Hilfe, andere Überwachung.|Kimi buna yardım diyor, kimi gözetim.
+die Entwicklung|gelişme; geliştirme|Die Entwicklung hat vier Jahre gedauert.|Geliştirme dört yıl sürdü.
+erfinden|icat etmek|Man muss nicht alles neu erfinden.|Her şeyi yeniden icat etmek gerekmez.
+die Erfindung|icat|Die Klingel ist eine unterschätzte Erfindung.|Zil hafife alınan bir icattır.
+die Innovation|yenilik, inovasyon|Nicht jede Innovation ist ein Fortschritt.|Her yenilik ilerleme değildir.
+innovativ|yenilikçi|Die Firma nennt sich gern innovativ.|Şirket kendine yenilikçi demeyi seviyor.`,
+g:{title:"er sei, er habe ve schlafende Patienten",scene:"Toplantı tutanağı: kim ne dedi, kendisi katılıyor mu?",rules:[
+{h:"Başkasının sözünü aktarma: er sei, er habe, sie könne",p:"Haber ve tutanaklarda birinin sözünü, doğruluğunu üstlenmeden aktarmak için Konjunktiv I kullanılır: Die Firma sagt, das System sei sicher. Fiil kökü + -e: er habe, er könne, er wisse, er müsse; sein ise düzensiz: er sei, sie seien. Bu biçim şimdiki zamanla aynıysa (sie haben) yerine hätten gelir. Geçmiş için habe / sei + üçüncü hâl. dass'lı da olur dass'sız da.",t:[["„Das System ist sicher.“","Das System sei sicher.","sistem güvenliymiş, ona göre"],["„Wir haben alles geprüft.“","Man habe alles geprüft.","her şeyi incelemişler, söylediklerine göre"],["„Die Daten können fehlen.“","Die Daten könnten fehlen.","çoğulda könnten"],["„Ich war krank.“","Er sei krank gewesen.","hasta olduğunu söylüyor"]],ex:[["Frau Wirth erklärte, die Studie sei unabhängig.","Bayan Wirth çalışmanın bağımsız olduğunu söyledi."],["Ein Sprecher sagte, man nehme die Kritik ernst.","Bir sözcü eleştirinin ciddiye alındığını söyledi."]],
+gaps:[["Die Firma teilt mit, das Gerät ___ sehr zuverlässig.","sei",["ist gewesen","sein"],"Şirket cihazın çok güvenilir olduğunu bildiriyor.","sein, aktarma biçimi: sei."],["Er sagt, er ___ den Bericht nie gesehen.","habe",["hätte haben","haben"],"Raporu hiç görmediğini söylüyor.","haben → er habe + üçüncü hâl."],["Die Forscherin betont, man ___ vorsichtig sein.","müsse",["müssen","gemusst"],"Araştırmacı dikkatli olmak gerektiğini vurguluyor.","müssen → er/man müsse."],["Der Direktor behauptete, er ___ nichts davon.","wisse",["wissen","gewusst"],"Müdür bundan haberi olmadığını iddia etti.","wissen → er wisse."],["Die Ingenieure sagten, sie ___ keine Zeit gehabt.","hätten",["habe","seien"],"Mühendisler zamanları olmadığını söyledi.","Çoğulda haben şimdiki zamanla aynı, o yüzden hätten."]]},
+{h:"Sıfat olan fiil: der schlafende Patient, das geprüfte Gerät",p:"Fiil ismin önüne sıfat gibi gelebilir. Süren ya da etken: yalın fiil + d + ek: der schlafende Patient (uyuyan). Bitmiş ya da edilgen: üçüncü hâl + ek: das geprüfte Gerät (denenmiş). Aralarına bilgi girebilir: die im Januar veröffentlichte Studie. Böyle cümleleri isimden geriye doğru oku.",t:[["ein liegender Mensch","ein Mensch, der liegt","yatan insan"],["die fehlenden Nächte","Nächte, die fehlen","eksik geceler"],["die veröffentlichte Studie","die veröffentlicht wurde","yayımlanan çalışma"],["der gestern gestürzte Patient","der gestern gestürzt ist","dün düşen hasta"]],ex:[["Die fehlenden Daten stehen in einer Fußnote.","Eksik veriler bir dipnotta yazıyor."],["Das von Novacura entwickelte System heißt Emma.","Novacura'nın geliştirdiği sistemin adı Emma."]],
+gaps:[["Der Algorithmus erkennt ___ Menschen.","liegende",["liegen","gelegene"],"Algoritma yatan insanları tanıyor.","Süren eylem: liegen + d + e."],["Die im März ___ Studie ist umstritten.","veröffentlichte",["veröffentlichende","veröffentlicht"],"Martta yayımlanan çalışma tartışmalı.","Bitmiş, edilgen: üçüncü hâl + ek."],["Die Zahl der ___ Nächte überrascht sie.","fehlenden",["fehlen","gefehlten"],"Eksik gecelerin sayısı onu şaşırtıyor.","der + Genitiv çoğul: fehlend + en."],["Wir brauchen eine von anderen Forschern ___ Untersuchung.","durchgeführte",["durchführende","durchführen"],"Başka araştırmacıların yaptığı bir incelemeye ihtiyacımız var.","von + yapan: edilgen, üçüncü hâl + e."]]}]},
+c:{title:"Dipnotu oku",scene:"Tahtada üç cümle, altında bir soru işareti.",b:`Die Firma behauptet, das System sei absolut sicher.|Şirket sistemin kesinlikle güvenli olduğunu iddia ediyor.
+Die fehlenden Nächte stehen in einer Fußnote.|Eksik geceler bir dipnotta yazıyor.
+Ein Zusammenhang ist noch kein Beweis.|Bir bağlantı henüz kanıt değildir.
+Man müsse die Methode genauer prüfen, sagte er.|Yöntemin daha iyi incelenmesi gerektiğini söyledi.
+Aus den Daten ergibt sich ein anderes Bild.|Verilerden başka bir tablo ortaya çıkıyor.
+Wer hat die veröffentlichte Studie eigentlich bezahlt?|Yayımlanan çalışmanın parasını aslında kim ödedi?`,y:`Şirket sistemin güvenli olduğunu söylüyor. (sei)|Die Firma sagt, das System sei sicher.;Die Firma sagt, dass das System sicher sei.|das System sei …
+uyuyan hasta (der …)|der schlafende Patient|-end + ek
+Sonuç kesin değil.|Das Ergebnis ist nicht eindeutig.;Das Ergebnis ist nicht klar.|eindeutig
+Testi tekrar yapmamız gerekiyor. (durchführen)|Wir müssen den Test noch einmal durchführen.;Wir müssen den Test wieder durchführen.;Wir müssen den Test erneut durchführen.|noch einmal durchführen`},
+r:{title:"Neunundsiebzig Nächte",scene:"Bilim ekindeki yazı. Yazarı çalışmayı on dokuzuncu sayfaya kadar okumuş, demek ki ilk o.",intro:"Yazar çalışmaya yalan demiyor. Tam olarak ne diyor?",gloss:"Fußnote=dipnot;auswerten=değerlendirmek;verkürzen=kısaltmak;Ladestation=şarj istasyonu;Stichprobe=örneklem",text:["Vier Minuten: So lange dauere es im Durchschnitt, bis ein gestürzter Patient gefunden werde, wenn nachts ein Roboter durch die Station fährt. Ohne Roboter seien es 31 Minuten. So steht es in einer im März veröffentlichten Studie der Firma Novacura, die seitdem in Pressetexten, Talkshows und einer Rede des Gesundheitsministers zitiert wird.","Das Ergebnis ist beeindruckend. Es ist, soweit man das beurteilen kann, auch richtig gerechnet. Wer allerdings bis Seite 19 liest, findet eine Fußnote: „Nächte mit unvollständiger Datenlage wurden nicht berücksichtigt (n = 41).“ Von 120 beobachteten Nächten wurden also nur 79 ausgewertet. Mehr als ein Drittel fehlt.","Nun ist es in der Forschung normal, dass Daten ausfallen. Kameras gehen kaputt, Menschen vergessen, Listen zu führen. Die Frage ist nicht, wie viele Nächte fehlen, sondern welche. Fehlen sie zufällig, ist das ärgerlich. Fehlen aber gerade jene Nächte, in denen das Gerät nichts gesehen hat, dann misst die Studie nicht, wie gut es Stürze erkennt. Sie misst, wie schnell es ist, wenn es hinschaut.","Auf Anfrage erklärte die Projektleiterin Sabine Wirth, die Methode sei international üblich, und man habe nichts zu verbergen. Unvollständig sei eine Nacht zum Beispiel dann, wenn das System länger als eine Stunde an der Ladestation stehe. Das komme vor.","Ich habe daraufhin einen Freund gefragt, der bei der Feuerwehr arbeitet. Auch seine Wache sei sehr schnell, sagte er: „Wenn wir da sind, sind wir da.“ Dann wollte er wissen, wer so eine Studie eigentlich lese. Ich sagte: der Minister. Bis Seite drei."],qs:`Yazar hesap hakkında ne diyor?|Sie ist wahrscheinlich korrekt.|Sie enthält viele Fehler.;Sie wurde nie veröffentlicht.|auch richtig gerechnet
+Kaç gece değerlendirildi?|Neunundsiebzig|Einundvierzig;Hundertzwanzig|Von 120 beobachteten Nächten wurden also nur 79 ausgewertet.
+Yazara göre asıl soru ne?|Welche Nächte fehlen|Wie teuer das Gerät ist;Wer die Kameras repariert|Die Frage ist nicht, wie viele Nächte fehlen, sondern welche.
+Bir gece ne zaman “eksik” sayılıyor?|Wenn das Gerät lange lädt|Wenn kein Patient stürzt;Wenn die Schwester fehlt|wenn das System länger als eine Stunde an der Ladestation stehe
+İtfaiyecinin sözü neyi gösteriyor?|Man kann jede Zahl schön aussehen lassen.|Die Feuerwehr braucht auch Roboter.;Die Feuerwehr ist besser als die Klinik.|„Wenn wir da sind, sind wir da.“`},
+l:{title:"Uzmanlar toplantısı",scene:"Konferans odası. Sunumun kırk yedi sayfası var, Melike'nin elinde tek bir kâğıt.",lines:`Wirth f2: Zusammengefasst: Emma verkürzt die Reaktionszeit um siebenundachtzig Prozent.|Özetle: Emma tepki süresini yüzde seksen yedi kısaltıyor.
+Hallmann m2: Großartig! Dazu gibt es wohl keine Fragen.|Harika! Buna soru yoktur herhâlde.
+Melike f: Doch, eine. Was bedeutet die Fußnote auf Seite neunzehn?|Var, bir tane. On dokuzuncu sayfadaki dipnot ne demek?
+Wirth f2: Das ist rein technisch. Unvollständige Nächte wertet man nicht aus.|O tamamen teknik. Eksik geceler değerlendirilmez.
+Melike f: In einer dieser Nächte lag ein Patient über zwei Stunden auf dem Boden.|O gecelerden birinde bir hasta iki saatten fazla yerde yattı.
+Wirth f2: Der Patient sagt das. Das System sagt vier Minuten.|Bunu hasta söylüyor. Sistem dört dakika diyor.
+Melike f: Das System hat in dieser Zeit geladen. Es kann gar nichts sagen.|Sistem o sırada şarj oluyordu. Hiçbir şey söyleyemez.
+Hallmann m2: Frau Yılmaz, ist das eindeutig nachgewiesen?|Bayan Yılmaz, bu kesin olarak kanıtlandı mı?
+Melike f: Nein. Deshalb bitte ich um die Daten der einundvierzig Nächte.|Hayır. Bu yüzden kırk bir gecenin verilerini rica ediyorum.
+Wirth f2: Die gehören leider unserer Firma.|Onlar ne yazık ki şirketimize ait.
+Melike f: Die Daten vielleicht. Die Nächte gehören den Patienten.|Veriler belki. Geceler hastalara ait.
+Hallmann m2: Ich schlage vor, wir machen eine kurze Pause.|Kısa bir ara vermemizi öneriyorum.`,qs:`Hallmann'ın ilk cümlesi neyi amaçlıyor?|Er möchte keine Diskussion.|Er versteht die Zahlen nicht.;Er kritisiert Frau Wirth.|1
+Wirth hastanın sözüne nasıl karşı çıkıyor?|Sie stellt die Maschine über den Menschen.|Sie entschuldigt sich.;Sie nennt einen Zeugen.|5
+Melike kanıt sorusuna nasıl cevap veriyor?|Ehrlich, und mit einer Forderung|Mit einer Lüge;Sie wechselt das Thema.|8
+Veriler neden verilmiyor?|Die Firma betrachtet sie als Eigentum.|Sie wurden schon gelöscht.;Der Betriebsrat ist dagegen.|9
+Ara önerisi neyi düşündürüyor?|Die Lage ist ihm unangenehm.|Er hat Hunger.;Er ist überzeugt.|11`},
+s:{title:"Bu çalışmaya güvenir misin?",scene:"Bir arkadaşın internette bir çalışma bulmuş ve hemen ikna olmuş.",rep:`Laut der Studie sei Kaffee gesund.|Çalışmaya göre kahve sağlıklıymış.
+Wer hat die Untersuchung bezahlt?|Araştırmanın parasını kim ödemiş?
+Die beiden Gruppen sind nicht vergleichbar.|İki grup karşılaştırılabilir değil.
+Das ist ein Zusammenhang, aber kein Beweis.|Bu bir bağlantı ama kanıt değil.
+In der Praxis sieht das oft anders aus.|Uygulamada durum çoğu zaman başka.`,me:"Sen",other:"Arkadaş",g:"f2",role:`Hier steht, Schokolade mache schlank!|Wer hat die Studie durchgeführt?|Çalışmayı kimin yaptığını sor.
+Ein Institut. Ach, bezahlt von einer Schokoladenfirma.|Dann wäre ich misstrauisch.|O zaman kuşkulu olacağını söyle.
+Aber das Ergebnis ist doch eindeutig!|Wie viele Personen haben teilgenommen?|Kaç kişinin katıldığını sor.
+Zwölf. Eine Woche lang.|Daraus kann man nichts schließen.|Bundan bir sonuç çıkarılamayacağını söyle.
+Schade. Ich habe schon zehn Tafeln gekauft.|In der Theorie nimmst du jetzt ab. In der Praxis eher nicht.|Teoride zayıflayacağını, uygulamada pek değil, diye şaka yap.`,own:["Hayatını değiştiren bir teknolojiyi değerlendir. Yaklaşık 1,5 dakika:",["Hangi buluş ve ne zamandan beri","Yararı, somut bir örnekle","Üreticisi ne vaat ediyor (sei, habe …)","Uygulamada gördüğün sorun","Sence nerede sınır olmalı"],["Eine Erfindung, auf die ich nicht verzichten möchte, …","Der Hersteller verspricht, das Gerät sei …","In der Praxis hat sich allerdings herausgestellt, dass …","Kritisch sehe ich …","Eine Grenze sollte es geben, wenn …"],"Eine Erfindung, auf die ich nicht verzichten möchte, ist die Übersetzungs-App auf meinem Handy. Als ich neu hier war, habe ich damit sogar beim Arzt gesprochen. Der Hersteller verspricht, das Programm verstehe jede Sprache „wie ein Mensch“. In der Praxis hat sich allerdings herausgestellt, dass es Höflichkeit nicht versteht. Einmal hat es aus einer freundlichen Bitte einen Befehl gemacht, und die Beamtin war beleidigt. Kritisch sehe ich auch, dass niemand weiß, wo die gesprochenen Sätze gespeichert werden. Eine Grenze sollte es geben, wenn es um Gesundheit oder Verträge geht. Dort möchte ich weiterhin einen Menschen, der nachfragt, wenn etwas seltsam klingt."]},
+y:{title:"Tarafsız özet",scene:"Dernek bülteni senden Novacura çalışmasının kısa ve tarafsız bir özetini istiyor.",task:"Çalışmayı özetle ve açık kalan soruyu göster. En az 9 cümle, 120 kelime civarı.",points:["Çalışmanın konusu ve kim yaptığı","Yöntem ve sayılar","Şirketin iddiası, aktarma diliyle","Eleştiri ya da eksik","Açık kalan soru ve sonuç"],starts:["Die vorliegende Studie untersucht, …","Beobachtet wurden …","Nach Angaben der Firma sei …","Kritisch anzumerken ist, dass …","Offen bleibt, …"],must:[["\\b(sei|seien|habe|k(ö|oe)nne|m(ü|ue)sse|werde|h(ä|ae)tten)\\b","Aktarma biçimi (sei, habe …) kullandın"],["\\b\\w+(ende|enden|ender|endes|te|ten|ene|enen) [A-ZÄÖÜ]\\w+","İsmin önünde sıfat olan bir fiil kullandın"],["\\d|zwölf|hundert|vierzig|siebzig","En az bir sayı verdin"]],sample:"Die im März veröffentlichte Studie der Firma Novacura untersucht, wie schnell gestürzte Patienten nachts gefunden werden. Beobachtet wurden 120 Nächte auf einer Station, auf der ein Roboter eingesetzt wird.\n\nNach Angaben der Firma dauere es mit dem System im Durchschnitt nur vier Minuten, bis Hilfe komme. Ohne Roboter seien es 31 Minuten. Die Projektleiterin betont, die Methode sei international üblich.\n\nKritisch anzumerken ist, dass nur 79 Nächte ausgewertet wurden. Die fehlenden Nächte werden lediglich in einer Fußnote erwähnt. Es handelt sich dabei offenbar auch um Zeiten, in denen das Gerät an der Ladestation stand. Außerdem wurde die Untersuchung vom Hersteller selbst bezahlt.\n\nOffen bleibt deshalb die wichtigste Frage: Was ist in den übrigen 41 Nächten passiert? Solange diese Daten nicht zugänglich sind, lässt sich der Nutzen des Systems nicht sicher beurteilen."},
+t:{scene:"Aradan sonra sunumun son sayfası atlanıyor. Dagmar Kessler bunu tutanağa yazıyor.",r:`Neun von zehn Zahnärzten empfehlen diese Bürste. Der zehnte, teilt die Firma mit, habe nicht geantwortet.|Metin neyle dalga geçiyor?|Mit einer wenig aussagekräftigen Umfrage|Mit unfreundlichen Zahnärzten;Mit teuren Bürsten
+Je mehr Störche in einem Dorf leben, desto mehr Kinder werden dort geboren. Beides hat mit der Größe des Dorfes zu tun.|Metin neyi açıklıyor?|Ein Zusammenhang ist keine Ursache.|Störche bringen Kinder.;Kleine Dörfer sterben aus.
+Das von Schülern gebaute Gerät misst die Luft im Klassenzimmer. Seitdem wird gelüftet, und die Heizkosten steigen.|Buluşun istenmeyen etkisi ne?|Mehr Kosten|Schlechtere Luft;Weniger Unterricht`,l:`f: Der Hersteller sagt, die Batterie halte zwei Tage. ~m: Bei mir hält sie zwei Tage. Wenn ich das Gerät nicht benutze.|Adam ne demek istiyor?|Vaat uygulamada tutmuyor|Pil çok iyi;Cihaz kayıp
+m2: Und das Ergebnis des Experiments? ~f2: Eindeutig. Wir müssen es wiederholen.|Kadının cevabı neyi gösteriyor?|Deney başarısız olmuş|Deney çok başarılı;Deney ertelenmiş
+f: Der Sprecher sagte, man habe sofort reagiert. ~m: „Sofort“ heißt bei denen: nach dem Zeitungsartikel.|Adam şirkete nasıl bakıyor?|Alaycı ve güvensiz|Hayran;Kayıtsız`,y:`Hasta olduğunu söylüyor. (erkek, sei)|Er sagt, er sei krank.;Er sagt, dass er krank sei.
+eksik veriler (die …)|die fehlenden Daten
+Araştırmayı kim finanse etti? (bezahlen)|Wer hat die Forschung bezahlt?;Wer hat die Studie bezahlt?;Wer hat die Untersuchung bezahlt?`,s:`Çalışmanın parasını kimin ödediğini sor.|Wer hat die Studie bezahlt?
+Bunun kanıt olmadığını söyle.|Das ist kein Beweis.
+Uygulamada durumun farklı olduğunu söyle.|In der Praxis ist es anders.;In der Praxis sieht es anders aus.;In der Praxis sieht das anders aus.`}});

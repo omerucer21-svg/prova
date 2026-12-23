@@ -1,0 +1,98 @@
+K({k:"economy",name:"Ekonomi ve şirketler",story:"Novacura satılmak üzere: büyük bir holding 180 milyon öneriyor, ama ancak Emma'nın sayıları güzel kalırsa. Bayan Wirth Melike'yi iyi bir lokantaya davet ediyor. Tatlıdan önce teklif geliyor.",
+can:["Bir ekonomi haberindeki artış, düşüş ve çıkar ilişkisini anlarsın.","Kibar bir teklifin arkasındaki pazarlığı duyarsın.","Sayıları ve gelişmeleri açıklar, bir satın almayı tartışırsın.","Bir şirkete şikâyetini belgeleyip talebini yazarsın."],
+w:`Piyasa|Herr Haddad ekonomi sayfasını kafede yüksek sesle okuyor.
+die Wirtschaft|ekonomi|Die Wirtschaft erholt sich nur langsam.|Ekonomi yalnız yavaş toparlanıyor.
+wirtschaftlich|ekonomik|Der Roboter rechnet sich wirtschaftlich noch nicht.|Robot ekonomik olarak henüz kendini kurtarmıyor.
+das Wachstum|büyüme|Ohne Wachstum werden die Anleger nervös.|Büyüme olmazsa yatırımcılar gerilir.
+wachsen|büyümek|Der Markt für Pflegetechnik wird weiter wachsen.|Bakım teknolojisi pazarı büyümeye devam edecek.
+der Umsatz|ciro|Der Umsatz hat sich in zwei Jahren verdoppelt.|Ciro iki yılda ikiye katlandı.
+der Gewinn|kâr; ödül|Trotzdem macht die Firma keinen Gewinn.|Yine de şirket kâr etmiyor.
+der Verlust|zarar, kayıp|Der Verlust lag zuletzt bei neun Millionen Euro.|Zarar son olarak dokuz milyon avroydu.
+die Konkurrenz|rekabet; rakipler|Die Konkurrenz sitzt in Japan.|Rakipler Japonya'da.
+der Wettbewerb|rekabet; yarışma|Im Wettbewerb um Kliniken zählt jede Zahl.|Klinikler için rekabette her sayı önemli.
+die Nachfrage|talep|Die Nachfrage nach Pflegerobotern steigt.|Bakım robotlarına talep artıyor.
+der Handel|ticaret|Der Handel mit Patientendaten ist verboten.|Hasta verisi ticareti yasaktır.
+der Export|ihracat|Der Export nach Asien soll nächstes Jahr beginnen.|Asya'ya ihracat gelecek yıl başlayacakmış.
+der Import|ithalat|Der Import der Kameras ist teurer geworden.|Kameraların ithalatı pahalandı.
+
+Şirket|Broşürün kapağında gülümseyen bir hasta var, stok fotoğraf.
+der Konzern|holding, büyük şirket grubu|Ein Konzern aus München will Novacura kaufen.|Münihli bir holding Novacura'yı almak istiyor.
+der Standort|(şirket) yer, tesis|Der Standort Frankfurt würde dann geschlossen.|Frankfurt tesisi o zaman kapatılırdı.
+die Industrie|sanayi|Die Industrie sucht Ingenieure, die Pflege sucht Hände.|Sanayi mühendis arıyor, bakım ise el.
+die Produktion|üretim|Die Produktion eines Geräts kostet 38.000 Euro.|Bir cihazın üretimi 38.000 avroya mal oluyor.
+die Dienstleistung|hizmet|Pflege ist mehr als eine Dienstleistung.|Bakım bir hizmetten fazlasıdır.
+die Investition|yatırım|Für die Klinik war Emma eine große Investition.|Klinik için Emma büyük bir yatırımdı.
+investieren|yatırım yapmak|Man sollte lieber in Menschen investieren.|İnsana yatırım yapmak daha iyi olur.
+die Börse|borsa|An der Börse zählt die Zukunft, nicht die Nachtschicht.|Borsada gelecek sayılır, gece vardiyası değil.
+die Aktie|hisse senedi|Nach dem Artikel fiel die Aktie um elf Prozent.|Haberden sonra hisse yüzde on bir düştü.
+die Insolvenz|iflas|Ohne Verkauf droht die Insolvenz.|Satış olmazsa iflas kapıda.
+der Aufwand|emek, masraf|Der Aufwand für die Technik wurde unterschätzt.|Teknoloji için gereken emek küçümsendi.
+steigern|artırmak|Man wollte den Umsatz um jeden Preis steigern.|Ciroyu ne pahasına olursa olsun artırmak istediler.
+erzielen|elde etmek|Mit schönen Zahlen lässt sich ein hoher Preis erzielen.|Güzel sayılarla yüksek fiyat elde edilir.
+
+Rüzgâr dönüyor|Grafikteki çizgi önce yukarı, sonra kimsenin bakmadığı yere gidiyor.
+die Krise|kriz|In der Krise zeigt sich, wer mitdenkt.|Kimin düşündüğü krizde belli olur.
+die Inflation|enflasyon|Die Inflation frisst die Gehaltserhöhung auf.|Enflasyon zammı yiyip bitiriyor.
+die Kaufkraft|satın alma gücü|Die Kaufkraft der Rentner ist gesunken.|Emeklilerin alım gücü düştü.
+die Globalisierung|küreselleşme|Die Globalisierung hat auch den Bäcker erreicht.|Küreselleşme fırıncıya da ulaştı.
+der Verbraucherschutz|tüketicinin korunması|Für den Verbraucherschutz sind Patienten auch Kunden.|Tüketici koruması için hastalar da müşteridir.
+der Anstieg|artış|Der Anstieg der Kosten war vorhersehbar.|Maliyetlerin artışı öngörülebilirdi.
+der Rückgang|düşüş, azalma|Man meldete einen Rückgang der Stürze.|Düşmelerde azalma bildirildi.
+erheblich|önemli ölçüde|Die Preise sind erheblich gestiegen.|Fiyatlar önemli ölçüde arttı.
+beträchtlich|hatırı sayılır|Der Schaden für die Firma wäre beträchtlich.|Şirketin zararı hatırı sayılır olurdu.
+kurzfristig|kısa vadeli; son anda|Das Essen wurde kurzfristig in ein teures Restaurant verlegt.|Yemek son anda pahalı bir lokantaya alındı.
+langfristig|uzun vadeli|Vertrauen rechnet sich nur langfristig.|Güven ancak uzun vadede kazandırır.`,
+g:{title:"um 11 Prozent ve der Rückgang der Stürze",scene:"Herr Haddad kalemiyle iki edatı daire içine alıyor: “Aradaki fark milyonlar eder.”",rules:[
+{h:"Ne kadar, nereye: um … auf …, von … auf …",p:"Artış ve düşüşte um farkı, auf varılan noktayı gösterir: Der Preis steigt um 10 Euro (10 avro artar), auf 50 Euro (50 avroya çıkar). Başlangıç noktası von ile söylenir: von 40 auf 50 Euro. liegen bei: … dolayındadır. steigen, sinken, fallen nesne almaz; steigern, senken, erhöhen, verringern nesne alır.",t:[["um 11 Prozent fallen","fark","yüzde 11 düşmek"],["auf 32 Euro fallen","varış","32 avroya düşmek"],["von 36 auf 32 Euro fallen","başlangıç ve varış","36'dan 32'ye"],["bei 32 Euro liegen","durum","32 avro düzeyinde olmak"]],ex:[["Die Zahl der Betten sank von 520 auf 480.","Yatak sayısı 520'den 480'e düştü."],["Die Kosten sind um ein Drittel gestiegen.","Maliyetler üçte bir arttı."]],
+gaps:[["Die Miete stieg von 800 ___ 950 Euro.","auf",["um","bei"],"Kira 800'den 950 avroya çıktı.","Varış noktası: auf."],["Der Preis ist ___ zwei Euro gefallen, von zehn auf acht.","um",["auf","bei"],"Fiyat iki avro düştü, ondan sekize.","Fark: um."],["Der Umsatz liegt derzeit ___ vier Millionen Euro.","bei",["um","auf"],"Ciro şu anda dört milyon avro düzeyinde.","Durum: liegen bei."],["Die Firma will ihren Gewinn ___.","steigern",["steigen","wachsen"],"Şirket kârını artırmak istiyor.","Nesne var: steigern."],["Die Preise ___ jedes Jahr.","steigen",["steigern","erhöhen"],"Fiyatlar her yıl artıyor.","Nesne yok: steigen."]]},
+{h:"Fiili isme çevirme: der Verkauf der Firma",p:"Gazete dili cümleyi isme sıkıştırır: Die Firma wird verkauft → der Verkauf der Firma. Özne ya da nesne Genitiv olur; artikel yoksa von gelir: der Verkauf von Daten. Yalın fiil de büyük harfle isim olur: das Warten, beim Lesen. weil → wegen + isim, nachdem → nach + isim, obwohl → trotz + isim.",t:[["Die Preise steigen.","der Anstieg der Preise","fiyatların artışı"],["Die Studie wird veröffentlicht.","die Veröffentlichung der Studie","çalışmanın yayımlanması"],["nachdem die Firma verkauft worden ist","nach dem Verkauf der Firma","şirketin satışından sonra"],["weil Personal fehlt","wegen fehlenden Personals","personel eksikliğinden"]],ex:[["Nach der Veröffentlichung des Artikels fiel die Aktie.","Haberin yayımlanmasından sonra hisse düştü."],["Der Kauf von zwanzig Geräten ist geplant.","Yirmi cihaz alınması planlanıyor."]],
+gaps:[["Der Anstieg ___ Preise beunruhigt die Kunden.","der",["die","den"],"Fiyatların artışı müşterileri kaygılandırıyor.","Genitiv çoğul: der Preise."],["Trotz ___ Kritik unterschrieb er den Vertrag.","der",["weil","obwohl"],"Eleştiriye rağmen sözleşmeyi imzaladı.","trotz + Genitiv, isimle."],["Der Handel ___ Daten ohne Zustimmung ist verboten.","mit",["der","zu"],"Onaysız veri ticareti yasaktır.","Kalıp: der Handel mit."],["Nach dem ___ der Firma wurden viele entlassen.","Verkauf",["verkaufen","verkauft"],"Şirketin satışından sonra birçok kişi işten çıkarıldı.","İsim gerekli: der Verkauf."]]}]},
+c:{title:"Grafiği oku",scene:"Herr Haddad cetvelle çiziyor.",b:`Die Aktie ist um elf Prozent gefallen.|Hisse yüzde on bir düştü.
+Der Umsatz stieg auf vierzig Millionen Euro.|Ciro kırk milyon avroya çıktı.
+Der Anstieg der Kosten war vorhersehbar.|Maliyetlerin artışı öngörülebilirdi.
+Langfristig lohnt sich nur ehrliche Arbeit.|Uzun vadede yalnız dürüst iş kazandırır.
+Nach dem Verkauf wird der Standort geschlossen.|Satıştan sonra tesis kapatılacak.
+Wer profitiert eigentlich von dieser Investition?|Bu yatırımdan aslında kim kazanıyor?`,y:`Fiyatlar yüzde beş arttı.|Die Preise sind um fünf Prozent gestiegen.;Die Preise stiegen um fünf Prozent.;Die Preise sind um 5 Prozent gestiegen.;Die Preise stiegen um 5 Prozent.|um … gestiegen
+Kira 900 avroya düştü.|Die Miete ist auf 900 Euro gesunken.;Die Miete sank auf 900 Euro.;Die Miete ist auf 900 Euro gefallen.;Die Miete fiel auf 900 Euro.|auf …
+fiyatların artışı|der Anstieg der Preise|der Anstieg + Genitiv
+Şirket kârını artırmak istiyor.|Die Firma will ihren Gewinn steigern.;Die Firma möchte ihren Gewinn steigern.;Das Unternehmen will seinen Gewinn steigern.;Das Unternehmen möchte seinen Gewinn steigern.;Die Firma will den Gewinn steigern.|steigern`},
+r:{title:"Ein Roboter für 180 Millionen",scene:"Ekonomi sayfasından. Herr Haddad son paragrafın yanına üç ünlem koymuş.",intro:"Satış neden acele? Sayıların kime yaradığını izle.",gloss:"Übernahme=devralma;Anleger=yatırımcı;Klausel=sözleşme maddesi;Bonität=kredi itibarı;Schulden=borçlar",text:["Der Münchner Medizinkonzern Heliomed steht offenbar kurz vor dem Kauf des Frankfurter Unternehmens Novacura. Branchenkreisen zufolge liegt der Preis bei 180 Millionen Euro. Das wäre eine beträchtliche Summe für eine Firma, die noch nie einen Gewinn erzielt hat: Zwar stieg der Umsatz im vergangenen Jahr von sechs auf vierzehn Millionen Euro, der Verlust wuchs jedoch im selben Zeitraum um fast die Hälfte.","Was kauft Heliomed also? Nicht die Gegenwart, sondern eine Zahl. „Vier Minuten“ ist zum Markenzeichen geworden. In einem alternden Land, in dem zugleich Personal fehlt, wächst die Nachfrage nach nächtlicher Überwachung erheblich. Wer als Erster in fünfhundert Kliniken steht, den verdrängt die Konkurrenz so schnell nicht mehr.","Die Eile hat einen Grund. Novacura muss bis Ende Juni Schulden in Höhe von zwölf Millionen Euro zurückzahlen. Ohne den Verkauf drohe die Insolvenz, sagt eine Analystin, die nicht genannt werden möchte.","Interessant ist eine Klausel, die unserer Redaktion vorliegt. Demnach sinkt der Kaufpreis um sechzig Millionen, falls „die veröffentlichten Leistungswerte vor Vertragsabschluss öffentlich korrigiert werden müssen“. Man habe das auf Wunsch von Heliomed aufgenommen, es handle sich um eine reine Formalität, teilt Novacura mit.","Nach dem Artikel im Main-Kurier ist die Aktie von Heliomed um elf Prozent auf 32 Euro gefallen. Am Standort Frankfurt arbeiten 86 Menschen. Von ihnen steht in der Klausel nichts."],qs:`Novacura'nın ekonomik durumu nasıl?|Mehr Umsatz, aber auch mehr Verlust|Weniger Umsatz, mehr Gewinn;Hoher Gewinn seit Jahren|der Verlust wuchs jedoch im selben Zeitraum um fast die Hälfte
+Heliomed aslında ne satın alıyor?|Den Ruf einer Zahl|Die Gebäude in Frankfurt;Die Patente der Konkurrenz|Nicht die Gegenwart, sondern eine Zahl.
+Satış neden acele?|Schulden müssen bezahlt werden.|Ein Gesetz ändert sich im Sommer.;Die Mitarbeiter streiken.|bis Ende Juni Schulden in Höhe von zwölf Millionen Euro zurückzahlen
+Bir düzeltme yayımlanırsa ne olur?|Die Firma wird deutlich billiger.|Der Kauf wird sofort verboten.;Heliomed bezahlt mehr.|sinkt der Kaufpreis um sechzig Millionen
+Son iki cümle neye dikkat çekiyor?|Die Beschäftigten kommen nicht vor.|Die Aktie ist jetzt zu teuer.;Frankfurt bekommt mehr Stellen.|Von ihnen steht in der Klausel nichts.`},
+l:{title:"Tatlıdan önce",scene:"Main nehri kıyısında bir lokanta. Menüde fiyat yazmıyor.",lines:`Wirth f2: Nehmen Sie den Fisch, der ist hervorragend. Sie sind natürlich eingeladen.|Balığı alın, harikadır. Tabii siz davetlisiniz.
+Melike f: Ich zahle lieber selbst. Dann schmeckt es besser.|Kendim ödemeyi tercih ederim. O zaman daha lezzetli oluyor.
+Wirth f2: Wie Sie möchten. Frau Yılmaz, wir suchen jemanden, der unsere Technik den Kliniken erklärt. Jemanden mit Erfahrung.|Nasıl isterseniz. Bayan Yılmaz, teknolojimizi kliniklere anlatacak birini arıyoruz. Deneyimli birini.
+Melike f: Mich?|Beni mi?
+Wirth f2: Tagsüber arbeiten, kein Wochenende, und Ihr Gehalt würde sich ungefähr verdoppeln.|Gündüz çalışma, hafta sonu yok, maaşınız da yaklaşık ikiye katlanırdı.
+Melike f: Das ist ein beträchtlicher Anstieg für jemanden, der Fußnoten liest.|Dipnot okuyan biri için hatırı sayılır bir artış.
+Wirth f2: Gerade deshalb. Nur müsste es kurzfristig sein. Sagen wir, vor Ende Juni.|Tam da bu yüzden. Yalnız kısa sürede olması gerekirdi. Diyelim, haziran sonundan önce.
+Melike f: Und mein Antrag auf die Daten der einundvierzig Nächte?|Peki kırk bir gecenin verileri için başvurum?
+Wirth f2: Den bräuchten Sie dann ja nicht mehr. Sie wären auf unserer Seite.|O zaman ona ihtiyacınız kalmazdı ki. Bizim tarafımızda olurdunuz.
+Melike f: Wissen Sie, was Herr Brandt in vierzig Jahren gelernt hat? Wenn ein Brot zu billig ist, fehlt etwas darin.|Bay Brandt kırk yılda ne öğrenmiş biliyor musunuz? Ekmek fazla ucuzsa içinde bir şey eksiktir.
+Wirth f2: Unser Angebot ist doch nicht billig.|Teklifimiz ucuz değil ki.
+Melike f: Eben. Herr Ober, die Rechnung bitte. Getrennt.|İşte tam da o yüzden. Garson bey, hesap lütfen. Ayrı ayrı.`,qs:`Melike neden kendi ödemek istiyor?|Sie will unabhängig bleiben.|Sie mag keinen Fisch.;Sie hat viel Geld.|1
+“Jemand, der Fußnoten liest” ile neyi ima ediyor?|Sie kennt den Grund für das Angebot.|Sie hat ihre Brille vergessen.;Sie liest gern Romane.|5
+Haziran sonu neden önemli?|Bis dahin soll die Firma verkauft sein.|Dann beginnt der Urlaub.;Dann endet Melikes Studium.|6
+İşi kabul etse ne olurdu?|Ihr Antrag wäre erledigt.|Sie bekäme alle Daten.;Emma würde abgeschaltet.|8
+Son sözüyle ne demiş oluyor?|Nein|Ja, aber später;Vielleicht|11`},
+s:{title:"İyi bir yatırım mı?",scene:"Derneğin parası var. Biri hisse almak istiyor, sen şüphelisin.",rep:`Die Preise sind um ein Drittel gestiegen.|Fiyatlar üçte bir arttı.
+Der Umsatz liegt bei zwei Millionen Euro.|Ciro iki milyon avro düzeyinde.
+Kurzfristig klingt das gut, langfristig ist es riskant.|Kısa vadede kulağa iyi geliyor, uzun vadede riskli.
+Wer trägt am Ende den Verlust?|Sonunda zararı kim üstleniyor?
+Ich würde lieber in Menschen investieren.|Ben insana yatırım yapmayı tercih ederdim.`,me:"Sen",other:"Üye",g:"m",role:`Diese Aktie ist in einem Jahr um vierzig Prozent gestiegen!|Macht die Firma denn Gewinn?|Şirketin kâr edip etmediğini sor.
+Noch nicht. Aber die Nachfrage wächst.|Das heißt, sie macht seit Jahren Verlust.|Yani yıllardır zarar ettiğini söyle.
+Wer nichts wagt, gewinnt nichts.|Es ist nicht unser Geld, sondern das des Vereins.|Paranın sizin değil derneğin olduğunu söyle.
+Was schlägst du vor?|Wir könnten in eine neue Heizung investieren.|Yeni bir ısıtma sistemine yatırım yapabileceğinizi söyle.
+Langweilig!|Ja, aber sie senkt die Kosten um dreißig Prozent.|Evet de, ama masrafları yüzde otuz düşüreceğini söyle.`,own:["Ekonominin günlük hayatına etkisini anlat. Yaklaşık 1,5 dakika:",["Son yıllarda ne pahalandı (von … auf …)","Alışkanlıkların nasıl değişti","Küreselleşmenin sana bir yararı ve zararı","Neye para harcamaya değer","Bir tahmin"],["In den letzten Jahren ist der Preis für … von … auf … gestiegen.","Deshalb verzichte ich inzwischen auf …","Einerseits profitiere ich davon, dass …","Es lohnt sich, in … zu investieren","Ich vermute, dass … langfristig …"],"In den letzten Jahren ist der Preis für einen Kaffee in meiner Straße von zwei auf fast vier Euro gestiegen. Das klingt harmlos, aber mein Gehalt hat sich nicht verdoppelt. Deshalb trinke ich ihn inzwischen zu Hause und treffe mich nur noch samstags im Café. Einerseits profitiere ich von der Globalisierung, denn ich bekomme hier Gewürze aus der ganzen Welt. Andererseits hat der Schuhmacher neben uns geschlossen, weil neue Schuhe billiger sind als eine Reparatur. Es lohnt sich meiner Meinung nach immer, in Bildung und gutes Werkzeug zu investieren. Ich vermute, dass die Kaufkraft vieler Familien weiter sinken wird. Langfristig werden wir wohl weniger besitzen und mehr teilen."]},
+y:{title:"Parası ödenen, gelmeyen",scene:"Bir cihaz aldın. Reklamdaki sayılar gerçekle uyuşmuyor.",task:"Şirkete şikâyetini yaz ve bir talepte bulun. En az 9 cümle, 120 kelime civarı.",points:["Ne zaman ne aldığın","Reklamda ne vaat edildiği","Gerçekte ölçtüğün (um / auf)","Ne talep ettiğin ve ne zamana kadar","Olmazsa ne yapacağın ve bir soru"],starts:["Sehr geehrte Damen und Herren,","am … habe ich bei Ihnen … gekauft.","In Ihrer Werbung heißt es, …","Tatsächlich ist … um … gestiegen.","Ich fordere Sie daher auf, …"],must:[["\\b(um|auf|von|bei) (\\d+|ein|zwei|drei|vier|fünf|zehn|zwölf|zwanzig)","Bir artış, düşüş ya da değer yazdın"],["\\b(fordere|erwarte|verlange|bitte|m(ö|oe)chte)\\b","Talebini açıkça yazdın"],["\\b(der|die|das|dem|des|nach|trotz|wegen) [A-ZÄÖÜ]\\w+ (der|des|von)\\b|verbraucherschutz","İsimleştirilmiş bir ifade kullandın"]],sample:"Sehr geehrte Damen und Herren,\n\nam 3. Februar habe ich bei Ihnen das Heizgerät „WarmPlus“ für 389 Euro gekauft. In Ihrer Werbung heißt es, die Heizkosten würden damit um dreißig Prozent sinken.\n\nLeider ist das Gegenteil passiert. Seit der Installation des Geräts ist mein Stromverbrauch von 210 auf 290 Kilowattstunden im Monat gestiegen. Trotz der Hilfe Ihres Kundendienstes hat sich daran nichts geändert. Die Abrechnungen der letzten drei Monate lege ich bei.\n\nIch erwarte, dass Sie das Gerät bis zum 30. Juni zurücknehmen und mir den vollen Preis erstatten. Sollte ich bis dahin nichts hören, wende ich mich an den Verbraucherschutz.\n\nAußerdem würde mich interessieren, wie Sie auf die dreißig Prozent gekommen sind. Wurde das Gerät je in einer echten Wohnung getestet?\n\nMit freundlichen Grüßen\nSamir Haddad"},
+t:{scene:"Melike'nin hesabı 34 avro. Hayatının en pahalı ve en ucuz balığı.",r:`Die Bäckerei hat ihre Preise nicht erhöht. Nur die Brötchen sind, wie Stammkunden bemerken, um ein Fünftel leichter geworden.|Müşteriler neyi fark etti?|Eine versteckte Preiserhöhung|Bessere Brötchen;Eine neue Verkäuferin
+Trotz des Rückgangs der Verkäufe zeigte sich der Vorstand zufrieden. Man habe schließlich den Rückgang des Vorjahres verringert.|Yönetimin mantığı nasıl?|Es wird langsamer schlechter, also gut.|Die Verkäufe steigen wieder.;Die Zahlen sind geheim.
+Unser Standort bleibt erhalten, versprach der Konzern. Vom Personal war in dem Schreiben nicht die Rede.|Okur ne düşünmeli?|Stellen sind in Gefahr.|Das Gebäude wird verkauft.;Das Gehalt steigt.`,l:`f: Der Kurs ist von achtzig auf vierzig gefallen. ~m: Also um fünfzig Prozent. Nein, um vierzig. Ach, um mein ganzes Geld.|Adam ne hissediyor?|Çok para kaybettiği için çaresiz|Matematikten zevk alıyor;Kazandığı için mutlu
+m2: Wir haben den Gewinn verdoppelt! ~f2: Von einem Euro auf zwei.|Kadın ne yapıyor?|Övünmeyi küçümsüyor|Onu kutluyor;Hesabı yanlış anlıyor
+f: Warum ist das Essen hier so billig? ~m2: Kurzfristig wegen der Eröffnung. Langfristig bin ich pleite.|Adam ne söylüyor?|Fiyatlar böyle kalamaz|Hep ucuz kalacak;Lokanta kapalı`,y:`Fiyat on avro arttı.|Der Preis ist um zehn Euro gestiegen.;Der Preis stieg um zehn Euro.;Der Preis ist um 10 Euro gestiegen.
+şirketin satışı|der Verkauf der Firma;der Verkauf des Unternehmens
+Şirket zarar ediyor. (Verlust)|Die Firma macht Verlust.;Die Firma macht Verluste.;Das Unternehmen macht Verlust.`,s:`Fiyatların önemli ölçüde arttığını söyle.|Die Preise sind erheblich gestiegen.;Die Preise sind stark gestiegen.
+Bundan kimin kazandığını sor. (profitieren)|Wer profitiert davon?
+Bunun uzun vadede riskli olduğunu söyle.|Langfristig ist das riskant.;Das ist langfristig riskant.`}});

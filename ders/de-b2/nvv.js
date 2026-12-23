@@ -1,0 +1,96 @@
+K({k:"nvv",name:"Resmî yazışma ve başvuru",story:"Yemek teklifi reddedilince mektuplar başlıyor. Melike denetim kurumuna başvuruyor: kırk bir gecenin kayıtlarını istiyor. Cevap beş paragraf ve hepsi “maalesef” demenin başka yolu.",
+can:["Resmî bir yazının gerçekte ne dediğini çözersin.","Bir memurun kurallar arasından verdiği ipucunu yakalarsın.","Bir dairede hakkını kibar ve ısrarlı savunursun.","Resmî bir başvuru ve itiraz yazarsın."],
+w:`Başvuru|Bekleme numarası 214. Ekranda 187 yazıyor.
+einen Antrag stellen|başvuru yapmak, dilekçe vermek|Sie möchte einen Antrag stellen, aber wo?|Başvuru yapmak istiyor ama nerede?
+in Kontakt treten mit|irtibata geçmek|Man kann nur per Post in Kontakt treten mit dieser Behörde.|Bu daireyle ancak postayla irtibata geçilebilir.
+der Anspruch|hak (talep); beklenti|Auf diese Auskunft besteht ein Anspruch.|Bu bilgiye hak vardır.
+der Vorgang|süreç, işlem|Der Vorgang hat die Nummer 2291.|İşlemin numarası 2291.
+der Ablauf|akış, süreç|Den genauen Ablauf erklärt ein Faltblatt.|Tam süreci bir broşür açıklıyor.
+der Bereich|alan|Das fällt nicht in meinen Bereich.|Bu benim alanıma girmiyor.
+der Rahmen|çerçeve|Alles muss im Rahmen des Gesetzes bleiben.|Her şey yasa çerçevesinde kalmalı.
+die Einschränkung|kısıtlama|Es gibt allerdings eine Einschränkung.|Ancak bir kısıtlama var.
+enthalten|içermek|Das Schreiben muss ein Datum enthalten.|Yazı bir tarih içermek zorunda.
+entsprechen|uymak, karşılık gelmek|Das Formular sollte der Norm entsprechen.|Form standarda uymalı.
+erläutern|(ayrıntılı) açıklamak|Könnten Sie mir diesen Satz erläutern?|Bu cümleyi bana açıklar mısınız?
+klären|açıklığa kavuşturmak|Das lässt sich telefonisch nicht klären.|Bu telefonda çözülmez.
+zusätzlich|ek olarak|Bitte reichen Sie zusätzlich eine Kopie ein.|Lütfen ek olarak bir kopya verin.
+
+Resmî dil|Dagmar Kessler her cümleyi Türkçeye değil, Almancaya çeviriyor.
+zur Verfügung stehen|emre amade olmak, mevcut olmak|Die Daten sollen ab Mai zur Verfügung stehen.|Veriler mayıstan itibaren mevcut olacakmış.
+zur Verfügung stellen|sağlamak, tahsis etmek|Die Firma will sie nicht zur Verfügung stellen.|Şirket onları vermek istemiyor.
+Bezug nehmen auf|atıfta bulunmak|Im ersten Satz sollte man Bezug nehmen auf das letzte Schreiben.|İlk cümlede son yazıya atıfta bulunmalı.
+Stellung nehmen zu|görüş bildirmek|Die Klinik muss Stellung nehmen zu diesen Vorwürfen.|Klinik bu suçlamalara görüş bildirmek zorunda.
+in Betracht ziehen|göz önünde bulundurmak|Man sollte auch einen Anwalt in Betracht ziehen.|Bir avukat da düşünülmeli.
+berücksichtigen|dikkate almak|Die Behörde muss alle Unterlagen berücksichtigen.|Daire bütün belgeleri dikkate almalı.
+bezüglich|ile ilgili olarak|Bezüglich der Frist gibt es Unklarheiten.|Süreyle ilgili belirsizlikler var.
+hinsichtlich|bakımından, ilişkin|Hinsichtlich der Kosten ist alles geklärt.|Masraflar bakımından her şey netleşti.
+gemäß|uyarınca|Gemäß Paragraf 25 darf sie die Akte sehen.|25. madde uyarınca dosyayı görebilir.
+aufgrund|nedeniyle|Aufgrund der Feiertage dauert es länger.|Tatiller nedeniyle daha uzun sürüyor.
+angemessen|uygun, makul|Eine Frist von drei Wochen finde ich angemessen.|Üç haftalık bir süreyi makul buluyorum.
+nachvollziehbar|anlaşılır, makul|Diese Begründung ist kaum nachvollziehbar.|Bu gerekçe pek anlaşılır değil.
+
+Israr|Üçüncü mektup. Bu kez iadeli taahhütlü.
+Verantwortung übernehmen|sorumluluk almak|Irgendjemand muss die Verantwortung übernehmen.|Birinin sorumluluğu alması gerekiyor.
+Einfluss nehmen auf|etkilemek|Die Firma will Einfluss nehmen auf jeden Bericht.|Şirket her rapora etki etmek istiyor.
+Wert legen auf|önem vermek|Man sollte in Briefen mehr Wert legen auf Klarheit.|Mektuplarda açıklığa daha çok önem verilmeli.
+in Kauf nehmen|göze almak, katlanmak|Ärger mit dem Chef würde sie in Kauf nehmen.|Müdürle sorunu göze alırdı.
+zum Ausdruck bringen|ifade etmek|Ich möchte meine Verwunderung zum Ausdruck bringen.|Şaşkınlığımı ifade etmek isterim.
+zur Sprache bringen|gündeme getirmek|Dagmar will den Fall im Betriebsrat zur Sprache bringen.|Dagmar olayı temsilcilikte gündeme getirecek.
+eine Rolle spielen|rol oynamak, önemli olmak|Geld dürfte dabei eine Rolle spielen.|Bunda para rol oynuyor olmalı.
+Kritik üben an|eleştirmek|Man darf Kritik üben an seinem Arbeitgeber, sachlich.|İşveren eleştirilebilir, nesnel biçimde.
+in Ordnung bringen|düzeltmek, yoluna koymak|Diese Sache will sie in Ordnung bringen.|Bu işi yoluna koymak istiyor.
+zu Ende bringen|bitirmek, tamamlamak|Was man anfängt, muss man zu Ende bringen.|İnsan başladığını bitirmeli.
+Abschied nehmen von|veda etmek|Von ihrer Beförderung wird sie Abschied nehmen müssen.|Terfisine veda etmesi gerekecek.`,
+g:{title:"zur Verfügung stellen ve aufgrund des Antrags",scene:"Kessler kırmızı kalemle: “Bu cümlede fiil saklanmış. Bul onu.”",rules:[
+{h:"Fiil ismin içinde: eine Entscheidung treffen, in Kauf nehmen",p:"Resmî dilde anlamı isim taşır, fiil yalnızca çekilir: entscheiden = eine Entscheidung treffen, antworten = eine Antwort geben. Bu kalıplar bir bütündür: isim cümlenin sonuna, fiilin hemen önüne gider: Sie stellt der Klinik die Daten zur Verfügung. nicht de kalıbın önüne gelir: … nicht zur Verfügung. zur Verfügung stehen: hazır bulunmak; stellen: vermek.",t:[["beantragen","einen Antrag stellen","başvurmak"],["sich äußern zu","Stellung nehmen zu","görüş bildirmek"],["kritisieren","Kritik üben an + Dat.","eleştirmek"],["beeinflussen","Einfluss nehmen auf + Akk.","etkilemek"]],ex:[["Die Firma nimmt zu den Vorwürfen keine Stellung.","Şirket suçlamalara görüş bildirmiyor."],["Wir ziehen eine Klage in Betracht.","Dava açmayı düşünüyoruz."]],
+gaps:[["Die Behörde muss bis Mai eine Entscheidung ___.","treffen",["nehmen","stellen"],"Daire mayısa kadar karar vermek zorunda.","Kalıp: eine Entscheidung treffen."],["Die Unterlagen ___ Ihnen ab Montag zur Verfügung.","stehen",["stellen","bringen"],"Belgeler pazartesiden itibaren hizmetinizde.","Belgeler özne, hazır bulunuyor: stehen."],["Bitte nehmen Sie ___ diesem Vorwurf Stellung.","zu",["auf","an"],"Lütfen bu suçlamaya görüş bildirin.","Stellung nehmen zu + Dativ."],["Sie übt Kritik ___ der Methode.","an",["auf","über"],"Yöntemi eleştiriyor.","Kritik üben an + Dativ."],["Diesen Nachteil müssen wir in Kauf ___.","nehmen",["stellen","treffen"],"Bu dezavantajı göze almamız gerekiyor.","Kalıp: in Kauf nehmen."]]},
+{h:"Resmî edatlar: aufgrund, bezüglich, gemäß",p:"Resmî yazıda neden, konu ve dayanak kısa edatlarla söylenir. Genitiv ile: aufgrund (nedeniyle), bezüglich ve hinsichtlich (… ilişkin), angesichts (karşısında), innerhalb (içinde). Dativ ile: gemäß (uyarınca), entsprechend. Konuşmada bunların yerine wegen, zu, nach yeterlidir; mektupta ikiden fazlasını aynı cümleye koyma.",t:[["aufgrund des Artikels","Genitiv","yazı nedeniyle"],["bezüglich Ihrer Anfrage","Genitiv","sorunuzla ilgili"],["innerhalb einer Woche","Genitiv","bir hafta içinde"],["gemäß dem Vertrag","Dativ","sözleşme uyarınca"]],ex:[["Bezüglich Ihres Schreibens vom 4. Mai teilen wir Ihnen Folgendes mit.","4 Mayıs tarihli yazınızla ilgili şunları bildiririz."],["Innerhalb eines Monats können Sie Widerspruch einlegen.","Bir ay içinde itiraz edebilirsiniz."]],
+gaps:[["Aufgrund ___ großen Nachfrage verlängert sich die Wartezeit.","der",["die","den"],"Yoğun talep nedeniyle bekleme süresi uzuyor.","aufgrund + Genitiv: der Nachfrage."],["Bezüglich ___ Antrags habe ich noch eine Frage.","meines",["meinen","meinem"],"Başvurumla ilgili bir sorum daha var.","bezüglich + Genitiv: meines Antrags."],["Gemäß ___ Vertrag endet das Projekt im Februar.","dem",["des","den"],"Sözleşme uyarınca proje şubatta bitiyor.","gemäß + Dativ."],["Bitte antworten Sie innerhalb ___ Woche.","einer",["eine","einem"],"Lütfen bir hafta içinde cevap verin.","innerhalb + Genitiv: einer Woche."]]}]},
+c:{title:"Resmî ama insanca",scene:"Kessler: “Kısa yaz. Uzun cümle suçludur.”",b:`Ich möchte einen Antrag auf Akteneinsicht stellen.|Dosya incelemesi için başvurmak istiyorum.
+Die Firma nimmt dazu keine Stellung.|Şirket buna görüş bildirmiyor.
+Bitte antworten Sie innerhalb von zwei Wochen.|Lütfen iki hafta içinde cevap verin.
+Diese Begründung ist für mich nicht nachvollziehbar.|Bu gerekçe benim için anlaşılır değil.
+Aufgrund der Feiertage verlängert sich die Frist.|Tatiller nedeniyle süre uzuyor.
+Wer übernimmt die Verantwortung für diesen Fehler?|Bu hatanın sorumluluğunu kim alıyor?`,y:`Bir başvuru yapmak istiyorum.|Ich möchte einen Antrag stellen.;Ich will einen Antrag stellen.;Ich würde gern einen Antrag stellen.|einen Antrag …
+Veriler mevcut değil. (zur Verfügung)|Die Daten stehen nicht zur Verfügung.|nicht zur Verfügung
+Lütfen buna görüş bildirin. (Sie)|Bitte nehmen Sie dazu Stellung.;Nehmen Sie bitte dazu Stellung.|Stellung nehmen
+Bunu göze alıyorum.|Ich nehme das in Kauf.;Das nehme ich in Kauf.|in Kauf`},
+r:{title:"Az.: 2291/Pf",scene:"Denetim kurumundan gelen mektup. Kessler yanına kurşun kalemle “tercümesini” yazmış.",intro:"Mektup ne diyor, aslında ne diyor? Tek işe yarar cümleyi bul.",gloss:"Az.=dosya no;Akteneinsicht=dosya inceleme;Geschäftsgeheimnis=ticari sır;Widerspruch=itiraz;Betroffene=ilgili kişi",text:["Sehr geehrte Frau Yılmaz, wir nehmen Bezug auf Ihr Schreiben vom 4. Mai, in dem Sie einen Antrag auf Einsicht in die Aufzeichnungen des Systems „Emma“ gestellt haben. Zunächst möchten wir zum Ausdruck bringen, dass wir auf Transparenz im Bereich der Pflegetechnik großen Wert legen. (Kessler: „Nein.“)","Nach Prüfung des Vorgangs müssen wir Ihnen mitteilen, dass die gewünschten Daten derzeit nicht zur Verfügung gestellt werden können. Der Hersteller hat gegenüber unserer Behörde Stellung genommen und erklärt, die Aufzeichnungen enthielten Geschäftsgeheimnisse. Diese Begründung erscheint uns im Rahmen der geltenden Vorschriften nachvollziehbar. („Wir haben die Firma gefragt, ob die Firma etwas dagegen hat.“)","Darüber hinaus weisen wir darauf hin, dass Beschäftigte einer Klinik gemäß § 12 keinen eigenen Anspruch auf Einsicht haben. Ein solcher Anspruch steht ausschließlich den Betroffenen zu, also den Patientinnen und Patienten, hinsichtlich der sie selbst betreffenden Daten. („Aha!“)","Aufgrund der hohen Zahl der Anfragen bitten wir, von telefonischen Rückfragen abzusehen. Gegen diese Entscheidung können Sie innerhalb eines Monats Widerspruch einlegen. („Rufen Sie an, wir gehen nicht ran.“)","Mit freundlichen Grüßen, im Auftrag, Teichmann.","Unter der Unterschrift klebte ein kleiner gelber Zettel, der offenbar nicht zum Schreiben gehörte. Darauf stand in Handschrift nur ein Wort: „§ 12!“"],qs:`Başvurunun sonucu ne?|Abgelehnt|Genehmigt;Noch nicht geprüft|derzeit nicht zur Verfügung gestellt werden können
+Şirket hangi gerekçeyi öne sürüyor?|Geschäftsgeheimnisse|Datenverlust;Hohe Kosten|die Aufzeichnungen enthielten Geschäftsgeheimnisse
+Kessler ikinci paragrafta neyi alaya alıyor?|Die Behörde folgt einfach der Firma.|Die Behörde schreibt zu kurz.;Die Firma hat nicht geantwortet.|„Wir haben die Firma gefragt, ob die Firma etwas dagegen hat.“
+“Aha!” neyi keşfettiğini gösteriyor?|Ein Patient darf seine Daten sehen.|Die Frist ist schon vorbei.;Melike darf doch alles sehen.|Ein solcher Anspruch steht ausschließlich den Betroffenen zu
+Sarı kâğıt ne düşündürüyor?|Jemand in der Behörde will helfen.|Der Brief wurde falsch verschickt.;Teichmann mag gelbe Farbe.|„§ 12!“`},
+l:{title:"Oda 3.17",scene:"Memur Teichmann'ın odası. Masada bir kaktüs, duvarda bir saat, ikisi de geri kalmış.",lines:`Melike f: Guten Tag. Ich komme bezüglich des Vorgangs 2291.|İyi günler. 2291 numaralı işlemle ilgili geldim.
+Teichmann m: Telefonische Rückfragen sind leider nicht möglich.|Telefonla bilgi almak maalesef mümkün değil.
+Melike f: Ich stehe vor Ihnen.|Karşınızda duruyorum.
+Teichmann m: Das ist allerdings nicht geregelt. Bitte, setzen Sie sich.|Bu gerçekten düzenlenmemiş. Buyurun oturun.
+Melike f: Ich habe den gelben Zettel gefunden.|Sarı kâğıdı buldum.
+Teichmann m: Von einem Zettel ist mir nichts bekannt. Zettel sind bei uns nicht vorgesehen.|Bir kâğıttan haberim yok. Bizde kâğıt öngörülmemiştir.
+Melike f: Verstehe. Rein theoretisch: Wenn ein Patient den Antrag selbst stellt?|Anlıyorum. Tamamen teorik: Başvuruyu bir hasta kendisi yaparsa?
+Teichmann m: Rein theoretisch müssten wir innerhalb von vier Wochen entscheiden. Und der Hersteller könnte sich nicht auf Geschäftsgeheimnisse berufen.|Tamamen teorik, dört hafta içinde karar vermemiz gerekirdi. Üretici de ticari sırra dayanamazdı.
+Melike f: Und welches Formular wäre das, rein theoretisch?|Peki tamamen teorik olarak hangi form olurdu bu?
+Teichmann m: P 7. Es liegt zufällig hier. Ich gehe jetzt Kaffee holen, das dauert erfahrungsgemäß vier Minuten.|P 7. Tesadüfen burada duruyor. Şimdi kahve almaya gidiyorum, deneyimlere göre dört dakika sürüyor.
+Melike f: Vier Minuten. Sagen Sie das bitte niemandem.|Dört dakika. Bunu lütfen kimseye söylemeyin.`,qs:`Memurun ilk cevabındaki komiklik ne?|Er antwortet nach Vorschrift, nicht nach der Lage.|Er kennt den Vorgang nicht.;Er spricht am Telefon.|1
+Kâğıt hakkında ne yapıyor?|Er leugnet ihn und bestätigt ihn damit fast.|Er entschuldigt sich dafür.;Er sucht ihn.|5
+“Rein theoretisch” neye yarıyor?|Er kann helfen, ohne es offiziell zu tun.|Er zeigt, dass er unsicher ist.;Er lehnt ab.|7
+Hasta kendisi başvurursa ne değişir?|Das Argument der Firma gilt nicht mehr.|Es dauert ein Jahr.;Es kostet Geld.|7
+Neden kahve almaya gidiyor?|Damit sie das Formular nehmen kann|Weil er müde ist;Weil sein Dienst endet|9`},
+s:{title:"Gişede hakkını ara",scene:"Başvurun üç aydır cevapsız. Memur kibar, ama yalnızca kibar.",rep:`Ich habe vor drei Monaten einen Antrag gestellt.|Üç ay önce başvuru yaptım.
+Könnten Sie mir diese Entscheidung bitte erläutern?|Bu kararı bana açıklar mısınız lütfen?
+Welche Unterlagen benötigen Sie zusätzlich?|Ek olarak hangi belgelere ihtiyacınız var?
+Ich ziehe einen Widerspruch in Betracht.|İtiraz etmeyi düşünüyorum.
+Ich lege Wert auf eine schriftliche Antwort.|Yazılı bir cevaba önem veriyorum.`,me:"Başvuran",other:"Memur",g:"m",role:`Worum geht es, bitte?|Es geht um meinen Antrag vom März.|Marttaki başvurunla ilgili olduğunu söyle.
+Aufgrund der vielen Anfragen dauert es leider länger.|Wie lange ist eine angemessene Frist?|Makul bir sürenin ne kadar olduğunu sor.
+Das lässt sich so nicht sagen.|Dann nennen Sie mir bitte einen Ansprechpartner.|O zaman sana bir muhatap söylemesini rica et.
+Frau Seidel, aber sie ist im Urlaub.|Wer übernimmt in dieser Zeit die Verantwortung?|Bu sürede sorumluluğu kimin üstlendiğini sor.
+Im Prinzip ich.|Sehr gut. Dann warte ich hier.|Çok iyi de, o zaman burada bekleyeceğini söyle.`,own:["Bir daireyle yaşadığın deneyimi anlat. Yaklaşık 1,5 dakika:",["Ne için, hangi daireye","Hangi belge ya da kural sorun çıkardı","Nasıl davrandın","Kim yardım etti","Daireler neyi değiştirmeli"],["Vor einiger Zeit musste ich einen Antrag auf … stellen.","Das Problem war, dass …","Zuerst habe ich …, dann …","Letzten Endes …","Behörden sollten mehr Wert auf … legen."],"Vor einiger Zeit musste ich einen Antrag auf einen neuen Führerschein stellen. Das Problem war, dass die Behörde eine Übersetzung verlangte, die nicht älter als sechs Monate sein durfte. Meine war sieben Monate alt, der Text natürlich derselbe. Zuerst habe ich mich geärgert, dann habe ich höflich gefragt, was sich in einem Monat verändert haben könnte. Die Beamtin musste lachen und hat ihren Kollegen angerufen. Er hat die Verantwortung übernommen und einen Stempel darauf gesetzt. Seitdem weiß ich: Eine freundliche Frage ist manchmal stärker als ein Paragraf. Behörden sollten mehr Wert auf verständliche Briefe legen. Wenn man einen Text dreimal lesen muss, ist nicht der Leser schuld."]},
+y:{title:"Resmî başvuru",scene:"Kendinle ilgili kayıtlı verileri görmek ya da reddedilen bir başvuruya itiraz etmek istiyorsun.",task:"Resmî bir başvuru ya da itiraz yaz. En az 9 cümle, 120 kelime civarı.",points:["Neye atıfta bulunduğun","Ne istediğin","Gerekçen ve hakkın","Süre ve gereken belgeler","Muhatap ve bir soru"],starts:["Sehr geehrte Damen und Herren,","ich nehme Bezug auf …","Hiermit stelle ich einen Antrag auf …","Gemäß … habe ich Anspruch auf …","Bitte teilen Sie mir innerhalb von … mit, …"],must:[["\\b(antrag|bezug|stellung|zur verf(ü|ue)gung|in betracht|in anspruch|entscheidung|widerspruch)\\b","Resmî bir isim-fiil kalıbı kullandın"],["\\b(aufgrund|bez(ü|ue)glich|hinsichtlich|gem(ä|ae)(ß|ss)|innerhalb|angesichts)\\b","Resmî bir edat kullandın"],["\\b(bitte|bitten|k(ö|oe)nnten)\\b","Kibarca rica ettin"]],sample:"Sehr geehrte Damen und Herren,\n\nich nehme Bezug auf Ihr Schreiben vom 18. Mai (Az. 2291/Pf). Hiermit stelle ich einen Antrag auf Einsicht in alle Daten, die das System „Emma“ während meines Aufenthalts über mich gespeichert hat.\n\nIn der Nacht meines Sturzes lag ich nach meiner Erinnerung mehr als zwei Stunden auf dem Boden. Der Bericht der Klinik nennt vier Minuten. Diese Angabe ist für mich nicht nachvollziehbar. Gemäß § 12 habe ich als betroffener Patient Anspruch auf die Aufzeichnungen. Geschäftsgeheimnisse spielen dabei keine Rolle, denn es geht um mein Bein und nicht um eine Maschine.\n\nIch bitte Sie, mir die Unterlagen innerhalb von vier Wochen auf Papier zur Verfügung zu stellen. Einen Computer besitze ich nicht. An wen kann ich mich bei Rückfragen wenden?\n\nMit freundlichen Grüßen\nHeinrich Brandt"},
+t:{scene:"Heinrich formu dolduruyor. “Meslek” satırına “fırıncı” yazıyor, “eski” demiyor.",r:`Ihr Anliegen ist uns wichtig. Aufgrund seiner Bedeutung wird es von mehreren Abteilungen geprüft, was die Bearbeitung leider verlängert.|Mektup gerçekte ne diyor?|Es wird lange dauern.|Es wird sofort bearbeitet.;Es wurde verloren.
+Wir haben Ihre Kritik zur Kenntnis genommen und ziehen Veränderungen in Betracht. Zu welchem Zeitpunkt, lässt sich nicht sagen.|Okur neye güvenebilir?|Auf nichts Konkretes|Auf eine schnelle Lösung;Auf eine Entschädigung
+Gemäß der Hausordnung ist das Spielen im Hof verboten. Ausgenommen sind Kinder, sofern sie leise spielen.|Kuralın sorunu ne?|Sie ist kaum einzuhalten.|Sie gilt nur für Erwachsene.;Sie ist zu kurz.`,l:`f: Nehmen Sie zu den Vorwürfen Stellung? ~m2: Ich nehme sie zur Kenntnis. Das muss reichen.|Adam ne yapıyor?|Cevap vermeyi reddediyor|Suçunu kabul ediyor;Özür diliyor
+m: Der Antrag muss drei Kopien enthalten. ~f2: Von einem Dokument, das Sie selbst ausgestellt haben?|Kadın neye şaşırıyor?|Dairenin kendi belgesini istemesine|Kopyanın fiyatına;Sürenin kısalığına
+f: Spielt mein Alter bei der Bewerbung eine Rolle? ~m: Offiziell nicht.|Adam ne ima ediyor?|Aslında rol oynuyor|Hiç rol oynamıyor;Yaşını bilmiyor`,y:`Sorumluluğu alıyorum.|Ich übernehme die Verantwortung.
+Başvurumla ilgili bir sorum var. (bezüglich)|Bezüglich meines Antrags habe ich eine Frage.;Ich habe eine Frage bezüglich meines Antrags.
+Şirket verileri vermiyor. (zur Verfügung)|Die Firma stellt die Daten nicht zur Verfügung.;Das Unternehmen stellt die Daten nicht zur Verfügung.`,s:`Başvuru yapmak istediğini söyle.|Ich möchte einen Antrag stellen.
+Bunu açıklamasını kibarca rica et. (Sie, erläutern)|Könnten Sie mir das bitte erläutern?;Könnten Sie mir das erläutern?;Könnten Sie das bitte erläutern?
+Yazılı cevaba önem verdiğini söyle.|Ich lege Wert auf eine schriftliche Antwort.`}});
