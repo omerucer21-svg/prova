@@ -46,7 +46,7 @@
     var u = (session && session.user) || null;
     var same = (u && u.id) === (ACC.user && ACC.user.id);
     if (same && ACC.status !== "loading") return Promise.resolve();
-    ACC.user = u; stamp = null;
+    ACC.user = u; stamp = null; ACC.member = undefined;
     if (!u) { ACC.status = "out"; ACC.isAdmin = false; lastProfile = ""; cleanUrl(); emit(); return Promise.resolve(); }
     ACC.status = "syncing"; emit();
     return pullAndMerge().then(function () {
@@ -57,7 +57,7 @@
       cleanUrl(); emit();
       var next = null; try { next = sessionStorage.getItem("prova.afterLogin"); sessionStorage.removeItem("prova.afterLogin"); } catch (e) {}
       if (next && location.hash !== next) location.hash = next;
-      checkAdmin();
+      checkAdmin(); loadMember();
       return push();
     });
   }
@@ -225,6 +225,16 @@
     });
   }
 
+  /* Premium üyelik (plan.js). Ayrım herkese açıkken okunmaz. */
+  function loadMember() {
+    if (!sb || !ACC.user || !window.PROVA_PLAN || window.PROVA_PLAN.open) return;
+    var uid = ACC.user.id;
+    sb.from("memberships").select("plan,until").eq("user_id", uid).maybeSingle().then(function (r) {
+      if (r.error || !ACC.user || ACC.user.id !== uid) return;
+      ACC.member = r.data || null; emit();
+    }, function () {});
+  }
+
   function toRow(h) {
     var d = {}; ["c", "total", "per", "wrong", "tags", "mods", "dur"].forEach(function (k) { if (h[k] != null) d[k] = h[k]; });
     return {
@@ -325,7 +335,12 @@
     return sb.rpc("delete_my_account").then(function (r) {
       if (r.error) throw r.error;
       return sb.auth.signOut();
-    }).then(function () { ACC.user = null; ACC.status = "out"; lastProfile = ""; emit(); return true; })
+    }).then(function () {
+      ACC.user = null; ACC.status = "out"; lastProfile = "";
+      /* cihazdaki kopya da silinir; yoksa yeniden girişte geri yüklenirdi */
+      try { ["b1prova.v1", "prova.ders", "prova.auth"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+      return true;
+    })
       .catch(function (e) { ACC.error = msg(e); emit(); return false; });
   };
 })();

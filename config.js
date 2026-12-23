@@ -19,3 +19,11 @@ window.PROVA_FEEDBACK = window.PROVA_FEEDBACK || {
 
 /* Google Analytics ölçüm kimliği (analytics.js). Sayfada görünmesi normaldir. Boş bırakılırsa ölçüm kapanır. */
 window.PROVA_GA_ID = "G-NFLZPXML4Y";
+
+/* Ücretsiz / premium ayrımı (plan.js). acik: true → herkes her şeyi kullanır. Satış başlayınca false yapılır.
+   ucretsizSeviye: Akademi'de ücretsiz seviyeler; ucretsizDeneme: her dilin ücretsiz denemesi. Listede olmayan her şey premium sayılır. */
+window.PROVA_PREMIUM = window.PROVA_PREMIUM || {
+  acik: true,
+  ucretsizSeviye: ["A1"],
+  ucretsizDeneme: ["de-a1-1", "en-gt-1", "it-a1-1", "es-a1-1", "fr-a1-1"]
+};

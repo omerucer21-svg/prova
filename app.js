@@ -291,6 +291,7 @@ function caps() {
 const micBtn = id => DICT ? `<button class="mic" type="button" data-act="mic" data-t="${id}" aria-pressed="false" aria-label="${_("Konuşarak yaz")}">${IC.mic}</button>` : "";
 
 /* ---------- routing ---------- */
+const PL = window.PROVA_PLAN;
 const MODVIEW = /^m-(lesen|hoeren|strutture|schreiben|sprechen)$/;
 function route() {
   const h = location.hash.slice(1);
@@ -307,6 +308,7 @@ function route() {
   else if (!lk && view === "hos") view = "start";
   if (view !== "kel" && window.DERS && window.DERS.busy()) window.DERS.exit();
   if (["lvl", "kel", "set"].includes(view) && LREADY(curLang)) setStudy(curLang);
+  if (!lk && ((view === "kel" && PL.blocked(PL.deck(DECKS[curDeck]))) || (["set", "ara", "mod"].includes(view) && PL.blocked(PL.set(S()))))) view = "plan";
   document.body.classList.toggle("landing", view === "hos");
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
   lmenuClose(); navUi(); if (view !== "start" && NU.timer) { if (NU.timer !== -1) clearTimeout(NU.timer); NU.timer = null; }
@@ -457,6 +459,7 @@ function render() {
   else if (view === "start") { deckCards(); adminFeed(); }
   else if (view === "lvl") renderLvl();
   else if (view === "kel") renderKel();
+  else if (view === "plan") { const f = Object.values(DECKS).find(d => d.lang === curLang && !PL.deck(d)); $("#planv").innerHTML = PL.wall(f ? "#k-" + f.id : "#start"); }
   else if (view === "set") renderSet();
   else if (view === "ara") renderAra();
   else if (view === "mod") renderMod();
@@ -480,7 +483,7 @@ function renderLvl() {
   $("#lvlv").innerHTML = crumb([[L.name]]) + `<h1>${esc(L.native)} <span class="mut" style="font-size:.55em">${esc(L.name)}</span></h1>
     <p class="lead">${any ? _("Seviyeni seç. Hazır olan seviyelerde tek modül ya da tam sınav çözebilirsin.") : LREADY(curLang) ? _("Akademi hazır: kelimelerle ve cümle dersleriyle başla. Denemeler hazırlanıyor.") : _("Bu dil hazırlanıyor. Seviyeler ve sınav formatı aşağıda, denemeler eklendikçe açılacak.")}</p>${any ? examLinks(curLang) : ""}
     <div class="lvls">${Object.entries(L.levels).map(([lv, ex]) => { const ss = setsFor(curLang, lv); return ss.length
-      ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill ok">${IC.ok}${_("{n} deneme hazır", { n: ss.length })}</span><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
+      ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill ok">${IC.ok}${_("{n} deneme hazır", { n: ss.length })}</span>${PL.tag(ss.every(PL.set))}<div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
       : `<div class="lvc off" aria-disabled="true"><b>${lv}</b><span class="mut">${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill">${_("Yakında")}</span></div>`; }).join("")}</div>
     <div class="fmt"><div class="card"><h3>${_("Sınavın bölümleri")}</h3><div class="chips">${L.mods.map(m => `<span>${esc(m)}</span>`).join("")}</div>${L.modsNote ? `<p class="mut" style="margin-top:12px">${esc(L.modsNote)}</p>` : ""}</div>
     <div class="card"><h3>${esc(L.ruleTitle || _("Geçme kuralı"))}</h3><p>${esc(L.rule)}</p><p class="mut">${_("Sınavı yapan kurum:")} ${esc(L.org)}</p></div></div>`;
@@ -903,7 +906,7 @@ function kLeft(d) {
   return `<aside class="kl" aria-label="${_("Konular ve dersler")}">
     <div class="klh"><span class="kflag" aria-hidden="true">${esc(d.lang.toUpperCase())}</span><div class="kx"><b>${esc(L.name)}</b><span>${_("{l} seviyesi", { l: esc(d.level) })}</span></div>
       ${others.length > 1 ? `<label class="sr" for="kdeck">${_("Seviye")}</label><select class="langsel kdeck" id="kdeck">${others.map(x => `<option value="${x.id}"${x.id === d.id ? " selected" : ""}>${esc(x.level)}</option>`).join("")}</select>` : ""}</div>
-    <div class="kbar"><span>${_("Seviye ilerlemesi")}</span><b>${kPct(S2.pct)}</b>${kMeter(S2.pct)}</div>
+    ${PL.deck(d) ? `<p style="margin:0 0 12px">${PL.tag(true)}</p>` : ""}<div class="kbar"><span>${_("Seviye ilerlemesi")}</span><b>${kPct(S2.pct)}</b>${kMeter(S2.pct)}</div>
     <ol class="kpath">${topics}${YNI(d) ? yExams(d, pos) : ""}${window.PROVA_CERT ? `<li class="kt kcrt ${kCrt ? "done" : "lock"}"><button type="button" class="ktb" data-kact="${pos.done ? "exit" : "cert"}"${kCrt ? "" : " disabled"}>
         <span class="kn">${KI.cert}</span><span class="kx"><b>${_("{l} sertifikası", { l: esc(L.name) + " " + esc(d.level) })}</b><small>${kCrt ? _("Sertifikanı gör") : _("Bütün konuları geçince açılır")}</small></span>${kCrt ? "" : `<span class="klk">${KI.lock}</span>`}</button></li>` : ""}</ol></aside>`;
 }
@@ -1164,7 +1167,7 @@ function renderSet() {
   const s = S(); if (!s) { location.hash = "#start"; return; }
   const full = fullOn(), mins = s.order.map(m => MOD(m).kind === "speak" ? (s.sprechen.prepMinutes ? `${MOD(m).name} ${s.sprechen.prepMinutes} ${_("dk hazırlık")}` : `${MOD(m).name} ${s.sprechen.talkMinutes} ${_("dk")}`) : `${MOD(m).name} ${s[m].minutes} ${_("dk")}`).join(", ");
   $("#setv").innerHTML = crumb([[LANGS[s.lang].name, "#" + s.lang], [s.level + " · " + s.title]]) + `
-    <h1>${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}</h1>
+    <h1>${esc(LANGS[s.lang].name)} ${s.level} · ${esc(s.title)}</h1>${PL.set(s) ? `<p style="margin:10px 0 0">${PL.tag(true)}</p>` : ""}
     <p class="lead">${esc(s.exam)} ${_("formatında.")} ${esc(s.note || "")} ${esc(s.scoring.rule || "")}</p>
     <div class="modes" role="radiogroup" aria-label="${_("Çözme modu")}">
       <button class="mode" role="radio" aria-checked="${st.mode === "exam"}" data-act="mode" data-v="exam" type="button"><b>${_("Sınav modu")}</b><span class="mut">${_("Süre durmaz ve bitince teslim edilir. Dinleme metinleri gerçek sınavdaki kadar çalınır, metinler gizlidir. Gerçek seviyeni bu mod ölçer.")}</span></button>
@@ -1864,7 +1867,7 @@ function boot(d) {
   addEventListener("hashchange", route);
   route(); caps();
   const A = window.PROVA_ACC;
-  if (A) { A.on(() => { const lk = locked(); if ((lk && !OPEN_VIEWS.includes(view)) || (!lk && view === "hos")) route(); else if (view === "profil" || view === "gecmis") render(); acctUi(); adminFeed(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
+  let lastMem; if (A) { A.on(() => { const lk = locked(); if ((lk && !OPEN_VIEWS.includes(view)) || (!lk && view === "hos") || (!PL.open && !lk && A.member !== lastMem)) { lastMem = A.member; route(); } else if (view === "profil" || view === "gecmis" || (view === "gizlilik" && !!$("#hesapsil") !== (A.status === "in"))) render(); acctUi(); adminFeed(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
   document.addEventListener("click", e => {
     const b = e.target.closest && e.target.closest("[data-lact]"); if (!b || !A) return;
     if (b.dataset.lact === "login") {

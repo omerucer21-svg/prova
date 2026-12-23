@@ -188,7 +188,7 @@
       + '<p class="eb">' + (acc.status === "in" ? _("Hesabına kayıtlı") : _("Bu cihazda")) + '</p>'
       + '<div class="pname"><h1>' + esc(name || _("Profilin")) + '</h1><button type="button" class="rnd pedbtn" data-pact="edit" aria-expanded="' + editing + '" aria-controls="pform" aria-label="' + esc(_("Profili düzenle")) + '" title="' + esc(_("Profili düzenle")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'
       + '<p class="sub">' + (acc.status === "in" ? esc(acc.user.email || "") : _("Giriş yapmadın · ilerlemen sadece bu cihazda")) + '</p>'
-      + '<p class="pchips">' + (tg ? '<span class="pill">' + _("Hedef: {e}", { e: (L[tg.lang] ? L[tg.lang].name : tg.lang) + " " + tg.level + (L[tg.lang] && L[tg.lang].levels[tg.level] ? " · " + L[tg.lang].levels[tg.level] : "") }) + '</span>' : '<span class="pill">' + _("Hedef seçilmedi") + '</span>') + '</p>'
+      + '<p class="pchips">' + (tg ? '<span class="pill">' + _("Hedef: {e}", { e: (L[tg.lang] ? L[tg.lang].name : tg.lang) + " " + tg.level + (L[tg.lang] && L[tg.lang].levels[tg.level] ? " · " + L[tg.lang].levels[tg.level] : "") }) + '</span>' : '<span class="pill">' + _("Hedef seçilmedi") + '</span>') + '' + (window.PROVA_PLAN ? window.PROVA_PLAN.chip() : '') + '</p>'
       + (acc.enabled && acc.status === "out" && (acc.providers || []).length ? '<p class="plogin"><button class="btn" type="button" data-pact="signin">' + _("Google ile giriş yap") + '</button><span>' + _("Ücretsiz · ilerlemen telefonda ve bilgisayarda aynı yerden devam eder") + '</span></p>' : '')
       + (acc.status === "in" ? '<p class="plogin"><button class="btn pout" type="button" data-pact="signout">' + _("Çıkış yap") + '</button></p>' : '')
       + '<p class="psaved" role="status">' + esc(flash) + '</p>'
@@ -247,7 +247,7 @@
         var sc = x.m === "full" ? (x.mods ? Object.values(x.mods).filter(function (v) { return v != null; }).length + "/" + Object.keys(x.mods).length + " " + _("modül") : "") : (x.pts == null ? "–" : x.pts + "/" + (x.max || ""));
         return '<tr><td data-l="' + _("Tarih") + '">' + esc(fmtDate(x.ts)) + '</td><td data-l="' + _("Deneme") + '">' + esc(((L[x.lang] || {}).name || "") + " " + (x.level || "") + (s ? " · " + s.title : "")) + '</td><td data-l="' + _("Bölüm") + '">' + esc(mod) + '</td><td data-l="' + _("Mod") + '">' + (x.mode === "practice" ? _("Pratik") : _("Sınav")) + '</td><td data-l="' + _("Puan") + '"><b>' + esc(sc) + '</b></td></tr>';
       }).join("") + '</tbody></table></div></section>';
-    h += accountAlert() + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a></p></div></div></div>';
+    h += accountAlert() + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a>' + (acc.status === "in" ? ' · <a href="#gizlilik">' + _("Hesabını sil") + '</a>' : '') + '</p></div></div></div>';
     host.innerHTML = h;
   }
 
@@ -268,6 +268,14 @@
     else if (a === "nickedit") { BD.edit = !BD.edit; BD.msg = ""; BD.err = false; boardDraw(); var nf = document.getElementById(BD.edit ? "pbnick" : "pbopen"); if (nf) nf.focus(); }
     else if (a === "signin") { b.disabled = true; acc.signIn("google"); }
     else if (a === "signout") { b.disabled = true; /* çıkan kişinin hatırlatması bu cihaza gelmesin */ (window.PROVA_PUSH ? window.PROVA_PUSH.out() : Promise.resolve()).then(function () { return acc.signOut(); }).then(render); }
+    else if (a === "delacc") {
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = _("Emin misin? Her şey kalıcı olarak silinir"); b.style.background = "var(--no)"; b.style.borderColor = "var(--no)"; b.style.color = "var(--win)"; return; }
+      b.disabled = true;
+      (window.PROVA_PUSH ? Promise.resolve(window.PROVA_PUSH.out()).catch(function () {}) : Promise.resolve()).then(function () { return acc.deleteAccount(); }).then(function (ok) {
+        if (ok) { location.replace(location.pathname); return; }
+        b.disabled = false; var dm = document.getElementById("delmsg"); if (dm) dm.textContent = _("Hesap silinemedi, tekrar dene.");
+      });
+    }
     else if (a === "retry") { acc.status = "off"; window.PROVA_ACC_RETRY && window.PROVA_ACC_RETRY(); }
     else if (a === "edit") { editing = !editing; focusOn = editing ? "name" : "pen"; render(); afterRender(); }
     else if (a === "pickav") { editing = true; focusOn = "av"; render(); afterRender(); }
@@ -305,6 +313,7 @@
       + sec(_("Haftalık XP listesi"), [_("Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar takma adını, sıranı ve haftalık XP'ni görür; adın, e-postan, resmin ve profilin görünmez. Takma ad rastgele verilir, profilinden değiştirebilirsin.")])
       + sec(_("Hatırlatma"), [_("Bildirime izin verirsen ders bitince günlük hatırlatma açılır. Tarayıcının verdiği bildirim adresi, seçtiğin saat, saat dilimin, dilin ve siteyi son açtığın zaman hesabında saklanır; bunlar ve çalışma kayıtların (çalıştığın günler, zayıf kelime sayın) hatırlatmayı göndermek ve metnini seçmek için kullanılır. Kapatınca ya da hesabını silince silinir.")])
       + sec(_("Senin hakların"), [_("Verilerinin bir kopyasını almak ya da hesabını sildirmek için omerucer21@gmail.com adresine yaz. Hesabın silinince hesaptaki bütün verilerin kalıcı olarak silinir.")])
+      + (A().status === "in" ? '<section class="sec" id="hesapsil"><h2>' + _("Hesabını sil") + '</h2><p class="lead">' + _("Hesabın, ilerlemen, puanların ve sertifikaların kalıcı olarak silinir. Geri alınamaz.") + '</p><p style="margin-top:14px"><button class="btn gh" type="button" data-pact="delacc">' + _("Hesabımı sil") + '</button></p><p class="mut" id="delmsg" role="alert"></p></section>' : "")
       + sec(_("Claude ile puanlama"), [_("Site claude.ai içinde açıldığında yazma ve konuşma cevapların puanlanmak için Claude'a gönderilebilir. Bu sadece sen \"Claude ile puanla\" ya da partnerle konuşma düğmelerini kullanınca olur.")])
       + sec(_("Ziyaret ölçümü"), [_("Siteye kaç kişi geldiğini, hangi ülkeden ve hangi sayfadan gelindiğini görmek için Google Analytics kullanıyoruz. Google bunun için çerez kullanır; ziyaret ettiğin sayfaları, cihaz ve tarayıcı türünü ve yaklaşık konumunu işler. Adını, e-postanı, cevaplarını ve puanlarını Google Analytics'e göndermeyiz, reklam özellikleri kapalıdır."), _("Ölçülmek istemezsen tarayıcına Google'ın <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">Analytics devre dışı bırakma eklentisini</a> kurabilir ya da çerezleri engelleyebilirsin.")])
       + sec(_("Geri bildirim"), [_("Geri bildirim balonundan yazdığın mesaj, eklediysen e-posta adresin, bulunduğun sayfa ve sınav bilgisi, bize e-posta olarak ulaşması için Web3Forms hizmetine gönderilir. Bu sadece sen gönder düğmesine basınca olur.")])
@@ -312,6 +321,7 @@
       + '<p class="note">' + _("Bu metin bilgilendirme amaçlıdır ve hukuki danışmanlık yerine geçmez.") + '</p>';
   }
 
+  if (window._add) window._add("en", {"Hesabını sil": "Delete your account", "Hesabımı sil": "Delete my account", "Hesabın, ilerlemen, puanların ve sertifikaların kalıcı olarak silinir. Geri alınamaz.": "Your account, progress, scores and certificates are permanently deleted. This can't be undone.", "Emin misin? Her şey kalıcı olarak silinir": "Are you sure? Everything will be permanently deleted", "Hesap silinemedi, tekrar dene.": "The account couldn't be deleted. Try again."});
   window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy };
 
   if (window._add) window._add("en", {

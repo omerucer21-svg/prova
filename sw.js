@@ -1,6 +1,6 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v105";
+const CACHE = "prova-v106";
 const SHELL = [
   "./",
   "./index.html",
@@ -71,6 +71,7 @@ const SHELL = [
   "./translate.js",
   "./config.js",
   "./analytics.js",
+  "./plan.js",
   "./account.js",
   "./profile.js",
   "./feedback.js",
