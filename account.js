@@ -110,6 +110,25 @@
     [lx.days || {}, rx.days || {}].forEach(function (d) { Object.keys(d).forEach(function (k) { days[k] = Math.max(days[k] || 0, d[k] || 0); }); });
     return { total: Math.max(lx.total || 0, rx.total || 0), days: days, t: Math.max(lx.t || 0, rx.t || 0) };
   }
+  /* Yeni dersler (ders/ sayfası): biten dersler ve geçilen konular iki kopyadan birleşir, tekrar kutusunda ileri tarihli olan,
+     denemede en iyi sonuç kalır. */
+  function mergeDers(a, b) {
+    if (!a || !b) return copy(a || b || {});
+    var out = { t: {}, rev: {}, ex: {}, days: {}, txt: Object.assign({}, a.txt, b.txt) };
+    [a, b].forEach(function (x) {
+      Object.keys(x.t || {}).forEach(function (k) {
+        var p = x.t[k] || {}, q = out.t[k] || (out.t[k] = { done: {}, test: null });
+        Object.keys(p.done || {}).forEach(function (i) { q.done[i] = 1; });
+        if (p.pass) q.pass = 1;
+        if (p.test && (!q.test || (p.test.pct || 0) >= (q.test.pct || 0))) q.test = copy(p.test);
+      });
+      Object.keys(x.rev || {}).forEach(function (k) { if (!out.rev[k] || (x.rev[k].d || 0) > (out.rev[k].d || 0)) out.rev[k] = copy(x.rev[k]); });
+      Object.keys(x.ex || {}).forEach(function (k) { var p = x.ex[k], q = out.ex[k]; out.ex[k] = { best: Math.max(p.best || 0, q ? q.best : 0), pass: !!(p.pass || (q && q.pass)) }; });
+      Object.keys(x.days || {}).forEach(function (k) { out.days[k] = Math.max(out.days[k] || 0, x.days[k] || 0); });
+    });
+    return out;
+  }
+  ACC.mergeDers = mergeDers;
   ACC.merge = function (local, remote) {
     if (!remote || !remote.v) return local;
     var out = JSON.parse(JSON.stringify(local));
@@ -128,6 +147,7 @@
     if (local.study || remote.study) out.study = copy(((remote.study || {}).t || 0) > ((local.study || {}).t || 0) ? remote.study : local.study);
     /* XP: iki kopyadan büyük olan; günlük XP her gün için büyük olan */
     if (local.xp || remote.xp) out.xp = mergeXp(local.xp, remote.xp);
+    if (local.ders || remote.ders) out.ders = mergeDers(local.ders, remote.ders);
     return out;
   };
 
@@ -144,6 +164,7 @@
     }
     if (other.kel) s.kel = mergeKel(s.kel, other.kel);
     if (other.xp) s.xp = mergeXp(s.xp, other.xp);
+    if (other.ders) s.ders = mergeDers(s.ders, other.ders);
     return s;
   };
 

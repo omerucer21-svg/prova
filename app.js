@@ -80,7 +80,9 @@ function migrate(x) {
 /* Başka bir sekme bu arada kaydettiyse Akademi ilerlemesi ondan da alınır; eski kalmış sekme ilerlemeyi silemez. */
 let lastRaw = null;
 function keepKel() { try { const raw = localStorage.getItem(KEY); if (raw && raw !== lastRaw && window.PROVA_ACC && window.PROVA_ACC.guard) window.PROVA_ACC.guard(st, migrate(JSON.parse(raw))); } catch (e) {} }
-const save = () => { st.updatedAt = Date.now(); if (st.cur && st.sets[st.cur]) st.sets[st.cur].touched = st.updatedAt; keepKel(); try { localStorage.setItem(KEY, lastRaw = JSON.stringify(st)); } catch (e) {} if (window.PROVA_ACC && window.PROVA_ACC.schedule) window.PROVA_ACC.schedule(); };
+/* Yeni dersler (ders/ sayfası) ilerlemesini kendi anahtarında tutar; burada hesapla giden duruma eklenir ve geri yazılır. */
+function syncDers() { try { const m = window.PROVA_ACC && window.PROVA_ACC.mergeDers; if (!m) return; const l = JSON.parse(localStorage.getItem("prova.ders") || "null"); if (!l && !st.ders) return; st.ders = m(st.ders, l); localStorage.setItem("prova.ders", JSON.stringify(st.ders)); } catch (e) {} }
+const save = () => { st.updatedAt = Date.now(); syncDers(); if (st.cur && st.sets[st.cur]) st.sets[st.cur].touched = st.updatedAt; keepKel(); try { localStorage.setItem(KEY, lastRaw = JSON.stringify(st)); } catch (e) {} if (window.PROVA_ACC && window.PROVA_ACC.schedule) window.PROVA_ACC.schedule(); };
 const load = () => { try { return migrate(JSON.parse(lastRaw = localStorage.getItem(KEY))); } catch (e) { return null; } };
 const S = () => SETS[st.cur] || null;
 const SS = (id = st.cur) => st.sets[id] || (st.sets[id] = { run: {}, full: null });
@@ -849,9 +851,16 @@ function kWeakNudge(d) {
   const n = kRevIds(d).length; if (n < 3) return "";
   return `<div class="kweak"><span class="kfi">${KI.rep}</span><div><b>${_("{n} zayıf kelimen var", { n })}</b><p>${_("Yeni derse geçmeden önce onları tekrar et. Zayıf kelimelerde her doğru cevap 2 kat XP getirir.")}</p></div><button class="btn" type="button" data-kact="rev">${_("Şimdi tekrar et")}<span class="x2">2× XP</span></button></div>`;
 }
+/* Dört beceriyi öğreten yeni dersler: hazır olan seviyelerde Akademi'nin en üstünde durur, eski dersler ve ilerleme olduğu gibi kalır. */
+const DERS_LV = { "en-a1": 13 };
+function kDers(d) {
+  const n = DERS_LV[d.id]; if (!n || !kTr()) return "";
+  const t = (st.ders && st.ders.t) || {}, ok = Object.keys(t).filter(k => k.startsWith(d.id + "-") && t[k].pass).length, any = Object.keys(t).some(k => k.startsWith(d.id + "-"));
+  return `<div class="kders"><b>Yeni: ${esc(d.level)} dersleri</b><p>Kelime, gramer, okuma, dinleme, konuşma ve yazma tek hikâyede. ${n} konu, günlük tekrar ve ${esc(d.level)} sonu denemeleri.${ok ? ` ${ok} konuyu bitirdin.` : ""}</p><a class="btn" href="ders/#${d.id}">${any ? "Kaldığın yerden devam et" : "Yeni derslere başla"}${IC.right}</a></div>`;
+}
 function kHome(d) {
   const pos = kPos(d), sel = KV.sel || (pos.done ? null : pos), L = LANGS[d.lang];
-  const cards = `<p class="kalt"><button class="lnk" type="button" data-kact="cards">${KI.book}${_("Kartlarla serbest çalış")}</button></p>`, nudge = kWeakNudge(d);
+  const cards = `<p class="kalt"><button class="lnk" type="button" data-kact="cards">${KI.book}${_("Kartlarla serbest çalış")}</button></p>`, nudge = kDers(d) + kWeakNudge(d);
   if (!sel) {
     const nx = Object.values(DECKS).filter(x => x.lang === d.lang && x.level > d.level).sort((a, b) => a.level < b.level ? -1 : 1)[0], ct = kCert(d);
     return kTop(_("Seviye tamamlandı"), 100) + nudge + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Tebrikler! {l} seviyesinin bütün konularını geçtin.", { l: esc(d.level) })}</h2>
