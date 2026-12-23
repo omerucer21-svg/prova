@@ -37,14 +37,14 @@ Ella f2: Das war mein Magen. Können wir jetzt essen?|O midemdi. Artık yiyebili
 Kaybeden ne yapacak?|Das Geschirr waschen|Kochen;Sein Handy abgeben
 Son cümlede Ella ne iddia ediyor?|Sie hat Hunger.|Sie hat eine Nachricht bekommen.;Sie möchte telefonieren.`}],
 y:`Sağlıklı kalmak için yüzüyorum.|Ich schwimme, um gesund zu bleiben.;Um gesund zu bleiben, schwimme ich.
-Ne kadar çok okursam o kadar çok anlıyorum.|Je mehr ich lese, desto mehr verstehe ich.
+Ne kadar çok okursam o kadar çok anlıyorum.|Je mehr ich lese, desto mehr verstehe ich.;Je mehr ich lese, umso mehr verstehe ich.
 Yazı dün yayımlandı.|Der Artikel wurde gestern veröffentlicht.;Gestern wurde der Artikel veröffentlicht.
 Grev yüzünden evde kaldım.|Wegen des Streiks bin ich zu Hause geblieben.;Wegen des Streiks blieb ich zu Hause.;Ich bin wegen des Streiks zu Hause geblieben.;Ich blieb wegen des Streiks zu Hause.
 Bu ilacın yan etkisi var mı?|Hat dieses Medikament Nebenwirkungen?;Hat das Medikament Nebenwirkungen?`,
 m:{task:"Bir internet dergisi soruyor: “Eine Woche ohne Handy: Könnten Sie das?” Dergiye yaz. En az 7 cümle, 80 kelime civarı.",points:["Görüşün","Telefonu ne için kullandığın","Bir avantaj, bir dezavantaj","Kendi deneyimin ya da bir örnek","Okurlara tavsiyen ve bir soru"],must:[["\\b(meinung|finde|glaube|denke)\\b","Görüşünü yazdın"],["\\b(vorteil|nachteil|einerseits|allerdings|obwohl)\\b","Artı ve eksileri tarttın"]],sample:"Ich glaube, eine ganze Woche ohne Handy wäre für mich möglich, aber sehr schwer. Ich benutze es als Wecker, Stadtplan, Wörterbuch und Zeitung. Ein Nachteil wäre also, dass ich fünf andere Dinge mitnehmen müsste.\n\nIm letzten Sommer ist mein Telefon ins Meer gefallen. Drei Tage lang war ich nervös, danach habe ich zum ersten Mal seit Jahren ein Buch zu Ende gelesen. Ich habe besser geschlafen und mit Fremden gesprochen, um nach dem Weg zu fragen.\n\nMein Rat: Beginnen Sie mit einem Sonntag, obwohl es am Anfang langweilig ist. Und Sie? Wann haben Sie Ihr Handy zuletzt vergessen?"},
-s:`Bir haftadır baş ağrın olduğunu söyle.|Seit einer Woche habe ich Kopfschmerzen.
+s:`Bir haftadır baş ağrın olduğunu söyle.|Seit einer Woche habe ich Kopfschmerzen.;Ich habe seit einer Woche Kopfschmerzen.
 Sınava hazırlandığını söyle.|Ich bereite mich auf die Prüfung vor.
-Doktora sana ne tavsiye edeceğini kibarca sor.|Was würden Sie mir raten?
-Her habere inanmadığını söyle.|Ich glaube nicht jede Nachricht.
+Doktora sana ne tavsiye edeceğini kibarca sor.|Was würden Sie mir raten?;Was würden Sie mir empfehlen?;Was können Sie mir empfehlen?;Was raten Sie mir?;Was können Sie mir raten?
+Her habere inanmadığını söyle.|Ich glaube nicht jede Nachricht.;Ich glaube nicht alle Nachrichten.;Ich glaube nicht jeder Nachricht.
 Dizi izleyerek öğrendiğini söyle.|Ich lerne, indem ich Serien sehe.
-Filmin ne hakkında olduğunu sor.|Worum geht es in dem Film?`});
+Filmin ne hakkında olduğunu sor.|Worum geht es in dem Film?;Worum geht es im Film?;Um was geht es in dem Film?`});

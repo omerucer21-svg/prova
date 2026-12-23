@@ -43,7 +43,7 @@ window.PROVA_DECKS.push({
     ] },
     { k: "office", name: _("Resmî daireler ve belgeler"), w: [
       ["die Behörde, die Behörden", "resmî kurum", "authority, public office", "Für den Antrag müssen Sie zur Behörde gehen."],
-      ["das Bürgeramt, die Bürgerämter", "vatandaşlık işleri dairesi", "citizens' office", "Die Anmeldung machen Sie beim Bürgeramt."],
+      ["das Bürgeramt, die Bürgerämter", "belediyenin vatandaş hizmet bürosu", "citizens' office", "Die Anmeldung machen Sie beim Bürgeramt."],
       ["der Personalausweis, die Personalausweise", "nüfus cüzdanı, kimlik kartı", "identity card", "Bitte zeigen Sie Ihren Personalausweis."],
       ["der Antrag, die Anträge", "dilekçe, başvuru", "application (form)", "Füllen Sie bitte den Antrag aus."],
       ["beantragen", "başvurmak, talep etmek", "to apply for", "Ich möchte ein Visum beantragen."],

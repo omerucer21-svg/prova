@@ -2,9 +2,9 @@ K({k:"office",name:"Resmî daireler ve belgeler",story:"Para tamam, ama kafe aç
 can:["Resmî bir mektuptaki belgeleri ve süreleri anlarsın.","Memurla yapılan bir görüşmeyi anlarsın.","Dairede derdini anlatır, eksik belgeyi sorarsın.","Resmî bir süre uzatma isteği yazarsın."],
 w:`Doğru kapı|Koridorda bekleyen on dokuz kişi, bir su sebili.
 die Behörde|resmî kurum|Die Behörde schließt freitags um zwölf.|Daire cuma günleri on ikide kapanıyor.
-das Bürgeramt|vatandaşlık işleri dairesi|Das Bürgeramt ist im Rathaus.|Vatandaşlık dairesi belediye binasında.
+das Bürgeramt|belediyenin vatandaş hizmet bürosu|Das Bürgeramt ist im Rathaus.|Vatandaş hizmet bürosu belediye binasında.
 der Sachbearbeiter|dosya sorumlusu memur|Der Sachbearbeiter ist bis Montag krank.|Memur pazartesiye kadar raporlu.
-das Finanzamt|vergi dairesi|Das Finanzamt braucht eine Steuernummer.|Vergi dairesi vergi numarası istiyor.
+das Finanzamt|vergi dairesi|Die Steuernummer bekommt man vom Finanzamt.|Vergi numarası vergi dairesinden alınır.
 die Polizei|polis|Die Polizei hat die Straße gesperrt.|Polis yolu kapattı.
 zuständig|yetkili, sorumlu|Für Lokale ist Zimmer 12 zuständig.|Lokantalardan 12 numaralı oda sorumlu.
 persönlich|kişisel; şahsen|Sie müssen persönlich erscheinen.|Şahsen gelmeniz gerekiyor.
@@ -64,7 +64,7 @@ Adli sicil belgesini kim almalı?|Pablo selbst|Herr Haddad;Das Ordnungsamt|beant
 Süre nasıl uzatılır?|Mit einer E-Mail und einem Grund|Mit einem Besuch;Gegen eine Gebühr|Dafür genügt eine kurze E-Mail, in der Sie den Grund nennen.
 Mutfakta çalışanlar ne yapmalı?|An einer Schulung teilnehmen|Eine Prüfung im Amt machen;Zum Arzt gehen|muss außerdem an einer Belehrung des Gesundheitsamts teilnehmen
 İzin gelmeden ne serbest?|Essen zu verschenken|Essen zu verkaufen;Gar nichts|Verschenken dürfen Sie selbstverständlich, was Sie wollen.`},
-l:{title:"Numara 214",scene:"Vatandaşlık dairesi. Ekranda nihayet Pablo'nun numarası.",lines:`Thiel m: Nummer 214! Guten Tag, was kann ich für Sie tun?|Numara 214! İyi günler, sizin için ne yapabilirim?
+l:{title:"Numara 214",scene:"Vatandaş hizmet bürosu. Ekranda nihayet Pablo'nun numarası.",lines:`Thiel m: Nummer 214! Guten Tag, was kann ich für Sie tun?|Numara 214! İyi günler, sizin için ne yapabilirim?
 Pablo m2: Guten Tag. Ich brauche ein Führungszeugnis. Und ich möchte meine neue Adresse melden.|İyi günler. Adli sicil belgesi lazım. Bir de yeni adresimi bildirmek istiyorum.
 Thiel m: Gern. Haben Sie einen Personalausweis oder Pass dabei?|Tabii. Kimliğiniz ya da pasaportunuz yanınızda mı?
 Pablo m2: Den spanischen Ausweis, hier. Und den Mietvertrag.|İspanyol kimliğim, burada. Kira sözleşmesi de.
@@ -94,7 +94,7 @@ Wer umzieht, muss das innerhalb von zwei Wochen melden. Vergisst man es, kann da
 Bitte ziehen Sie erst eine Nummer, wenn Sie alle Unterlagen vollständig haben. Kopien können Sie im Erdgeschoss machen, das Stück für zehn Cent.|Numara almadan önce ne yapmalı?|Alle Papiere vorbereiten|Die Gebühr bezahlen;Im Erdgeschoss warten`,l:`f: Ist mein Pass schon fertig? ~m: Noch nicht. Sobald er da ist, bekommen Sie eine SMS.|Kadın nasıl haber alacak?|SMS ile|Mektupla;Telefonla
 m2: Darf man hier parken? ~f: Nur, solange Sie im Amt sind, und höchstens eine Stunde.|Park için kural ne?|En fazla bir saat|Bütün gün serbest;Tamamen yasak
 f2: Sind Sie für Steuern zuständig? ~m: Nein, da müssen Sie zum Finanzamt, zwei Straßen weiter.|Kadın nereye gitmeli?|Vergi dairesine|Belediyeye;Polise`,y:`Başvuruyu ne zamana kadar teslim etmeliyim?|Bis wann muss ich den Antrag einreichen?;Bis wann muss ich den Antrag abgeben?
-Burada sigara içmek yasak.|Es ist verboten, hier zu rauchen.;Hier ist Rauchen verboten.;Rauchen ist hier verboten.;Hier darf man nicht rauchen.
-Sorunuz olursa beni arayın.|Falls Sie Fragen haben, rufen Sie mich an.;Rufen Sie mich an, falls Sie Fragen haben.;Wenn Sie Fragen haben, rufen Sie mich an.;Falls Sie eine Frage haben, rufen Sie mich an.;Wenn Sie eine Frage haben, rufen Sie mich an.`,s:`Oturma iznini uzattırmak istediğini söyle.|Ich möchte meine Aufenthaltserlaubnis verlängern lassen.
-Harcın ne kadar olduğunu sor.|Wie hoch ist die Gebühr?
-Hangi evrakların gerektiğini sor.|Welche Unterlagen brauche ich?`}});
+Burada sigara içmek yasak.|Es ist verboten, hier zu rauchen.;Hier ist Rauchen verboten.;Rauchen ist hier verboten.;Hier darf man nicht rauchen.;Hier ist es verboten zu rauchen.;Hier ist das Rauchen verboten.
+Sorunuz olursa beni arayın.|Falls Sie Fragen haben, rufen Sie mich an.;Rufen Sie mich an, falls Sie Fragen haben.;Wenn Sie Fragen haben, rufen Sie mich an.;Falls Sie eine Frage haben, rufen Sie mich an.;Wenn Sie eine Frage haben, rufen Sie mich an.;Falls Sie Fragen haben, rufen Sie mich bitte an.;Wenn Sie Fragen haben, rufen Sie mich bitte an.;Rufen Sie mich bitte an, falls Sie Fragen haben.;Rufen Sie mich bitte an, wenn Sie Fragen haben.;Rufen Sie mich an, wenn Sie Fragen haben.`,s:`Oturma iznini uzattırmak istediğini söyle.|Ich möchte meine Aufenthaltserlaubnis verlängern lassen.;Ich möchte meine Aufenthaltserlaubnis verlängern.
+Harcın ne kadar olduğunu sor.|Wie hoch ist die Gebühr?;Wie viel beträgt die Gebühr?
+Hangi evrakların gerektiğini sor.|Welche Unterlagen brauche ich?;Welche Dokumente brauche ich?`}});

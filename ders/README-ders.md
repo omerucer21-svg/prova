@@ -11,3 +11,4 @@
 - Tarayıcı çevirisi: İngilizce anlatımın içinde geçen öğretilen dildeki parçalar `ders/<seviye>/en-isaret.json`'da ⟦…⟧ ile işaretlidir ve çevrilmez. en.json'a içinde Almanca geçen bir açıklama eklersen buraya işaretli hâlini de ekle.
 - Yayından önce `node araclar/ders-kontrol.js <seviye>` çalıştır: eksik kelime, metinde olmayan kanıt, bozuk şık ve satır numaralarını bulur (HATA 0 olmalı).
 - Uzun metin `ders.js` içindeki `chop` ile cümlelere bölünerek okunur (Chrome uzun parçayı keser); `say` çağrılarına paragraf olduğu gibi verilebilir.
+- Konu testi ve denemedeki konuşma cümlelerinde (`t.s`, deneme `s`) eşanlamlı cevaplar `;` ile yazılır; ilki örnek olarak gösterilir, hangisi söylenirse kabul edilir.

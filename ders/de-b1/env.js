@@ -36,7 +36,7 @@ durchschnittlich|ortalama|Ein Haushalt zahlt durchschnittlich 90 Euro.|Bir hane 
 kontrollieren|kontrol etmek|Herr Vogt muss die Heizung kontrollieren.|Herr Vogt'un kaloriferi kontrol etmesi gerekiyor.
 
 Çöp ve geri dönüşüm|Avluda dört ayrı renk bidon duruyor.
-das Plastik|plastik|Das Plastik gehört in die gelbe Tonne.|Plastik sarı bidona atılır.
+das Plastik|plastik|Verpackungen aus Plastik gehören in die gelbe Tonne.|Plastik ambalajlar sarı bidona atılır.
 die Verpackung|ambalaj|Die Verpackung ist größer als das Geschenk.|Ambalaj hediyeden büyük.
 das Recycling|geri dönüşüm|Das Recycling von Glas funktioniert gut.|Camın geri dönüşümü iyi işliyor.
 die Mülltrennung|çöp ayrıştırma|Die Mülltrennung erklärt er jedem neuen Mieter.|Çöp ayrıştırmayı her yeni kiracıya anlatır.
@@ -94,6 +94,6 @@ Unser Dorf produziert mehr Strom, als es verbraucht. Den Rest verkaufen wir. Mit
 m2: Kann der Drucker repariert werden? ~f: Schon, aber das kostet mehr als ein neuer.|Yazıcının durumu ne?|Tamiri pahalı|Tamir edilemez;Bozuk değil
 f2: Wie wird das Wetter am Wochenende? ~m: Am Samstag wird es regnen, aber der Sonntag wird schön.|Pazar nasıl olacak?|Güzel|Yağmurlu;Soğuk`,y:`Bu lamba tamir edilebilir.|Diese Lampe kann repariert werden.;Die Lampe kann repariert werden.;Man kann diese Lampe reparieren.;Diese Lampe kann man reparieren.
 Yarın yağmur yağacak.|Morgen wird es regnen.;Es wird morgen regnen.;Morgen regnet es.
-Daha az enerji tüketmeliyiz.|Wir müssen weniger Energie verbrauchen.;Wir sollten weniger Energie verbrauchen.`,s:`Çöpün ayrıştırılması gerektiğini söyle.|Der Müll muss getrennt werden.
-Havanın daha sıcak olacağını düşündüğünü söyle.|Ich glaube, es wird heißer werden.
-İşe bisikletle gittiğini söyle.|Ich fahre mit dem Fahrrad zur Arbeit.`}});
+Daha az enerji tüketmeliyiz.|Wir müssen weniger Energie verbrauchen.;Wir sollten weniger Energie verbrauchen.`,s:`Çöpün ayrıştırılması gerektiğini söyle.|Der Müll muss getrennt werden.;Man muss den Müll trennen.
+Havanın daha sıcak olacağını düşündüğünü söyle.|Ich glaube, es wird heißer werden.;Ich glaube, es wird wärmer werden.;Ich glaube, dass es heißer wird.;Ich glaube, es wird noch heißer werden.;Ich glaube, es wird heißer.
+İşe bisikletle gittiğini söyle.|Ich fahre mit dem Fahrrad zur Arbeit.;Ich fahre mit dem Rad zur Arbeit.`}});

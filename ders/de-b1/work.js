@@ -98,5 +98,5 @@ m2: Wie war das Vorstellungsgespräch? ~f: Eigentlich gut. Nur die Arbeitszeiten
 f2: Sind Sie hier der Chef? ~m: Nein, ich bin nur für die Technik verantwortlich. Der Chef ist auf einer Konferenz.|Adamın görevi ne?|Teknik işler|Ekibi yönetmek;Konferans düzenlemek`,y:`Hasta olmasına rağmen çalışıyor. (erkek)|Er arbeitet, obwohl er krank ist.;Obwohl er krank ist, arbeitet er.
 Yeni meslektaş cana yakın. (erkek)|Der neue Kollege ist nett.;Der neue Kollege ist freundlich.;Der neue Kollege ist sehr nett.
 Ekipten ben sorumluyum.|Ich bin für das Team verantwortlich.;Für das Team bin ich verantwortlich.`,s:`Çalışma saatlerinin esnek olduğunu söyle.|Meine Arbeitszeiten sind flexibel.
-Deneme süresinin ne kadar olduğunu sor.|Wie lange dauert die Probezeit?
-İşin yorucu olmasına rağmen sevdiğini söyle.|Obwohl die Arbeit anstrengend ist, mag ich sie.`}});
+Deneme süresinin ne kadar olduğunu sor.|Wie lange dauert die Probezeit?;Wie lang ist die Probezeit?
+İşin yorucu olmasına rağmen sevdiğini söyle.|Obwohl die Arbeit anstrengend ist, mag ich sie.;Ich mag die Arbeit, obwohl sie anstrengend ist.;Ich mag meine Arbeit, obwohl sie anstrengend ist.;Obwohl die Arbeit anstrengend ist, macht sie mir Spaß.`}});

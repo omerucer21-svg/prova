@@ -267,11 +267,13 @@ function marks(target, heard) { /* hedef cümlenin hangi kelimeleri sırayla duy
 }
 let rec = null;
 const stopRec = () => { if (rec) { const r = rec; rec = null; try { r.abort ? r.abort() : r.stop(); } catch (e) {} } };
-function hear(target) {
+/* testte söylenecek cümlenin eşanlamlıları ; ile yazılır: ilki gösterilir, hangisi söylenirse kabul edilir */
+const alts = v => { const a = v.split(";").map(z => z.trim()); return { s: a[0], alt: a }; };
+function hear(targets) {
   return new Promise(res => {
     hush(); stopRec(); const r = new SR(); rec = r; r.lang = X().loc; r.maxAlternatives = 5; r.interimResults = false; let done = false; const end = x => { if (!done) { done = true; if (rec === r) rec = null; clearTimeout(tm); res(x); } };
     const tm = setTimeout(() => { try { r.stop(); } catch (e) {} setTimeout(() => end({ err: "no-speech" }), 1500); }, 9000);
-    r.onresult = e => { let best = null; for (const alt of e.results[0]) { const m = marks(target, alt.transcript); if (!best || m.pct > best.pct) best = Object.assign(m, { heard: alt.transcript }); } end(best); };
+    r.onresult = e => { let best = null; for (const alt of e.results[0]) for (const target of targets) { const m = marks(target, alt.transcript); if (!best || m.pct > best.pct) best = Object.assign(m, { heard: alt.transcript }); } end(best); };
     r.onerror = e => end({ err: e.error }); r.onend = () => end({ err: "no-speech" }); try { r.start(); } catch (e) { end({ err: "start" }); }
   });
 }
@@ -305,7 +307,7 @@ function build(i) {
     few(p.okuma.qs).forEach(q => a.push(T({ t: "mc", k: tx("Okuma"), q: q[0], o: q[1], x: q[2], text: q[3], sk: "okuma" })));
     few(p.dinleme).forEach(q => a.push(T({ t: "mc", k: tx("Dinleme"), q: q.q, o: q.o, x: q.x, clip: q.say, sk: "dinleme" })));
     few(p.yazma).forEach(q => a.push(T({ t: "type", tr: q[0], ok: q[1], sk: "yazma" })));
-    few(p.konusma).forEach(q => a.push(T({ t: "rep", tr: q[0], s: q[1], hide: 1, sk: "konusma" }))); }
+    few(p.konusma).forEach(q => a.push(T(Object.assign({ t: "rep", tr: q[0], hide: 1, sk: "konusma" }, alts(q[1]))))); }
   return a;
 }
 function start(i) { S = { i, L: D.lessons[i], q: build(i), n: 0, r: [], xp: 0 }; H.at(D.k, i); draw(); }
@@ -329,7 +331,7 @@ function startExam(n) {
   x.r.forEach(p => p.q.forEach(q => a.push(T({ t: "mc", k: tx("Okuma"), q: q[0], o: q[1], x: q[2], text: p.t, sk: "okuma" }))));
   x.l.forEach(p => p.q.forEach(q => a.push(T({ t: "mc", k: tx("Dinleme"), q: q[0], o: q[1], x: q[2], clip: p.t.map(l => [l[1], l[2]]), sk: "dinleme" }))));
   x.y.forEach(q => a.push(T({ t: "type", tr: q[0], ok: q[1], sk: "yazma" }))); a.push(T({ t: "write", L: Object.assign({ title: tx("Mesaj yaz"), starts: [], min_s: 5, min_w: V0.words }, x.m), sk: "yazma" }));
-  x.s.forEach(q => a.push(T({ t: "rep", tr: q[0], s: q[1], hide: 1, sk: "konusma" })));
+  x.s.forEach(q => a.push(T(Object.assign({ t: "rep", tr: q[0], hide: 1, sk: "konusma" }, alts(q[1])))));
   S = { ex: n, L: { type: "deneme", title: x.title, scene: x.scene }, q: a, n: 0, r: [], xp: 0, t0: Date.now() }; draw();
 }
 
@@ -433,7 +435,7 @@ function speakStep(s, html) {
   if (!SR) { ac.innerHTML = `<button class="btn gh" type="button" id="rc">${tx("Kaydet")}</button>${nx}`; out.innerHTML = `<p id="rs" class="mut">${tx("Bu tarayıcıda konuşma tanıma yok. Kendini kaydet ve asıl cümleyle karşılaştır. Puan verilmez.")}</p><div id="ra"></div>`; recorder($("#rc"), $("#rs"), $("#ra"), `${tx("Asıl cümle: {s}", { s: s.s })}`); return; }
   const idle = () => { ac.innerHTML = `${skip}<button class="btn" type="button" id="mc">${tries ? tx("Yeniden söyle") : tx("Konuş")}</button>`; $("#mc").onclick = go; $("#sk").onclick = next; };
   const box = (ok, t, h) => `<div class="kfb ${ok ? "ok" : "bad"}" role="status"><span class="kfi">${ok ? H.IC.ok : H.IC.no}</span><div><span class="kfbh"><b>${t}</b></span>${h}</div></div>`;
-  const go = async () => { ac.innerHTML = `<button class="btn drec" type="button" disabled>${tx("Dinliyorum…")}</button>`; const r = await hear(s.s); if (!ac.isConnected) return;
+  const go = async () => { ac.innerHTML = `<button class="btn drec" type="button" disabled>${tx("Dinliyorum…")}</button>`; const r = await hear(s.alt || [s.s]); if (!ac.isConnected) return;
     if (r.err) { out.innerHTML = box(false, tx("Duyamadım"), `<p>${ERR[r.err] || tx("Konuşma tanıma çalışmadı. Yeniden dene ya da geç.")}</p>`); return idle(); }
     tries++; const ok = r.pct >= .7, wd = `<p class="dwd" lang="${LG}">${r.w.map(([w, h]) => `<span class="${h ? "y" : "n"}">${esc(w === "i" ? "I" : w)}</span>`).join(" ")}</p><p class="ksm">${tx("Duyulan:")} <span lang="${LG}">${esc(r.heard)}</span></p>`, end = ok || tries >= (s.test ? 2 : 3);
     const x = end ? scored(ok) : 0; out.innerHTML = box(ok, (ok ? tx("Anlaşıldı") : tx("Tam anlaşılmadı")) + (x ? ` <em class="kxpg">+${x} XP</em>` : ""), wd + (end && !ok ? `<p>${tx("Doğrusu:")} <strong lang="${LG}">${esc(s.s)}</strong></p>` : ""));

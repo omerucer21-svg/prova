@@ -94,6 +94,6 @@ Das Radio wurde 1962 gebaut und funktioniert noch. Die Bedienungsanleitung ist l
 f2: Warum funktioniert der Fernseher nicht? ~m2: Du musst zuerst die Box einschalten, nicht nur den Fernseher.|Kadın neyi unuttu?|Kutuyu açmayı|Fişi takmayı;Pili değiştirmeyi
 f: Ich versuche dich seit Stunden zu erreichen! ~m: Tut mir leid, auf dem Berg gab es kein Netz.|Adama neden ulaşılamadı?|Şebeke yoktu|Telefonu bozuktu;Uyuyordu`,y:`Yazı dün yayımlandı.|Der Artikel wurde gestern veröffentlicht.;Gestern wurde der Artikel veröffentlicht.;Der Artikel ist gestern veröffentlicht worden.
 Burada Almanca konuşulur.|Hier wird Deutsch gesprochen.;Hier spricht man Deutsch.
-Bu bilgi doğru mu?|Stimmt diese Information?;Stimmt die Information?;Ist diese Information richtig?`,s:`Bütün haberlere inanmadığını söyle.|Ich glaube nicht alle Nachrichten.
+Bu bilgi doğru mu?|Stimmt diese Information?;Stimmt die Information?;Ist diese Information richtig?`,s:`Bütün haberlere inanmadığını söyle.|Ich glaube nicht alle Nachrichten.;Ich glaube nicht jede Nachricht.;Ich glaube nicht jeder Nachricht.
 Kablosuz ağın adını sor.|Wie heißt das WLAN hier?
-Filmin ne hakkında olduğunu sor.|Worum geht es in dem Film?`}});
+Filmin ne hakkında olduğunu sor.|Worum geht es in dem Film?;Worum geht es im Film?;Um was geht es in dem Film?`}});

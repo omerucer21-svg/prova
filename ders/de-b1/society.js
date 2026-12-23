@@ -25,7 +25,7 @@ die Gleichberechtigung|eşit haklar|Der Verein kämpft für Gleichberechtigung.|
 
 Siyaset ve belediye|Belediye başkanı da gelecekmiş. Belki. On dakika.
 die Politik|siyaset|Über Politik wird bei uns viel gestritten.|Bizde siyaset üzerine çok tartışılır.
-die Regierung|hükûmet|Die Regierung wird alle vier Jahre gewählt.|Hükûmet dört yılda bir seçilir.
+die Regierung|hükûmet|Die Regierung plant ein neues Gesetz.|Hükûmet yeni bir yasa planlıyor.
 die Partei|(siyasi) parti|Sie ist in keiner Partei.|Hiçbir partiye üye değil.
 die Wahl|seçim; seçenek|Nach der Wahl hat sich wenig geändert.|Seçimden sonra pek az şey değişti.
 wählen|seçmek; oy vermek|Heute wählen wir den Vorstand.|Bugün yönetim kurulunu seçiyoruz.
@@ -94,6 +94,6 @@ Früher gab er jedes Jahr Geld. Seit er in Rente ist, spendet er lieber seine Sa
 m2: Ist das eine typisch deutsche Tradition? ~f: Weder deutsch noch eine Tradition. Das hat mein Mann letzte Woche erfunden.|Kadın bu âdet hakkında ne diyor?|Kocası uydurmuş|Çok eski;Polonya'dan gelmiş
 f2: Wird man dafür bezahlt? ~m: Nein, das machen alle ehrenamtlich. Aber es gibt guten Kuchen.|Gönüllüler ne alıyor?|Kek|Para;Hiçbir şey`,y:`Ne bir araba ne bir bisikletim var.|Ich habe weder ein Auto noch ein Fahrrad.;Ich habe weder ein Fahrrad noch ein Auto.
 Sadece yemek yapmıyor, şarkı da söylüyor. (erkek)|Er kocht nicht nur, sondern er singt auch.;Er kocht nicht nur, sondern singt auch.
-Dernek gönüllüler arıyor.|Der Verein sucht Freiwillige.`,s:`Hem Türkçe hem Almanca konuştuğunu söyle.|Ich spreche sowohl Türkisch als auch Deutsch.
-Projeyi nasıl destekleyebileceğini sor.|Wie kann ich das Projekt unterstützen?
-Bir dernekte gönüllü çalıştığını söyle.|Ich arbeite ehrenamtlich in einem Verein.`}});
+Dernek gönüllüler arıyor.|Der Verein sucht Freiwillige.`,s:`Hem Türkçe hem Almanca konuştuğunu söyle.|Ich spreche sowohl Türkisch als auch Deutsch.;Ich spreche sowohl Deutsch als auch Türkisch.
+Projeyi nasıl destekleyebileceğini sor.|Wie kann ich das Projekt unterstützen?;Wie kann ich euer Projekt unterstützen?;Wie kann ich Ihr Projekt unterstützen?
+Bir dernekte gönüllü çalıştığını söyle.|Ich arbeite ehrenamtlich in einem Verein.;Ich engagiere mich in einem Verein.;Ich arbeite in einem Verein ehrenamtlich.`}});

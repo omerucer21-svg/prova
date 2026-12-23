@@ -65,7 +65,7 @@ Jule Hahn ne öneriyor?|Ein Café mit zwei Parkplätzen|Einen Parkplatz ohne Caf
 Kararı kim, ne zaman verecek?|Der Ortsbeirat, eine Woche später|Alle Bürger, am Donnerstag;Die Schule, um 19 Uhr|die Entscheidung trifft der Ortsbeirat eine Woche später`},
 l:{title:"Salon dolu",scene:"Goethe Okulu'nun salonu. Melike'nin sunumu az önce bitti.",lines:`Moderatorin f2: Vielen Dank, Frau Yılmaz. Herr Krause, Sie haben sich gemeldet.|Çok teşekkürler Bayan Yılmaz. Bay Krause, söz istediniz.
 Krause m: Eine schöne Präsentation. Aber von schönen Fotos allein bekomme ich keinen Parkplatz.|Güzel bir sunum. Ama sadece güzel fotoğraflarla park yeri bulamam.
-Melike f: Das stimmt. Darf ich Sie etwas fragen? Wohin fahren Sie abends, wenn Sie nach Hause kommen?|Doğru. Size bir şey sorabilir miyim? Akşam eve gelirken nereden geliyorsunuz?
+Melike f: Das stimmt. Darf ich Sie etwas fragen? Woher kommen Sie abends, wenn Sie nach Hause fahren?|Doğru. Size bir şey sorabilir miyim? Akşam eve gelirken nereden geliyorsunuz?
 Krause m: Ich komme von meiner Mutter. Sie wohnt in der Gartenstraße 9 und ist den ganzen Tag allein.|Annemden geliyorum. Gartenstraße 9'da oturuyor ve bütün gün yalnız.
 Melike f: Dann wohnt sie achtzig Meter von unserem Café entfernt.|O zaman kafemize seksen metre uzakta oturuyor.
 Krause m: Darüber habe ich noch nicht nachgedacht. Trotzdem: Ein Café löst das Parkproblem nicht.|Bunu düşünmemiştim. Yine de: Kafe park sorununu çözmez.
@@ -94,6 +94,6 @@ Im Gegensatz zu ihrer Schwester überlegt Nina lange, bevor sie etwas sagt. Wenn
 m2: Der Film war doch großartig! ~f: Das sehe ich anders. Die Musik war gut, aber die Geschichte hat mich nicht überzeugt.|Kadın filmin nesini beğendi?|Müziğini|Hikâyesini;Hiçbir şeyini
 f2: Wie wäre es mit einem Picknick? ~m: Bei dem Wetter? Einerseits gern, andererseits habe ich keine Gummistiefel.|Adam ne demek istiyor?|Hava uygun değil|Vakti yok;Pikniği sevmiyor`,y:`Kafeden yanayım.|Ich bin für das Café.
 Ben farklı düşünüyorum.|Das sehe ich anders.;Ich sehe das anders.;Ich bin anderer Meinung.;Ich bin anderer Ansicht.
-En büyük dezavantaj fiyatı.|Der größte Nachteil ist der Preis.`,s:`Haklı olduğunu söyle (resmî).|Da haben Sie recht.
-Öneri hakkında ne düşündüklerini sor.|Was halten Sie von dem Vorschlag?
-Şehrin daha çok avantajı olduğunu düşündüğünü söyle.|Meiner Meinung nach hat die Stadt mehr Vorteile.`}});
+En büyük dezavantaj fiyatı.|Der größte Nachteil ist der Preis.`,s:`Haklı olduğunu söyle (resmî).|Da haben Sie recht.;Sie haben recht.
+Öneri hakkında ne düşündüklerini sor.|Was halten Sie von dem Vorschlag?;Was halten Sie von diesem Vorschlag?;Was halten Sie vom Vorschlag?;Was haltet ihr von dem Vorschlag?
+Şehrin daha çok avantajı olduğunu düşündüğünü söyle.|Meiner Meinung nach hat die Stadt mehr Vorteile.;Die Stadt hat meiner Meinung nach mehr Vorteile.;Ich finde, dass die Stadt mehr Vorteile hat.;Ich bin der Meinung, dass die Stadt mehr Vorteile hat.`}});
