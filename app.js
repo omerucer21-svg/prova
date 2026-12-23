@@ -546,7 +546,9 @@ function kLessons(d, t) {
   const gl = kGramOf(d, t); if (gl) { const x = gl.q.concat(gl.s).map((z, i2) => t.k + "~g#" + i2); x.sent = gl; x.gram = true; out.push(x); } /* gramer dersi en sona eklenir: eski derslerin sırası, yani kayıtlı ilerleme değişmez */
   return (KL[key] = out);
 }
-const kLesName = (d, t, li) => YNI(d) ? esc((kLessons(d, t)[li] || {}).yeni[1]) : (kLessons(d, t)[li] || {}).gram ? _("Gramer dersi") : (kLessons(d, t)[li] || {}).sent ? _("Cümle dersi") : _("Ders {n}", { n: li + 1 });
+/* İngilizce ders adındaki Almanca parça tarayıcı çevirisine kapalı (⟦…⟧ işaretli hâli dizindedir) */
+const yAd = (d, s) => { const m = (YNI(d).g || {})[s]; return m ? esc(m).replace(/⟦/g, `<span lang="${d.lang}" translate="no">`).replace(/⟧/g, "</span>") : esc(s); };
+const kLesName = (d, t, li) => YNI(d) ? yAd(d, (kLessons(d, t)[li] || {}).yeni[1]) : (kLessons(d, t)[li] || {}).gram ? _("Gramer dersi") : (kLessons(d, t)[li] || {}).sent ? _("Cümle dersi") : _("Ders {n}", { n: li + 1 });
 const yP = (d, t) => (window.DERS.db.t || {})[d.id + "-" + t.k] || {}, yAcik = /[?&]acik=1/.test(location.search);
 const kLesDone = (d, t, i) => YNI(d) ? !!(yP(d, t).done || {})[i] : (KD(d).les[t.k] || []).includes(i);
 const kAllLes = (d, t) => kLessons(d, t).every((x, i) => kLesDone(d, t, i));
