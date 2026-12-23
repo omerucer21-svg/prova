@@ -3,7 +3,7 @@
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const SITE = "https://omerucer21-svg.github.io/prova/";
+const SITE = "https://provaday.com/";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 type Due = { endpoint: string; p256dh: string; auth: string; lang: "tr" | "en"; weak: number; streak: number; sent: number };
 /* Kişiye uyan metinlerden biri; her gönderimde sıradaki gelir, aynı cümle üst üste gelmesin */

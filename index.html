@@ -627,6 +627,8 @@ body.landing .mnav,body.landing nav.main,body.landing #inst,body.landing .tright
 .pform label{display:grid;gap:4px;font-weight:600;font-size:15px}.pform input,.pform select{min-height:44px;border:1px solid var(--edge);border-radius:12px;padding:0 12px;background:var(--field);font-size:16px;font-weight:400}
 .card .btn.gh,.card .seg{background:var(--win)}.card .btn.gh:hover{background:var(--fill2)}
 nav.main a[data-in="1"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);margin-inline-start:6px}
+/* dar telefonda üç bağlantı da kesilmeden sığar; giriş noktası yazının yanında değil köşesinde durur */
+@media(max-width:430px){.mnav{gap:6px}nav.main{padding:4px;gap:0}nav.main a{padding:0 8px;font-size:clamp(13px,3.9vw,15px);position:relative}nav.main a[data-in="1"]::after{position:absolute;top:5px;inset-inline-end:3px;width:7px;height:7px;margin:0}}
 @media(max-width:700px){.pmods{grid-template-columns:1fr}.pband{margin:0 8px}.pav{width:72px;height:72px;font-size:30px}}
 /* sonuç */
 .verdict{margin:0 14px;background:var(--band);color:#fff;border-radius:28px;padding:clamp(28px,4.5vw,56px) 0}

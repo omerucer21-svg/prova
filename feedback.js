@@ -172,5 +172,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     const b = e.target.closest("[data-pfb]"); if (!b) return; const a = b.dataset.pfb;
     if (a === "open" || (a === "toggle" && panel.hidden)) open(); else if (a === "hide") noteOff = note.hidden = true; else close();
   });
+  /* Telefonda yazı düğmelerin üstünü örtmesin: 5 saniye görünür, sonra sadece simge kalır */
+  if (matchMedia("(max-width:760px)").matches) setTimeout(() => { if (!note.contains(document.activeElement)) noteOff = note.hidden = true; }, 5000);
   window.openFeedbackModal = open;
 })();
