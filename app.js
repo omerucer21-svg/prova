@@ -673,8 +673,8 @@ function kFinish() {
 
 /* Seviye sertifikası (çizim ve paylaşım cert.js'te): seviye bitince numara ve tarih bir kez verilir, sonra değişmez. */
 function kCert(d) {
-  if (!kPos(d).done || !window.PROVA_CERT) return null;
-  const K = KD(d), T = d.topics.map(t => K.tst[t.k]);
+  const K = KD(d); if (!(kPos(d).done || K.cert) || !window.PROVA_CERT) return null; /* ilerleme silinse de kazanılmış sertifika görünür */
+  const T = d.topics.map(t => K.tst[t.k]).filter(Boolean);
   if (!K.cert) {
     const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = crypto.getRandomValues(new Uint8Array(6));
     K.cert = { no: `PRV-${d.lang.toUpperCase()}-${d.level}-${[...r].map(x => A[x % 32]).join("")}`, ts: Math.max(...T.map(x => (x.last && x.last.ts) || 0)) || Date.now() }; save();
@@ -684,7 +684,7 @@ function kCert(d) {
   if (!K.cert.sk && YNI(d) && d.topics.every(t => kAllLes(d, t))) { K.cert.sk = 1; save(); }
   const m = (window.PROVA_ACC && window.PROVA_ACC.user && window.PROVA_ACC.user.user_metadata) || {}, dt = new Date(K.cert.ts), z = n => String(n).padStart(2, "0");
   return { lang: d.lang, level: d.level, name: ((st.profile && st.profile.name) || m.full_name || m.name || "").trim(), no: K.cert.no, ts: K.cert.ts, sk: !!K.cert.sk, date: `${z(dt.getDate())}.${z(dt.getMonth() + 1)}.${dt.getFullYear()}`,
-    words: deckWords(d).length, topics: T.length, avg: Math.round(T.reduce((n, x) => n + (x.best || 0), 0) / T.length) };
+    words: deckWords(d).length, topics: T.length, avg: Math.round(T.reduce((n, x) => n + (x.best || 0), 0) / (T.length || 1)) };
 }
 
 /* ---------- cümle dersi ----------
@@ -848,7 +848,7 @@ function yView() { const c = $("#kelv .kc"); if (c) { const r = c.getBoundingCli
 function ySides(d) { const l = $("#kelv .kl"), r = $("#kelv .kr"); if (l) l.outerHTML = kLeft(d); if (r) r.outerHTML = kRight(d); }
 function yShow(d) {
   const pos = kPos(d), sel = KV.sel || (pos.done ? null : pos), el = $("#dersm"); if (!el) return;
-  if (!sel) { el.innerHTML = kHome(d); if ($("#kcertcv")) window.PROVA_CERT.mount(kCert(d)); return; }
+  if (!sel || KV.cert) { el.innerHTML = kHome(d); if ($("#kcertcv")) window.PROVA_CERT.mount(kCert(d)); return; }
   window.DERS.show(d.topics[sel.ti].k, sel.li < 0 ? kLessons(d, d.topics[sel.ti]).length : sel.li);
 }
 function yMove(d) { /* eski düzenden gelenler: geçilmiş konu geçilmiş kalır, listelerden dağılan kelimelerin kutusu taşınır */
@@ -878,7 +878,7 @@ function yExams(d, pos) {
   return YNI(d).ex.map((n, i) => { const r = ex[d.id + "-" + (i + 1)], ok = r && r.pass; return `<li class="kt ${ok ? "done" : op ? "" : "lock"}"><button type="button" class="ktb" data-kact="yex" data-n="${i + 1}"${op ? "" : " disabled"}><span class="kn">${ok ? IC.ok : KI.flag}</span><span class="kx"><b>${_("{l} denemesi {n}", { l: esc(d.level), n: i + 1 })}</b><small>${r ? _("En iyi: %{p}", { p: r.best }) : op ? esc(n) : _("Bütün konuları geçince açılır")}</small></span>${op ? "" : `<span class="klk">${KI.lock}</span>`}</button></li>`; }).join("");
 }
 function kLeft(d) {
-  const L = LANGS[d.lang], S2 = kStats(d), pos = kPos(d), others = Object.values(DECKS).filter(x => x.lang === d.lang);
+  const L = LANGS[d.lang], S2 = kStats(d), pos = kPos(d), kCrt = pos.done || !!KD(d).cert, others = Object.values(DECKS).filter(x => x.lang === d.lang);
   const topics = d.topics.map((t, ti) => {
     const open = kTopicOpen(d, ti), done = kPassed(d, t), cur = !pos.done && pos.ti === ti, Ls = kLessons(d, t), nd = Ls.filter((x, i) => kLesDone(d, t, i)).length;
     const exp = open && (KV.open[ti] ?? cur), cls = done ? "done" : !open ? "lock" : cur ? "cur" : "";
@@ -895,8 +895,8 @@ function kLeft(d) {
     <div class="klh"><span class="kflag" aria-hidden="true">${esc(d.lang.toUpperCase())}</span><div class="kx"><b>${esc(L.name)}</b><span>${_("{l} seviyesi", { l: esc(d.level) })}</span></div>
       ${others.length > 1 ? `<label class="sr" for="kdeck">${_("Seviye")}</label><select class="langsel kdeck" id="kdeck">${others.map(x => `<option value="${x.id}"${x.id === d.id ? " selected" : ""}>${esc(x.level)}</option>`).join("")}</select>` : ""}</div>
     <div class="kbar"><span>${_("Seviye ilerlemesi")}</span><b>${kPct(S2.pct)}</b>${kMeter(S2.pct)}</div>
-    <ol class="kpath">${topics}${YNI(d) ? yExams(d, pos) : ""}${window.PROVA_CERT ? `<li class="kt kcrt ${pos.done ? "done" : "lock"}"><button type="button" class="ktb" data-kact="exit"${pos.done ? "" : " disabled"}>
-        <span class="kn">${KI.cert}</span><span class="kx"><b>${_("{l} sertifikası", { l: esc(L.name) + " " + esc(d.level) })}</b><small>${pos.done ? _("Sertifikanı gör") : _("Bütün konuları geçince açılır")}</small></span>${pos.done ? "" : `<span class="klk">${KI.lock}</span>`}</button></li>` : ""}</ol></aside>`;
+    <ol class="kpath">${topics}${YNI(d) ? yExams(d, pos) : ""}${window.PROVA_CERT ? `<li class="kt kcrt ${kCrt ? "done" : "lock"}"><button type="button" class="ktb" data-kact="${pos.done ? "exit" : "cert"}"${kCrt ? "" : " disabled"}>
+        <span class="kn">${KI.cert}</span><span class="kx"><b>${_("{l} sertifikası", { l: esc(L.name) + " " + esc(d.level) })}</b><small>${kCrt ? _("Sertifikanı gör") : _("Bütün konuları geçince açılır")}</small></span>${kCrt ? "" : `<span class="klk">${KI.lock}</span>`}</button></li>` : ""}</ol></aside>`;
 }
 
 function kTop(label, p, count, exit) {
@@ -919,6 +919,7 @@ function kWeakNudge(d) {
 function kHome(d) {
   const pos = kPos(d), sel = KV.sel || (pos.done ? null : pos), L = LANGS[d.lang];
   const cards = YNI(d) ? "" : `<p class="kalt"><button class="lnk" type="button" data-kact="cards">${KI.book}${_("Kartlarla serbest çalış")}</button></p>`, nudge = YNI(d) ? "" : kWeakNudge(d);
+  if (KV.cert && !pos.done && kCert(d)) return kTop(_("{l} sertifikası", { l: esc(L.name) + " " + esc(d.level) }), kStats(d).pct) + `<div class="khome kwin">${window.PROVA_CERT.html(kCert(d), esc)}<p><button class="btn gh" type="button" data-kact="exit">${_("Yola dön")}</button></p></div>`;
   if (!sel) {
     const nx = Object.values(DECKS).filter(x => x.lang === d.lang && x.level > d.level).sort((a, b) => a.level < b.level ? -1 : 1)[0], ct = kCert(d);
     return kTop(_("Seviye tamamlandı"), 100) + nudge + `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("Tebrikler! {l} seviyesinin bütün konularını geçtin.", { l: esc(d.level) })}</h2>
@@ -1058,6 +1059,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-kact]"); if (!b || view !== "kel") return;
   const a = b.dataset.kact, d = DECKS[curDeck]; if (!d) return;
   const ti = b.dataset.ti == null ? null : +b.dataset.ti, li = b.dataset.li == null ? null : +b.dataset.li;
+  if (!["say", "mute", "topen"].includes(a)) KV.cert = a === "cert"; /* sertifika görünümü: seviye bitmemişken de açılır */
   if (YNI(d) && !["say", "mute", "topen"].includes(a)) {
     window.DERS.exit();
     if (a === "les" || a === "test") { KV.sel = { ti, li: a === "test" ? -1 : li }; KV.open[ti] = true; } else KV.sel = null;
@@ -1090,7 +1092,7 @@ document.addEventListener("click", e => {
   }
   else if (a === "ans") kAnswer(b.dataset.o);
   else if (a === "next") { KV.s.i++; if (KV.s.i >= KV.s.q.length) { kFinish(); KV.sel = null; } }
-  else if (a === "exit") { KV.mode = "home"; KV.s = null; KV.sel = null; stopAudio(); }
+  else if (a === "exit" || a === "cert") { KV.mode = "home"; KV.s = null; KV.sel = null; stopAudio(); }
   else if (a === "cards") { KV.mode = "cards"; kelSession("all"); }
   else if (a === "revall") { KV.revAll = !KV.revAll; focus = false; }
   else if (a === "flip") { KS.flip = true; }

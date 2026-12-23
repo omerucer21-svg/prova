@@ -75,6 +75,34 @@
   /* Kelime ilerlemesi (#k- sayfası): kelime kutularında büyük olan kalır; biten dersler ve geçilen konu testleri
      iki kopyadan birleşir; tekrar listesi ve son test sonucu en son çalışılan kopyadan gelir. */
   function copy(x) { return JSON.parse(JSON.stringify(x)); }
+  /* Silinen ilerleme: sil = { deste: silinme zamanı }. Başka cihazda kalmış, silmeden önceki bir kopya o desteyi geri getiremez;
+     silme damgası eski olan kopyadan o destenin ilerlemesi atılır, kazanılmış sertifika kalır. */
+  function silOf(a, b) {
+    var x = (a && a.sil) || {}, y = (b && b.sil) || {}, o = {}, n = 0;
+    Object.keys(x).concat(Object.keys(y)).forEach(function (d) { o[d] = Math.max(x[d] || 0, y[d] || 0); n++; });
+    return n ? o : null;
+  }
+  function eski(x, sil) { return Object.keys(sil || {}).filter(function (d) { return ((x && x.sil && x.sil[d]) || 0) < sil[d]; }); }
+  function silKel(k, sil) {
+    var ds = eski(k, sil); if (!k || !ds.length) return k;
+    k = Object.assign({}, k, { decks: Object.assign({}, k.decks) });
+    ds.forEach(function (d) { var c = (k.decks[d] || {}).cert; if (c) k.decks[d] = { cert: copy(c), les: {}, tst: {}, rev: {} }; else delete k.decks[d]; });
+    return k;
+  }
+  function silWords(w, k, sil) {
+    var ds = eski(k, sil); if (!w || !ds.length) return w;
+    w = Object.assign({}, w); ds.forEach(function (d) { delete w[d]; }); return w;
+  }
+  function silDers(x, sil) {
+    var ds = eski(x, sil); if (!x || !ds.length) return x;
+    x = Object.assign({}, x);
+    ["t", "ex", "rev", "txt"].forEach(function (f) {
+      if (!x[f]) return; var o = {};
+      Object.keys(x[f]).forEach(function (k) { if (!ds.some(function (d) { return k.indexOf(d + "-") === 0 || k.indexOf(d + "/") === 0 || k.indexOf("e" + d) === 0; })) o[k] = x[f][k]; });
+      x[f] = o;
+    });
+    return x;
+  }
   function mergeWords(a, b) {
     a = a || {}; b = b || {}; var out = {};
     Object.keys(a).concat(Object.keys(b)).forEach(function (d) {
@@ -85,7 +113,9 @@
   }
   function mergeKel(a, b) {
     if (!a || !b) return copy(a || b || {});
-    var out = { days: {}, decks: {} }, ad = a.decks || {}, bd = b.decks || {};
+    var sil = silOf(a, b); a = silKel(a, sil); b = silKel(b, sil);
+    var out = { days: {}, decks: {} }; if (sil) out.sil = sil;
+    var ad = a.decks || {}, bd = b.decks || {};
     [a.days || {}, b.days || {}].forEach(function (d) { Object.keys(d).forEach(function (k) { out.days[k] = Math.max(out.days[k] || 0, d[k] || 0); }); });
     Object.keys(ad).concat(Object.keys(bd)).forEach(function (id) {
       if (out.decks[id]) return;
@@ -115,7 +145,8 @@
      denemede en iyi sonuç kalır. */
   function mergeDers(a, b) {
     if (!a || !b) return copy(a || b || {});
-    var out = { t: {}, rev: {}, ex: {}, days: {}, txt: Object.assign({}, a.txt, b.txt) };
+    var sil = silOf(a, b); a = silDers(a, sil); b = silDers(b, sil);
+    var out = { t: {}, rev: {}, ex: {}, days: {}, txt: Object.assign({}, a.txt, b.txt) }; if (sil) out.sil = sil;
     [a, b].forEach(function (x) {
       Object.keys(x.t || {}).forEach(function (k) {
         var p = x.t[k] || {}, q = out.t[k] || (out.t[k] = { done: {}, test: null });
@@ -142,7 +173,7 @@
     var lp = local.profile || {}, rp = remote.profile || {};
     out.profile = (rp.updatedAt || 0) > (lp.updatedAt || 0) ? rp : lp;
     if (!out.cur && remote.cur) out.cur = remote.cur;
-    if (local.words || remote.words) out.words = mergeWords(local.words, remote.words);
+    if (local.words || remote.words) { var sil = silOf(local.kel, remote.kel); out.words = mergeWords(silWords(local.words, local.kel, sil), silWords(remote.words, remote.kel, sil)); }
     if (local.kel || remote.kel) out.kel = mergeKel(local.kel, remote.kel);
     /* üst menüde seçilen dil: en son seçilen kalır */
     if (local.study || remote.study) out.study = copy(((remote.study || {}).t || 0) > ((local.study || {}).t || 0) ? remote.study : local.study);
@@ -156,10 +187,13 @@
      sertifika ve XP s'ye eklenir. Kelime kutularında ve tekrar listesinde en son çalışılan kopya geçerlidir. */
   ACC.guard = function (s, other) {
     if (!s || !other || s === other) return s;
-    if (other.words) {
+    var sil = silOf(s.kel, other.kel);
+    if (sil && s.words) s.words = silWords(s.words, s.kel, sil);
+    var ow = silWords(other.words, other.kel, sil);
+    if (ow) {
       var sd = (s.kel && s.kel.decks) || {}, od = (other.kel && other.kel.decks) || {}, w = s.words || {}, out = Object.assign({}, w);
-      Object.keys(other.words).forEach(function (d) {
-        out[d] = ((sd[d] || {}).t || 0) >= ((od[d] || {}).t || 0) ? Object.assign({}, other.words[d], w[d]) : Object.assign({}, w[d], other.words[d]);
+      Object.keys(ow).forEach(function (d) {
+        out[d] = ((sd[d] || {}).t || 0) >= ((od[d] || {}).t || 0) ? Object.assign({}, ow[d], w[d]) : Object.assign({}, w[d], ow[d]);
       });
       s.words = out;
     }
@@ -261,6 +295,8 @@
       await ACC.syncNow();
       var r = await sb.rpc("prova_cert_publish", { p_no: no, p_words: words });
       if (!r.error) return r.data;
+      /* ilerleme silinmiş olsa da daha önce açılmış doğrulama sayfası geçerlidir */
+      var v = await sb.rpc("prova_cert", { p_no: no }); if (!v.error && v.data) return no;
       if (i) throw r.error;
       await new Promise(function (f) { setTimeout(f, 2500); }); /* o sırada başka bir eşitleme sürüyor olabilir */
     }
