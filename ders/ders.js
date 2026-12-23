@@ -12,6 +12,19 @@ const UI = window.PROVA_UI === "tr" ? "tr" : "en", EN = {"İngilizcesi hangisi?"
   "İngilizcesini kendin yaz":"Write it in English yourself",
   "Cümleyi İngilizce yaz · Yazma":"Write the sentence in English · Writing",
   "Almancası hangisi?":"What is it in German?",
+  "İtalyancası hangisi?":"What is it in Italian?",
+  "Bu cümleyi İtalyanca kur":"Build this sentence in Italian",
+  "İtalyancasını kendin yaz":"Write it in Italian yourself",
+  "Cümleyi İtalyanca yaz · Yazma":"Write the sentence in Italian · Writing",
+  "İspanyolcası hangisi?":"What is it in Spanish?",
+  "Bu cümleyi İspanyolca kur":"Build this sentence in Spanish",
+  "İspanyolcasını kendin yaz":"Write it in Spanish yourself",
+  "Cümleyi İspanyolca yaz · Yazma":"Write the sentence in Spanish · Writing",
+  "Fransızcası hangisi?":"What is it in French?",
+  "Bu cümleyi Fransızca kur":"Build this sentence in French",
+  "Fransızcasını kendin yaz":"Write it in French yourself",
+  "Cümleyi Fransızca yaz · Yazma":"Write the sentence in French · Writing",
+  "İspanyolcada soru ve ünlem işareti cümlenin başına ters de konur: ¿…?, ¡…!":"In Spanish, questions and exclamations also open with an upside-down mark: ¿…?, ¡…!",
   "Bu cümleyi Almanca kur":"Build this sentence in German",
   "Almancasını kendin yaz":"Write it in German yourself",
   "Cümleyi Almanca yaz · Yazma":"Write the sentence in German · Writing",
@@ -73,7 +86,7 @@ const UI = window.PROVA_UI === "tr" ? "tr" : "en", EN = {"İngilizcesi hangisi?"
   "Yanlış":"Wrong",
   "Dinle":"Play",
   "Seçenekler":"Options",
-  "Almanca harfler":"German letters",
+  "Özel harfler":"Special letters",
   "Cümle başlangıçları":"Sentence starters",
   "Önce kuralı oku, sonra boşlukları doldur.":"Read the rule first, then fill in the gaps.",
   "Kelimeleri dizerek cümle kur, sonra kendi cümleni yaz.":"Put the words in order to build sentences, then write your own.",
@@ -177,9 +190,17 @@ const toEn = (o, k) => { if (!TRM) return o; const r = swap(o, TRM.t[k] || {}); 
 window.KT = x => { TRM = x; };
 let LG = "en"; const LX = {
   en: { loc: "en-GB", gb: /gb/i, ask: "İngilizcesi hangisi?", mk: "Bu cümleyi İngilizce kur", ty: "İngilizcesini kendin yaz", tyt: "Cümleyi İngilizce yaz · Yazma", caps: "Cümleler ve “I” büyük harfle", low: /(^|\s)i(\s|')/, nit: "Cümle büyük harfle başlar, sonuna nokta ya da soru işareti konur." },
-  de: { loc: "de-DE", gb: /de-de/i, ask: "Almancası hangisi?", mk: "Bu cümleyi Almanca kur", ty: "Almancasını kendin yaz", tyt: "Cümleyi Almanca yaz · Yazma", caps: "Cümleler büyük harfle başlıyor", low: /(?!)/, nit: "Cümle ve bütün isimler büyük harfle başlar, cümlenin sonuna nokta ya da soru işareti konur." } };
-const X = () => LX[LG], AR = /^(der|die|das) /, LT = "A-Za-zÄÖÜäöüß";
-const bare = w => LG === "de" ? w.replace(AR, "") : w;
+  de: { loc: "de-DE", gb: /de-de/i, ask: "Almancası hangisi?", mk: "Bu cümleyi Almanca kur", ty: "Almancasını kendin yaz", tyt: "Cümleyi Almanca yaz · Yazma", caps: "Cümleler büyük harfle başlıyor", low: /(?!)/, nit: "Cümle ve bütün isimler büyük harfle başlar, cümlenin sonuna nokta ya da soru işareti konur." },
+  it: { loc: "it-IT", gb: /it-it/i, ask: "İtalyancası hangisi?", mk: "Bu cümleyi İtalyanca kur", ty: "İtalyancasını kendin yaz", tyt: "Cümleyi İtalyanca yaz · Yazma", caps: "Cümleler büyük harfle başlıyor", low: /(?!)/, nit: "Cümle büyük harfle başlar, sonuna nokta ya da soru işareti konur." },
+  es: { loc: "es-ES", gb: /es-es/i, ask: "İspanyolcası hangisi?", mk: "Bu cümleyi İspanyolca kur", ty: "İspanyolcasını kendin yaz", tyt: "Cümleyi İspanyolca yaz · Yazma", caps: "Cümleler büyük harfle başlıyor", low: /(?!)/, nit: "Cümle büyük harfle başlar, sonuna nokta ya da soru işareti konur." },
+  fr: { loc: "fr-FR", gb: /fr-fr/i, ask: "Fransızcası hangisi?", mk: "Bu cümleyi Fransızca kur", ty: "Fransızcasını kendin yaz", tyt: "Cümleyi Fransızca yaz · Yazma", caps: "Cümleler büyük harfle başlıyor", low: /(?!)/, nit: "Cümle büyük harfle başlar, sonuna nokta ya da soru işareti konur." } };
+/* ART: artikel sorusunda çıkan artikeller · AR: kelimenin başındaki artikel · KEYS: yazma kutusunun altındaki özel harfler */
+const ARTS = { de: /^(der|die|das) /, it: /^(?:(il|lo|la|i|gli|le) |(l')(?=\S))/, es: /^(el|la|los|las) /, fr: /^(?:(le|la|les|un|une|des) |(l')(?=\S))/ }, NOAR = /(?!)/;
+const ART = { de: [["der", "die", "das"]], it: [["il", "lo", "la", "l'"], ["i", "gli", "le"]], es: [["el", "la"], ["los", "las"]], fr: [["le", "la"], ["un", "une"]] };
+const KEYS = { de: "äöüßÄÖÜ", it: "àèéìòùÈ", es: "áéíóúñü¿¡", fr: "àâçéèêëîïôûùœÉ" };
+const X = () => LX[LG], AR = { test: w => (ARTS[LG] || NOAR).test(w) }, LT = "A-Za-zÀ-ÖØ-öø-ÿŒœ";
+const artOf = w => { const m = w.match(ARTS[LG] || NOAR); return m ? m[1] || m[2] : ""; };
+const bare = w => w.replace(ARTS[LG] || NOAR, "").replace(/^[¿¡]|[.!?]+$/g, z => LG === "de" || LG === "en" ? z : "").trim();
 let DB = { t: {}, rev: {}, ex: {}, days: {} }, D = null, W = null, P = null, V0 = null, VK = "", TOP = {}, EXM = {};
 try { DB = Object.assign(DB, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} };
@@ -224,13 +245,13 @@ const lv_ = () => { try { voices = speechSynthesis.getVoices().filter(v => v.lan
 if ("speechSynthesis" in window) { lv_(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", lv_); }
 /* Edge internet seslerini geç yükler: liste her okumadan önce tazelenir, o dilin sesi yoksa kısa süre beklenir */
 const ready = async () => { lv_(); for (let k = 0; !voices.length && k < 10; k++) { await new Promise(r => setTimeout(r, 150)); lv_(); } };
-const FEM = /female|zira|hazel|susan|libby|sonia|samantha|karen|moira|tessa|fiona|kate|serena|martha|aria|jenny|google uk english female|google us|anna|hedda|katja|marlene|petra|vicki|helena|seraphina|amala|gisela|google deutsch/i, MAL = /\bmale|daniel|george|ryan|david|mark|arthur|oliver|guy|alex|fred|thomas|stefan|conrad|florian|killian|hans|yannick|viktor|martin|jonas/i;
+const FEM = /female|zira|hazel|susan|libby|sonia|samantha|karen|moira|tessa|fiona|kate|serena|martha|aria|jenny|google uk english female|google us|anna|hedda|katja|marlene|petra|vicki|helena|seraphina|amala|gisela|google deutsch|elsa|isabella|alice|federica|google italiano|elvira|monica|mónica|paulina|laura|lucia|google español|denise|amelie|amélie|audrey|julie|hortense|google français/i, MAL = /\bmale|daniel|george|ryan|david|mark|arthur|oliver|guy|alex|fred|thomas|stefan|conrad|florian|killian|hans|yannick|viktor|martin|jonas|cosimo|diego|giuseppe|alvaro|álvaro|jorge|pablo|henri|paul|nicolas/i;
 const pick = g => { const m = voices.filter(v => MAL.test(v.name) && !FEM.test(v.name)), f = voices.filter(v => FEM.test(v.name)), two = /2/.test(g);
   if (g[0] === "m") return two ? (m[1] ? [m[1], 1] : [m[0] || voices[0], m[0] ? .82 : .62]) : m[0] ? [m[0], 1] : [voices[0], .74];
   return two ? (f[1] ? [f[1], 1] : [f[0] || voices[0], 1.3]) : f[0] ? [f[0], 1.02] : [voices[0], 1.15]; };
-/* Almancada eski derslerin (B1 ve üstü) sesi kullanılır. Bilgisayarda hiç başlamayan ses BAD'e yazılır, sıradaki denenir. */
+/* İngilizce dışında eski derslerin (B1 ve üstü) sesi kullanılır. Bilgisayarda hiç başlamayan ses BAD'e yazılır, sıradaki denenir. */
 const BAD = new Set(), MOB = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
-const choose = g => { const x = LG === "de" && H && H.pick ? H.pick(g) : null, a = x && x.v ? [x.v, x.pitch] : pick(g);
+const choose = g => { const x = LG !== "en" && H && H.pick ? H.pick(g) : null, a = x && x.v ? [x.v, x.pitch] : pick(g);
   if (!a[0] || !BAD.has(a[0].name)) return a; const o = voices.find(v => !BAD.has(v.name)); return o ? [o, a[1]] : a; };
 const hush = () => { tok++; try { speechSynthesis.cancel(); } catch (e) {} };
 /* Chrome uzun parçayı 15 saniye civarında keser: paragraf cümle sınırından en çok 170 harflik parçalara bölünür (Dr. ve 20. Mai bölünmez) */
@@ -256,13 +277,21 @@ const spk = (t, l, big) => `<button class="ksay${big ? " big" : ""}" type="butto
 
 /* ---------- konuşma tanıma ve kayıt ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const NUM = { 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 10: "ten", 20: "twenty" }, NAMES = /^(mert|elif|tom|emre|luna|anna|filip|bursa|adam|paul|lucy|sam|deniz|amy|kate|eva|brighton|defne|melike|jonas|lena|pablo|selin|tobias|maria|beck|frankfurt|krueger|yilmaz|izmir|istanbul|ankara|antalya)$/;
+const NUM = { 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 10: "ten", 20: "twenty" }, NAMES = /^(mert|elif|tom|emre|luna|anna|filip|bursa|adam|paul|lucy|sam|deniz|amy|kate|eva|brighton|defne|melike|jonas|lena|pablo|selin|tobias|maria|beck|frankfurt|krueger|derya|marta|luca|pedro|bassi|gino|bologna|rimini|yilmaz|izmir|istanbul|ankara|antalya)$/;
 const normEn = s => s.replace(/İ/g, "i").toLowerCase().replace(/[’`]/g, "'").replace(/\b(what|who|where|how|he|she|it|that)'s\b/g, "$1 is").replace(/\bi'm\b/g, "i am").replace(/\b(you|we|they)'re\b/g, "$1 are").replace(/\blet's\b/g, "let us").replace(/\b(i|you|he|she|we|they|it)'d\b/g, "$1 would").replace(/'ll\b/g, " will").replace(/'ve\b/g, " have").replace(/\bcan't\b|\bcannot\b/g, "can not").replace(/\bwon't\b/g, "will not").replace(/n't\b/g, " not").replace(/\bmum\b|\bmom\b/g, "mother").replace(/\bdad\b/g, "father").replace(/türkiye/g, "turkey").replace(/\b\d+\b/g, n => NUM[n] || n).replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim();
 const NUMD = "null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn zwanzig".split(" "), NTEN = { 20: "zwanzig", 30: "dreißig", 40: "vierzig", 50: "fünfzig", 60: "sechzig", 70: "siebzig", 80: "achtzig", 90: "neunzig", 100: "hundert" };
 const numDe = n => NUMD[n] || NTEN[n] || (n < 100 ? NUMD[n % 10] + "und" + NTEN[n - n % 10] : n);
 /* ä = ae, ß = ss sayılır: Türkçe klavyede bu harfler yok */
 const normDe = s => s.replace(/İ/g, "i").toLowerCase().replace(/[’`´]/g, "'").replace(/\b(geht|gibt|ist|war)'s\b/g, "$1 es").replace(/€/g, " euro ").replace(/(\d)\s*uhr\b/g, "$1 uhr").replace(/\b\d+\b/g, n => numDe(+n)).replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim();
-const norm = s => LG === "de" ? normDe(s) : normEn(s);
+/* İtalyanca, İspanyolca, Fransızca: aksan ve kesme işareti sayılmaz (Türkçe klavyede yok), rakam yazıyla karşılaştırılır */
+const NUMR = {
+  it: ["zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove".split(" "), { 20: "venti", 30: "trenta", 40: "quaranta", 50: "cinquanta", 60: "sessanta", 70: "settanta", 80: "ottanta", 90: "novanta", 100: "cento", 1000: "mille" }, (t, u) => (u === 1 || u === 8 ? t.slice(0, -1) : t) + NUMR.it[0][u]],
+  es: ["cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve".split(" "), { 20: "veinte", 30: "treinta", 40: "cuarenta", 50: "cincuenta", 60: "sesenta", 70: "setenta", 80: "ochenta", 90: "noventa", 100: "cien", 1000: "mil" }, (t, u) => t === "veinte" ? "veinti" + NUMR.es[0][u] : t + " y " + NUMR.es[0][u]],
+  fr: ["zero un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix sept dix huit dix neuf".split(" "), { 20: "vingt", 30: "trente", 40: "quarante", 50: "cinquante", 60: "soixante", 80: "quatre vingts", 100: "cent", 1000: "mille" }, (t, u) => t + (u === 1 ? " et un" : " " + NUMR.fr[0][u])] };
+NUMR.fr[0].splice(17, 6, "dix sept", "dix huit", "dix neuf");
+const numR = n => { const [a, t, f] = NUMR[LG]; return a[n] || t[n] || (n < 100 && t[n - n % 10] ? f(t[n - n % 10], n % 10) : LG === "fr" && n > 60 && n < 100 ? (n < 80 ? "soixante " : "quatre vingt ") + a[n < 80 ? n - 60 : n - 80] : n); };
+const normR = s => s.replace(/İ/g, "i").toLowerCase().replace(/(\d+)[:.](\d\d)\b/g, LG === "it" ? "$1 e $2" : LG === "es" ? "$1 y $2" : "$1 heures $2").replace(/€/g, " euro ").replace(/\b\d+\b/g, n => numR(+n)).replace(/œ/g, "oe").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim();
+const norm = s => LG === "de" ? normDe(s) : LG === "en" ? normEn(s) : normR(s);
 function marks(target, heard) { /* hedef cümlenin hangi kelimeleri sırayla duyuldu */
   const a = norm(target).split(" "), b = norm(heard).split(" "), n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? 1 + L[i + 1][j + 1] : Math.max(L[i + 1][j], L[i][j + 1]);
@@ -298,9 +327,9 @@ function build(i) {
   if (L.type === "kelime") {
     if (L.review) L.review.forEach((k, n) => a.push(Object.assign(wq(k, D.lessons.slice(0, i).flatMap(l => l.w || []), n % 2 ? "t" : "e"), { k: tx("Tekrar: önceki kelimeler") })));
     for (let n = 0; n < L.w.length; n += 4) { const part = L.w.slice(n, n + 4); part.forEach(k => a.push({ t: "card", w: k })); shuf(part).forEach((k, m) => a.push(wq(k, L.w, ["e", "l", "t"][m % 3]))); }
-    shuf(L.w).slice(0, 5).forEach(k => { const s = W[k][2], e = bare(W[k][0]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), re = LG === "de" ? new RegExp(`(?<![${LT}])${e}(?![${LT}])`, AR.test(k) ? "" : "i") : new RegExp("\\b" + e + "\\b", "i"), m = s.match(re), same = o => AR.test(o) === AR.test(k); if (!m) return;
-      const x = shuf(L.w.filter(o => o !== k && !near(o, k))).sort((p, q) => same(q) - same(p)).slice(0, 2).map(o => bare(W[o][0])); a.push({ t: "gap", k: tx("Cümlede kullan"), s: s.replace(re, "___"), o: m[0], x: m.index === 0 && LG === "de" ? x.map(z => z[0].toUpperCase() + z.slice(1)) : x, tr: W[k][3], key: k }); });
-    if (LG === "de") shuf(L.w.filter(k => AR.test(k) && !/çoğul|plural/.test(W[k][1]))).slice(0, 4).forEach(k => { const o = k.slice(0, 3); a.push({ t: "mc", k: tx("Artikeli hangisi?"), q: bare(k), tq: 1, to: 1, o, x: ["der", "die", "das"].filter(z => z !== o), key: k, big: 1, sayo: k, fix: ["der", "die", "das"] }); });
+    shuf(L.w).slice(0, 5).forEach(k => { const s = W[k][2], e = bare(W[k][0]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), re = LG !== "en" ? new RegExp(`(?<![${LT}])${e}(?![${LT}])`, AR.test(k) ? "" : "i") : new RegExp("\\b" + e + "\\b", "i"), m = s.match(re), same = o => AR.test(o) === AR.test(k); if (!m) return;
+      const x = shuf(L.w.filter(o => o !== k && !near(o, k))).sort((p, q) => same(q) - same(p)).slice(0, 2).map(o => bare(W[o][0])); a.push({ t: "gap", k: tx("Cümlede kullan"), s: s.replace(re, "___"), o: m[0], x: m.index === 0 && LG !== "en" ? x.map(z => z[0].toUpperCase() + z.slice(1)) : LG !== "en" && LG !== "de" && m[0][0] === m[0][0].toLowerCase() ? x.map(z => z[0].toLowerCase() + z.slice(1)) : x, tr: W[k][3], key: k }); });
+    if (ART[LG]) shuf(L.w.filter(k => AR.test(k) && ART[LG].some(g => g.includes(artOf(k))) && (LG !== "de" || !/çoğul|plural/.test(W[k][1])))).slice(0, 4).forEach(k => { const o = artOf(k), g = ART[LG].find(z => z.includes(o)), f = g.filter(z => g.length < 4 || z !== (o === "l'" ? "lo" : "l'")); a.push({ t: "mc", k: tx("Artikeli hangisi?"), q: bare(k), tq: 1, to: 1, o, x: f.filter(z => z !== o), key: k, big: 1, sayo: k, fix: f }); });
   } else if (L.type === "gramer") { L.rules.forEach(r => { a.push({ t: "rule", r }); r.gaps.forEach(g => a.push(gapStep(g))); }); }
   else if (L.type === "cumle") { L.build.forEach(b => a.push({ t: "build", s: b[0], tr: b[1] })); L.write.forEach(b => a.push({ t: "type", tr: b[0], ok: b[1], hint: b[2] })); }
   else if (L.type === "okuma") { a.push({ t: "read", L }); L.qs.forEach(q => a.push({ t: "mc", k: tx("Metne göre cevapla"), q: q[0], o: q[1], x: q[2], text: L.text.filter(t => t.includes(q[3])), full: L.text, proof: q[3], sk: "okuma" })); }
@@ -380,7 +409,7 @@ const dlg = (ls, notr) => `<ul class="ddlg${notr ? " notr" : ""}">${ls.map((l, i
 const mark = n => { $$(".ddlg li").forEach(x => x.classList.toggle("on", +x.dataset.l === n)); const c = $(".ddlg li.on"); if (c && c.offsetParent) c.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
 const optsHtml = (o, en, au) => `<div class="kopts" role="group" aria-label="${tx("Seçenekler")}">${o.map((x, i) => `<button type="button" class="kopt" data-o="${esc(x)}"${en ? ` lang="${LG}"` : ""}><span class="kk" aria-hidden="true">${i + 1}</span><span class="kot">${au ? tl(x) : esc(x)}</span></button>`).join("")}</div>`;
 /* Türkçe klavyede olmayan harfler */
-const UML = () => LG === "de" ? `<p class="duml" role="group" aria-label="${tx("Almanca harfler")}">${[..."äöüßÄÖÜ"].map(c => `<button type="button" class="kchip" data-ch="${c}" lang="de">${c}</button>`).join("")}</p>` : "";
+const UML = () => KEYS[LG] ? `<p class="duml" role="group" aria-label="${tx("Özel harfler")}">${[...KEYS[LG]].map(c => `<button type="button" class="kchip" data-ch="${c}" lang="${LG}">${c}</button>`).join("")}</p>` : "";
 const shut = (b, ans) => $$(".kopt").forEach(x => { x.disabled = true; const ok = x.dataset.o === ans; x.classList.add(ok ? "ok" : x === b ? "bad" : "dim"); if (ok || x === b) x.insertAdjacentHTML("beforeend", `<span class="kmk">${ok ? H.IC.ok : H.IC.no}</span>`); });
 const lines = a => `<ul class="kwl">${a.map(e => `<li><span><b lang="${LG}">${esc(e[0])}</b><span>${esc(e[1])}</span></span>${spk(e[0])}</li>`).join("")}</ul>`;
 const starts = a => a && a.length ? more(tx("Cümle başlangıçları"), `<ul class="kchips">${a.map(x => `<li class="kchip" lang="${LG}">${esc(x)}</li>`).join("")}</ul>`) : "";
@@ -422,7 +451,7 @@ function draw() {
         $$("#tl .stw").forEach(b => b.onclick = () => { const k = T.findIndex(x => x.i == b.dataset.i); A.push(T.splice(k, 1)[0]); paint(); if (!T.length) check(); }); };
       const check = () => { const ok = A.map(x => x.w).join(" ") === words.join(" "); $("#sl").classList.add(ok ? "ok" : "bad"); $$(".stw").forEach(b => b.disabled = true); $("#hint").remove(); $("#tl").remove(); auto([["f", s.s]]); result(ok, `<p>${ok ? "" : tx("Doğru cevap:") + " "}<strong lang="${LG}">${esc(s.s)}</strong></p>`, s); }; paint(); },
     type() { shell(`<div><p class="kqk">${tx(s.test ? X().tyt : X().ty)}</p><h2 class="stq">${esc(s.tr)}</h2></div>${s.test && !s.exam && V0.show === 2 ? `<ul class="kwl"><li><span><b lang="${LG}">${esc(s.ok[0])}</b></span>${spk(s.ok[0])}</li></ul>` : ""}<label class="sr" for="ty">${tx("Cümlen")}</label><input type="text" class="din" id="ty" lang="${LG}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${tx("Cümleni yaz")}">${UML()}${s.hint && !s.test ? more(tx("İpucu"), `<p>${tl(s.hint)}</p>`) : ""}<div id="fb" class="dfb"><p class="kgo"><button class="btn" type="button" id="ck">${tx("Kontrol et")}</button></p></div>`, "kq stl");
-      const t = $("#ty"); t.focus({ preventScroll: true }); const go = () => { if (!t.value.trim()) return; const v = t.value.trim(), ok = s.ok.some(x => norm(x) === norm(v)); t.readOnly = true; const nit = ok && (/^[a-zışğçöü]/.test(v) || X().low.test(v) || !/[.?!]$/.test(v) || (LG === "de" && !s.ok.some(z => (z.match(/[A-ZÄÖÜ]/g) || []).length === (v.match(/[A-ZÄÖÜ]/g) || []).length))); auto([["f", s.ok[0]]]); result(ok, `<p>${ok ? "" : tx("Doğru cevap:") + " "}<strong lang="${LG}">${esc(s.ok[0])}</strong></p>${nit ? `<p class="ksm">${tx(X().nit)}</p>` : ""}`, s); };
+      const t = $("#ty"); t.focus({ preventScroll: true }); const go = () => { if (!t.value.trim()) return; const v = t.value.trim(), ok = s.ok.some(x => norm(x) === norm(v)); t.readOnly = true; const nit = ok && (/^[a-zışğçöüàèéìòùáíóúñâêîôûœ]/.test(v) || X().low.test(v) || !/[.?!]$/.test(v) || (LG === "de" && !s.ok.some(z => (z.match(/[A-ZÄÖÜ]/g) || []).length === (v.match(/[A-ZÄÖÜ]/g) || []).length))); auto([["f", s.ok[0]]]); result(ok, `<p>${ok ? "" : tx("Doğru cevap:") + " "}<strong lang="${LG}">${esc(s.ok[0])}</strong></p>${nit ? `<p class="ksm">${tx(X().nit)}</p>` : ""}`, s); };
       $("#ck").onclick = go; t.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (!t.readOnly) { e.stopPropagation(); go(); } } }; },
     read() { const L = s.L; shell(`<p>${esc(L.intro)}</p>${paper(L.text)}${more(tx("Yardımcı kelimeler"), `<ul class="kwl">${L.gloss.map(g => `<li><span><b lang="${LG}">${esc(g[0])}</b><span>${esc(g[1])}</span></span>${spk(g[0])}</li>`).join("")}</ul>`)}<p class="kgo"><button class="btn gh" type="button" id="rd">${H.IC.spk}${tx("Sesli dinle")}</button><button class="btn" id="knext" type="button" data-next>${tx("Sorulara geç")}${H.IC.right}</button></p>`); const rd = L.text.map(t => ["m", t]); $("#rd").onclick = () => say(rd); auto(rd); },
     listen() { const L = s.L; s.lines = L.lines; const a1 = V0.level === "A1", d = dlg(L.lines, !a1); shell(`<p>${esc(L.intro)}</p><p class="kgo dl dstick"><button class="btn" type="button" data-play="1">${H.IC.spk}${tx("Dinle")}</button><button class="btn gh" type="button" data-play="0.7">${tx("Yavaş")}</button><button class="btn gh" type="button" data-stop>${tx("Durdur")}</button><button class="btn gh" type="button" id="trb">${a1 ? tx("Türkçesini gizle") : tx("Türkçesini göster")}</button></p>${V0.listen === "acik" ? d : more(tx("Metni göster"), d)}${nextBtn(tx("Sorulara geç"))}`);
