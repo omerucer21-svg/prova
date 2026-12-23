@@ -678,8 +678,10 @@ function kCert(d) {
     K.cert = { no: `PRV-${d.lang.toUpperCase()}-${d.level}-${[...r].map(x => A[x % 32]).join("")}`, ts: Math.max(...T.map(x => (x.last && x.last.ts) || 0)) || Date.now() }; save();
     navUi(); /* üst menü artık sonraki seviyeye gitsin */
   }
+  /* Dört beceri ibaresi: okuma, dinleme, konuşma ve yazma dersleri olan seviyede hepsi bitmişse. Bir kez kazanılınca kalır. */
+  if (!K.cert.sk && YNI(d) && d.topics.every(t => kAllLes(d, t))) { K.cert.sk = 1; save(); }
   const m = (window.PROVA_ACC && window.PROVA_ACC.user && window.PROVA_ACC.user.user_metadata) || {}, dt = new Date(K.cert.ts), z = n => String(n).padStart(2, "0");
-  return { lang: d.lang, level: d.level, name: ((st.profile && st.profile.name) || m.full_name || m.name || "").trim(), no: K.cert.no, ts: K.cert.ts, date: `${z(dt.getDate())}.${z(dt.getMonth() + 1)}.${dt.getFullYear()}`,
+  return { lang: d.lang, level: d.level, name: ((st.profile && st.profile.name) || m.full_name || m.name || "").trim(), no: K.cert.no, ts: K.cert.ts, sk: !!K.cert.sk, date: `${z(dt.getDate())}.${z(dt.getMonth() + 1)}.${dt.getFullYear()}`,
     words: deckWords(d).length, topics: T.length, avg: Math.round(T.reduce((n, x) => n + (x.best || 0), 0) / T.length) };
 }
 
