@@ -64,7 +64,7 @@ I don't have a fever.|Ateşim yok.`,y:`Çok yorgunum.|I am very tired.|very = ç
 Onun (kadın) başı ağrıyor.|She has a headache.|She ile has
 Bacağım ağrıyor.|My leg hurts.|Tek bir şey ağrıyorsa hurts
 İyi değilim.|I am not well.|not, am'den sonra gelir`},
-r:{title:"Mert kursa gelemiyor",scene:"Mert öğretmeni Bayan Green'e mesaj yazıyor.",intro:"Mert neden gelmediğini anlatıyor. Önce bir kez baştan sona oku.",gloss:"Dear=Sevgili, Sayın;today=bugün;in bed=yatakta;at home=evde;tomorrow=yarın;See you=Görüşürüz",text:["Dear Ms Green,","I am sorry, but I am ill today. I have a cold and a fever. My head hurts and I am very tired.","I am at home in bed. My sister Elif is with me. She has some medicine for me.","My doctor is a kind man. He says: “No English class today!”","See you on Monday,","Mert"],qs:`Mert'in nesi var?|A cold and a fever|A pain in his back;A bad tooth|I have a cold and a fever.
+r:{title:"Mert kursa gelemiyor",scene:"Mert öğretmeni Bayan Green'e mesaj yazıyor.",intro:"Mert neden gelmediğini anlatıyor. Önce bir kez baştan sona oku.",gloss:"Dear=Sevgili, Sayın;today=bugün;in bed=yatakta;at home=evde;See you=Görüşürüz",text:["Dear Ms Green,","I am sorry, but I am ill today. I have a cold and a fever. My head hurts and I am very tired.","I am at home in bed. My sister Elif is with me. She has some medicine for me.","My doctor is a kind man. He says: “No English class today!”","See you on Monday,","Mert"],qs:`Mert'in nesi var?|A cold and a fever|A pain in his back;A bad tooth|I have a cold and a fever.
 Neresi ağrıyor?|His head|His leg;His stomach|My head hurts and I am very tired.
 Mert nerede?|At home|At the hospital;In the English class|I am at home in bed.
 Yanında kim var?|His sister|His doctor;His teacher|My sister Elif is with me.
