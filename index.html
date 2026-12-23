@@ -87,6 +87,10 @@ a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:3px}
 html.shot body::before,html.shot #inst{display:none!important}html.shot .win{margin:0;border-radius:0;box-shadow:none;max-width:none}
 
 /* üst çubuk */
+.ustbar{display:flex;justify-content:flex-end;padding:12px clamp(16px,2.6vw,30px) 0;margin-bottom:-8px}
+.dilsec{position:relative;display:inline-flex;align-items:center;color:var(--ink)}.dilsec svg{position:absolute;inset-inline-start:13px;width:18px;height:18px;pointer-events:none}
+.dilsec::after{content:"";position:absolute;inset-inline-end:17px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.dilsec select{appearance:none;-webkit-appearance:none;font:inherit;font-size:16px;font-weight:600;min-height:44px;padding-block:0;padding-inline:39px 36px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);cursor:pointer}.dilsec option{background:var(--win);color:var(--ink)}
 header.top{display:flex;align-items:center;gap:14px;padding:18px clamp(16px,2.6vw,30px) 14px;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;color:var(--ink);text-decoration:none;font-size:30px;font-family:var(--fh);font-weight:700;letter-spacing:-.005em;line-height:1}
 .brand .ac{font-style:normal}
@@ -759,6 +763,7 @@ html[dir=rtl] .arr svg,html[dir=rtl] svg:has(path[d^="M9 5l7 7"],path[d^="M15 5l
 </head>
 <body>
 <div class="win">
+<div class="ustbar"><label class="dilsec" id="uilang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select id="uisel" aria-label="Site dili"></select></label></div>
 <header class="top">
   <a class="brand" href="#start" aria-label="Prova, ana sayfa">Prova<span class="ac">.</span></a>
   <div class="mnav">

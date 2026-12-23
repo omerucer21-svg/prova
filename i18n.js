@@ -21,6 +21,12 @@
   };
   window._add = function (l, obj) { if (l !== (X ? "en" : lang)) return; for (var k in obj) if (has(obj, k) && !has(OWN, k)) D[k] = obj[k]; };
   document.documentElement.lang = lang;
+  /* Sağ üstteki site dili kutusu: seçim bu cihazda saklanır, sayfa aynı yerde yeniden açılır */
+  var sel = document.getElementById("uisel");
+  if (sel) {
+    Object.keys(LANGS_UI).forEach(function (k) { var o = new Option(LANGS_UI[k].name, k, k === lang, k === lang); o.lang = k; sel.add(o); });
+    sel.addEventListener("change", function () { try { localStorage.setItem("prova.lang", sel.value); } catch (e) {} location.reload(); });
+  }
   if (LANGS_UI[lang].dir) document.documentElement.dir = LANGS_UI[lang].dir;
   function page() {
     document.title = _(document.title);
