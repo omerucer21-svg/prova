@@ -10,3 +10,4 @@
 - İngilizce anlatım: `ders/<seviye>/en.json` (konu → {Türkçe metin: İngilizcesi}). Konuda Türkçe bir metni değiştirirsen en.json'daki karşılığını da değiştir, sonra `node araclar/ders-en.js` ve `node araclar/ders-dizin.js` çalıştır. en.json'u olan seviye İngilizce arayüzde yeni düzende açılır, olmayan eski derslerle kalır.
 - Tarayıcı çevirisi: İngilizce anlatımın içinde geçen öğretilen dildeki parçalar `ders/<seviye>/en-isaret.json`'da ⟦…⟧ ile işaretlidir ve çevrilmez. en.json'a içinde Almanca geçen bir açıklama eklersen buraya işaretli hâlini de ekle.
 - Yayından önce `node araclar/ders-kontrol.js <seviye>` çalıştır: eksik kelime, metinde olmayan kanıt, bozuk şık ve satır numaralarını bulur (HATA 0 olmalı).
+- Uzun metin `ders.js` içindeki `chop` ile cümlelere bölünerek okunur (Chrome uzun parçayı keser); `say` çağrılarına paragraf olduğu gibi verilebilir.

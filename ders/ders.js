@@ -229,14 +229,18 @@ const BAD = new Set(), MOB = /Android|iPhone|iPad|Mobile/i.test(navigator.userAg
 const choose = g => { const x = LG === "de" && H && H.pick ? H.pick(g) : null, a = x && x.v ? [x.v, x.pitch] : pick(g);
   if (!a[0] || !BAD.has(a[0].name)) return a; const o = voices.find(v => !BAD.has(v.name)); return o ? [o, a[1]] : a; };
 const hush = () => { tok++; try { speechSynthesis.cancel(); } catch (e) {} };
-function say(lines, rate = 1, on) { /* lines: [[g, metin]] */
-  hush(); const my = tok;
+/* Chrome uzun parçayı 15 saniye civarında keser: paragraf cümle sınırından en çok 170 harflik parçalara bölünür (Dr. ve 20. Mai bölünmez) */
+const chop = t => { if (t.length <= 170) return [t]; const S = []; let c = "";
+  t.split(/\s+/).forEach(w => { c += (c ? " " : "") + w; if (/[.?!…:][“”"»)]*$/.test(w) && !/^[„“(]*(Dr|Mr|Mrs|Ms|St|[A-Za-z]|\d+)\.$/.test(w)) { S.push(c); c = ""; } }); if (c) S.push(c);
+  return S.reduce((a, x) => { const l = a.length - 1; if (l >= 0 && a[l].length + x.length < 170) a[l] += " " + x; else a.push(x); return a; }, []); };
+function say(src, rate = 1, on) { /* src: [[g, metin]] */
+  hush(); const my = tok, lines = src.flatMap(([g, t], n) => chop(t).map((x, j) => [g, x, n, j]));
   return new Promise(res => {
     if (!("speechSynthesis" in window)) return res(false);
     let i = 0; const next = () => {
       if (my !== tok) return res(false); if (i >= lines.length) { on && on(-1); return res(true); }
-      const [g, t] = lines[i], u = new SpeechSynthesisUtterance(t), [v, p] = choose(g); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = X().loc;
-      u.pitch = p; u.rate = rate * .92; on && on(i); i++; let fin = false, began = false, tm = 0; const t0 = Date.now(), go = () => { if (!fin) { fin = true; clearTimeout(tm); setTimeout(next, 380); } };
+      const [g, t, n, j] = lines[i], u = new SpeechSynthesisUtterance(t), [v, p] = choose(g); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = X().loc;
+      u.pitch = p; u.rate = rate * .92; on && !j && on(n); i++; let fin = false, began = false, tm = 0; const t0 = Date.now(), go = () => { if (!fin) { fin = true; clearTimeout(tm); setTimeout(next, lines[i] && lines[i][3] ? 60 : 380); } };
       const fail = () => { if (fin) return; if (my !== tok || began || MOB || !v || BAD.has(v.name)) return go(); fin = true; clearTimeout(tm); BAD.add(v.name); i--; try { speechSynthesis.cancel(); } catch (e) {} setTimeout(next, 80); };
       u.onstart = () => { began = true; clearTimeout(tm); }; u.onend = () => !began && Date.now() - t0 < 150 ? fail() : go();
       u.onerror = e => /interrupted|canceled|not-allowed/.test(e.error || "") ? go() : fail(); if (!MOB) tm = setTimeout(fail, 4000);
