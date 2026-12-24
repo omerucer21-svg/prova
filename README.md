@@ -21,6 +21,7 @@ Instituto Cervantes ya da İtalyan üniversiteleriyle bağlantısı yoktur; soru
 - `feedback.js` — her ekranda duran geri bildirim balonu; ayarı `config.js` içinde
 - `analytics.js` — Google Analytics 4 ziyaret ölçümü; kimliği `config.js` içinde
 - `hatirlat.js` — günlük hatırlatma (bildirim); sunucu tarafı `supabase/hatirlatma.sql` ve `supabase/functions/hatirlat`
+- `yilbasi.js` — yılbaşı süsü; 15 Aralık – 7 Ocak arası kendiliğinden görünür, ders ve sınav ekranlarında kapalıdır
 - `araclar/sinav-sayfalari.js` — girişsiz sınav sayfalarını (`goethe-a1-deneme/` vb.) ve `sitemap.xml`'i üretir; görünüm `sinav.css`
 - `sets/` — deneme setleri; her set kendi sınavının formatını (bölümler, süreler, puanlama) taşır
 - `manifest.webmanifest`, `sw.js`, `icons/` — uygulama olarak kurulum ve çevrimdışı çalışma
