@@ -58,7 +58,7 @@ Kerem m: ¿Como una fotocopia de una fotocopia?|Fotokopinin fotokopisi gibi mi?
 Irene f2: Exacto. Póngase detrás del cristal. Si lo ve a usted, hablará con su voz.|Aynen. Camın arkasına geçin. Sizi görürse sizin sesinizle konuşur.
 Kerem m: ¿Y cree que hablará?|Konuşur mu dersiniz?
 Irene f2: No lo sé. A medida que se relaje, probará sonidos. No puedo obligarlo. Solo puedo hacer que se aburra.|Bilmiyorum. Rahatladıkça sesler deneyecek. Onu zorlayamam. Yalnız canını sıkabilirim.
-Capitán m: El lunes toca el nueve.|Pazartesi sıra dokuzda.
+Capitán m2: El lunes toca el nueve.|Pazartesi sıra dokuzda.
 Irene f2: Vaya. No es usted, ni es Paco. ¿Ha oído el final?|Vay. Bu siz değilsiniz, Paco da değil. Sonunu duydunuz mu?
 Kerem m: ¿Qué final?|Hangi sonunu?
 Irene f2: Nueve pitidos. No está cantando. Está marcando.|Dokuz bip. Şarkı söylemiyor. Numara çeviriyor.

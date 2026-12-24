@@ -58,7 +58,7 @@ Kerem m: Lo sabe todo. Es el que calculó las bañeras.|Her şeyi biliyor. Küve
 Andrés m2: Ah.|Ha.
 Kerem m: ¿Le hago daño?|Canınızı mı acıttım?
 Andrés m2: No. No es usted.|Hayır. Siz değilsiniz.
-Capitán m: El jueves toca sopa.|Perşembe sıra çorbada.`,qs:`Andrés'in ilk cümlesi neyi gösteriyor?|Que teme ser rechazado|Que tiene mucha prisa;Que se ha equivocado de sitio|0
+Capitán f: El jueves toca sopa.|Perşembe sıra çorbada.`,qs:`Andrés'in ilk cümlesi neyi gösteriyor?|Que teme ser rechazado|Que tiene mucha prisa;Que se ha equivocado de sitio|0
 “O zaman uydururuz” ne anlama geliyor?|Le ofrece un nuevo comienzo.|No conoce su trabajo.;Se burla de él.|3
 Çocuğun sözü neden bu kadar etkiliyor?|Fue amable sabiendo la verdad.|Le corrigió las cuentas.;No sabía quién era aquel señor mayor.|7
 Andrés neden “siz değilsiniz” diyor?|El dolor viene de dentro.|Habla del loro.;No nota nada.|10
