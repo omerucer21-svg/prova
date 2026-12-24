@@ -1,7 +1,7 @@
 {
-  "name": "Prova · Dil sınavı denemesi",
+  "name": "Prova · Dil dersleri ve denemeler",
   "short_name": "Prova",
-  "description": "Almanca, İtalyanca, Fransızca ve İspanyolca dil sınavları için gerçek süreli deneme sınavları ve analiz.",
+  "description": "Almanca, İngilizce, İtalyanca, Fransızca ve İspanyolca için A1–C1 dersleri, gerçek süreli deneme sınavları ve analiz.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
