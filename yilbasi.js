@@ -4,6 +4,7 @@
   "use strict";
   const n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate();
   if (!(md >= 1215 || md <= 107) && !window.PROVA_YILBASI) return;
+  if (window.PROVA_BAYRAM_ACIK) return; /* bayram.js açıksa öncelik onda */
   const VIEWS = ["hos", "start", "lvl", "profil"];
   const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const $ = s => document.querySelector(s);

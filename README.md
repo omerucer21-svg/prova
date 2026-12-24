@@ -21,6 +21,7 @@ Instituto Cervantes ya da İtalyan üniversiteleriyle bağlantısı yoktur; soru
 - `feedback.js` — her ekranda duran geri bildirim balonu; ayarı `config.js` içinde
 - `analytics.js` — Google Analytics 4 ziyaret ölçümü; kimliği `config.js` içinde
 - `hatirlat.js` — günlük hatırlatma (bildirim); sunucu tarafı `supabase/hatirlatma.sql` ve `supabase/functions/hatirlat`
+- `bayram.js` — Ramazan ve Kurban Bayramı süsü; bayramdan bir hafta önce açılır, son gün kapanır. Tarih listesi dosyanın başında (2027–2040); yılbaşı ve paskalyayla çakışırsa öncelik bayramda, bu yüzden onlardan önce yüklenir
 - `yilbasi.js` — yılbaşı süsü; 15 Aralık – 7 Ocak arası kendiliğinden görünür, ders ve sınav ekranlarında kapalıdır
 - `paskalya.js` — paskalya süsü; her yıl paskalyadan iki hafta önce açılır, paskalya pazartesisinden sonra kapanır
 - `araclar/sinav-sayfalari.js` — girişsiz sınav sayfalarını (`goethe-a1-deneme/` vb.) ve `sitemap.xml`'i üretir; görünüm `sinav.css`

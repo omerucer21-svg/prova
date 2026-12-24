@@ -9,6 +9,7 @@
   }
   const n = new Date(), [pa, pg] = paskalya(n.getFullYear());
   if (!(n >= new Date(n.getFullYear(), pa, pg - 14) && n < new Date(n.getFullYear(), pa, pg + 2)) && !window.PROVA_PASKALYA) return;
+  if (window.PROVA_BAYRAM_ACIK) return; /* bayram.js açıksa öncelik onda */
   const VIEWS = ["hos", "start", "lvl", "profil"];
   const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const $ = s => document.querySelector(s);
