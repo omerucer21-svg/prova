@@ -14,7 +14,7 @@ window.PROVA_SUPABASE = window.PROVA_SUPABASE || {
    key boşsa balon görünmez. */
 window.PROVA_FEEDBACK = window.PROVA_FEEDBACK || {
   key: "f4bcadc7-fc53-4bb1-9ed2-a8b9b7ace1a6",
-  mail: ""
+  mail: "info@provaday.com"
 };
 
 /* Google Analytics ölçüm kimliği (analytics.js). Sayfada görünmesi normaldir. Boş bırakılırsa ölçüm kapanır. */
