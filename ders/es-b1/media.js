@@ -57,11 +57,11 @@ Nuria'nın cevabı neyi kanıtlıyor?|Que Lola dice la verdad|Que Vicente miente
 l:{title:"Voces perdidas",scene:"Radyo stüdyosu. Gece on bir. Kerem'in kulaklığı çok büyük.",lines:`Presentadora f2: Buenas noches, oyentes. Estamos en directo con Kerem y Noa. ¿Alguna novedad?|İyi geceler dinleyiciler. Kerem ve Noa ile canlı yayındayız. Bir gelişme var mı?
 Noa f: Sí. Creemos que vive en Cádiz. No creo que sea casualidad: allí llueve en sus llamadas.|Evet. Cádiz'de yaşadığını düşünüyoruz. Tesadüf olduğunu sanmıyorum: telefonlarında orada yağmur yağıyor.
 Presentadora f2: Tenemos una llamada. ¿Con quién hablo?|Bir arayanımız var. Kiminle görüşüyorum?
-Hombre m: Soy Salvador Soler. Dígale a mi hermano que quiero mi parte del negocio.|Ben Salvador Soler. Kardeşime söyleyin, dükkândan payımı istiyorum.
+Hombre m2: Soy Salvador Soler. Dígale a mi hermano que quiero mi parte del negocio.|Ben Salvador Soler. Kardeşime söyleyin, dükkândan payımı istiyorum.
 Kerem m: Buenas noches. ¿De qué color eran las sillas que usted compró?|İyi geceler. Aldığınız koltuklar ne renkti?
-Hombre m: Pues… azules. Azules, claro.|Şey… mavi. Mavi tabii.
+Hombre m2: Pues… azules. Azules, claro.|Şey… mavi. Mavi tabii.
 Noa f: ¿Y por qué llamó a su hermano la semana pasada?|Peki geçen hafta kardeşinizi neden aradınız?
-Hombre m: Para… felicitarlo por su cumpleaños. Oiga, se corta.|Doğum gününü… kutlamak için. Alo, hat kesiliyor.
+Hombre m2: Para… felicitarlo por su cumpleaños. Oiga, se corta.|Doğum gününü… kutlamak için. Alo, hat kesiliyor.
 Kerem m: Las sillas son rojas y don Vicente nació en agosto.|Koltuklar kırmızı, don Vicente de ağustosta doğdu.
 Presentadora f2: Ha colgado. Amigos, ¡una mentira en directo! ¿Está enfadado, Kerem?|Kapattı. Dostlar, canlı yayında yalan! Kızgın mısınız Kerem?
 Kerem m: No. Si el verdadero Salvador nos oye, quiero decirle algo: su hermano dijo su nombre en el hospital.|Hayır. Gerçek Salvador bizi duyuyorsa ona bir şey söylemek istiyorum: kardeşi hastanede onun adını söyledi.
