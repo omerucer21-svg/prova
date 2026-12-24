@@ -13,7 +13,7 @@ window.PROVA_SUPABASE = window.PROVA_SUPABASE || {
    mail: gönderim başarısız olursa çıkan "E-posta ile gönder" bağlantısının adresi (herkes görebilir; boşsa bağlantı çıkmaz).
    key boşsa balon görünmez. */
 window.PROVA_FEEDBACK = window.PROVA_FEEDBACK || {
-  key: "f4bcadc7-fc53-4bb1-9ed2-a8b9b7ace1a6",
+  key: "9592b737-caec-4f9f-aa70-c76258e8a5b9",
   mail: "info@provaday.com"
 };
 
