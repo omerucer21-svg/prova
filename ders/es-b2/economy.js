@@ -1,0 +1,88 @@
+K({k:"economy",name:"Ekonomi ve ticaret",story:"Paco'ya dairesi için iki yüz kırk bin avro teklif ediliyor. Çatısı akıyor, emekli maaşı yetmiyor, adı da kirlendi. Bu arada Noa yöneticinin defterlerinde küçük bir şirket buluyor: Ribera Tesisat. Her cuma ödeme alıyor, faturada hep aynı kelime: “mantenimiento”. Bu konuda parayı, yatırımı ve “-seydim, … -rdım” ile pişmanlığı öğreneceksin.",
+can:["Bir hesap dökümünden ve bir ekonomi yazısından sonuç çıkarırsın.","Zor bir para kararı üzerine konuşmayı izlersin.","Geçmişte verdiğin bir kararı tartarsın.","Bir harcamayı ya da yatırımı gerekçelendiren bir yazı yazarsın."],
+w:`Para nereye gidiyor?|Bir sütun gelir, üç sütun gider.
+la inversión|yatırım|La inversión se recupera en ocho años.|Yatırım sekiz yılda geri dönüyor.
+invertir|yatırım yapmak|Prefieren invertir en ladrillo.|Tuğlaya, yani mülke yatırım yapmayı yeğliyorlar.
+el beneficio|kâr; yarar|El beneficio se reparte entre tres.|Kâr üçe bölünüyor.
+la pérdida|kayıp, zarar|Fue una pérdida enorme para el barrio.|Mahalle için çok büyük bir kayıptı.
+rentable|kârlı|Un piso vacío también puede ser rentable.|Boş bir daire de kârlı olabilir.
+el presupuesto|bütçe; fiyat teklifi|El presupuesto no incluye las tuberías.|Bütçeye borular dâhil değil.
+financiar|finanse etmek|¿Quién va a financiar la obra?|İnşaatı kim finanse edecek?
+la subvención|devlet desteği|Pidieron una subvención para el tejado.|Çatı için devlet desteği istediler.
+abaratar|ucuzlatmak|Quieren abaratar los costes a cualquier precio.|Maliyeti her ne pahasına olursa olsun ucuzlatmak istiyorlar.
+
+Şirketler|Üç şirket, tek posta kutusu.
+el socio|ortak; üye|El socio principal vive en Luxemburgo.|Ana ortak Lüksemburg'da yaşıyor.
+el accionista|hissedar|Cada accionista recibió una carta.|Her hissedar bir mektup aldı.
+la acción|hisse; eylem|Cada acción vale la mitad que en enero.|Her hisse ocaktakinin yarısı ediyor.
+la bolsa|borsa; torba|La empresa cotiza en bolsa desde 2020.|Şirket 2020'den beri borsada.
+la competencia|rekabet; yetkinlik|La competencia bajó los precios.|Rakipler fiyatı düşürdü.
+la mercancía|mal, ürün|La mercancía está retenida en el puerto.|Mal limanda bekletiliyor.
+la exportación|ihracat|Viven de la exportación de naranjas.|Portakal ihracatıyla geçiniyorlar.
+la oferta y la demanda|arz ve talep|No todo es la oferta y la demanda.|Her şey arz ve talep değil.
+quebrar|iflas etmek|El banco estuvo a punto de quebrar.|Banka iflasın eşiğine geldi.
+
+Risk|Paco pencereden limana bakıyor. Hesap makinesi pilsiz.
+la crisis|kriz|La crisis de 2008 vació media calle.|2008 krizi sokağın yarısını boşalttı.
+la inflación|enflasyon|Con la inflación, la pensión se queda corta.|Enflasyonla emekli maaşı yetmiyor.
+el crecimiento|büyüme|El crecimiento no llegó a todos.|Büyüme herkese ulaşmadı.
+creciente|artan|Hay una preocupación creciente por los alquileres.|Kiralar konusunda artan bir kaygı var.
+la hipoteca|konut kredisi|Terminó de pagar la hipoteca en 2011.|Konut kredisini 2011'de bitirdi.
+el interés|faiz; ilgi|El interés subió dos puntos.|Faiz iki puan yükseldi.
+arriesgado|riskli|Es un negocio demasiado arriesgado.|Fazla riskli bir iş.
+arriesgarse|riske girmek|A su edad no quiere arriesgarse.|Bu yaşta riske girmek istemiyor.
+alcanzar|ulaşmak|El precio va a alcanzar los tres mil euros por metro.|Fiyat metrekarede üç bin avroya ulaşacak.`,
+g:{title:"Si lo hubiera sabido ve debería haber",scene:"Paco kırk yıllık hayatını “-seydim” ile hesaplıyor.",rules:[
+{h:"-seydi, … -rdi: si hubiera vendido, habría …",p:"Artık değişmeyecek bir geçmişi başka türlü hayal etmek için si + hubiera + geçmiş hâl, sonuç habría + geçmiş hâl (hubiera da olur): Si hubiera vendido, habría ganado mucho. Koşul geçmişte, sonuç bugünse karışık kurulur: Si hubiera vendido, ahora viviría en otro sitio. Hubiera, hubieras, hubiera, hubiéramos, hubierais, hubieran.",t:[["Si me lo hubieras dicho, te habría ayudado.","Bana söyleseydin sana yardım ederdim."],["Si no hubiera llovido, habríamos salido.","Yağmur yağmasaydı çıkardık."],["Si hubiera estudiado, hoy sería médico.","Okusaydım bugün doktor olurdum."],["¿Qué habrías hecho tú?","Sen olsan ne yapardın?"]],ex:[["Si hubiéramos mirado las facturas antes, lo habríamos visto.","Faturalara daha önce baksaydık görürdük."],["Si Paco hubiera firmado, ahora no tendría vecinos.","Paco imzalasaydı şimdi komşusu olmazdı."]],
+gaps:[["Si ___ comprado esas acciones, hoy sería rica.","hubiera",["habría","había"],"O hisseleri alsaydım bugün zengin olurdum.","si + hubiera + geçmiş hâl."],["Si me hubieras avisado, ___ venido antes.","habría",["había","haya"],"Haber verseydin daha erken gelirdim.","Sonuç: habría + geçmiş hâl."],["Si no hubieran invertido tanto, la empresa no habría ___.","quebrado",["quebrada","quebrar"],"Bu kadar yatırım yapmasalardı şirket iflas etmezdi.","Geçmiş hâl değişmez: quebrado."],["Si hubiera aceptado aquel trabajo, ahora ___ en Berlín.","viviría",["habría vivido","viviera"],"O işi kabul etseydim şimdi Berlin'de yaşardım.","Koşul geçmiş, sonuç bugün: viviría."],["¿Qué habrías hecho si te lo ___ ofrecido a ti?","hubieran",["habrían","han"],"Bunu sana teklif etselerdi ne yapardın?","si + hubieran."]]},
+{h:"-meliydi, -ebilirdi: debería haber, podría haber",p:"Geçmişe dönük sitem ya da pişmanlık: debería / tendría que + haber + geçmiş hâl “-meliydi”, podría + haber + geçmiş hâl “-ebilirdi”: Deberías haber preguntado. Podríamos haber vendido. Konuşmada debí haber, pude haber de duyulur. No debería haber … “-memeliydi”.",t:[["Debería haber leído la letra pequeña.","Küçük yazıyı okumalıydım."],["Podrías haber llamado.","Arayabilirdin."],["No deberían haber firmado.","İmzalamamalıydılar."],["Tendríamos que haber ahorrado.","Para biriktirmeliydik."]],ex:[["El administrador debería haber enseñado las cuentas.","Yönetici hesapları göstermeliydi."],["Podría haber sido peor.","Daha kötüsü olabilirdi."]],
+gaps:[["No funcionó. Deberíamos ___ pedido otro presupuesto.","haber",["hemos","a haber"],"Olmadı. Başka bir fiyat teklifi istemeliydik.","deberíamos + haber + geçmiş hâl."],["¡Qué susto! ___ haberme avisado.","Podrías",["Pudieras de","Puedes a"],"Ne korktum! Haber verebilirdin.","Sitem: podrías haber."],["No deberías haberlo ___ sin leer.","firmado",["firmar","firmando"],"Okumadan imzalamamalıydın.","haber + geçmiş hâl."],["Tendría ___ haber invertido en su propio tejado.","que",["de","a"],"Kendi çatısına yatırım yapmalıydı.","tener que: tendría que haber."]]}]},
+c:{title:"Keşke hesabı",scene:"Balkonda iki bardak anason, bir tapu.",b:`Si hubiera vendido, ahora viviría solo.|Satsaydım şimdi yalnız yaşardım.
+Deberíamos haber revisado las cuentas antes.|Hesapları daha önce gözden geçirmeliydik.
+Con la inflación, la pensión no alcanza.|Enflasyonla emekli maaşı yetmiyor.
+Si lo hubieras sabido, ¿habrías invertido?|Bilseydin yatırım yapar mıydın?
+Podrían haber financiado un tejado nuevo.|Yeni bir çatıyı finanse edebilirlerdi.
+El socio principal nunca se arriesga.|Ana ortak hiç riske girmez.`,y:`Bilseydim gelirdim.|Si lo hubiera sabido, habría venido.;Si lo hubiera sabido, habría ido.;Si lo hubiera sabido, hubiera venido.|si + hubiera, habría
+Bana sormalıydın.|Deberías haberme preguntado.;Me deberías haber preguntado.;Tendrías que haberme preguntado.|deberías haber
+Daha kötüsü olabilirdi.|Podría haber sido peor.;Habría podido ser peor.|podría haber
+Evi satsaydık şimdi pişman olurduk.|Si hubiéramos vendido la casa, ahora nos arrepentiríamos.;Si hubiéramos vendido la casa, ahora estaríamos arrepentidos.|karışık koşul`},
+r:{title:"Mantenimiento",scene:"Noa'nın masası: binanın üç yıllık hesapları, bir termos ve bir cetvel.",intro:"Noa'nın raporunu oku. Rakamlar neyi gösteriyor, neyi henüz göstermiyor?",gloss:"cuentas=hesaplar;fontanería=tesisat işi;factura=fatura;cuota=aidat payı;hoja=sayfa;tornillo=vida",text:["Informe para los vecinos del número nueve. Redactado por Noa Vidal, estudiante de último curso de Derecho, sin garantía y con mucho café.","1. Lo que gasta el edificio. Entre 2025 y agosto de 2028, el mantenimiento costaba unos 210 euros al mes. Desde septiembre cuesta 3.600. Cualquiera diría: claro, hay fugas. Pero fíjense en las fechas. Las facturas de Fontanería Ribera llevan la fecha del viernes. Las fugas aparecen el lunes. Si alguien paga la reparación tres días antes de la avería, o es adivino o no es fontanero.","2. Quién es Ribera. Una empresa creada en agosto, sin empleados, sin furgoneta y sin competencia. Tiene un único socio y el mismo buzón que otras dos sociedades. Una de ellas pertenece en un sesenta por ciento a Levante Living. No es ilegal tener buzones.","3. Quién autoriza los pagos. El administrador, Andrés Miravet, con su firma. Deberíamos haber pedido las cuentas hace años: la ley nos da ese derecho y nunca lo usamos, porque Andrés “es de confianza”. Lo es desde 1991.","4. Quién gana. En julio, un piso del nueve valía unos 240.000 euros. Ahora ofrecen 150.000, “por el estado del inmueble”. Si se marcharan todos, el fondo ahorraría casi un millón. Hasta una fuga puede ser una inversión rentable.","5. Lo que no sé. No sé quién entra en los pisos. No sé si Andrés lo hace por dinero, por miedo o por otra cosa. Un número dice cuánto. Nunca dice por qué."],qs:`Tarihlerde tuhaf olan ne?|Se paga antes de que ocurra el daño.|Faltan las facturas de septiembre.;Las reparaciones se hacen siempre de noche.|Si alguien paga la reparación tres días antes de la avería, o es adivino o no es fontanero.
+Ribera hakkında ne ortaya çıkıyor?|Está ligada al comprador.|Es una empresa con mucha experiencia.;Ha quebrado hace poco.|Una de ellas pertenece en un sesenta por ciento a Levante Living.
+Komşular neyi ihmal etmiş?|Revisar lo que firmaba Andrés|Pagar las cuotas;Contratar un seguro|la ley nos da ese derecho y nunca lo usamos
+Sızıntı kimin için kârlı?|Para quien quiere comprar barato|Para los fontaneros que viven en el barrio;Para los fontaneros del barrio|Si se marcharan todos, el fondo ahorraría casi un millón.
+Rapor neden “bilmiyorum” ile bitiyor?|Distingue los datos de los motivos.|Noa quiere abandonar el caso.;Los números son falsos.|Un número dice cuánto. Nunca dice por qué.`},
+l:{title:"Doscientos cuarenta mil",scene:"Paco'nun balkonu. Alt katta Capitán bir şarkı mırıldanıyor.",lines:`Paco m2: Doscientos cuarenta mil. En julio. Y dije que no, por chulo.|İki yüz kırk bin. Temmuzda. Ben de hayır dedim, caka olsun diye.
+Kerem m: ¿Y ahora?|Ya şimdi?
+Paco m2: Ahora, ciento cincuenta. Y el jueves serán ciento cuarenta. Si hubiera firmado, estaría en un balcón con vistas al mar.|Şimdi yüz elli. Perşembeye yüz kırk olur. İmzalasaydım deniz manzaralı bir balkonda olurdum.
+Kerem m: Ya estás en un balcón con vistas al mar.|Zaten deniz manzaralı bir balkondasın.
+Paco m2: Con goteras. Mi hija dice que debería haber pensado en ella.|Akan bir balkonda. Kızım onu düşünmem gerektiğini söylüyor.
+Kerem m: ¿Y qué te dice Andrés?|Andrés ne diyor sana?
+Paco m2: Que venda. Que me lo dice como amigo. Fuimos juntos al colegio, ¿sabes? Yo le daba mi bocadillo.|Sat diyor. Dostça söylüyorum diyor. Birlikte okula gittik, biliyor musun? Ona sandviçimi verirdim.
+Kerem m: ¿Has visto el informe de Noa?|Noa'nın raporunu gördün mü?
+Paco m2: Lo he visto. Los números no conocen a la gente.|Gördüm. Sayılar insanı tanımaz.
+Kerem m: No. Pero la firma es suya, Paco.|Tanımaz. Ama imza onun Paco.
+Paco m2: Podría haber una explicación.|Bir açıklaması olabilir.
+Kerem m: Entonces habrá que preguntársela.|O zaman ona sormak gerekecek.`,qs:`Paco temmuzda neden reddetmiş?|Por orgullo|Por consejo de Andrés;Por falta de papeles|0
+Kerem'in balkon sözü ne anlatıyor?|Ya tiene lo que desea.|Debe reparar el balcón.;Es mejor vender rápido.|3
+Andrés Paco'nun nesi?|Un amigo de la infancia|Su cuñado;Su abogado|6
+Paco raporu neden kabul etmek istemiyor?|Le duele desconfiar de Andrés.|Cree que Noa se ha equivocado al sumar.;Noa se ha equivocado antes.|8
+Kerem ne öneriyor?|Hablar con Andrés|Ir a la policía hoy mismo;Aceptar la oferta|11`},
+s:{title:"Keşke satsaydım",scene:"Arkadaşın yıllar önce kaçırdığı bir fırsatı anlatıyor.",rep:`Si lo hubiera comprado, hoy sería rico.|Onu alsaydım bugün zengin olurdum.
+Deberías haberlo pensado mejor.|Bunu daha iyi düşünmeliydin.
+Era una inversión demasiado arriesgada.|Fazla riskli bir yatırımdı.
+Podrías haber perdido todos los ahorros.|Bütün birikimini kaybedebilirdin.
+Al final, no todo es rentable.|Sonuçta her şey kârlı değil.`,me:"Sen",other:"Iván",g:"m",role:`En 2012 un amigo me ofreció ser socio de su empresa. Dije que no.|¿Y qué pasó con la empresa?|Şirkete ne olduğunu sor.
+Ahora vale cuatro millones. ¡Cuatro!|Bueno, también podría haber quebrado.|İflas da edebileceğini söyle.
+Si hubiera invertido mil euros…|Si hubieras invertido, no habrías viajado a Japón.|Yatırım yapsaydı Japonya'ya gidemeyeceğini söyle.
+Es verdad. Aquel viaje fue increíble.|¿Lo ves? No deberías arrepentirte.|Gördün mü de, pişman olmaması gerektiğini söyle.
+¿Y tú, de qué te arrepientes?|Debería haber aprendido a tocar la guitarra.|Gitar çalmayı öğrenmen gerektiğini söyle.`,own:["Parayla ilgili iyi ya da kötü bir kararını anlat. Yaklaşık 1,5 dakika:",["Durum neydi, ne kadar söz konusuydu","Ne karar verdin, neden","Başka türlü olsaydı (si hubiera …, habría …)","Yapman gereken (debería haber …)","Bugün para hakkında ne düşünüyorsun"],["Hace unos años …","Tenía dos opciones: …","Si hubiera …, habría …","Debería haber …","Hoy creo que …"],"Hace unos años heredé seis mil euros de una tía a la que apenas conocía. Tenía dos opciones: invertirlos o arreglar los dientes. Mi cuñado, que lee mucho sobre bolsa, me aconsejó que comprara acciones de una empresa de patinetes. Elegí los dientes. Si hubiera seguido su consejo, habría perdido casi todo, porque la empresa quebró en ocho meses. Mi cuñado sigue sin sonreír en las fotos; yo, en cambio, sonrío mucho. Eso sí, debería haber preguntado antes quién era aquella tía. Después me enteré de que había tenido un puesto de flores durante cuarenta años. Hoy creo que el dinero cuenta historias, pero casi siempre las cuenta tarde."]},
+y:{title:"Nereye yatırım?",scene:"Bina yönetiminin on iki bin avrosu var. Çatı mı, asansör mü, avlu mu?",task:"Bir harcama önerisini gerekçelendiren bir yazı yaz. En az 9 cümle, 120 kelime civarı.",points:["Durum ve bütçe","Önerin ve yararı","Riskler","Geçmişte yapılması gereken (deberíamos haber … / si hubiéramos …)","Başka bir seçeneğe cevabın","Sonuç ve bir soru"],starts:["Queridos vecinos:","Disponemos de un presupuesto de …","Propongo que …","Si hubiéramos …, habríamos …","Es cierto que …"],must:[["hubi(era|eras|éramos|eran|ese|esen) [a-zé]+|(deber|podr|tendr)[ií]a[a-z]* (que )?haber","Geçmişe dönük bir koşul ya da sitem kurdun"],["presupuesto|inversi[oó]n|invertir|euros|coste|gasto|beneficio","Paradan somut söz ettin"],["propongo|propuesta|sugiero|recomiendo","Önerini adlandırdın"]],sample:"Queridos vecinos:\n\nDisponemos de un presupuesto de 12.000 euros y de tres problemas. Propongo que lo invirtamos en el tejado.\n\nSé que no es la opción más atractiva. Nadie hace fotos de un tejado. Sin embargo, el agua ya ha llegado al quinto piso y, si no hacemos nada, llegará al cuarto antes de Navidad. Deberíamos haber cambiado las tejas en 2019, cuando costaba la mitad. Si lo hubiéramos hecho, hoy estaríamos discutiendo el color del ascensor.\n\nEs cierto que el ascensor es más urgente para doña Pilar. Por eso he pedido información sobre una subvención municipal que podría financiar hasta el sesenta por ciento. Los plazos terminan el 30 de noviembre.\n\nEl patio puede esperar; las plantas tienen más paciencia que nosotros. ¿Os parece bien que lo votemos el jueves?\n\nUn saludo,\nSelin, 2.º B"},
+t:{scene:"Paco teklif mektubunu dörde katlayıp sallanan masanın altına koyuyor. Masa artık sallanmıyor.",r:`Los beneficios de la compañía crecieron un 40 %. La plantilla, un 0. Preguntado por la diferencia, el director habló de “eficiencia”. Un empleado, de “sábados”.|Metin neyi eleştiriyor?|El beneficio sale del esfuerzo extra.|La empresa contrata demasiado.;El director trabaja los sábados.
+Si mis abuelos no hubieran cambiado el burro por aquella tierra seca, hoy no tendríamos ni la bodega ni las discusiones por la bodega.|Bugün ailenin durumu ne?|Tiene un negocio y conflictos.|Ha perdido la tierra.;Vende animales.
+La inflación explicada por mi frutero: “Antes te llevabas la bolsa llena y la cartera vacía. Ahora, las dos vacías”.|Manav ne anlatıyor?|Con el mismo dinero se compra menos.|La gente roba fruta.;Ya no hay bolsas.`,l:`f: ¿Por qué no vendiste cuando estaba alto? ~m: Porque pensé que subiría más. ~f: Eso pensaron todos.|Adam ne yapmalıydı?|Vender antes|Comprar más;Esperar un año
+m2: Deberías haber pedido una factura. ~f2: La pedí. Me hizo un dibujo.|Tesisatçı hakkında ne anlıyoruz?|No es muy serio|Es muy caro;Es un gran artista
+f: Si hubiéramos comprado el piso en 2015… ~m2: Ahora estaríamos pagándolo. ~f: Pero estaríamos dentro.|Kadın neye üzülüyor?|A no tener casa propia|A tener una hipoteca;A haberse mudado`,y:`Bana söyleseydin sana yardım ederdim.|Si me lo hubieras dicho, te habría ayudado.;Si me lo hubieras dicho, te hubiera ayudado.
+Küçük yazıyı okumalıydık.|Deberíamos haber leído la letra pequeña.;Tendríamos que haber leído la letra pequeña.
+Çok riskli bir yatırım.|Es una inversión muy arriesgada.`,s:`Bilseydin gelmeyeceğini söyle.|Si lo hubiera sabido, no habría venido.;Si lo hubiera sabido, no hubiera venido.
+Arayabileceğini, neden aramadığını sitemle söyle.|Podrías haber llamado.;Podrías haberme llamado.
+Yatırımın kârlı olmadığını söyle.|La inversión no es rentable.;No es una inversión rentable.`}});
