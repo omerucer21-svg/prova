@@ -7,7 +7,7 @@
   var ACC = window.PROVA_ACC = {
     enabled: !!(CFG.url && CFG.anonKey) || !!window.PROVA_SB_MOCK,
     providers: CFG.providers || ["google"],
-    status: "off", user: null, error: null, lastSync: null, dirty: false, isAdmin: false
+    status: "off", user: null, error: null, lastSync: null, dirty: false
   };
   var sb = null, timer = null, busy = false, lastProfile = "", stamp = null, listeners = []; /* stamp: hesaptaki kopyanın bu sekmenin bildiği son updated_at değeri */
   function emit() { listeners.forEach(function (f) { try { f(ACC); } catch (e) {} }); }
@@ -47,7 +47,7 @@
     var same = (u && u.id) === (ACC.user && ACC.user.id);
     if (same && ACC.status !== "loading") return Promise.resolve();
     ACC.user = u; stamp = null; ACC.member = undefined;
-    if (!u) { ACC.status = "out"; ACC.isAdmin = false; lastProfile = ""; cleanUrl(); emit(); return Promise.resolve(); }
+    if (!u) { ACC.status = "out"; lastProfile = ""; cleanUrl(); emit(); return Promise.resolve(); }
     ACC.status = "syncing"; emit();
     return pullAndMerge().then(function () {
       ACC.status = "in"; ACC.error = null;
@@ -57,7 +57,7 @@
       cleanUrl(); emit();
       var next = null; try { next = sessionStorage.getItem("prova.afterLogin"); sessionStorage.removeItem("prova.afterLogin"); } catch (e) {}
       if (next && location.hash !== next) location.hash = next;
-      checkAdmin(); loadMember();
+      loadMember();
       return push();
     });
   }
@@ -283,15 +283,6 @@
       if (ACC.dirty && !ACC.error) ACC.schedule();
     });
   }
-  /* Site sahibi: "Gelenler" listesi. Kontrol veritabanında yapılır (prova_is_admin, prova_new_users); başkası çağırırsa hata döner. */
-  function checkAdmin() {
-    if (!sb || !ACC.user || !sb.rpc) return;
-    sb.rpc("prova_is_admin").then(function (r) { var v = !!(r && !r.error && r.data === true); if (v !== ACC.isAdmin) { ACC.isAdmin = v; emit(); } }, function () {});
-  }
-  ACC.newUsers = function (lim) {
-    if (!sb || !ACC.user || !ACC.isAdmin) return Promise.resolve(null);
-    return sb.rpc("prova_new_users", { lim: lim || 50 }).then(function (r) { if (r.error) throw r.error; return r.data || []; });
-  };
   /* Haftalık XP listesi: sadece takma ad, sıra ve XP döner. act: "" (oku), "_join" (rastgele yeni ad), "_nick" (kendi yazdığı ad: nm) */
   ACC.board = function (act, nm) {
     if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));

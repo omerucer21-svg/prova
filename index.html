@@ -730,21 +730,6 @@ th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
 /* profil: sadece dolu kutular çizilir, kalanlar satırı doldurur */
 .tiles.ptl{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}.pxp.few{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}.pxp.few .tile:first-child{grid-column:auto}#profilv .pmods{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
 @media(max-width:600px){.pxp{grid-template-columns:1fr}.pwl{grid-template-columns:1fr}.pdecks li{gap:10px}.pdecks .btn.gh{flex:1}}
-/* Gelenler: sadece site sahibi görür */
-.nustats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.nustats span{display:inline-flex;align-items:baseline;gap:6px;background:var(--fill);border-radius:999px;padding:6px 16px;font-weight:600;font-size:15px;color:var(--mut)}
-.nustats b{font-family:var(--fh);font-size:22px;color:var(--ink);line-height:1}
-.nul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
-.nul li{display:flex;flex-direction:column;gap:18px;background:var(--fill);border-radius:24px;padding:20px;min-width:0}
-.nuh{display:flex;align-items:center;gap:14px;min-width:0}.nuh .pill{align-self:flex-start;flex:none;font-size:12.5px;padding:3px 10px}.nuh .pill.hl{background:var(--hl);color:#141824}
-.nuav{position:relative;width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none;background:var(--band);color:#fff;font:700 25px var(--fh)}
-.nuav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.nul li.new .nuav{box-shadow:0 0 0 3px var(--fill),0 0 0 6px var(--hl)}
-.nux{flex:1;min-width:0;display:grid;gap:2px;line-height:1.2}.nux b{font:700 24px/1.1 var(--fh);color:var(--ink);overflow-wrap:anywhere}.nux span{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
-.nud{margin:auto 0 0;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;background:var(--win);border-radius:16px;padding:12px 16px}
-.nud dt{font-size:13px;color:var(--mut)}.nud dd{margin:0;font:700 21px/1.2 var(--fh);color:var(--ink);overflow-wrap:anywhere}.nud dd.nil{color:var(--mut);font-weight:400}
-.nut{display:flex;justify-content:space-between;gap:2px 12px;flex-wrap:wrap;margin:0;font-size:14px;color:var(--mut)}.nut b{color:var(--ink);font-weight:600}
-.nunote{font-size:14px;margin-top:12px}
 footer{margin-top:72px;padding:28px 0 36px;box-shadow:0 -1px 0 var(--line)}
 footer .w{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;align-items:center}
 footer p{font-size:15px}
@@ -859,8 +844,6 @@ html[dir=rtl] .arr svg,html[dir=rtl] svg:has(path[d^="M9 5l7 7"],path[d^="M15 5l
     </div>
     <p class="disc">Prova bağımsız bir alıştırma sitesidir. Goethe-Institut, France Éducation international, Instituto Cervantes ya da İtalyan üniversiteleriyle bağlantısı yoktur. Sorular resmi sınav materyali değildir. Gerçek seviyeni resmi örnek setlerle de ölç.</p>
   </section>
-
-  <section class="w sec0" id="gelenler" aria-labelledby="nuh" hidden></section>
 </section>
 
 <section class="view" data-view="lvl"><div class="w page" id="lvlv"></div></section>
