@@ -100,6 +100,6 @@ ${s.links ? `<h3>Resmi örnekler</h3><ul>${s.links.map(k => `<li><a href="${e(k.
 PAGES.forEach(c => { fs.mkdirSync(path.join(root, c.slug), { recursive: true }); fs.writeFileSync(path.join(root, c.slug, "index.html"), page(c)); });
 fs.writeFileSync(root + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", ...require("./ders-sayfalari.js").map(c => c.slug + "/"), ...PAGES.map(c => c.slug + "/"), "gizlilik.html"].map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${DAY}</lastmod></url>`).join("\n")}
+${["", ...require("./ders-sayfalari.js").map(c => c.slug + "/"), ...PAGES.map(c => c.slug + "/"), "team/", "gizlilik.html"].map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${DAY}</lastmod></url>`).join("\n")}
 </urlset>
 `);
