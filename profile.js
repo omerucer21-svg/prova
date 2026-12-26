@@ -4,7 +4,7 @@
 (function () {
   var DAY = 86400000, trendMod = null, flash = "", editing = false, focusOn = null;
   var P = function () { return window.PROVA; }, A = function () { return window.PROVA_ACC || { enabled: false, status: "off" }; };
-  if (window._add) window._add("en", {"İlk dersini bitirince kelime ilerlemen ve XP'n burada görünür.": "Finish your first lesson and your word progress and XP will show up here.", "%{p}": "{p}%", "{n} / {a} kelime": "{n} / {a} words", "{n} / {a} ders": "{n} / {a} lessons", "{n} / {a} konu": "{n} / {a} topics"});
+  if (window._add) window._add("en", {"İlk dersini bitirince kelime ilerlemen ve XP'n burada görünür.": "Finish your first lesson and your word progress and XP will show up here.", "%{p}": "{p}%", "{l} ilerlemesi: {v} seviyesinin yüzde {p} kadarı tamam": "{l} progress: {p} percent of level {v} done", "{v} seviyesi": "Level {v}", "İlerleme": "Progress", "{n} / {a} kelime": "{n} / {a} words", "{n} / {a} ders": "{n} / {a} lessons", "{n} / {a} konu": "{n} / {a} topics"});
   function esc(s) { return P().esc(s); }
   function dayKey(ts) { var d = new Date(ts); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
   /* Seri: deneme çözülen ya da kelime çalışılan günler */
@@ -50,6 +50,22 @@
         return pct >= pass ? "ok" : pct >= pass - 10 ? "warn" : "no";
   }
   function color(k) { return k === "ok" ? "var(--ok)" : k === "warn" ? "#a07a1c" : "var(--no)"; }
+
+  /* Hız göstergesi: kadran o dilin seviyeleri (A1–C1), ibre şu anki seviyenin içindeki yer, sayı o seviyenin yüzdesi. g = { l, v, p } */
+  function gauge(g) {
+    var X = P(), L = g && X.LANGS[g.l]; if (!L) return "";
+    var lv = Object.keys(X.DECKS).map(function (k) { return X.DECKS[k]; }).filter(function (d) { return d.lang === g.l; }).map(function (d) { return d.level; }).sort(), i = lv.indexOf(g.v); if (i < 0) return "";
+    var p = Math.max(0, Math.min(100, Math.round(+g.p || 0))), one = 240 / lv.length, at = -120 + one * (i + p / 100);
+    var pt = function (a, r) { a = a * Math.PI / 180; return (140 + r * Math.sin(a)).toFixed(1) + " " + (130 - r * Math.cos(a)).toFixed(1); };
+    var arc = function (a, b, c) { return b - a < .5 ? "" : '<path class="' + c + '" d="M' + pt(a, 92) + ' A92 92 0 0 1 ' + pt(b, 92) + '"/>'; };
+    var s = lv.map(function (v, k) { var a = -120 + one * k + 1.5, b = a + one - 3, m = pt((a + b) / 2, 118).split(" "); return arc(a, b, "gt") + arc(a, Math.min(b, at), "gf") + '<text class="gl' + (k === i ? " on" : "") + '" x="' + m[0] + '" y="' + (+m[1] + 6) + '">' + esc(v) + '</text>'; }).join("");
+    return '<div class="pgauge" role="img" aria-label="' + esc(_("{l} ilerlemesi: {v} seviyesinin yüzde {p} kadarı tamam", { l: L.name, v: g.v, p: p })) + '"><svg viewBox="0 0 280 208" aria-hidden="true">' + s
+      + '<path class="gn" transform="rotate(' + at.toFixed(1) + ' 140 130)" d="M135 130 L138.6 56 H141.4 L145 130Z"/><circle class="gn" cx="140" cy="130" r="10"/><text class="gp" x="140" y="196">' + esc(_("%{p}", { p: p })) + '</text></svg><p aria-hidden="true"><b>' + esc(L.name) + '</b> · ' + esc(_("{v} seviyesi", { v: g.v })) + '</p></div>';
+  }
+  function gaugeMine() {
+    var g = P().progNow && P().progNow();
+    return gauge(g) || '<div class="pgauge"><p class="eb">' + _("İlerleme") + '</p><button class="btn" type="button" data-act="lpickopen" data-need="kel">' + _("Dil seç") + '</button></div>';
+  }
 
   /* Kelime ve XP: seçilen dilin desteleri, XP ve zayıf (tekrar listesindeki) kelimeler */
   var IR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -192,7 +208,7 @@
       + (acc.enabled && acc.status === "out" && (acc.providers || []).length ? '<p class="plogin"><button class="btn" type="button" data-pact="signin">' + _("Google ile giriş yap") + '</button><span>' + _("Ücretsiz · ilerlemen telefonda ve bilgisayarda aynı yerden devam eder") + '</span></p>' : '')
       + (acc.status === "in" ? '<p class="plogin"><button class="btn pout" type="button" data-pact="signout">' + _("Çıkış yap") + '</button></p>' : '')
       + '<p class="psaved" role="status">' + esc(flash) + '</p>'
-      + '</div>'
+      + '</div>' + gaugeMine()
       + '<div class="pcount">' + (dl != null && dl >= 0 ? '<p class="eb">' + _("Sınava kalan") + '</p><b>' + _("{n} gün", { n: dl }) + '</b><span>' + esc(fmtDate(p.examDate + "T00:00:00", { day: "numeric", month: "long", year: "numeric" })) + '</span>'
         : '<p class="eb">' + _("Sınav tarihi") + '</p><b style="font-size:32px">' + (dl != null ? _("Tarih geçti") : _("Eklenmedi")) + '</b><button class="btn" type="button" data-pact="focusdate" style="background:#141824;color:var(--hl);justify-self:start">' + _("Tarih ekle") + '</button>') + '</div></section>';
     if (editing) h += editPanel(st, tg, name);
@@ -310,7 +326,7 @@
       + sec(_("Hesabında"), [_("Saklananlar: e-posta adresin ve Google ile girdiysen Google hesabındaki adın; profil ayarların (hedef sınav, sınav tarihi, çalışma planın, site dili); denemelerdeki cevapların, yazdığın metinler, puanların ve geçmişin."), _("Neden: Telefonda ve bilgisayarda aynı yerden devam edebilmen ve ilerlemeni profilinde görebilmen için. Hesabındaki bu verileri satmıyoruz, reklam için kullanmıyoruz, başkasıyla paylaşmıyoruz.")])
       + sec(_("Nerede"), [_("Veriler Supabase'in Frankfurt (Almanya) sunucularında tutulur. Her kullanıcı sadece kendi verisine erişebilir; bu, veritabanı kurallarıyla sağlanır.")])
       + sec(_("Haftalık XP listesi"), [_("Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar kullanıcı adını, sıranı ve haftalık XP'ni görür; gerçek adın, e-postan, resmin ve profilin görünmez. Kullanıcı adını girişte sen seçersin, profilinden değiştirebilirsin.")])
-      + sec(_("Arkadaşlar"), [_("Diğer kullanıcılar seni kullanıcı adınla arayıp ya da listeden seçip arkadaşlık isteği gönderebilir; davet linkini verdiğin kişi de seni ekleyebilir. Arkadaşların sadece kullanıcı adını, gün serini, bugün çalışıp çalışmadığını ve haftalık XP'ni görür. İstekler, arkadaşlıklar ve engellediklerin hesabında saklanır; istediğin an arkadaşlıktan çıkarabilir ya da engelleyebilirsin.")])
+      + sec(_("Arkadaşlar"), [_("Diğer kullanıcılar seni kullanıcı adınla arayıp ya da listeden seçip arkadaşlık isteği gönderebilir; davet linkini verdiğin kişi de seni ekleyebilir. Arkadaşların sadece kullanıcı adını, gün serini, bugün çalışıp çalışmadığını, haftalık XP'ni, çalıştığın dili, seviyeni ve ilerleme yüzdeni görür. İstekler, arkadaşlıklar ve engellediklerin hesabında saklanır; istediğin an arkadaşlıktan çıkarabilir ya da engelleyebilirsin.")])
       + sec(_("Hatırlatma"), [_("Bildirime izin verirsen ders bitince günlük hatırlatma açılır. Tarayıcının verdiği bildirim adresi, seçtiğin saat, saat dilimin, dilin ve siteyi son açtığın zaman hesabında saklanır; bunlar ve çalışma kayıtların (çalıştığın günler, zayıf kelime sayın) hatırlatmayı göndermek ve metnini seçmek için kullanılır. Kapatınca ya da hesabını silince silinir.")])
       + sec(_("Senin hakların"), [_("Verilerinin bir kopyasını almak ya da hesabını sildirmek için info@provaday.com adresine yaz. Hesabın silinince hesaptaki bütün verilerin kalıcı olarak silinir.")])
       + (A().status === "in" ? '<section class="sec" id="hesapsil"><h2>' + _("Hesabını sil") + '</h2><p class="lead">' + _("Hesabın, ilerlemen, puanların ve sertifikaların kalıcı olarak silinir. Geri alınamaz.") + '</p><p style="margin-top:14px"><button class="btn gh" type="button" data-pact="delacc">' + _("Hesabımı sil") + '</button></p><p class="mut" id="delmsg" role="alert"></p></section>' : "")
@@ -322,7 +338,7 @@
   }
 
   if (window._add) window._add("en", {"Hesabını sil": "Delete your account", "Hesabımı sil": "Delete my account", "Hesabın, ilerlemen, puanların ve sertifikaların kalıcı olarak silinir. Geri alınamaz.": "Your account, progress, scores and certificates are permanently deleted. This can't be undone.", "Emin misin? Her şey kalıcı olarak silinir": "Are you sure? Everything will be permanently deleted", "Hesap silinemedi, tekrar dene.": "The account couldn't be deleted. Try again."});
-  window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy, nick: nick, boardDraw: boardDraw, boardSet: boardSet };
+  window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy, nick: nick, gauge: gauge, boardDraw: boardDraw, boardSet: boardSet };
 
   if (window._add) window._add("en", {
     "Pazartesi sıfırlanır": "Resets on Monday", "Haftalık XP listesi": "Weekly XP list", "Liste şu an açılamadı.": "The list couldn't be loaded.", "Liste yükleniyor…": "Loading the list…", "Sen": "You",
@@ -332,7 +348,7 @@
     "Bu ad kullanılıyor, başka bir ad yaz.": "That nickname is taken. Try another one.", "Bu ad kullanılamaz, başka bir ad yaz.": "That name isn't allowed. Try another one.", "Ad 3-20 karakter olmalı; sadece harf, rakam, boşluk, nokta ve tire kullan.": "Use 3-20 characters: only letters, numbers, spaces, dots and hyphens.",
     "İşlem yapılamadı, tekrar dene.": "That didn't work. Try again.", "Günde en fazla {n} XP sayılır.": "Up to {n} XP counts per day.",
     "Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar kullanıcı adını, sıranı ve haftalık XP'ni görür; gerçek adın, e-postan, resmin ve profilin görünmez. Kullanıcı adını girişte sen seçersin, profilinden değiştirebilirsin.": "Everyone who signs in is added to this list automatically. Other users see your username, your rank and your weekly XP; your real name, email, picture and profile stay hidden. You choose the username when you sign in and can change it in your profile.",
-    "Arkadaşlar": "Friends", "Diğer kullanıcılar seni kullanıcı adınla arayıp ya da listeden seçip arkadaşlık isteği gönderebilir; davet linkini verdiğin kişi de seni ekleyebilir. Arkadaşların sadece kullanıcı adını, gün serini, bugün çalışıp çalışmadığını ve haftalık XP'ni görür. İstekler, arkadaşlıklar ve engellediklerin hesabında saklanır; istediğin an arkadaşlıktan çıkarabilir ya da engelleyebilirsin.": "Other users can search for your username or pick you from the list and send a friend request; anyone you give your invite link to can also add you. Your friends see only your username, your streak, whether you studied today and your weekly XP. Requests, friendships and blocks are stored in your account; you can remove or block someone at any time.",
+    "Arkadaşlar": "Friends", "Diğer kullanıcılar seni kullanıcı adınla arayıp ya da listeden seçip arkadaşlık isteği gönderebilir; davet linkini verdiğin kişi de seni ekleyebilir. Arkadaşların sadece kullanıcı adını, gün serini, bugün çalışıp çalışmadığını, haftalık XP'ni, çalıştığın dili, seviyeni ve ilerleme yüzdeni görür. İstekler, arkadaşlıklar ve engellediklerin hesabında saklanır; istediğin an arkadaşlıktan çıkarabilir ya da engelleyebilirsin.": "Other users can search for your username or pick you from the list and send a friend request; anyone you give your invite link to can also add you. Your friends see only your username, your streak, whether you studied today, your weekly XP, the language you study, your level and your progress. Requests, friendships and blocks are stored in your account; you can remove or block someone at any time.",
     "Hesap": "Account", "Hesap açma çok yakında: giriş yapınca ilerlemen hesabına kaydedilecek ve telefonda, bilgisayarda aynı yerden devam edeceksin.": "Accounts are coming very soon: once you sign in, your progress will be saved to your account so you can continue on your phone or computer.", "Şimdilik ilerlemen bu cihazda saklanıyor.": "For now your progress is stored on this device.", "Hesaplar şu an kapalı. İlerlemen bu cihazda saklanıyor.": "Accounts are off right now. Your progress is stored on this device.",
     "Hesabına bağlanılıyor…": "Connecting to your account…", "Hesap servisine şu an ulaşılamıyor. İlerlemen bu cihazda saklanmaya devam ediyor.": "The account service can't be reached right now. Your progress is still stored on this device.",
     "Tekrar dene": "Try again", "Giriş yapıldı:": "Signed in:", "Son eşitleme başarısız oldu, bağlantı gelince tekrar denenecek.": "The last sync failed; it will retry when you're back online.",

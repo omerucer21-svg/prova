@@ -1,5 +1,5 @@
 -- Prova · arkadaşlar (arkadas.js). schema.sql ve hatirlatma.sql'den sonra çalıştırılır; tekrar çalıştırmak güvenlidir.
--- Arkadaş sadece kullanıcı adını, gün serisini ve haftalık XP'yi görür. Tablolara doğrudan erişim yoktur, hesap kimliği dışarı verilmez.
+-- Arkadaş sadece kullanıcı adını, gün serisini, haftalık XP'yi ve çalışılan dil/seviye/yüzdeyi görür. Tablolara doğrudan erişim yoktur, hesap kimliği dışarı verilmez.
 create table if not exists public.friendships (
   a uuid not null references auth.users (id) on delete cascade,
   b uuid not null references auth.users (id) on delete cascade,
@@ -43,6 +43,14 @@ returns text language sql stable set search_path = '' as $$
     from public.friendships f where f.a = least(me, o) and f.b = greatest(me, o)), '') end;
 $$;
 
+-- Profil göstergesi: sitenin user_state.data.prog alanına yazdığı dil, seviye, yüzde; biçimi bozuksa boş döner
+create or replace function public.prova_prog(d jsonb)
+returns jsonb language sql immutable set search_path = '' as $$
+  select case when d #>> '{prog,l}' ~ '^[a-z]{2}$' and d #>> '{prog,v}' ~ '^[ABC][12]$' and d #>> '{prog,p}' ~ '^(100|[0-9]{1,2})$'
+    then jsonb_build_object('l', d #>> '{prog,l}', 'v', d #>> '{prog,v}', 'p', (d #>> '{prog,p}')::integer) end;
+$$;
+revoke all on function public.prova_prog(jsonb) from public, anon, authenticated;
+
 create or replace function public.prova_friends()
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
@@ -66,6 +74,7 @@ begin
     'me', jsonb_build_object('nick', (select coalesce(to_jsonb(m.nick), jsonb_build_array(m.a, m.b, m.n)) from public.board_members m where m.user_id = me),
       'xp', public.prova_week_xp((select s.data from public.user_state s where s.user_id = me), wk), 'run', public.prova_run(mine), 'today', t = any (mine)),
     'list', coalesce((select jsonb_agg(jsonb_build_object('h', k.h, 'nick', k.nick, 'xp', k.xp, 'run', public.prova_run(k.ds), 'today', t = any (k.ds),
+        'prog', public.prova_prog((select s.data from public.user_state s where s.user_id = k.uid)),
         -- ortak seri: arkadaş olunan günden beri ikisinin de çalıştığı günler
         'both', public.prova_run(array(select d from unnest(k.ds) d where d = any (mine) and d >= k.since))) order by k.xp desc, k.created_at) from k), '[]'::jsonb),
     'in', coalesce((select jsonb_agg(jsonb_build_object('h', f.h, 'nick', f.nick) order by f.created_at desc) from f where f.status = 'wait' and f.asked_by <> me), '[]'::jsonb),
