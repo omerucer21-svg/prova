@@ -112,7 +112,7 @@
   }
   function box() { if (!on() || !A.friend) return ""; load(); return '<section class="pboard frb" id="pfr" aria-labelledby="frh">' + inner() + '</section>'; }
 
-  /* Üyenin profili: karakter, ad, dil göstergesi ve başarılar; sıfır olan kutu çizilmez. Gerçek ad, fotoğraf ve sınav tarihi sunucudan hiç gelmez */
+  /* Üyenin profili: karakter, ad, dil göstergesi ve başarılar; sıfır olan kutu çizilmez. Gerçek ad, Google fotoğrafı ve sınav tarihi sunucudan hiç gelmez */
   var IX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var ICE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 14 7 22l5-2.8L17 22l-1.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
   function act() { var el = dlg && dlg.querySelector(".fract"); if (!el) return; var foc = el.contains(document.activeElement); el.innerHTML = btn(dlg.dataset.h, dlg.nick); if (foc && !el.querySelector("button")) dlg.querySelector(".frx").focus(); }
@@ -120,7 +120,7 @@
     var L = window.PROVA.LANGS, f = F.d && F.d.list.find(function (y) { return y.h === x.h; });
     var st = [[x.total, _("Toplam XP")], [x.xp, _("Haftalık XP")], [x.run, _("Gün serisi")], [x.les, _("Biten ders")], [x.top, _("Geçilen test")]].filter(function (y) { return y[0] > 0; }), ct = x.cert.filter(function (c) { return L[c.l]; });
     var sub = [x.rank ? _("Bu hafta {n}. sırada", { n: num(x.rank) }) : _("Bu hafta henüz XP kazanmadı"), f ? (f.today ? _("bugün çalıştı") : _("bugün henüz çalışmadı")) : ""].filter(Boolean).join(" · ");
-    return window.PROVA_PROFILE.face(nick(x.nick), x.av).replace('class="pbav"', 'class="pav"') + '<div class="frh"><h2 id="uadh">' + nm(x.nick) + '</h2><p>' + sub + '</p></div><div class="fract"></div><p class="frer" role="alert"></p>' + (x.prog ? window.PROVA_PROFILE.gauge(x.prog) : L[x.lang] ? '<p class="pchips"><span class="pill">' + esc(L[x.lang].name) + '</span></p>' : '')
+    return window.PROVA_PROFILE.face(nick(x.nick), x.av, x.h, x.ph).replace('class="pbav"', 'class="pav"') + '<div class="frh"><h2 id="uadh">' + nm(x.nick) + '</h2><p>' + sub + '</p></div><div class="fract"></div><p class="frer" role="alert"></p>' + (x.prog ? window.PROVA_PROFILE.gauge(x.prog) : L[x.lang] ? '<p class="pchips"><span class="pill">' + esc(L[x.lang].name) + '</span></p>' : '')
       + '<div class="fra"><h3>' + _("Başarıları") + '</h3>' + (ct.length ? '<ul class="frct">' + ct.map(function (c) { return '<li>' + ICE + _("{l} {v} sertifikası", { l: esc(L[c.l].name), v: esc(c.v) }) + '</li>'; }).join("") + '</ul>' : '')
       + (st.length ? '<dl class="frst">' + st.map(function (y) { return '<div><dt>' + y[1] + '</dt><dd>' + num(y[0]) + '</dd></div>'; }).join("") + '</dl>' : ct.length ? '' : '<p>' + _("İlk başarısı yolda.") + '</p>') + '</div>';
   }
@@ -130,7 +130,7 @@
     d.dataset.h = h;
     d.addEventListener("close", function () { if (dlg === d) { shut(); var b = document.querySelector((sid ? '#' + sid + ' ' : '') + '[data-fr=prof][data-h="' + h + '"]'); if (b) b.focus({ preventScroll: true }); } });
     d.addEventListener("click", function (e) { if (e.target === d || e.target.closest(".frx")) d.close(); });
-    A.friend("_profile", { p_h: h }).then(function (x) { if (dlg !== d) return; d.nick = x.nick; bd.innerHTML = profBody(x); act(); }, function (e) {
+    A.friend("_profile", { p_h: h }).then(function (x) { if (dlg !== d) return; d.nick = x.nick; bd.innerHTML = profBody(x); act(); if (window.PROVA_PH) window.PROVA_PH.scan(d); }, function (e) {
       if (dlg === d) bd.innerHTML = '<p id="uadh" role="alert">' + _("Profil şu an açılamadı.") + '</p>'; });
   }
   function share() {

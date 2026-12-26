@@ -181,7 +181,7 @@ begin
   select s.data into d from public.user_state s where s.user_id = m.user_id;
   k := case when jsonb_typeof(d #> '{kel,decks}') = 'object' then d #> '{kel,decks}' else '{}'::jsonb end;
   w := public.prova_week_xp(d, wk);
-  return jsonb_build_object('h', m.h, 'nick', coalesce(to_jsonb(m.nick), jsonb_build_array(m.a, m.b, m.n)), 'av', public.prova_av(d),
+  return jsonb_build_object('h', m.h, 'nick', coalesce(to_jsonb(m.nick), jsonb_build_array(m.a, m.b, m.n)), 'av', public.prova_av(d), 'ph', public.prova_photo_v(m.user_id),
     'prog', public.prova_prog(d), 'lang', case when d #>> '{study,lang}' ~ '^[a-z]{2}$' then d #>> '{study,lang}' end, 'xp', w, 'run', public.prova_run(public.prova_days(m.user_id)),
     'rank', case when w > 0 then 1 + (select count(*) from public.board_members b join public.user_state s on s.user_id = b.user_id where public.prova_week_xp(s.data, wk) > w) end,
     'total', case when jsonb_typeof(d #> '{xp,total}') = 'number' then least(greatest((d #>> '{xp,total}')::numeric, 0), 99999999)::integer else 0 end,

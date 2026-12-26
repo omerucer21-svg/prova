@@ -226,7 +226,7 @@ begin
     'rank', (select r.rk from r where r.user_id = me),
     'count', (select count(*) from r where r.xp > 0),
     'all', (select count(*) from r),
-    'top', coalesce((select jsonb_agg(jsonb_build_object('r', r.rk, 'nick', coalesce(to_jsonb(r.nick), jsonb_build_array(r.a, r.b, r.n)), 'xp', r.xp, 'me', r.user_id = me, 'h', r.h, 'av', r.av) order by r.pos) from r where r.pos <= 1000), '[]'::jsonb),
+    'top', coalesce((select jsonb_agg(jsonb_build_object('r', r.rk, 'nick', coalesce(to_jsonb(r.nick), jsonb_build_array(r.a, r.b, r.n)), 'xp', r.xp, 'me', r.user_id = me, 'h', r.h, 'av', r.av, 'ph', public.prova_photo_v(r.user_id)) order by r.pos) from r where r.pos <= 1000), '[]'::jsonb),
     'champ', (select jsonb_build_object('nick', coalesce(to_jsonb(m.nick), jsonb_build_array(m.a, m.b, m.n)), 'xp', m.prev, 'me', m.user_id = me) from m
               where m.prev > 0 and (m.joined_at at time zone 'Europe/Istanbul')::date < wk order by m.prev desc, m.joined_at limit 1)
   ) into res;

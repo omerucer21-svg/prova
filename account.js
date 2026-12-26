@@ -302,6 +302,11 @@
     if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
     return sb.rpc("prova_friend" + f, args).then(function (r) { if (r.error) throw r.error; return r.data; });
   };
+  /* Profil fotoğrafı (foto.js, supabase/foto.sql): f "_save" | "_mine" | "s" (üyelerinki) */
+  ACC.photo = function (f, args) {
+    if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
+    return sb.rpc("prova_photo" + f, args).then(function (r) { if (r.error) throw r.error; return r.data; });
+  };
   /* Günlük hatırlatma (hatirlat.js): act "key" | "save" | "off" */
   ACC.push = function (act, args) {
     if (!sb || !ACC.user) return Promise.reject(new Error("signed out"));
@@ -360,7 +365,7 @@
     }).then(function () {
       ACC.user = null; ACC.status = "out"; lastProfile = "";
       /* cihazdaki kopya da silinir; yoksa yeniden girişte geri yüklenirdi */
-      try { ["b1prova.v1", "prova.ders", "prova.auth"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+      try { ["b1prova.v1", "prova.ders", "prova.auth", "prova.foto"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
       return true;
     })
       .catch(function (e) { ACC.error = msg(e); emit(); return false; });

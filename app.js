@@ -1064,7 +1064,7 @@ function yRev(d) {
 }
 function kRight(d) {
   const p = st.profile || {}, A = window.PROVA_ACC, m = (A && A.user && A.user.user_metadata) || {}, name = p.name || m.full_name || m.name || "";
-  const photo = ["a1", "a2", "a3", "a4", "a5"].includes(p.avatar) ? "img/av/" + p.avatar + ".jpg" : p.avatar === "google" ? (m.avatar_url || m.picture || "") : "";
+  const photo = ["a1", "a2", "a3", "a4", "a5"].includes(p.avatar) ? "img/av/" + p.avatar + ".jpg" : p.avatar === "google" ? (m.avatar_url || m.picture || "") : p.avatar === "photo" ? (window.PROVA_PH && window.PROVA_PH.mine()) || "" : "";
   const ini = (name.trim().split(/\s+/).filter(Boolean).map(w => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join("") || "?").toUpperCase();
   const S2 = kStats(d), pos = kPos(d), known = deckProg(d).known, sk = kStreak(), L = LANGS[d.lang];
   const rev = kRevIds(d), shown = KV.revAll ? rev : rev.slice(0, 5);

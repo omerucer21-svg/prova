@@ -26,17 +26,18 @@
   function googlePhoto(acc) { var m = acc.user && acc.user.user_metadata; return (m && (m.avatar_url || m.picture)) || ""; }
   function avatarSrc(p, acc) {
     if (p.avatar === "google") return googlePhoto(acc) || null;
+    if (p.avatar === "photo") return (window.PROVA_PH && window.PROVA_PH.mine()) || null;
     return AVATARS.indexOf(p.avatar) >= 0 ? "img/av/" + p.avatar + ".jpg" : null;
   }
   function avatarImg(src) { return '<img src="' + esc(src) + '" alt="" referrerpolicy="no-referrer" decoding="async">'; }
   function avatarField(p, name) {
-    var acc = A(), cur = avatarSrc(p, acc) ? (p.avatar || "") : "";
+    var acc = A(), F = window.PROVA_PH, ph = p.avatar === "photo" && F && F.mine(), cur = p.avatar === "photo" ? "photo" : avatarSrc(p, acc) ? (p.avatar || "") : "";
     var opt = function (id, inner, label) { return '<button type="button" class="avopt" data-pact="draftav" data-av="' + id + '" aria-pressed="' + (cur === id) + '" aria-label="' + esc(label) + '">' + inner + '</button>'; };
     var h = '<fieldset class="pavf" id="pavpick"><legend>' + _("Profil resmi") + '</legend><input type="hidden" name="avatar" value="' + esc(cur) + '"><div class="avgrid">'
-      + opt("", '<span>' + esc(initials(name)) + '</span>', _("Baş harflerim"));
+      + (ph || cur === "photo" ? opt("photo", ph ? avatarImg(ph) : '<span>…</span>', _("Yüklediğim fotoğraf")) : "") + opt("", '<span>' + esc(initials(name)) + '</span>', _("Baş harflerim"));
     if (googlePhoto(acc)) h += opt("google", avatarImg(googlePhoto(acc)), _("Google fotoğrafım"));
     AVATARS.forEach(function (id, k) { h += opt(id, avatarImg("img/av/" + id + ".jpg"), _("Karakter {n}", { n: k + 1 })); });
-    return h + '</div></fieldset>';
+    return h + '</div>' + (F ? F.field() : '') + '</fieldset>';
   }
   function levelSet(lang, level) { var S = P().SETS; for (var k in S) if (S[k].lang === lang && S[k].level === level) return S[k]; return null; }
   function target(st) {
@@ -125,14 +126,14 @@
   var NB = [["Baykuş", "Owl"], ["Tilki", "Fox"], ["Yunus", "Dolphin"], ["Kartal", "Eagle"], ["Panda", "Panda"], ["Kaplan", "Tiger"], ["Serçe", "Sparrow"], ["Penguen", "Penguin"], ["Kirpi", "Hedgehog"], ["Sincap", "Squirrel"], ["Leylek", "Stork"], ["Balina", "Whale"], ["Kurt", "Wolf"], ["Geyik", "Deer"], ["Tavşan", "Rabbit"], ["Vaşak", "Lynx"], ["Martı", "Seagull"], ["Şahin", "Falcon"], ["Aslan", "Lion"], ["Kedi", "Cat"]];
   var BD = { uid: null, data: null, err: false, busy: false, at: 0, sync: null, edit: false, msg: "" };
   function nick(x) { if (typeof x === "string") return x; var i = window.PROVA_UI === "tr" ? 0 : 1; return x ? (NA[x[0]] || NA[0])[i] + " " + (NB[x[1]] || NB[0])[i] + " " + x[2] : ""; }
-  function face(n, av) { return '<span class="pbav" aria-hidden="true">' + (AVATARS.indexOf(av) >= 0 ? avatarImg("img/av/" + av + ".jpg") : esc(n.trim().charAt(0).toUpperCase())) + '</span>'; }
+  function face(n, av, h, v) { var u = v && window.PROVA_PH ? window.PROVA_PH.url(h, v) : ""; return '<span class="pbav" aria-hidden="true"' + (v && !u ? ' data-ph="' + h + '" data-phv="' + v + '"' : '') + '>' + (u ? avatarImg(u) : AVATARS.indexOf(av) >= 0 ? avatarImg("img/av/" + av + ".jpg") : esc(n.trim().charAt(0).toUpperCase())) + '</span>'; }
   var IGO = '<svg class="pbgo" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function boardInner() {
     var d = BD.data, h = '<div><p class="eb">' + _("Pazartesi sıfırlanır") + '</p><h2 id="pbh" style="font-size:clamp(32px,3.6vw,44px)">' + _("Haftalık XP listesi") + '</h2></div>';
     if (!d) return h + '<p class="mut" role="status">' + (BD.err ? _("Liste şu an açılamadı.") + ' <button class="btn gh" type="button" data-pact="board" data-b="">' + _("Tekrar dene") + '</button>' : _("Liste yükleniyor…")) + '</p>';
     /* Kendi satırın kutunun kenarına yapışır, liste kayarken de görünür */
     var row = function (x) {
-      var n = nick(x.nick), s = '<b class="pbr' + (x.r && x.r < 4 ? ' m' + x.r : '') + '">' + (x.r || "–") + '</b>' + face(n, x.av) + '<span><span class="notranslate" translate="no">' + esc(n) + '</span>' + (x.me ? ' <em>' + _("Sen") + '</em>' : '') + '</span><b>' + num(x.xp) + ' XP</b>';
+      var n = nick(x.nick), s = '<b class="pbr' + (x.r && x.r < 4 ? ' m' + x.r : '') + '">' + (x.r || "–") + '</b>' + face(n, x.av, x.h, x.ph) + '<span><span class="notranslate" translate="no">' + esc(n) + '</span>' + (x.me ? ' <em>' + _("Sen") + '</em>' : '') + '</span><b>' + num(x.xp) + ' XP</b>';
       return x.me || !x.h || !window.PROVA_FR ? '<li' + (x.me ? ' class="me"' : '') + '><div class="pbo">' + s + '</div></li>' : '<li><button class="pbo" type="button" data-fr="prof" data-h="' + x.h + '" aria-haspopup="dialog">' + s + IGO + '</button></li>';
     };
     if (d.champ) h += '<p class="pbc">' + IB + '<span>' + _("Geçen haftanın şampiyonu") + '</span><b>' + esc(nick(d.champ.nick)) + (d.champ.me ? ' (' + _("Sen") + ')' : '') + ' · ' + num(d.champ.xp) + ' XP</b></p>';
@@ -140,7 +141,7 @@
     h += d.top.length ? '<div class="pbs" id="pbs" tabindex="0" role="region" aria-labelledby="pbh"><ol class="pbl">' + d.top.map(row).join("")
       + (d.top.some(function (x) { return x.me; }) ? '' : row({ r: d.rank, nick: d.nick, xp: d.xp, me: true })) + '</ol></div>' : '<p class="lead">' + _("Bu hafta listede henüz kimse yok.") + '</p>';
     h += (d.rank ? '' : '<p>' + _("Listedesin. Bu hafta ilk XP'ni kazanınca sıran görünür.") + '</p>')
-      + '<p class="mut">' + _("Kullanıcı adın: {n}. Diğer üyeler bu adı, seçtiğin karakteri, dilini, seviyeni ve başarılarını görür; gerçek adını, e-postanı ve fotoğrafını görmez.", { n: '<b class="notranslate" translate="no">' + esc(nick(d.nick)) + '</b>' }) + '</p>';
+      + '<p class="mut">' + _("Kullanıcı adın: {n}. Diğer üyeler bu adı, profil resmini, dilini, seviyeni ve başarılarını görür; gerçek adını, e-postanı ve Google fotoğrafını görmez.", { n: '<b class="notranslate" translate="no">' + esc(nick(d.nick)) + '</b>' }) + '</p>';
     if (BD.edit) {
       var el = document.getElementById("pbnick"), v = el ? el.value : typeof d.nick === "string" ? d.nick : "";
       h += '<form id="pbform" class="pbf"><label class="phl">' + _("Yeni kullanıcı adın") + '<input id="pbnick" name="nick" required minlength="3" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="pbhint' + (BD.msg ? ' pbmsg' : '') + '"' + (BD.msg ? ' aria-invalid="true"' : '') + ' value="' + esc(v) + '"></label>'
@@ -153,7 +154,7 @@
   /* Yeniden çizimde listenin kaydığı yer ve odaktaki satır korunur */
   function keepScroll(fn) {
     var a = document.getElementById("pbs"), y = a ? a.scrollTop : 0, f = a && a.contains(document.activeElement) ? document.activeElement.dataset.h || "" : null;
-    fn(); if (!a) return; var b = document.getElementById("pbs"); if (!b) return; b.scrollTop = y;
+    fn(); if (window.PROVA_PH) window.PROVA_PH.scan(document); if (!a) return; var b = document.getElementById("pbs"); if (!b) return; b.scrollTop = y;
     if (f != null) { var x = f ? b.querySelector('[data-h="' + f + '"]') : b; if (x) x.focus({ preventScroll: true }); }
   }
   function boardDraw() { var el = document.getElementById("pboard"); if (el) keepScroll(function () { el.innerHTML = boardInner(); }); }
@@ -306,10 +307,10 @@
       });
     }
     else if (a === "retry") { acc.status = "off"; window.PROVA_ACC_RETRY && window.PROVA_ACC_RETRY(); }
-    else if (a === "edit") { editing = !editing; focusOn = editing ? "name" : "pen"; render(); afterRender(); }
+    else if (a === "edit") { editing = !editing; if (window.PROVA_PH) window.PROVA_PH.reset(); focusOn = editing ? "name" : "pen"; render(); afterRender(); }
     else if (a === "pickav") { editing = true; focusOn = "av"; render(); afterRender(); }
     else if (a === "focusdate") { editing = true; focusOn = "date"; render(); afterRender(); }
-    else if (a === "canceledit") { editing = false; focusOn = "pen"; render(); afterRender(); }
+    else if (a === "canceledit") { editing = false; if (window.PROVA_PH) window.PROVA_PH.reset(); focusOn = "pen"; render(); afterRender(); }
     else if (a === "draftav") {
       var fs = b.closest("fieldset"); if (!fs) return;
       fs.querySelectorAll(".avopt").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
@@ -320,16 +321,32 @@
     if (e.target.id === "pbform") { e.preventDefault(); if (BD.busy) return; var sb = e.target.querySelector("[type=submit]"); if (sb) sb.disabled = true; boardLoad("_nick", e.target.elements.nick.value); return; }
     if (!e.target || e.target.id !== "pform") return;
     e.preventDefault();
-    var f = e.target, st = P().getState(), t = (f.target.value || "").split(":");
-    st.profile = Object.assign({}, st.profile || {}, {
-      name: f.name.value.trim().slice(0, 60), lang: t[0] || null, level: t[1] || null,
-      examDate: f.examDate.value || null, avatar: (f.avatar && f.avatar.value) || null, updatedAt: Date.now()
-    });
+    var f = e.target, t = (f.target.value || "").split(":"), sv = f.querySelector("[type=submit]"); if (sv.disabled) return;
+    var val = { name: f.name.value.trim().slice(0, 60), lang: t[0] || null, level: t[1] || null, examDate: f.examDate.value || null, avatar: (f.avatar && f.avatar.value) || null };
+    sv.disabled = true;
+    (window.PROVA_PH ? window.PROVA_PH.commit(val.avatar, (P().getState().profile || {}).avatar) : Promise.resolve()).then(function () { saveProfile(val); }, function () { sv.disabled = false; });
+  });
+  /* Fotoğraf yüklendi (foto.js): form yeniden çizilmez, yazılanlar kaybolmaz */
+  function photoSet(src) {
+    var st = P().getState(), g = document.querySelector("#pavpick .avgrid"), hid = document.querySelector("#pavpick input[name=avatar]"), pv = document.querySelector("#profilv .pav");
+    st.profile = Object.assign({}, st.profile || {}, { avatar: "photo", updatedAt: Date.now() }); BD.at = 0;
+    if (pv) pv.innerHTML = avatarImg(src);
+    if (g) {
+      var b = g.querySelector('[data-av="photo"]');
+      if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "avopt"; b.dataset.pact = "draftav"; b.dataset.av = "photo"; b.setAttribute("aria-label", _("Yüklediğim fotoğraf")); g.insertBefore(b, g.firstChild); }
+      b.innerHTML = avatarImg(src); g.querySelectorAll(".avopt").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    }
+    if (hid) hid.value = "photo";
+    P().save();
+  }
+  function saveProfile(val) {
+    var st = P().getState();
+    st.profile = Object.assign({}, st.profile || {}, val, { updatedAt: Date.now() }); BD.at = 0;
     editing = false; focusOn = "pen";
     flash = _("Kaydedildi.");
     P().save(); render(); afterRender();
     setTimeout(function () { flash = ""; var el = document.querySelector(".psaved"); if (el) el.textContent = ""; }, 2500);
-  });
+  }
 
   function renderPrivacy() {
     var host = document.getElementById("gizliv"); if (!host) return;
@@ -338,7 +355,7 @@
       + sec(_("Bu cihazda"), [_("İlerlemen hızlı açılsın ve internetsiz de çalışsın diye bir kopyası bu cihazın tarayıcısında da tutulur.")])
       + sec(_("Hesabında"), [_("Saklananlar: e-posta adresin ve Google ile girdiysen Google hesabındaki adın; profil ayarların (hedef sınav, sınav tarihi, çalışma planın, site dili); denemelerdeki cevapların, yazdığın metinler, puanların ve geçmişin."), _("Neden: Telefonda ve bilgisayarda aynı yerden devam edebilmen ve ilerlemeni profilinde görebilmen için. Hesabındaki bu verileri satmıyoruz, reklam için kullanmıyoruz, başkasıyla paylaşmıyoruz.")])
       + sec(_("Nerede"), [_("Veriler Supabase'in Frankfurt (Almanya) sunucularında tutulur. Her kullanıcı sadece kendi verisine erişebilir; bu, veritabanı kurallarıyla sağlanır.")])
-      + sec(_("Haftalık XP listesi"), [_("Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar listede kullanıcı adını, seçtiğin karakteri, sıranı ve haftalık XP'ni görür; adına basınca çalıştığın dili, seviyeni, ilerleme yüzdeni, gün serini, toplam XP'ni, bitirdiğin ders ve test sayısını ve aldığın sertifikaların dilini ve seviyesini de görür. Gerçek adın, e-postan, fotoğrafın ve sınav tarihin görünmez. Kullanıcı adını girişte sen seçersin, profilinden değiştirebilirsin.")])
+      + sec(_("Haftalık XP listesi"), [_("Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar listede kullanıcı adını, seçtiğin karakteri ya da yüklediğin fotoğrafı, sıranı ve haftalık XP'ni görür; adına basınca çalıştığın dili, seviyeni, ilerleme yüzdeni, gün serini, toplam XP'ni, bitirdiğin ders ve test sayısını ve aldığın sertifikaların dilini ve seviyesini de görür. Gerçek adın, e-postan, Google fotoğrafın ve sınav tarihin görünmez. Yüklediğin fotoğraf hesabında küçültülmüş olarak saklanır; başka bir resme geçince ya da hesabını silince silinir. Kullanıcı adını girişte sen seçersin, profilinden değiştirebilirsin.")])
       + sec(_("Arkadaşlar"), [_("Diğer kullanıcılar seni kullanıcı adınla arayıp ya da listeden seçip arkadaşlık isteği gönderebilir; davet linkini verdiğin kişi de seni ekleyebilir. Arkadaşların diğer üyelerden farklı olarak bugün çalışıp çalışmadığını ve birlikte serinizi de görür. İstekler, arkadaşlıklar ve engellediklerin hesabında saklanır; istediğin an arkadaşlıktan çıkarabilir ya da engelleyebilirsin.")])
       + sec(_("Hatırlatma"), [_("Bildirime izin verirsen ders bitince günlük hatırlatma açılır. Tarayıcının verdiği bildirim adresi, seçtiğin saat, saat dilimin, dilin ve siteyi son açtığın zaman hesabında saklanır; bunlar ve çalışma kayıtların (çalıştığın günler, zayıf kelime sayın) hatırlatmayı göndermek ve metnini seçmek için kullanılır. Kapatınca ya da hesabını silince silinir.")])
       + sec(_("Senin hakların"), [_("Verilerinin bir kopyasını almak ya da hesabını sildirmek için info@provaday.com adresine yaz. Hesabın silinince hesaptaki bütün verilerin kalıcı olarak silinir.")])
@@ -351,16 +368,16 @@
   }
 
   if (window._add) window._add("en", {"Hesabını sil": "Delete your account", "Hesabımı sil": "Delete my account", "Hesabın, ilerlemen, puanların ve sertifikaların kalıcı olarak silinir. Geri alınamaz.": "Your account, progress, scores and certificates are permanently deleted. This can't be undone.", "Emin misin? Her şey kalıcı olarak silinir": "Are you sure? Everything will be permanently deleted", "Hesap silinemedi, tekrar dene.": "The account couldn't be deleted. Try again."});
-  window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy, nick: nick, gauge: gauge, face: face, boardDraw: boardDraw, boardSet: boardSet };
+  window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy, nick: nick, gauge: gauge, face: face, boardDraw: boardDraw, boardSet: boardSet, photoSet: photoSet };
 
   if (window._add) window._add("en", {
     "Pazartesi sıfırlanır": "Resets on Monday", "Haftalık XP listesi": "Weekly XP list", "Liste şu an açılamadı.": "The list couldn't be loaded.", "Liste yükleniyor…": "Loading the list…", "{n} üye · profilini görmek için birine dokun": "{n} members · tap anyone to see their profile", "Sen": "You",
     "Geçen haftanın şampiyonu": "Last week's champion", "Bu hafta listede henüz kimse yok.": "No one is on this week's list yet.", "Listedesin. Bu hafta ilk XP'ni kazanınca sıran görünür.": "You're in. Your rank appears once you earn your first XP this week.",
-    "Kullanıcı adın: {n}. Diğer üyeler bu adı, seçtiğin karakteri, dilini, seviyeni ve başarılarını görür; gerçek adını, e-postanı ve fotoğrafını görmez.": "Your username: {n}. Other members see this name, the character you picked, your language, level and achievements; not your real name, email or photo.", "Rastgele ad ver": "Get a random name",
+    "Kullanıcı adın: {n}. Diğer üyeler bu adı, profil resmini, dilini, seviyeni ve başarılarını görür; gerçek adını, e-postanı ve Google fotoğrafını görmez.": "Your username: {n}. Other members see this name, your profile picture, your language, level and achievements; not your real name, email or Google photo.", "Rastgele ad ver": "Get a random name",
     "Kullanıcı adımı değiştir": "Change my username", "Yeni kullanıcı adın": "Your new username", "3-20 karakter: harf, rakam, boşluk, nokta, tire. Bu adı herkes görür; gerçek adını yazmak zorunda değilsin.": "3-20 characters: letters, numbers, spaces, dots, hyphens. Everyone sees this name; you don't have to use your real one.",
     "Bu ad kullanılıyor, başka bir ad yaz.": "That nickname is taken. Try another one.", "Bu ad kullanılamaz, başka bir ad yaz.": "That name isn't allowed. Try another one.", "Ad 3-20 karakter olmalı; sadece harf, rakam, boşluk, nokta ve tire kullan.": "Use 3-20 characters: only letters, numbers, spaces, dots and hyphens.",
     "İşlem yapılamadı, tekrar dene.": "That didn't work. Try again.", "Günde en fazla {n} XP sayılır.": "Up to {n} XP counts per day.",
-    "Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar listede kullanıcı adını, seçtiğin karakteri, sıranı ve haftalık XP'ni görür; adına basınca çalıştığın dili, seviyeni, ilerleme yüzdeni, gün serini, toplam XP'ni, bitirdiğin ders ve test sayısını ve aldığın sertifikaların dilini ve seviyesini de görür. Gerçek adın, e-postan, fotoğrafın ve sınav tarihin görünmez. Kullanıcı adını girişte sen seçersin, profilinden değiştirebilirsin.": "Everyone who signs in is added to this list automatically. On the list, other users see your username, the character you picked, your rank and your weekly XP; when they tap your name they also see the language you study, your level, your progress, your streak, your total XP, how many lessons and tests you have finished, and the language and level of your certificates. Your real name, email, photo and exam date stay hidden. You choose the username when you sign in and can change it in your profile.",
+    "Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar listede kullanıcı adını, seçtiğin karakteri ya da yüklediğin fotoğrafı, sıranı ve haftalık XP'ni görür; adına basınca çalıştığın dili, seviyeni, ilerleme yüzdeni, gün serini, toplam XP'ni, bitirdiğin ders ve test sayısını ve aldığın sertifikaların dilini ve seviyesini de görür. Gerçek adın, e-postan, Google fotoğrafın ve sınav tarihin görünmez. Yüklediğin fotoğraf hesabında küçültülmüş olarak saklanır; başka bir resme geçince ya da hesabını silince silinir. Kullanıcı adını girişte sen seçersin, profilinden değiştirebilirsin.": "Everyone who signs in is added to this list automatically. On the list, other users see your username, the character you picked or the photo you uploaded, your rank and your weekly XP; when they tap your name they also see the language you study, your level, your progress, your streak, your total XP, how many lessons and tests you have finished, and the language and level of your certificates. Your real name, email, Google photo and exam date stay hidden. A photo you upload is stored in your account at a reduced size and deleted when you switch to another picture or delete your account. You choose the username when you sign in and can change it in your profile.",
     "Arkadaşlar": "Friends", "Diğer kullanıcılar seni kullanıcı adınla arayıp ya da listeden seçip arkadaşlık isteği gönderebilir; davet linkini verdiğin kişi de seni ekleyebilir. Arkadaşların diğer üyelerden farklı olarak bugün çalışıp çalışmadığını ve birlikte serinizi de görür. İstekler, arkadaşlıklar ve engellediklerin hesabında saklanır; istediğin an arkadaşlıktan çıkarabilir ya da engelleyebilirsin.": "Other users can search for your username or pick you from the list and send a friend request; anyone you give your invite link to can also add you. Unlike other members, your friends also see whether you studied today and your shared streak. Requests, friendships and blocks are stored in your account; you can remove or block someone at any time.",
     "Hesap": "Account", "Hesap açma çok yakında: giriş yapınca ilerlemen hesabına kaydedilecek ve telefonda, bilgisayarda aynı yerden devam edeceksin.": "Accounts are coming very soon: once you sign in, your progress will be saved to your account so you can continue on your phone or computer.", "Şimdilik ilerlemen bu cihazda saklanıyor.": "For now your progress is stored on this device.", "Hesaplar şu an kapalı. İlerlemen bu cihazda saklanıyor.": "Accounts are off right now. Your progress is stored on this device.",
     "Hesabına bağlanılıyor…": "Connecting to your account…", "Hesap servisine şu an ulaşılamıyor. İlerlemen bu cihazda saklanmaya devam ediyor.": "The account service can't be reached right now. Your progress is still stored on this device.",
