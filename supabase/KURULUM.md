@@ -22,8 +22,14 @@ Supabase › Authentication › URL Configuration
    Client Secret'ı kimseyle paylaşma, sadece Supabase'e gir.
 5. `config.js` içinde `providers: ["google"]` yap.
 
-## Neden e-posta ile giriş yok?
-Supabase'in hazır e-posta servisi sadece proje ekibine ve saatte birkaç e-posta gönderiyor. Herkese e-posta göndermek için kendi e-posta servisini (SMTP) bağlamak gerekiyor; bunun için de bir alan adı lazım. O zamana kadar sadece Google ile giriş var.
+## 4. E-posta ile kodlu giriş
+Supabase'in hazır e-posta servisi herkese e-posta göndermez, kendi gönderim servisimiz gerekir. Zoho Mail'in ücretsiz planında SMTP yoktur; bu yüzden Resend kullanılır (ücretsiz: günde 100, ayda 3.000 e-posta).
+1. resend.com › Domains › `provaday.com` ekle, verdiği DNS kayıtlarını alan adının yönetim paneline gir, doğrulanmasını bekle. Zoho'nun MX kayıtlarına dokunma.
+2. Resend › API Keys › sadece gönderme (Sending access) izinli bir anahtar aç. Anahtarı kimseyle paylaşma, siteye yazma.
+3. Supabase › Authentication › SMTP: gönderen `info@provaday.com`, ad `Prova`, sunucu `smtp.resend.com`, port `465`, kullanıcı `resend`, şifre = API anahtarı.
+4. Supabase › Authentication › Email Templates: hem **Magic link or OTP** hem **Confirm sign up** şablonuna `kod-eposta.html` içeriğini yapıştır; konu: `Prova giriş kodun: {{ .Token }}`. İkisi de gerekir: ilk kez gelen kişiye Confirm sign up gider.
+5. Rate Limits bölümünde saatlik e-posta sınırını kontrol et.
+6. `config.js` içinde `providers: ["google", "email"]` yap, `sw.js` içindeki önbellek sürümünü artır.
 
 ## Ücretsiz planın sınırları
 50.000 aylık aktif kullanıcı, 500 MB veritabanı. Bir hafta hiç kullanılmayan proje uykuya alınır; panelden tek tıkla geri açılır. Proje uyurken site çalışmaya devam eder, sadece eşitleme durur.

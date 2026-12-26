@@ -1871,8 +1871,10 @@ function boot(d) {
   let lastMem; if (A) { A.on(() => { const lk = locked(); if ((lk && !OPEN_VIEWS.includes(view)) || (!lk && view === "hos") || (!PL.open && !lk && A.member !== lastMem)) { lastMem = A.member; route(); } else if (view === "profil" || view === "gecmis" || (view === "gizlilik" && !!$("#hesapsil") !== (A.status === "in"))) render(); acctUi(); adminFeed(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
   document.addEventListener("click", e => {
     const b = e.target.closest && e.target.closest("[data-lact]"); if (!b || !A) return;
-    if (b.dataset.lact === "login") {
-      const h = location.hash, next = h && !["#hos", "#start", "#gizlilik"].includes(h) ? h : "#start";
+    const h = location.hash, next = h && !["#hos", "#start", "#gizlilik"].includes(h) ? h : "#start", EP = window.PROVA_EPOSTA;
+    /* e-posta ile giriş açıksa üstteki "Giriş yap" iki yolu birden gösterir */
+    if (EP && (b.dataset.lact === "email" || b.classList.contains("hdrlogin"))) EP.open(next, b.dataset.lact !== "email");
+    else if (b.dataset.lact === "login") {
       $$("[data-lact=login]").forEach(x => x.disabled = true);
       Promise.resolve(A.signIn("google", next)).finally(() => setTimeout(() => $$("[data-lact=login]").forEach(x => x.disabled = false), 4000));
     }

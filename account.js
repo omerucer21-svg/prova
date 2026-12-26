@@ -1,5 +1,5 @@
 /* Prova · hesap ve eşitleme (Supabase).
-   Giriş Google ile yapılır. Giriş yapılınca cihazdaki ilerleme hesaptakiyle birleştirilir, sonra her kayıtta
+   Giriş Google ile ya da e-postaya gelen kodla (eposta.js) yapılır. Giriş yapılınca cihazdaki ilerleme hesaptakiyle birleştirilir, sonra her kayıtta
    (kısa bir gecikmeyle) hesaba yazılır. İnternet yoksa site cihazda çalışmaya devam eder, bağlantı gelince yeniden dener.
    Dışarıya açılan nesne: window.PROVA_ACC */
 (function () {
@@ -324,6 +324,18 @@
     try { sessionStorage.setItem("prova.afterLogin", next || "#profil"); } catch (e) {}
     return sb.auth.signInWithOAuth({ provider: provider || "google", options: { redirectTo: location.origin + location.pathname } })
       .then(function (r) { if (r && r.error) { ACC.error = msg(r.error); emit(); } });
+  };
+  /* E-posta ile giriş (eposta.js): önce tek kullanımlık kod istenir, sonra kod doğrulanır. Oturum onAuthStateChange ile açılır. */
+  function ready() { return (sb ? Promise.resolve() : ACC.init()).then(function () { if (!sb) throw new Error("network"); }); }
+  ACC.emailCode = function (mail) {
+    return ready().then(function () { return sb.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: true } }); })
+      .then(function (r) { if (r.error) throw r.error; });
+  };
+  ACC.emailVerify = function (mail, code, next) {
+    return ready().then(function () {
+      try { sessionStorage.setItem("prova.afterLogin", next || "#start"); } catch (e) {}
+      return sb.auth.verifyOtp({ email: mail, token: code, type: "email" });
+    }).then(function (r) { if (r.error) throw r.error; });
   };
   ACC.signOut = function () {
     if (!sb) return Promise.resolve();
