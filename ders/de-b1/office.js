@@ -61,7 +61,7 @@ Mektubu alır almaz seni ararım. (bekommen)|Sobald ich den Brief bekomme, rufe 
 Beklemenize gerek yok.|Sie brauchen nicht zu warten.;Sie müssen nicht warten.|nicht brauchen … zu`},
 r:{title:"On bir belge",scene:"Belediyeden gelen mektup. Herr Haddad üç renk kalemle altını çizmiş.",intro:"Hangi belgeler var, hangileri eksik, süre ne kadar?",gloss:"Gaststätte=lokanta, kafe;Aktenzeichen=dosya numarası;Führungszeugnis=adli sicil belgesi;Belehrung=bilgilendirme eğitimi;Brandschutz=yangın güvenliği",text:["Stadt Frankfurt, Ordnungsamt. Ihr Antrag auf Eröffnung einer Gaststätte, Aktenzeichen G-1407. Sehr geehrter Herr Haddad, vielen Dank für Ihre Unterlagen vom 2. September. Wir haben sie geprüft und können Ihnen mitteilen, dass acht der elf Nachweise vollständig sind.","Folgendes ist noch einzureichen: erstens der Grundriss mit beiden Toiletten, zweitens eine Bescheinigung über den Brandschutz und drittens das Führungszeugnis von Herrn Pablo Ruiz. Letzteres beantragt Herr Ruiz bitte persönlich beim Bürgeramt. Die Gebühr beträgt 13 Euro.","Bitte beachten Sie die Frist: Alle Dokumente müssen bis zum 30. September bei uns sein. Falls Sie mehr Zeit brauchen, können Sie die Frist einmal um zwei Wochen verlängern lassen. Dafür genügt eine kurze E-Mail, in der Sie den Grund nennen.","Wer in der Küche arbeitet, muss außerdem an einer Belehrung des Gesundheitsamts teilnehmen. Diese ist online möglich und dauert etwa eine Stunde.","Sobald alles vorliegt, besucht Sie unsere Mitarbeiterin Frau Engel. Solange Sie keine Genehmigung haben, ist es nicht erlaubt, Speisen zu verkaufen. Verschenken dürfen Sie selbstverständlich, was Sie wollen. Mit freundlichen Grüßen, i. A. Marcus Thiel"],qs:`Kaç belge hâlâ eksik?|Drei|Acht;Elf|acht der elf Nachweise vollständig sind
 Adli sicil belgesini kim almalı?|Pablo selbst|Herr Haddad;Das Ordnungsamt|beantragt Herr Ruiz bitte persönlich beim Bürgeramt
-Süre nasıl uzatılır?|Mit einer E-Mail und einem Grund|Mit einem Besuch;Gegen eine Gebühr|Dafür genügt eine kurze E-Mail, in der Sie den Grund nennen.
+Süre nasıl uzatılır?|Mit einer E-Mail und einem Grund|Mit einem Besuch und dem Ausweis;Gegen eine Gebühr|Dafür genügt eine kurze E-Mail, in der Sie den Grund nennen.
 Mutfakta çalışanlar ne yapmalı?|An einer Schulung teilnehmen|Eine Prüfung im Amt machen;Zum Arzt gehen|muss außerdem an einer Belehrung des Gesundheitsamts teilnehmen
 İzin gelmeden ne serbest?|Essen zu verschenken|Essen zu verkaufen;Gar nichts|Verschenken dürfen Sie selbstverständlich, was Sie wollen.`},
 l:{title:"Numara 214",scene:"Vatandaş hizmet bürosu. Ekranda nihayet Pablo'nun numarası.",lines:`Thiel m: Nummer 214! Guten Tag, was kann ich für Sie tun?|Numara 214! İyi günler, sizin için ne yapabilirim?
@@ -75,10 +75,10 @@ Pablo m2: Und das Führungszeugnis? Es ist dringend, am dreißigsten endet unser
 Thiel m: Das wird direkt an das Ordnungsamt geschickt. Gewöhnlich dauert es eine Woche. Macht 13 Euro, bitte nur mit Karte.|O doğrudan asayiş dairesine gönderiliyor. Genelde bir hafta sürer. 13 euro, lütfen yalnız kartla.
 Pablo m2: Einen Moment … Sagen Sie, sind Sie der Herr Thiel aus dem Brief?|Bir dakika… Siz mektuptaki Herr Thiel misiniz?
 Thiel m: Mein Bruder. Er sagt, bei Ihnen gibt es donnerstags Kartoffelsuppe. Stimmt das?|O benim kardeşim. Perşembeleri sizde patates çorbası varmış. Doğru mu?`,qs:`Pablo hangi iki iş için gelmiş?|Für ein Zeugnis und die neue Adresse|Für einen Pass und ein Visum;Für den Mietvertrag und die Steuer|1
-Ne eksik?|Ein Papier vom Vermieter|Sein Ausweis;Der Mietvertrag|4
+Ne eksik?|Ein Papier vom Vermieter|Sein Ausweis;Der unterschriebene Mietvertrag|4
 Eksik belgeyi nasıl verecek?|Über das Internet|Mit der Post;Persönlich am Donnerstag|6
 Belge nereye gidiyor?|Direkt zum Amt|Zu Pablo nach Hause;Zum Vermieter|8
-Bankodaki memur kim?|Der Bruder des Briefschreibers|Der Autor des Briefes;Ein Gast aus dem Café|10`},
+Bankodaki memur kim?|Der Bruder des Briefschreibers|Der Autor des Briefes;Ein alter Gast aus dem Café Brandt|10`},
 s:{title:"Dairede",scene:"Oturma iznini uzatmak için bankoya geldin.",rep:`Ich möchte meine Aufenthaltserlaubnis verlängern lassen.|Oturma iznimi uzattırmak istiyorum.
 Welche Unterlagen muss ich noch einreichen?|Daha hangi evrakları teslim etmeliyim?
 Ist es möglich, die Gebühr mit Karte zu bezahlen?|Harcı kartla ödemek mümkün mü?

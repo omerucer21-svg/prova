@@ -1,5 +1,5 @@
 E({n:3,title:"Ekran, kod ve sahne",r:[
-{t:["“The Quiet Floor” is the most frightening series I have ever watched, and there isn't a single monster in it. It was written by Nora Eide, and it tells the story of a man who gets a job as a night guard in an empty office building. Nothing happens in the first episode. A phone rings, a lift moves, a light is switched off.","The main character hardly speaks, so the actor, Jens Holt, has to do everything with his face. He is brilliant. The plot is slow, however, and some viewers will give up before episode three, which would be a pity.","My advice: don't stream it on your phone. The sound is half of the story. And don't watch it alone, unless you live on the ground floor."],q:`Diziyi korkutucu yapan ne?|The silence and small sounds|Monsters;Loud music
+{t:["“The Quiet Floor” is the most frightening series I have ever watched, and there isn't a single monster in it. It was written by Nora Eide, and it tells the story of a man who gets a job as a night guard in an empty office building. Nothing happens in the first episode. A phone rings, a lift moves, a light is switched off.","The main character hardly speaks, so the actor, Jens Holt, has to do everything with his face. He is brilliant. The plot is slow, however, and some viewers will give up before episode three, which would be a pity.","My advice: don't stream it on your phone. The sound is half of the story. And don't watch it alone, unless you live on the ground floor."],q:`Diziyi korkutucu yapan ne?|The silence and small sounds|Monsters;Loud music and ugly monsters
 Oyuncunun işi neden zor?|He has few words.|He plays two roles.;He is new.
 Eleştirmenin olumsuz bulduğu ne?|The speed|The actor;The sound
 Dizi nasıl izlenmeli?|With good sound|On a phone;Alone`},
@@ -19,7 +19,7 @@ Lea f: Every minute of a man walking through a field?|Tarlada yürüyen bir adam
 Ben m: It shows how lonely he is.|Ne kadar yalnız olduğunu gösteriyor.
 Lea f: I understood that after the first field. There were six.|Onu ilk tarladan sonra anladım. Altı tane vardı.
 Ben m: OK, OK. Pizza?|Tamam tamam. Pizza mı?`,q:`Lea film hakkında ne düşünüyor?|It was too long.|It was too sad.;It was too loud.
-Ben filmi neden savunuyor?|The slow scenes have a purpose.|The actor is famous.;It was cheap.
+Ben filmi neden savunuyor?|The slow scenes have a purpose.|The main actor is very famous.;It was cheap.
 Şimdi ne yapacaklar?|Eat something|See another film;Walk in a field`},
 {t:`Support m2: IT support, Raj speaking.|Bilgi işlem, ben Raj.
 Olga f2: Hello, I can't open the file for my presentation, and I have to be on stage in an hour.|Merhaba, sunum dosyamı açamıyorum ve bir saat sonra sahnede olmam gerekiyor.
@@ -39,7 +39,7 @@ Author m: Three years and two phones. The first one fell into a soup.|Üç yıl 
 Host f: With the novel in it?|Romanla birlikte mi?
 Author m: With ninety pages. I had to write them again. They were better the second time.|Doksan sayfayla. Yeniden yazmak zorunda kaldım. İkincisi daha iyi oldu.
 Host f: And now it's being turned into a film.|Şimdi de filmi çekiliyor.
-Author m: Yes. I've asked them to keep the soup.|Evet. Çorbayı çıkarmamalarını rica ettim.`,q:`Yazar romanı nerede yazdı?|On the way to work|In a café;At home
+Author m: Yes. I've asked them to keep the soup.|Evet. Çorbayı çıkarmamalarını rica ettim.`,q:`Yazar romanı nerede yazdı?|On the way to work|In a café near his flat;At home
 Neden bir bölümü yeniden yazdı?|His phone was damaged.|His editor didn't like it.;He lost his bag.
 Kitapla şimdi ne oluyor?|A film is being made.|It is being translated.;Nothing.`}],
 y:`İzlediğim en iyi film.|It is the best film I have ever seen.;It's the best film I've ever seen.;It is the best film I've ever seen.;It is the best film I have ever watched.;It's the best film I've ever watched.

@@ -74,9 +74,9 @@ Haddad m2: Gestern. Aber ich würde lieber hier unterschreiben. Ihre Kollegin am
 Berater m: 4,5 also. Unter einer Bedingung.|Peki 4,5. Bir koşulla.
 Melike f: Und die wäre?|O da nedir?
 Berater m: Das Kleingedruckte lesen Sie bitte zu Hause, und zwar ganz. Das macht sonst nie jemand.|Küçük harfli kısmı lütfen evde okuyun, hem de hepsini. Yoksa bunu kimse yapmıyor.
-Haddad m2: Ich habe es schon gelesen. Auf Seite elf fehlt übrigens ein Komma.|Okudum bile. On birinci sayfada bu arada bir virgül eksik.`,qs:`Danışman neden endişeli?|Es könnten zu wenig Gäste kommen.|Der Plan ist unordentlich.;Der Betrag ist zu klein.|0
+Haddad m2: Ich habe es schon gelesen. Auf Seite elf fehlt übrigens ein Komma.|Okudum bile. On birinci sayfada bu arada bir virgül eksik.`,qs:`Danışman neden endişeli?|Es könnten zu wenig Gäste kommen.|Der Plan ist unordentlich.;Der Betrag ist für die Bank zu klein.|0
 Kredinin sorumlusu kim?|Der Verein|Herr Haddad;Die Stadt|3
-Faiz neden düşüyor?|Eine andere Bank ist günstiger.|Der Kredit läuft kürzer.;Die Stadt bezahlt mit.|5
+Faiz neden düşüyor?|Eine andere Bank ist günstiger.|Der Kredit läuft jetzt ein Jahr kürzer.;Die Stadt bezahlt mit.|5
 Danışmanın koşulu ne?|Sie sollen alles genau lesen.|Sie sollen sofort unterschreiben.;Sie sollen ihm Kaffee schenken.|10
 Son cümle Herr Haddad hakkında ne gösteriyor?|Er arbeitet sehr genau.|Er mag die Bank nicht.;Er versteht den Vertrag nicht.|11`},
 s:{title:"Mağazada şikâyet",scene:"Geçen hafta aldığın kahve makinesi çalışmıyor.",rep:`Ich möchte dieses Gerät reklamieren.|Bu cihazı şikâyet etmek istiyorum.

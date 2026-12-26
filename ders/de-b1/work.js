@@ -63,7 +63,7 @@ r:{title:"Grev günü",scene:"Hastanenin iç dergisinde bir yazı çıktı: üç
 Tobias için en önemli konu ne?|Die Sicherheit|Das Gehalt;Der Urlaub|Es geht mir gar nicht so sehr um das Geld.
 Dr. Lang'a göre çözüm ne?|Flexiblere Arbeitszeiten|Acht Prozent mehr Lohn;Weniger Patienten|Wir müssen flexiblere Arbeitszeiten anbieten
 Hasta kadın grevi nasıl buluyor?|Sie hat Verständnis.|Sie ist wütend.;Es ist ihr egal.|Wer so arbeitet, soll auch gut davon leben können.
-Cuma günü muhtemelen ne olacak?|Beide Seiten treffen sich in der Mitte.|Der Streik geht weiter.;Die Leitung lehnt alles ab.|eine Einigung bei sechs Prozent möglich`},
+Cuma günü muhtemelen ne olacak?|Beide Seiten treffen sich in der Mitte.|Der Streik geht noch eine Woche weiter.;Die Leitung lehnt alles ab.|eine Einigung bei sechs Prozent möglich`},
 l:{title:"Pablo'nun teklifi",scene:"Pablo iş çıkışı Melike'yi hastanenin önünde bekliyor.",lines:`Pablo m2: Feierabend? Du siehst aus wie ein altes Brötchen.|Paydos mu? Bayat ekmek gibi görünüyorsun.
 Melike f: Danke, sehr charmant. Wir haben fünf Stunden über den Dienstplan geredet.|Sağ ol, çok naziksin. Beş saat nöbet listesini konuştuk.
 Pablo m2: Ich habe auch etwas zu erzählen. Das Hotel Kaiserhof hat mir eine Stelle angeboten.|Benim de anlatacağım var. Kaiserhof Oteli bana iş teklif etti.

@@ -1,6 +1,6 @@
 E({n:4,title:"Tartışılan şeyler",r:[
 {t:["El pueblo de Valdecabras decidió en 2019 quedarse a oscuras. No fue una avería ni una protesta: por catorce votos contra trece, los vecinos aprobaron apagar las farolas a partir de la medianoche. El propósito inicial era abaratar la factura. Lo que vino después no estaba en ningún presupuesto.","Primero volvieron los murciélagos, cuya ausencia nadie había notado. Después, un astrónomo aficionado que buscaba cielos sin luz; tras él, otros ochenta. La única pensión, a punto de cerrar, tuvo que ampliar el comedor. De haberse mantenido las farolas, reconoce la alcaldesa, hoy el pueblo tendría mucha luz y a nadie que iluminar.","No todo son ventajas. Los trece que votaron en contra, si bien admiten el éxito, siguen sin dar su brazo a torcer. Uno de ellos, Fidel, se cayó en una zanja en 2021. Desde entonces lleva en la cabeza una linterna enorme, incluso de día. “Es una cuestión de principios”, explica. Los astrónomos lo fotografían con cariño y él, dicen, ha empezado a cobrar."],q:`Karanlığın ilk amacı neydi?|Ahorrar dinero|Atraer a los astrónomos;Proteger a los murciélagos
-Belediye başkanının varsayımı ne anlatıyor?|Sin el cambio, el pueblo se habría vaciado.|Las farolas eran muy bonitas.;Hoy hace falta más luz.
+Belediye başkanının varsayımı ne anlatıyor?|Sin el cambio, el pueblo se habría vaciado.|Las farolas antiguas eran mucho más bonitas.;Hoy hace falta más luz.
 Fidel'in feneri neyi simgeliyor?|Su desacuerdo|Su oficio de astrónomo;Su miedo a los animales
 Son cümle hakkında ne söylenebilir?|Hasta el opositor saca provecho.|Los turistas se burlan de él con crueldad.;Fidel ha cambiado su voto.`},
 {t:["Reciclar me hace sentir bien, y ese es exactamente el problema. Lo pensé el otro día, mientras enjuagaba con agua caliente un envase de yogur para que llegara limpio al contenedor. ¿Cuánta energía estaba gastando para salvar cuatro gramos de plástico? El hecho de que una acción sea buena no la convierte en suficiente, y a veces la convierte en una excusa.","No propongo que dejemos de hacerlo. Propongo que dejemos de felicitarnos. El principal inconveniente del pequeño gesto es que tranquiliza, y una persona tranquila no pregunta por qué el yogur viene en un envase, dentro de un cartón, dentro de una bolsa. Las empresas lo saben; de ahí que nos regalen con tanta alegría cubos de colores.","Mi vecina Rosario, de noventa años, no recicla porque no tira. Tiene un cajón con cuerdas, clasificadas por longitud, y una caja en la que ha escrito: “Trozos demasiado cortos para servir de algo”. Le pregunté para qué los guardaba. Me miró como si le hubiera preguntado para qué se respira."],q:`Yazarın savı ne?|El gesto individual puede adormecernos.|Reciclar es completamente inútil.;Hay que lavar mejor los envases.
@@ -21,7 +21,7 @@ Directiva f: Habrá sido un error de localización.|Bir konum hatası olmuştur.
 Ecologista f2: Eso pensé yo. Le enseñé el contrato. Me dijo que los árboles estaban “previstos”.|Ben de öyle düşündüm. Sözleşmeyi gösterdim. Ağaçların “planlandığını” söyledi.
 Moderador m: ¿Señora Aldecoa?|Sayın Aldecoa?
 Directiva f: Lo importante es la intención.|Önemli olan niyet.
-Ecologista f2: Estoy de acuerdo. Tengo la intención de comprarles agua.|Katılıyorum. Benim de sizden su almaya niyetim var.`,q:`Şirket “sıfır salım”ı nasıl açıklıyor?|Con una compensación en otro sitio|Con botellas de vidrio;Con una fábrica nueva
+Ecologista f2: Estoy de acuerdo. Tengo la intención de comprarles agua.|Katılıyorum. Benim de sizden su almaya niyetim var.`,q:`Şirket “sıfır salım”ı nasıl açıklıyor?|Con una compensación en otro sitio|Con botellas de vidrio;Con una fábrica nueva en el sur
 Çevreci ne bulmuş?|Que los árboles no existían|Que el campo era de la empresa;Que los girasoles estaban secos
 Yöneticinin “konum hatası” sözü ne?|Una excusa poco sólida|Una prueba técnica;Una disculpa sincera
 Son cümle nasıl bir cevap?|Le devuelve su propio argumento.|Acepta comprar el producto.;Cambia de tema.`},
@@ -33,8 +33,8 @@ Vecino m2: ¡Que no es de mi ámbito!|Benim alanım değil!
 Vecina f2: Mi madre fue presidenta veinte años. Tenía un truco. Contestaba a todo: “Tráigamelo por escrito”.|Annem yirmi yıl başkanlık yaptı. Bir numarası vardı. Her şeye “Yazılı getirin” derdi.
 Vecino m2: ¿Y se lo traían?|Getirirler miydi?
 Vecina f2: En veinte años, dos veces. Una era una receta.|Yirmi yılda iki kez. Biri yemek tarifiydi.
-Vecino m2: Retiro la dimisión. ¿Me lo puedes dar por escrito?|İstifamı geri alıyorum. Bunu bana yazılı verebilir misin?`,q:`Adam neden istifa etmek istiyor?|Le piden cosas que no le corresponden.|No quería ser elegido.;Se muda a otro edificio.
-Annenin numarası neden işe yarıyordu?|Casi nadie se toma el trabajo de escribir.|Los vecinos no sabían leer.;Guardaba todas las cartas.
+Vecino m2: Retiro la dimisión. ¿Me lo puedes dar por escrito?|İstifamı geri alıyorum. Bunu bana yazılı verebilir misin?`,q:`Adam neden istifa etmek istiyor?|Le piden cosas que no le corresponden.|No quería ser elegido.;Se muda a otro edificio el mes que viene.
+Annenin numarası neden işe yarıyordu?|Casi nadie se toma el trabajo de escribir.|La mayoría de los vecinos no sabían leer.;Guardaba todas las cartas.
 Son cümle neden komik?|Ya aplica el truco.|Ha perdido el papel.;Quiere la receta.`},
 {t:`Nieta f: Abuelo, en clase dicen que tu generación destrozó el planeta.|Dede, sınıfta sizin kuşak gezegeni mahvetti diyorlar.
 Abuelo m2: Algo de eso hay.|Biraz haklılar.
@@ -42,7 +42,7 @@ Nieta f: ¿No te enfadas?|Kızmıyor musun?
 Abuelo m2: Me enfadaría si fuera mentira. Teníamos un coche y nos parecía un milagro. Nadie pregunta el precio de un milagro.|Yalan olsaydı kızardım. Bir arabamız vardı, mucize gibi geliyordu. Kimse mucizenin fiyatını sormaz.
 Nieta f: ¿Y ahora qué hacemos?|Peki şimdi ne yapacağız?
 Abuelo m2: Tú, preguntar el precio de todo. Yo, contarte cuánto costó.|Sen her şeyin fiyatını soracaksın. Ben de sana neye mal olduğunu anlatacağım.`,q:`Dede suçlamayı nasıl karşılıyor?|La acepta en parte.|La rechaza enfadado.;Culpa a los políticos.
-“Mucize” benzetmesi neyi açıklıyor?|Por qué no pensaron en las consecuencias|Por qué el coche era barato;Por qué no iban a clase
+“Mucize” benzetmesi neyi açıklıyor?|Por qué no pensaron en las consecuencias|Por qué el coche era barato;Por qué los dos hermanos no iban a clase
 Dede kendine hangi görevi veriyor?|Transmitir lo aprendido|Vender el coche;Dejar de opinar`}],
 y:`Bilseydik suyu kapatırdık. (de ile)|De haberlo sabido, habríamos cerrado el agua.
 Önemli olan herkesin katılması.|Lo importante es que participen todos.;Lo importante es que todos participen.;Lo importante es que participe todo el mundo.

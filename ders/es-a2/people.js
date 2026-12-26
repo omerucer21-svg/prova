@@ -72,7 +72,7 @@ Lucía f: Vale. Pero duerme en tu habitación. ¿Qué dice?|Tamam. Ama senin oda
 Kerem m: “Debajo del naranjo”. Lo dice todo el día.|“Portakal ağacının altında.” Bütün gün bunu söylüyor.`,qs:`Capitán kimin?|De don Vicente|De Lucía;De Alba|1
 Don Vicente kiminle yaşayacak?|Con su hija|Con su nieta;Con su hermana|3
 Capitán kaç yaşında?|37|27;47|7
-Capitán nerede uyuyacak?|Kerem'in odasında|Mutfakta;Balkonda|8
+Capitán nerede uyuyacak?|Kerem'in odasında|Mutfakta;Balkondaki kafeste|8
 Capitán ne söyleyip duruyor?|Debajo del naranjo|Buenos días, Capitán;Detrás de la casa|9`},
 s:{title:"Birini anlat",scene:"Bir arkadaşın aile fotoğrafına bakıyor.",rep:`Mi madre nació en Ankara.|Annem Ankara'da doğdu.
 Mi hermano es alto y delgado.|Erkek kardeşim uzun boylu ve zayıf.

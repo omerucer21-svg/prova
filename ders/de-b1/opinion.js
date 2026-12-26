@@ -73,11 +73,11 @@ Melike f: Da haben Sie recht. Ich bin deshalb dafür, dass wir Frau Hahns Vorsch
 Moderatorin f2: Und die Finanzierung? Herr Dr. Winter hat danach gefragt.|Ya finansman? Dr. Winter bunu sormuştu.
 Haddad m2: Der Plan liegt am Ausgang. Vier Seiten, keine Träume, nur Zahlen.|Plan çıkışta duruyor. Dört sayfa, hayal yok, sadece rakam.
 Krause m: Eine letzte Frage. Gibt es dort auch Kartoffelsuppe? Meine Mutter isst sonst nichts.|Son bir soru. Orada patates çorbası da olacak mı? Annem başka bir şey yemiyor.
-Pablo m2: Für Ihre Mutter jeden Tag!|Anneniz için her gün!`,qs:`Krause sunum hakkında ne düşünüyor?|Er findet sie schön, aber nicht überzeugend.|Er findet sie langweilig.;Er hat sie nicht gesehen.|1
+Pablo m2: Für Ihre Mutter jeden Tag!|Anneniz için her gün!`,qs:`Krause sunum hakkında ne düşünüyor?|Er findet sie schön, aber nicht überzeugend.|Er findet sie langweilig und viel zu lang.;Er hat sie nicht gesehen.|1
 Krause akşamları nereden geliyor?|Von seiner Mutter|Von der Arbeit;Aus einem Café|3
 Melike hangi noktada ona hak veriyor?|Das Café löst das Parkproblem nicht.|Vierzehn Parkplätze sind nötig.;Das Café ist zu teuer.|6
 Mali plan nerede görülebilir?|Am Ausgang|Im Internet;In der Zeitung|8
-Krause'nin son sorusu neyi gösteriyor?|Er ist nicht mehr ganz dagegen.|Er hat großen Hunger.;Er möchte selbst kochen.|9`},
+Krause'nin son sorusu neyi gösteriyor?|Er ist nicht mehr ganz dagegen.|Er hat großen Hunger.;Er möchte in Zukunft selbst kochen.|9`},
 s:{title:"Mini sunum ve sorular",scene:"Kursta “Şehirde mi, köyde mi?” konulu sunumunu yaptın, sorular geliyor.",rep:`Das Thema meiner Präsentation ist das Leben in der Stadt.|Sunumumun konusu şehirde yaşam.
 Ein großer Vorteil ist, dass alles in der Nähe ist.|Büyük bir avantaj her şeyin yakında olması.
 Einerseits ist es praktisch, andererseits ist es laut.|Bir yandan pratik, öte yandan gürültülü.

@@ -57,10 +57,10 @@ Yeni bir bilgisayar almak zorunda kaldım.|I had to buy a new computer.;I had to
 Sorun çözülebilir.|The problem can be solved.|can be + 3. hâl
 Telefonu kim icat etti?|Who invented the telephone?;Who invented the phone?|soru Who ile, did yok`},
 r:{title:"Kâğıt ve kalemle bir gün",scene:"Saldırının ertesi günü, elden dağıtılan tek sayfalık gazeteden.",intro:"Saldırı nasıl oldu, ekip ne yaptı? Yazının sonunda ne değişti?",gloss:"invoice=fatura;shame=utanç;backup=yedek;photocopier=fotokopi makinesi",text:["You are holding a piece of paper. That wasn't the plan.","At 7.14 yesterday morning our editor tried to log in and couldn't. By eight, nobody could. Every file, every photo and every article from the last six years had been locked, and there was a polite message on the screen. If we paid four thousand pounds, our data would be returned.","It had started with one click. On Monday somebody in our office received an email with an invoice. It looked normal, even though the sender's name was spelled wrong. The link was opened, the software was installed, and the rest took nine hours.","That somebody was me. I want to write it here, because shame is what these people live on. According to the police, most victims never report the crime.","We didn't pay. We had to work differently. Owen developed his photos in a friend's bathroom. Grace called two hundred people by phone. We wrote this page by hand, and it was printed on the photocopier of the public library. We were able to give out six hundred copies in the market, and people stopped to talk to us. Nobody has ever done that with our website.","An expert has now found a backup from last week, so most of the data can be saved. Our passwords must be changed every month from today. And on the first Friday of every month, we will make a paper edition. By hand."],qs:`Sabah ne fark edildi?|Nobody could log in.|The computers were stolen.;The website was too slow.|At 7.14 yesterday morning our editor tried to log in and couldn't.
-E-postada şüpheli olan neydi?|A spelling mistake|The price;The time|the sender's name was spelled wrong
+E-postada şüpheli olan neydi?|A spelling mistake|The price;The time of the message|the sender's name was spelled wrong
 Defne hatasını neden açıkça yazıyor?|So that others aren't ashamed|Because Grace told her to;To get money back|shame is what these people live on
 Kâğıt gazetenin beklenmedik sonucu ne oldu?|People talked to them.|It made a lot of money.;It had too many mistakes.|people stopped to talk to us
-Bundan sonra ne yapacaklar?|Print a paper edition once a month|Close the website;Pay the money|on the first Friday of every month, we will make a paper edition`},
+Bundan sonra ne yapacaklar?|Print a paper edition once a month|Close the website and find other jobs;Pay the money|on the first Friday of every month, we will make a paper edition`},
 l:{title:"Uzman geliyor",scene:"Siber güvenlik uzmanı Mina, ofiste ilk incelemesini yapıyor.",lines:`Mina f2: Right. First question: has anyone switched off a computer?|Pekâlâ. İlk soru: Bilgisayarını kapatan oldu mu?
 Grace f: We all did. Was that wrong?|Hepimiz kapattık. Yanlış mı?
 Mina f2: No, that was good. They should be disconnected from the network too.|Hayır, iyi olmuş. Ağdan da çıkarılmaları gerekiyor.
@@ -73,7 +73,7 @@ Mina f2: OK. Well, here's the good news. Your old system made a copy every Sunda
 Grace f: So the articles can be saved?|Yani yazılar kurtarılabilir mi?
 Mina f2: Everything up to last Sunday. The last three days are gone.|Geçen pazara kadar her şey. Son üç gün gitti.
 Owen m: I can take new photos.|Ben yeni fotoğraf çekebilirim.
-Defne f: And I never throw away my notebooks.|Ben de defterlerimi asla atmam.`,qs:`Mina bilgisayarlar için ne istiyor?|To take them off the network|To switch them on;To buy new ones|2
+Defne f: And I never throw away my notebooks.|Ben de defterlerimi asla atmam.`,qs:`Mina bilgisayarlar için ne istiyor?|To take them off the network|To switch them on;To buy new ones for the office|2
 Mina Defne'yi nasıl rahatlatıyor?|She made the same mistake.|She says it was Owen's fault.;She laughs at her.|4
 Şifre nasıldı?|Very weak|Very long;Secret|7
 Kopyalar ne zaman alınmış?|Every Sunday|Every day;Once a year|8

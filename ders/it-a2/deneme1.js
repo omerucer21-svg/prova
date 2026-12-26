@@ -1,6 +1,6 @@
 E({n:1,title:"Yeni bir şehir",r:[
 {t:["Gentili inquilini, da lunedì 8 a venerdì 12 marzo ripariamo l'ascensore del palazzo. In quei giorni dovrete usare la scala. Chi ha più di settant'anni o ha problemi alle ginocchia può telefonare alla signora Pace: i ragazzi del terzo piano porteranno su la spesa.","Il lavoro comincia ogni mattina alle nove e sarà rumoroso. Vi chiediamo anche di non lasciare mobili e biciclette all'ingresso: li porteremo in cantina. Il proprietario"],q:`Asansör kaç gün çalışmayacak?|Cinque|Otto;Dodici
-Yaşlılara kim yardım edecek?|I ragazzi del terzo piano|Il proprietario;La signora Pace
+Yaşlılara kim yardım edecek?|I ragazzi del terzo piano|Il proprietario;La signora Pace e suo marito
 Sabah dokuzdan sonra ne olacak?|Ci sarà rumore.|Mancherà l'acqua.;Mancherà la luce.
 Girişteki bisikletlere ne olacak?|Bodruma götürülecek|Satılacak;Çatıya konacak`},
 {t:["Cara Sofia, sono a Torino da un mese e finalmente ti scrivo. Il trasloco è stato un disastro: pioveva, il divano non passava dalla porta e mio cognato è caduto sulla scala. Per fortuna non si è rotto niente, solo lo specchio della nonna.","Il monolocale è piccolo ma luminoso, e dal balcone vedo le montagne. La zona è più tranquilla della mia vecchia strada. Non conosco ancora nessuno, però il vicino mi ha invitato a cena sabato. È timido come me: vedremo chi parlerà per primo! Vieni a trovarmi a maggio? Andrea"],q:`Taşınırken ne kırılmış?|Lo specchio|Il divano;La porta

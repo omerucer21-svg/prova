@@ -1,14 +1,14 @@
 E({n:2,title:"İnsanlar ve yaralar",r:[
 {t:["Mes grands-parents se sont séparés en 1979 et ils habitent toujours ensemble. La maison était trop petite pour être partagée et trop vieille pour être vendue. Alors ils ont tracé une ligne au sol, avec de la peinture verte. À gauche, lui. À droite, elle. La cuisine est neutre.","Quand j’étais enfant, je croyais que toutes les maisons avaient une ligne. Je faisais mes devoirs d’un côté et je regardais la télé de l’autre. Ils ne se parlaient pas, mais ils disaient très fort, chacun chez soi, ce qu’ils voulaient que l’autre entende.","L’hiver dernier, mon grand-père est tombé. Ma grand-mère a traversé la ligne pour la première fois en quarante-neuf ans. Elle y est restée. “Il faut bien que quelqu’un s’occupe de lui”, m’a-t-elle dit au téléphone. La peinture verte a presque disparu. Personne ne l’a effacée. On a juste marché dessus."],q:`Neden ayrı evlere çıkmadılar?|La maison ne le permettait pas.|Leurs enfants l’interdisaient.;Ils s’aimaient encore.
-Birbirleriyle nasıl haberleşirlerdi?|En parlant tout seuls à voix haute|En s’écrivant des lettres;En passant par la voisine
+Birbirleriyle nasıl haberleşirlerdi?|En parlant tout seuls à voix haute|En s’écrivant de longues lettres;En passant par la voisine
 Nineyi çizgiyi geçmeye ne zorladı?|Un accident|Une dispute;Une fête
-Çizginin silinmesi neyi anlatıyor?|Un rapprochement sans grand discours|Une nouvelle rénovation;Une longue maladie`},
-{t:["CLINIQUE DU PARC. Avant votre opération : ne mangez rien après minuit. Un chewing-gum, c’est manger. Enlevez vos bijoux, vos lentilles et votre vernis à ongles. Si vous avez de la fièvre la veille, prévenez-nous : nous reporterons l’intervention.","Après l’opération, vous aurez probablement soif et froid. C’est normal. Il est possible que vous disiez des choses étranges au réveil. Notre équipe ne répète jamais rien, sauf si c’est très drôle, et toujours sans donner de nom.","Vous ne pourrez pas conduire pendant vingt-quatre heures. Il faut absolument que quelqu’un vienne vous chercher. Un chauffeur de taxi n’est pas “quelqu’un”. Un ami, une voisine, un ex : cela nous convient."],q:`Sakız neden yasak?|Il compte comme de la nourriture.|Il abîme les dents.;Il donne soif.
+Çizginin silinmesi neyi anlatıyor?|Un rapprochement sans grand discours|Une nouvelle rénovation de la maison;Une longue maladie`},
+{t:["CLINIQUE DU PARC. Avant votre opération : ne mangez rien après minuit. Un chewing-gum, c’est manger. Enlevez vos bijoux, vos lentilles et votre vernis à ongles. Si vous avez de la fièvre la veille, prévenez-nous : nous reporterons l’intervention.","Après l’opération, vous aurez probablement soif et froid. C’est normal. Il est possible que vous disiez des choses étranges au réveil. Notre équipe ne répète jamais rien, sauf si c’est très drôle, et toujours sans donner de nom.","Vous ne pourrez pas conduire pendant vingt-quatre heures. Il faut absolument que quelqu’un vienne vous chercher. Un chauffeur de taxi n’est pas “quelqu’un”. Un ami, une voisine, un ex : cela nous convient."],q:`Sakız neden yasak?|Il compte comme de la nourriture.|Il abîme les dents avant l’opération.;Il donne soif.
 Ameliyat ne zaman ertelenir?|En cas de fièvre|En cas de peur;En cas de retard
 Uyanınca ne olabilir?|On peut dire n’importe quoi.|On peut perdre la mémoire.;On peut avoir très chaud.
-Çıkışta kim gelemez?|Un inconnu payé pour cela|Une voisine;Un ancien mari`},
+Çıkışta kim gelemez?|Un inconnu payé pour cela|Une voisine;Un ancien mari de la patiente`},
 {t:["Chère Agathe, Vous me demandez s’il faut dire la vérité à un ami qui chante mal et qui veut en faire sa carrière. J’ai reçu quarante lettres comme la vôtre. Trente-neuf personnes veulent que je dise oui à leur place.","Un ami à qui on fait confiance n’est pas un ami qui applaudit toujours. Mais il n’est pas non plus un juge. Avant de lui dire ce que vous pensez, demandez-lui ce qu’il veut entendre. S’il répond “la vérité”, attendez une semaine et reposez la question.","J’ai moi-même été chanteuse. Mon meilleur ami est venu à mon premier concert et m’a dit : “Tu écris de très belles lettres.” Je suis contente qu’il ait été si maladroit. J’en vis encore. — Votre Colette"],q:`Colette'e yazanların çoğu ne istiyor?|Une autorisation|Une critique;Un autographe
-Colette'in öğüdü ne?|Prendre son temps avant de parler|Mentir pour protéger;Écrire une lettre anonyme
+Colette'in öğüdü ne?|Prendre son temps avant de parler|Mentir toujours pour protéger son ami;Écrire une lettre anonyme
 Arkadaşının sözü aslında ne demekti?|Tu chantes mal.|Tu devrais voyager.;Ton concert était trop court.
 Colette bugün ona nasıl bakıyor?|Elle lui est reconnaissante.|Elle lui en veut encore.;Elle l’a oublié.`}],
 l:[{t:`Médecin f2: Alors, monsieur Paulin, vous avez suivi mes conseils ?|Eee, Bay Paulin, öğütlerimi tuttunuz mu?
@@ -20,8 +20,8 @@ Patient m2: Beaucoup mieux. Mais je m’ennuie. Si je continue comme ça, je viv
 Médecin f2: Reprenez le café. Un seul.|Kahveye dönün. Yalnız bir tane.
 Patient m2: Et ma belle-sœur ?|Ya baldızım?
 Médecin f2: Une fois par mois, après le repas.|Ayda bir, yemekten sonra.`,q:`Hasta neyi yanlış yorumladı?|Un conseil sur le stress|La dose d’un médicament;L’heure du rendez-vous
-Şimdi nasıl?|En forme, mais il s’ennuie|Malade et triste;Fatigué et nerveux
-Doktor ne yapıyor?|Elle assouplit les règles en plaisantant.|Elle change de traitement.;Elle l’envoie chez un spécialiste.`},
+Şimdi nasıl?|En forme, mais il s’ennuie|Malade, triste et très fatigué;Fatigué et nerveux
+Doktor ne yapıyor?|Elle assouplit les règles en plaisantant.|Elle change de traitement.;Elle l’envoie chez un autre spécialiste.`},
 {t:`Lucie f: Tu m’as invitée au mariage et tu as invité Bruno aussi.|Beni düğüne davet ettin, Bruno'yu da davet ettin.
 Marc m: C’est mon frère. Il faut bien qu’il soit là.|Kardeşim o. Orada olması gerek.
 Lucie f: C’est l’homme à qui j’ai dit non devant deux cents personnes.|İki yüz kişinin önünde hayır dediğim adam o.
@@ -29,7 +29,7 @@ Marc m: C’était il y a six ans. Il a oublié.|Altı yıl önceydi. Unuttu.
 Lucie f: Il m’a envoyé une facture pour le gâteau. Tous les ans. À la même date.|Bana pastanın faturasını gönderiyor. Her yıl. Aynı tarihte.
 Marc m: Ah. Je vous ai mis à la même table.|Ha. Sizi aynı masaya koydum.
 Lucie f: Alors, je veux que ce soit la table la plus proche de la sortie.|O zaman çıkışa en yakın masa olmasını istiyorum.`,q:`Lucie Bruno'ya ne yapmıştı?|Elle avait refusé de l’épouser.|Elle avait mangé son gâteau.;Elle avait oublié son mariage.
-Bruno'nun unutmadığı nereden belli?|Il réclame de l’argent chaque année.|Il lui téléphone souvent.;Il ne va plus aux mariages.
+Bruno'nun unutmadığı nereden belli?|Il réclame de l’argent chaque année.|Il lui téléphone souvent le dimanche.;Il ne va plus aux mariages.
 Lucie sonunda ne yapıyor?|Elle vient, avec une condition.|Elle refuse de venir.;Elle demande à changer la date.
 Marc'ın hatası ne?|Il les a placés ensemble.|Il a oublié son frère.;Il a perdu la facture.`},
 {t:`Voisin m: Madame Blin, votre fils vous a appelée ?|Bayan Blin, oğlunuz sizi aradı mı?
@@ -39,7 +39,7 @@ Madame Blin f2: Il me demande si j’ai mangé, si j’ai fermé le gaz, si j’
 Voisin m: Et vous avez dansé ?|Peki dans ettiniz mi?
 Madame Blin f2: Jeudi, jusqu’à minuit. C’est pour ça que ma cheville est enflée. Mais ne lui dites rien.|Perşembe, gece yarısına kadar. Ayak bileğim o yüzden şiş. Ama ona söylemeyin.`,q:`Oğul neden her akşam arıyor?|Il est inquiet.|Il a besoin d’argent.;Il s’ennuie.
 Bayan Blin neden bileğini incitti?|En dansant|En tombant dans l’escalier;En fermant le gaz
-Bayan Blin neyden şikâyetçi?|On ne lui parle que de dangers.|Son fils n’appelle pas.;Le voisin est curieux.`}],
+Bayan Blin neyden şikâyetçi?|On ne lui parle que de dangers.|Son fils ne l’appelle jamais le soir.;Le voisin est curieux.`}],
 y:`Onunla konuşmanı istiyorum. (sen, lui)|Je veux que tu lui parles.;Je voudrais que tu lui parles.;J’aimerais que tu lui parles.
 Güvendiğim arkadaş Lille'de oturuyor. (erkek)|L’ami à qui je fais confiance habite à Lille.;L’ami en qui j’ai confiance habite à Lille.
 Ağrın olursa beni ara. (sen)|Si tu as mal, appelle-moi.;Appelle-moi si tu as mal.;Si tu as mal, téléphone-moi.

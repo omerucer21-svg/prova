@@ -10,7 +10,7 @@ Müzeye gelemeyenler ne yapabilir?|Telefonla görüşebilir|Mektup yazabilir;Son
 {t:["Hola, Ivo: te cuento una cosa extraña. Ayer alguien llamó a la puerta y era un hombre que no conocía. ¡Tenía mi cartera en la mano! La perdí hace tres años en el bosque, durante una tormenta.","Él la encontró la semana pasada mientras buscaba setas. El dinero todavía estaba allí, solo un poco mojado. Quise regalarle cincuenta euros, pero él aceptó solamente un café. Nos quedamos hablando hasta medianoche y el domingo vamos juntos a buscar setas. Creo que los buenos amigos siempre llegan tarde. Darío"],q:`Darío cüzdanını nerede kaybetmişti?|En el bosque|En la ciudad;En la playa
 Adam onu bulurken ne yapıyordu?|Mantar arıyordu|Kayak yapıyordu;Köpek gezdiriyordu
 Adam ne kabul etti?|Un café|Cincuenta euros;Una cena
-Pazar günü ne yapacaklar?|Birlikte mantar toplayacaklar|Film izleyecekler;Cüzdan arayacaklar`}],
+Pazar günü ne yapacaklar?|Birlikte mantar toplayacaklar|Film izleyecekler;Kaybolan cüzdanı arayacaklar`}],
 l:[{t:`Nieta f: Abuela, ¿cómo os conocisteis el abuelo y tú?|Nine, dedemle nasıl tanıştınız?
 Abuela f2: En una fiesta de Navidad. ¡Bailaba fatal!|Bir Noel partisinde. Berbat dans ediyordu!
 Nieta f: ¿Y te gustó enseguida?|Hemen hoşuna gitti mi?

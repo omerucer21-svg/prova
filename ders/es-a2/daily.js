@@ -54,7 +54,7 @@ Erken kalkmam gerekiyor.|Tengo que levantarme pronto.;Me tengo que levantar pron
 Yer kirli.|El suelo está sucio.|estar`},
 r:{title:"Bir papağanın günlüğü",scene:"Lucía, Capitán'ın ağzından bir yazı yazıp buzdolabına asmış.",intro:"“Capitán'ın günlüğünü” oku. Bir günü nasıl geçiyor?",gloss:"diario=günlük;ducha=duş;humanos=insanlar;plumas=tüyler;jaula=kafes;paciencia=sabır",text:["Diario de Capitán, día 9","Me despierto a las cinco, como todas las personas serias. Saludo al sol y espero. Nadie contesta. Entonces canto otra vez, más alto. A las cinco y cuarto Kerem se levanta y dice palabras que no entiendo.","Mientras él se ducha, yo desayuno uvas. Tiro la mitad al suelo: es una costumbre de mi familia. Después Lucía barre. Le gusta mucho barrer, creo, porque lo hace tres veces al día.","Normalmente se van a las nueve y me quedo con Paco. Es mi humano favorito. Se afeita despacio, se peina con agua y habla con la radio. Después de comer dormimos la siesta juntos: él en el sillón y yo en su cabeza.","Por la noche cenan casi a las diez. Qué gente. Antes de acostarse, Kerem me pregunta: “¿Qué hay debajo del naranjo?”. Yo se lo digo cada día. Hay que tener paciencia con los humanos."],qs:`Capitán kaçta uyanıyor?|A las cinco|A las cinco y cuarto;A las nueve|Me despierto a las cinco, como todas las personas serias.
 Kerem duş alırken Capitán ne yapıyor?|Desayuna.|Canta.;Duerme.|Mientras él se ducha, yo desayuno uvas.
-Lucía neden günde üç kez süpürüyor olmalı?|Capitán üzümleri yere atıyor|Süpürmeyi çok seviyor;Paco istiyor|Tiro la mitad al suelo: es una costumbre de mi familia.
+Lucía neden günde üç kez süpürüyor olmalı?|Capitán üzümleri yere atıyor|Yerleri süpürmeyi çok seviyor;Paco istiyor|Tiro la mitad al suelo: es una costumbre de mi familia.
 Capitán öğle uykusunu nerede uyuyor?|Paco'nun başında|Kafesinde;Koltukta|él en el sillón y yo en su cabeza
 Kerem yatmadan önce ne yapıyor?|Papağana soru soruyor|Radyo dinliyor;Üzüm veriyor|Antes de acostarse, Kerem me pregunta`},
 l:{title:"Kim ne yapacak?",scene:"Dördüncü uykusuz gün. Mutfakta acil toplantı.",lines:`Lucía f: Esto no puede seguir así. ¡Son las cinco y media y estoy fregando!|Bu böyle devam edemez. Saat beş buçuk ve bulaşık yıkıyorum!
@@ -65,7 +65,7 @@ Paco m2: Si no canta ópera, sí.|Opera söylemezse evet.
 Kerem m: Yo barro cada mañana antes de ir a trabajar.|Ben her sabah işe gitmeden önce süpürürüm.
 Lucía f: ¿Y la basura?|Ya çöp?
 Kerem m: También. Pero los lunes no puedo, trabajo hasta las diez.|Onu da. Ama pazartesileri olmaz, ona kadar çalışıyorum.
-Lucía f: Vale, los lunes la bajo yo. ¡Y ahora, a la cama!|Tamam, pazartesileri ben indiririm. Şimdi de yatağa!`,qs:`Lucía saat beş buçukta ne yapıyor?|Bulaşık yıkıyor|Uyuyor;Süpürüyor|0
+Lucía f: Vale, los lunes la bajo yo. ¡Y ahora, a la cama!|Tamam, pazartesileri ben indiririm. Şimdi de yatağa!`,qs:`Lucía saat beş buçukta ne yapıyor?|Bulaşık yıkıyor|Uyuyor;Yerleri süpürüyor|0
 Paco kaçta uyanır?|A las cinco|A las seis;A las diez|2
 Capitán nerede uyuyacak?|Paco'nun odasında|Mutfakta;Lucía'nın odasında|3
 Kerem ne zaman süpürecek?|İşe gitmeden önce|Akşam yemeğinden sonra;Pazartesileri|5

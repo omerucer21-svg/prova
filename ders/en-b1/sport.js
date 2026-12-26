@@ -72,9 +72,9 @@ Bea f: Fantastic. Now, who's that at the back, with the yellow hat?|Harika. Peki
 Tim m: Number one hundred and forty. She's got… about seven hundred metres to go.|Yüz kırk numara. Daha… yedi yüz metre kadar yolu var.
 Bea f: Then we'd better stay, hadn't we?|O zaman kalsak iyi olur, değil mi?`,qs:`Barnes ne sıklıkla çalışıyor?|Twice a day|Twice a week;Every January|1
 Owen yüzmeye ne zaman başladı?|In January|As a child;Last week|3
-Owen durunca ne oldu?|Four people passed him.|He won anyway.;He got out.|6
+Owen durunca ne oldu?|Four people passed him.|He won anyway.;He got out of the water.|6
 Barnes'ın derecesi ne?|12 minutes|20 minutes;14 minutes|8
-Spikerler sonunda ne yapmaya karar veriyor?|To wait for the last swimmer|To go home;To talk to Owen|11`},
+Spikerler sonunda ne yapmaya karar veriyor?|To wait for the last swimmer|To go home;To talk to Owen on the radio|11`},
 s:{title:"Spor kulübünde",scene:"Kulübe üye olmak istiyorsun, görevli seni tanımaya çalışıyor.",rep:`I'm keen on trying something new.|Yeni bir şey denemeye hevesliyim.
 How much is the membership?|Üyelik ne kadar?
 I gave up tennis after my injury.|Sakatlığımdan sonra tenisi bıraktım.
@@ -88,7 +88,7 @@ y:{title:"Etkinlik tanıtımı",scene:"Kulübün, mahalle için bir spor günü 
 t:{scene:"Kulüp panosunda üç kısa yazı.",r:`If the goalkeeper hadn't been injured, the team would probably have won the championship.|Takım ne yaptı?|It lost.|It won.;It didn't play.
 Membership includes the indoor pool, whereas the outdoor courts must be paid for separately.|Üyeler ne için ayrıca öder?|The outdoor courts|The indoor pool;Nothing
 Leo gave up the piano at ten. Now, at forty, he has taken it up again and practises every evening.|Leo şimdi ne yapıyor?|He plays the piano again.|He teaches the piano.;He has sold his piano.`,l:`f: Did you win? ~m: I would have, if I hadn't fallen at the start.|Adama ne oldu?|Düştü, kazanamadı|Kazandı;Yarışa katılmadı
-m: Are you coming to the match? ~f: I'm not keen on football. I'll meet you afterwards.|Kadın ne yapacak?|Maçtan sonra gelecek|Maça gelecek;Evde kalacak
+m: Are you coming to the match? ~f: I'm not keen on football. I'll meet you afterwards.|Kadın ne yapacak?|Maçtan sonra gelecek|Maça gelecek;Bütün gün evde kalacak
 f: Who's your opponent tomorrow? ~m2: My own coach. I've never beaten her.|Adamın rakibi kim?|Antrenörü|Bu kadın;Hakem`,y:`Sigarayı bıraktım.|I gave up smoking.;I have given up smoking.;I've given up smoking.;I stopped smoking.;I quit smoking.
 Hoşça kal demeden gitti. (erkek)|He left without saying goodbye.
 Bekleseydin beni görürdün.|If you had waited, you would have seen me.;You would have seen me if you had waited.;If you'd waited, you would have seen me.`,s:`Tırmanışa meraklı olduğunu söyle.|I am keen on climbing.

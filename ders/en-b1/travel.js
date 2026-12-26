@@ -64,8 +64,8 @@ Sadece el bagajım var.|I only have hand luggage.;I have only hand luggage.;I've
 r:{title:"Yanlış bavulla İzlanda",scene:"Defne'nin gezi sayfası için yazdığı yazı.",intro:"Bavula ne olduğunu ve yazarın bundan ne öğrendiğini bul.",gloss:"whale=balina;to swap=değiş tokuş etmek;wool=yün;hot spring=sıcak su kaynağı",text:["Our editor wanted a story about whales. We came back with a story about a suitcase.","The journey had started badly. Our flight from Bristol took off fifty minutes late, so by the time we reached Amsterdam, our connecting flight had already closed its gate. We slept on a bench, and landed in Iceland eleven hours later than planned. My bag was the last one on the belt. It was only at the hotel, when I opened it and found a man's suit, a trumpet and nineteen pairs of identical socks, that I realised it wasn't mine.","Meanwhile, somewhere in Europe, a musician had discovered my notebooks and a hair dryer.","There was nothing to do, so we went to work. I wore Owen's spare trousers and a wool jumper that a farmer's wife had lent me. Despite the wind, we hired a small boat. We didn't see a single whale. But the scenery was like another planet: black sand, white mountains and steam coming out of the ground. An old man showed us a hot spring that wasn't on any map. “Please don't mention the name,” he said, so I won't.","On the second evening the phone rang. It was the musician, whose name is Piet. He had been invited to play at a wedding, and he had played it in jeans, on a borrowed trumpet. “It was the best concert of my life,” he said.","We swapped bags in Amsterdam, over coffee. Before he left, he gave me a pair of socks."],qs:`Aktarma uçuşunu neden kaçırdılar?|Their first flight was late.|They fell asleep.;They lost their tickets.|Our flight from Bristol took off fifty minutes late
 Bavulun yanlış olduğunu nerede fark etti?|At the hotel|At the airport;On the plane|It was only at the hotel, when I opened it
 Çalışırken üstündeki kazağı kim verdi?|A farmer's wife|Owen;The musician|a wool jumper that a farmer's wife had lent me
-Yazıda sıcak su kaynağının adı neden yok?|A man asked her not to say it.|She forgot it.;It isn't famous.|Please don't mention the name
-Piet kaybolan bavul için ne hissediyor?|He had a great experience.|He is still angry.;He wants money.|It was the best concert of my life`},
+Yazıda sıcak su kaynağının adı neden yok?|A man asked her not to say it.|She forgot it.;It isn't famous enough for the paper.|Please don't mention the name
+Piet kaybolan bavul için ne hissediyor?|He had a great experience.|He is still angry with the airline.;He wants money.|It was the best concert of my life`},
 l:{title:"Kayıp bavul",scene:"Havalimanındaki bagaj bürosu, akşam dokuz.",lines:`Clerk m2: Good evening. Your boarding pass, please.|İyi akşamlar. Biniş kartınız lütfen.
 Defne f: Here. I've got a suitcase, but it isn't my suitcase.|Buyurun. Bir bavulum var ama benim bavulum değil.
 Clerk m2: You mean you took someone else's?|Başkasınınkini aldınız yani?
@@ -82,7 +82,7 @@ Clerk m2: I'm not allowed to. But I can give him yours, as soon as you fill in t
 Defne'nin etiketi ne zaman düşmüş?|Before leaving Bristol|During the flight;At the hotel|5
 Arayan adam nerede?|In Rotterdam|In Bristol;In Iceland|8
 Adam Defne'nin çantasında ne bulmuş?|Notebooks|A trumpet;Clothes he can wear|10
-Görevli neyi yapamıyor?|Give out the man's number|Fill in the form;Call the man|12`},
+Görevli neyi yapamıyor?|Give out the man's number|Fill in the lost property form;Call the man|12`},
 s:{title:"Başına neler geldi?",scene:"Bir arkadaşına aksilik dolu yolculuğunu anlatıyorsun.",rep:`By the time we arrived, the hotel had closed.|Biz varana kadar otel kapanmıştı.
 We got lost despite having a map.|Haritamız olmasına rağmen kaybolduk.
 I had left my boarding pass at home.|Biniş kartımı evde bırakmıştım.

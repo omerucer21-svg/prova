@@ -1,6 +1,6 @@
 E({n:1,title:"Yeni bir şehir",r:[
 {t:["Estimados inquilinos: del lunes 8 al viernes 12 de marzo arreglamos el ascensor. Esos días tendrán que usar la escalera. Las personas mayores o con problemas en las piernas pueden llamar a la señora Paz: los chicos de la tercera planta les subirán la compra.","Empezaremos cada mañana a las nueve y habrá mucho ruido. Por favor, no dejen muebles ni bicicletas en la entrada; si no, los llevaremos al garaje. El dueño"],q:`Asansör kaç gün çalışmayacak?|Cinco|Ocho;Doce
-Yaşlılara kim yardım edecek?|Los chicos de la tercera planta|El dueño;La señora Paz
+Yaşlılara kim yardım edecek?|Los chicos de la tercera planta|El dueño;La señora Paz y su hijo pequeño
 Sabah dokuzdan sonra ne olacak?|Habrá ruido.|No habrá agua.;No habrá luz.
 Girişteki bisikletlere ne olacak?|Garaja götürülecek|Satılacak;Terasa konacak`},
 {t:["Querida Sofía: llevo un mes en Bilbao y por fin te escribo. La mudanza fue un desastre: llovía, el sofá no pasaba por la puerta y mi cuñado se cayó por la escalera. Por suerte solo se rompió el espejo de la abuela.","El piso es pequeño, pero tiene mucha luz, y desde el balcón veo las montañas. El barrio es más tranquilo que el mío de antes. Todavía no conozco a nadie, pero el vecino me ha invitado a cenar el sábado. Es tan tímido como yo: ¡a ver quién habla primero! ¿Vienes en mayo? Andrés"],q:`Taşınırken ne kırılmış?|El espejo|El sofá;La puerta

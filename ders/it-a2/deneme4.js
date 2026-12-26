@@ -1,7 +1,7 @@
 E({n:4,title:"Eski bir hikâye",r:[
 {t:["Mio nonno era un giocatore di calcio. Non era famoso: lavorava in una fabbrica di mobili e si allenava la sera, quando gli altri cenavano. Nel 1962 la sua squadra ha vinto contro il Milan in una partita di beneficenza. Ha segnato lui, con il piede sbagliato!","Dopo quella partita un signore elegante gli ha offerto un contratto. Lui ha detto di no, perché mia nonna aspettava un bambino e lo stipendio della fabbrica era sicuro. Non si è mai arrabbiato per questo. Però ogni anno, il 3 giugno, metteva la vecchia maglia e cucinava per tutti."],q:`Dede nerede çalışıyordu?|In una fabbrica|In una squadra famosa;In un ristorante
 Ne zaman antrenman yapardı?|La sera|La mattina;Durante la pausa
-Sözleşmeyi neden kabul etmedi?|Güvenli bir maaşı vardı|Maaş düşüktü;Sakatlanmıştı
+Sözleşmeyi neden kabul etmedi?|Güvenli bir maaşı vardı|Teklif edilen maaş düşüktü;Sakatlanmıştı
 Her yıl 3 haziranda ne yapardı?|Eski formasını giyerdi|Maça giderdi;Milano'ya giderdi`},
 {t:["Offerta di lavoro: il museo della città cerca una guardia per il fine settimana. Turni dalle 10 alle 18, con una pausa di un'ora. Lo stipendio è di 90 euro al giorno. Cerchiamo una persona seria ma gentile, che sa rispondere alle domande dei turisti anche in inglese.","Non è necessaria l'esperienza: vi spiegheremo tutto durante la prima settimana, che sarà pagata. Mandate il curriculum entro il 15 novembre. I colloqui saranno al museo; chi non riesce a venire può farlo al telefono."],q:`İş hangi günler?|Il sabato e la domenica|Dal lunedì al venerdì;Tutti i giorni
 Ne gerekli?|Un po' d'inglese|L'esperienza;Un diploma
@@ -10,7 +10,7 @@ Müzeye gelemeyenler ne yapabilir?|Telefonla görüşebilir|Mektup yazabilir;Son
 {t:["Ciao Ivo, ti racconto una cosa strana. Ieri qualcuno ha suonato alla porta e c'era un uomo che non conoscevo. Aveva in mano il mio portafoglio! L'avevo perso tre anni fa in montagna, durante un temporale.","Lui l'ha trovato la settimana scorsa mentre raccoglieva i funghi. I soldi c'erano ancora tutti, erano solo un po' umidi. Volevo regalargli cinquanta euro, ma lui ha chiesto soltanto un caffè. Siamo restati a parlare fino a mezzanotte e domenica andiamo insieme a funghi. Secondo me i veri amici arrivano sempre in ritardo. Dario"],q:`Dario cüzdanını nerede kaybetmişti?|In montagna|In città;Al mare
 Adam onu bulurken ne yapıyordu?|Mantar topluyordu|Kayak yapıyordu;Köpek gezdiriyordu
 Adam ne kabul etti?|Un caffè|Cinquanta euro;Una cena
-Pazar günü ne yapacaklar?|Birlikte mantar toplayacaklar|Film izleyecekler;Cüzdan arayacaklar`}],
+Pazar günü ne yapacaklar?|Birlikte mantar toplayacaklar|Film izleyecekler;Kaybolan cüzdanı arayacaklar`}],
 l:[{t:`Nipote f: Nonna, come vi siete conosciuti tu e il nonno?|Nine, dedemle nasıl tanıştınız?
 Nonna f2: A una festa di Capodanno. Lui ballava malissimo!|Bir yılbaşı partisinde. Çok kötü dans ediyordu!
 Nipote f: E ti è piaciuto subito?|Hemen hoşuna gitti mi?
@@ -18,7 +18,7 @@ Nonna f2: No! Mi ha rovesciato il vino sul vestito. Ero arrabbiatissima.|Hayır!
 Nipote f: E poi?|Sonra?
 Nonna f2: Il giorno dopo è venuto con un vestito nuovo. Era bruttissimo, ma l'ho tenuto.|Ertesi gün yeni bir elbiseyle geldi. Çok çirkindi ama sakladım.
 Nipote f: Quale? Quello verde nell'armadio?|Hangisi? Dolaptaki yeşil olan mı?
-Nonna f2: Proprio quello!|Ta kendisi!`,q:`Nereden tanışıyorlar?|Bir yılbaşı partisinden|Bir düğünden;Okuldan
+Nonna f2: Proprio quello!|Ta kendisi!`,q:`Nereden tanışıyorlar?|Bir yılbaşı partisinden|Bir akraba düğününden;Okuldan
 Nine neden kızmıştı?|Il vino sul vestito|La musica;Il ritardo
 Dede ertesi gün ne getirdi?|Un vestito|Dei fiori;Del vino`},
 {t:`Tecnico m2: Allora, qual è il problema?|Peki, sorun ne?
@@ -27,7 +27,7 @@ Tecnico m2: Da quanto tempo?|Ne zamandır?
 Dario m: Da lunedì. Ho scaricato un'applicazione gratis…|Pazartesiden beri. Ücretsiz bir uygulama indirdim…
 Tecnico m2: Ecco il problema! Le cose gratis costano care. Lo lasci qui.|İşte sorun! Bedava şeyler pahalıya patlar. Burada bırakın.
 Dario m: Quando sarà pronto?|Ne zaman hazır olur?
-Tecnico m2: Mercoledì. Le mando un messaggio.|Çarşamba. Size bir mesaj gönderirim.`,q:`Bilgisayarın sorunu ne?|Kendi kendine kapanıyor|Ekranı kırık;Çok yavaş
+Tecnico m2: Mercoledì. Le mando un messaggio.|Çarşamba. Size bir mesaj gönderirim.`,q:`Bilgisayarın sorunu ne?|Kendi kendine kapanıyor|Ekranı kırık;Çok yavaş açılıyor hep
 Sorun ne zaman başladı?|Lunedì|Mercoledì;Ieri
 Teknisyene göre neden?|Un'applicazione|La stampante;La rete
 Bilgisayar ne zaman hazır?|Mercoledì|Lunedì;Domani`},

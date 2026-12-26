@@ -1,8 +1,8 @@
 E({n:1,title:"Yeni bir düzen",r:[
 {t:["A los treinta y seis años, Clara Montes tenía un buen puesto en un banco, un piso luminoso y un problema: los domingos por la noche no podía dormir. “Había conseguido todo lo que quería a los veinte años, pero ya no tenía veinte años”, cuenta. En marzo renunció. Su jefe pensó que era una broma.","Hoy repara paraguas. La idea se la dio la lluvia: una tarde se le rompió el suyo y se dio cuenta de que en toda la ciudad ya nadie los arreglaba. Aprendió el oficio con un anciano de Oporto que llevaba sesenta años en él y que solo le puso una condición: no usar pegamento.","Lo más duro ha sido acostumbrarse a los ingresos: unos meses gana la mitad que antes, otros, nada. En verano, por ejemplo, vende sombrillas. “La gente me pregunta si me arrepiento. Les digo que me pregunten los días de sol.”"],q:`Clara bankadayken neyi eksik hissediyordu?|Ya no quería esa vida.|Ganaba muy poco dinero.;Su piso era demasiado pequeño.
 Yeni işin fikri nasıl doğdu?|De un accidente cotidiano|De un viaje a Oporto;De un consejo de su jefe
-Usta ondan ne istedi?|Trabajar a la manera antigua|Pagar las clases;Quedarse en Oporto
-Son cümle ne anlatıyor?|Con sol tiene menos trabajo y más dudas.|Se arrepiente todos los días.;Le gusta más el verano.`},
+Usta ondan ne istedi?|Trabajar a la manera antigua|Pagar las clases por adelantado;Quedarse en Oporto
+Son cümle ne anlatıyor?|Con sol tiene menos trabajo y más dudas.|Se arrepiente todos los días de su trabajo.;Le gusta más el verano.`},
 {t:["Normas de la comunidad, calle Lepanto, 9. Se recuerda a los vecinos que los gastos de comunidad se pagan antes del día 5 de cada mes. Quien se retrase más de dos meses no podrá votar en la reunión anual.","El ascensor no es un trastero: está prohibido dejar bicicletas, plantas o árboles de Navidad “solo un momento”. La basura se baja a partir de las ocho de la tarde. El vidrio no se tira por la noche; los del primero también tienen derecho a dormir.","Las obras y reformas se permiten de lunes a viernes, de nueve a dos y de cuatro a siete. Es necesario avisar con una semana de antelación. Las mascotas son bienvenidas, siempre que sus dueños recojan lo que dejan. En cuanto al piano del tercero: se ha llegado a un acuerdo. Una hora al día, y nunca la misma canción dos veces."],q:`Aidatı üç ay geciken kişi neyi kaybeder?|El voto|El ascensor;El contrato
 Cam ne zaman atılmamalı?|De noche|Antes de las ocho;Los fines de semana
 Tadilat için ne gerekiyor?|Informar una semana antes|Pedir permiso al ayuntamiento;Trabajar solo por la mañana
@@ -43,7 +43,7 @@ Eva f: ¡Qué amable!|Ne kibarsın!
 Bruno m: Luego entré a mi primera reunión y allí estaba él. Es el director.|Sonra ilk toplantıma girdim, o da oradaydı. Müdürmüş.
 Eva f: ¿El que limpiaba?|Temizlik yapan mı?
 Bruno m: Se le había caído el café. Dice que en esta empresa cada uno limpia lo suyo.|Kahvesi dökülmüş. Bu şirkette herkes kendininkini temizler diyor.`,q:`Bruno neden dışarıda kaldı?|Fue demasiado pronto.|Se había equivocado de edificio.;Se le olvidó la llave.
-Temizlik yapan kimdi?|El jefe de la empresa|Un vecino;El conserje
+Temizlik yapan kimdi?|El jefe de la empresa|Un vecino del primer piso;El conserje
 Neden temizliyordu?|Había tirado algo.|Era su trabajo.;Había perdido una apuesta.`}],
 y:`Anahtarlarım kayboldu. (bende)|Se me han perdido las llaves.;Se me perdieron las llaves.
 Burada iki fotoğraf gerekiyor.|Aquí se necesitan dos fotos.;Se necesitan dos fotos aquí.;Aquí hacen falta dos fotos.

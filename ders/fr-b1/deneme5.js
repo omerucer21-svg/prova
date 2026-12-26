@@ -4,13 +4,13 @@ Paris'ten gelen sorumlunun durumu neden ironik?|Il n’était pas à l’heure.|
 Saat neden geri kalıyor?|Un homme l’avait voulu.|Le mécanisme est usé.;Le froid la dérègle.
 Toplantı nasıl bitti?|On a laissé l’horloge.|On a installé l’écran.;On a organisé un vote.`},
 {t:["Objet : réclamation concernant votre silence. Madame, Monsieur, Je me permets de vous écrire au sujet de votre machine à laver “Discrétion 3000”, que j’ai achetée le 6 février. Je n’ai rien à lui reprocher : elle est efficace, économique et complètement silencieuse. C’est là le problème.","Ma précédente machine faisait un bruit de tracteur. Je vis seul depuis trois ans. Je m’étais habitué à ce que quelqu’un, le mardi et le vendredi, fasse du bruit dans la cuisine. Depuis février, je n’entends plus que le réfrigérateur, qui a peu de conversation.","Je ne demande pas de remboursement. J’aimerais seulement savoir s’il existe un modèle plus bavard. Dans l’attente de votre réponse, je vous prie d’agréer mes salutations distinguées. Armand Tellier. P.-S. Si vous préférez téléphoner, je suis là tous les jours."],q:`Armand makineden neden memnun değil?|Elle ne fait aucun bruit.|Elle lave mal.;Elle consomme trop.
-Eski makinenin sesi ona ne veriyordu?|L’impression d’une présence|Envie de déménager;Mal à la tête
+Eski makinenin sesi ona ne veriyordu?|L’impression d’une présence|Envie de changer d’appartement;Mal à la tête
 Şirketten ne istiyor?|Un autre modèle|Son argent;Un technicien
 Not ne sezdiriyor?|Il aimerait qu’on l’appelle.|Il part en voyage.;Il déteste le téléphone.`},
 {t:["Faut-il donner des notes aux élèves ? Pour Solène Marchand, professeure de français, la réponse est non. “Ce qu’une note mesure le mieux, c’est la peur d’en avoir une mauvaise.” Dans sa classe, elle écrit des commentaires. “Au début, les élèves cherchaient le chiffre partout, même au dos de la feuille.”","Son collègue Farid Meziane n’est pas d’accord. “D’une part, les notes sont claires. D’autre part, elles sont justes, ou au moins, on peut en discuter. Un commentaire gentil peut cacher un vrai problème pendant des années.” Il cite son propre bulletin de 1998 : “Farid est un garçon agréable.” Il ne savait pas lire correctement et personne ne l’a dit à ses parents.","Les deux professeurs déjeunent ensemble chaque jour. Il est possible que la solution soit là, entre le fromage et le café : elle a commencé à être plus directe, il a commencé à écrire des phrases."],q:`Solène notları neden sevmiyor?|Elles font surtout peur.|Elles prennent du temps.;Elles sont trop hautes.
-Öğrenciler başta nasıl davranmış?|Ils voulaient quand même un chiffre.|Ils ne lisaient plus.;Ils étaient soulagés.
-Farid'in örneği neyi gösteriyor?|Une phrase aimable peut être dangereuse.|Il était un excellent élève.;Ses parents étaient sévères.
-Metin nasıl bitiyor?|Chacun fait un pas vers l’autre.|Farid gagne le débat.;Ils ne se parlent plus.`}],
+Öğrenciler başta nasıl davranmış?|Ils voulaient quand même un chiffre.|Ils ne lisaient plus.;Ils étaient soulagés et plus calmes.
+Farid'in örneği neyi gösteriyor?|Une phrase aimable peut être dangereuse.|Il était un excellent élève.;Ses parents étaient sévères avec les notes.
+Metin nasıl bitiyor?|Chacun fait un pas vers l’autre.|Farid gagne le débat devant les élèves.;Ils ne se parlent plus.`}],
 l:[{t:`Animateur m: Faut-il interdire les voitures le dimanche ? Madame Kerr, commerçante, est opposée au projet.|Pazar günleri arabalar yasaklanmalı mı? Esnaf Bayan Kerr projeye karşı.
 Madame Kerr f2: Ce qui m’inquiète, ce sont mes clients. Ils viennent de loin.|Beni endişelendiren müşterilerim. Uzaktan geliyorlar.
 Animateur m: Monsieur Aubin ?|Bay Aubin?
@@ -19,9 +19,9 @@ Madame Kerr f2: On y vend des glaces. Moi, je vends des matelas.|Orada dondurma 
 Aubin m2: … C’est un bon argument.|… İyi bir gerekçe.
 Animateur m: Il n’y a donc pas de solution ?|O zaman çözüm yok mu?
 Madame Kerr f2: Si. Qu’on livre les matelas à vélo. Monsieur Aubin a de belles jambes.|Var. Yataklar bisikletle teslim edilsin. Bay Aubin'in bacakları güçlü.
-Aubin m2: J’accepte. Mais un seul par dimanche.|Kabul. Ama pazar başına yalnız bir tane.`,q:`Bayan Kerr neden karşı?|Elle a peur de perdre des clients.|Elle aime conduire.;Elle travaille le dimanche.
-Aubin hangi kanıtı veriyor?|Un exemple de ventes en hausse|Une étude sur la santé;Un sondage d’habitants
-Kerr'in yanıtı neden güçlü?|Son produit est difficile à porter.|Son magasin est fermé.;Ses prix sont bas.
+Aubin m2: J’accepte. Mais un seul par dimanche.|Kabul. Ama pazar başına yalnız bir tane.`,q:`Bayan Kerr neden karşı?|Elle a peur de perdre des clients.|Elle aime conduire dans le centre.;Elle travaille le dimanche.
+Aubin hangi kanıtı veriyor?|Un exemple de ventes en hausse|Une étude sur la santé des enfants;Un sondage d’habitants
+Kerr'in yanıtı neden güçlü?|Son produit est difficile à porter.|Son magasin est fermé depuis longtemps.;Ses prix sont bas.
 Tartışma nasıl bitiyor?|Par un accord amusant|Par une dispute;Par un vote`},
 {t:`Sœur f: Tu as lu la lettre de l’administration ?|İdareden gelen mektubu okudun mu?
 Frère m: Je viens de l’ouvrir. Ils disent que papa est mort en 2019.|Az önce açtım. Babamın 2019'da öldüğünü söylüyorlar.

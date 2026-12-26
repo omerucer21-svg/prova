@@ -64,7 +64,7 @@ r:{title:"Koch mit Herz",scene:"Melike gece yarısı bir forumda geziniyor ve bi
 Kadın doğum günü gecesi nasıldı?|Enttäuscht|Wütend;Eifersüchtig|Sie war nicht wütend, sondern nur enttäuscht.
 Vera_61 ve kocası ne yapıyordu?|Sie haben immer zusammen gefrühstückt.|Sie haben zusammen gearbeitet.;Sie haben jeden Abend telefoniert.|aber dieses Frühstück gehörte uns
 Nordlicht neyi eleştiriyor?|Dass er nicht angerufen hat|Dass er im Restaurant arbeitet;Dass er kein Geschenk hatte|Und warum hast du nicht angerufen?
-Melike yazanı nereden tanıyor olabilir?|Er sucht eine Krankenschwester als Helferin.|Er nennt den Namen seiner Freundin.;Er schreibt über Frankfurt.|eine Freundin, die Krankenschwester ist und schlecht kocht`},
+Melike yazanı nereden tanıyor olabilir?|Er sucht eine Krankenschwester als Helferin.|Er nennt den vollen Namen seiner Freundin.;Er schreibt über Frankfurt.|eine Freundin, die Krankenschwester ist und schlecht kocht`},
 l:{title:"Forumdaki aşçı",scene:"Ertesi sabah Melike, Pablo'yu arıyor.",lines:`Melike f: Guten Morgen, Koch mit Herz!|Günaydın, Yürekli Aşçı!
 Pablo m2: Oh nein. Du hast das gelesen?|Olamaz. Onu okudun mu?
 Melike f: Natürlich. Und übrigens: Ich koche nicht schlecht. Ich koche einfach.|Tabii ki. Bu arada: Kötü yemek yapmıyorum. Sade yapıyorum.
@@ -80,7 +80,7 @@ Pablo m2: Dann rede über deine Arbeit. Dabei schläft jeder ein.|O zaman işind
 Şefiyle nasıl anlaştı?|Er arbeitet dafür samstags mehr.|Er verdient dafür weniger.;Er hat jetzt jeden Sonntag frei.|7
 Melike'nin görevi ne?|Mit Anna spazieren gehen|Den Kuchen backen;Anna alles erzählen|9
 Melike hangi konuda uyarıyor?|Sie kann nicht lügen.|Sie hat keine Zeit.;Sie kennt Anna kaum.|10
-Pablo sonda ne ima ediyor?|Melikes Arbeit ist langweilig.|Anna ist müde.;Melike redet zu wenig.|11`},
+Pablo sonda ne ima ediyor?|Melikes Arbeit ist langweilig.|Anna ist müde.;Melike redet zu wenig mit ihm.|11`},
 s:{title:"Güvendiğin insan",scene:"Yeni tanıştığın bir meslektaş sana arkadaşlarını soruyor.",rep:`Ich habe eine Freundin, der ich alles erzählen kann.|Her şeyi anlatabildiğim bir arkadaşım var.
 Er ist zuverlässig, aber manchmal ein bisschen geizig.|Güvenilirdir ama bazen biraz cimridir.
 Wir haben uns gestritten, aber inzwischen vertragen wir uns wieder.|Kavga ettik ama artık yeniden aramız iyi.

@@ -55,7 +55,7 @@ r:{title:"İade kuralları",scene:"Kerem evde ayakkabılarının dar olduğunu a
 Nakit ödeyen parasını nereden alır?|En la caja|En la tarjeta;En el banco|Si pagó en efectivo, lo recibe en la caja.
 İndirim döneminde ne yapılamaz?|Recibir el dinero|Elegir otra talla;Recibir un vale|durante las rebajas no devolvemos el dinero
 Ne hiç değiştirilmiyor?|Los calcetines|Los zapatos;Los trajes|No cambiamos sombreros, calcetines ni ropa interior.
-Fermuarı bozulan ne yapabilir?|Ücretsiz tamir ettirir|Yenisini alır;Parasını alır|Si algo se rompe, por ejemplo una cremallera, lo arreglamos gratis durante dos años.`},
+Fermuarı bozulan ne yapabilir?|Ücretsiz tamir ettirir|Yeni bir ceket alır;Parasını alır|Si algo se rompe, por ejemplo una cremallera, lo arreglamos gratis durante dos años.`},
 l:{title:"Kaçak müşteri",scene:"Pazartesi, salon. Amparo soruyor, Kerem anlatıyor.",lines:`Amparo f2: ¿Qué tal el sábado? ¿Compraste el traje?|Cumartesi nasıldı? Takımı aldın mı?
 Kerem m: Sí, uno gris. Pero primero perdí al loro.|Evet, gri bir tane. Ama önce papağanı kaybettim.
 Amparo f2: ¿Llevaste al loro al centro comercial?|Papağanı alışveriş merkezine mi götürdün?
@@ -68,7 +68,7 @@ Amparo f2: ¿Cuánto te costó?|Kaça mal oldu?
 Kerem m: Treinta euros. El traje costó cuarenta y cinco.|Otuz avro. Takım kırk beş tuttu.`,qs:`Kerem hangi renk takım almış?|Gris|Naranja;Negro|1
 Papağanı neden yanında götürmüş?|Kafesi açabiliyor|Evde kimse yok;Hasta|3
 Capitán nereye gitmiş?|A los sombreros|A los zapatos;A la caja|5
-İnsanlar ne yapmış?|Fotoğraf çekmişler|Bağırmışlar;Kaçmışlar|7
+İnsanlar ne yapmış?|Fotoğraf çekmişler|Korkup bağırmışlar;Kaçmışlar|7
 Şapka ne kadar?|30 euros|45 euros;13 euros|9`},
 s:{title:"İade etmek istiyorum",scene:"Dün aldığın kazak bol geldi.",rep:`Quería cambiar este jersey.|Bu kazağı değiştirmek istiyorum.
 Lo compré ayer.|Onu dün aldım.

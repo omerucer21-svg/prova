@@ -5,7 +5,7 @@ Ne gerekli?|18 yaşında olmak|Çiftlik deneyimi;Ehliyet
 Neden kedi getirilemez?|Evin kedisi rahatsız oluyor|Tavuklar korkuyor;Oda küçük`},
 {t:["Querido diario: hoy mi sobrino Teo ha cumplido diez años. Le he regalado un libro sobre las estrellas, pero él quería un móvil. Se ha puesto rojo y ha dicho “gracias” muy bajito.","De repente se ha ido la luz en todo el barrio. Los otros niños gritaban, pero Teo ha cogido el libro, hemos subido a la terraza y hemos buscado la Estrella Polar. Nos hemos quedado allí dos horas. Cuando ha vuelto la luz, me ha dicho: “¡Qué pena, tío!”. El mejor regalo me lo ha hecho él."],q:`Teo ne istiyordu?|Un móvil|Un libro;Una lámpara
 Kitap ne hakkında?|Las estrellas|Los animales;Los ordenadores
-Elektrik kesilince Teo ne yaptı?|Dayısıyla yıldızlara baktı|Bağırdı;Uyudu
+Elektrik kesilince Teo ne yaptı?|Dayısıyla yıldızlara baktı|Korkup yüksek sesle bağırdı;Uyudu
 Teo neden “¡Qué pena!” dedi?|Elektrik geri geldiği için|Hediyeyi sevmediği için;Yağmur başladığı için`},
 {t:["El tiempo para el fin de semana: el sábado por la mañana habrá niebla en el valle y sol en la montaña, con temperaturas más altas que la semana pasada. Por la tarde son posibles tormentas cerca del lago.","El domingo hará buen tiempo en casi todo el país; solo en la costa habrá viento y olas grandes: si va en barco, tenga cuidado. El lunes volverá la lluvia y hará más frío, hasta ocho grados por la noche. Así que, si quieren comer en el jardín, ¡háganlo el domingo!"],q:`Cumartesi sabahı güneş nerede?|En la montaña|En el valle;En la costa
 Cumartesi öğleden sonra gölün yakınında ne olabilir?|Una tormenta|Niebla;Nieve

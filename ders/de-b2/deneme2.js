@@ -5,10 +5,10 @@ Dergiler önce nasıl davrandı?|Sie lehnten die Sammlung ab.|Sie zahlten viel G
 Kanadalı meslektaşın mektubu neyi kanıtlıyor?|Fehler können anderen nützen.|Kanada forscht schneller.;Seite 14 war falsch.`},
 {t:["Der Mann auf dem Foto trägt eine rote Jacke und hält ein Kind über eine Mauer. „Vater wirft Baby in den Fluss“, stand darunter. Innerhalb von sechs Stunden wurde das Bild 400.000-mal geteilt.","Tatsächlich zeigt es Marek Zielinski, der seine Tochter einem Feuerwehrmann reicht. Der Feuerwehrmann steht in einem Boot, das auf dem Foto fehlt, weil jemand den unteren Teil abgeschnitten hatte. Es war Hochwasser, und das Haus der Familie stand bis zum ersten Stock unter Wasser.","Die Richtigstellung erschien am nächsten Morgen. Sie wurde 3.100-mal geteilt. Zielinski bekommt bis heute Nachrichten, einige davon mit Drohungen. Er soll mehrmals die Telefonnummer gewechselt haben. Auf die Frage, ob er denjenigen kenne, der das Bild beschnitten hat, sagt er: „Nein. Aber ich kenne 400.000 andere.“"],q:`Fotoğraf gerçekte ne gösteriyor?|Eine Rettung|Ein Verbrechen;Eine Übung
 Görüntü nasıl yanıltıcı hâle geldi?|Ein Teil wurde entfernt.|Die Farben wurden geändert.;Ein Kind wurde eingefügt.
-3.100 sayısı neyi gösteriyor?|Korrekturen erreichen weniger Menschen.|Viele kennen die Wahrheit.;Das Foto wurde gelöscht.
+3.100 sayısı neyi gösteriyor?|Korrekturen erreichen weniger Menschen.|Die meisten Leser kennen die Wahrheit.;Das Foto wurde gelöscht.
 Zielinski son sözüyle kimi suçluyor?|Alle, die es weitergegeben haben|Den Feuerwehrmann;Die Zeitung vom nächsten Morgen`},
 {t:["„Seien Sie einfach Sie selbst!“ Kaum ein Rat wird häufiger gegeben, und kaum einer ist weniger hilfreich. Wer vor einem Vorstellungsgespräch aufgeregt ist, möchte gerade nicht er selbst sein, sondern jemand Gelasseneres.","Die Psychologin Ayla Brenner hat das Gegenteil getestet. Sie bat schüchterne Versuchspersonen, sich bei einer Feier so zu verhalten, als wären sie die Gastgeber. Sie sollten Getränke anbieten, Leute miteinander bekannt machen und nach dem Weg gefragt werden können. Nach einer Stunde beschrieben sich die meisten als ausgeglichen, obwohl sich an ihrem Charakter vermutlich nichts verändert hatte.","Brenner erklärt das so: Wer eine Aufgabe hat, beobachtet andere. Wer keine hat, beobachtet sich selbst. „Schüchternheit ist weniger eine Eigenschaft als eine Blickrichtung“, meint sie. Der Rat müsste also lauten: Seien Sie einfach beschäftigt."],q:`Yazar yaygın öğüt hakkında ne düşünüyor?|Er nützt kaum.|Er hilft immer.;Er ist neu.
-Katılımcılardan ne istendi?|Sich wie Gastgeber zu verhalten|Eine Rede zu halten;Allein zu bleiben
+Katılımcılardan ne istendi?|Sich wie Gastgeber zu verhalten|Eine kurze Rede für alle zu halten;Allein zu bleiben
 Brenner etkiyi nasıl açıklıyor?|Man achtet weniger auf sich selbst.|Man trinkt mehr.;Der Charakter ändert sich schnell.
 “Blickrichtung” ile ne kastediliyor?|Worauf man seine Aufmerksamkeit lenkt|Wohin man beim Gespräch sieht;Wie man seine Zukunft plant`}],
 l:[{t:`Jule f: Du siehst aus, als hättest du im Lotto verloren.|Piyangoda kaybetmiş gibi görünüyorsun.
@@ -30,7 +30,7 @@ Reporterin f2: Also liegt es an der Gesellschaft?|Yani neden birliktelik mi?
 Adler m2: Möglicherweise. Oder gesunde Menschen gehen einfach öfter ins Café.|Olabilir. Ya da sağlıklı insanlar kafeye daha sık gidiyordur.
 Reporterin f2: Was soll ich denn nun schreiben?|Peki şimdi ne yazayım?
 Adler m2: Schreiben Sie: „Forscher trinkt Kaffee und weiß es nicht genau.“|Şunu yazın: “Araştırmacı kahve içiyor ve tam bilmiyor.”`,q:`Profesör neye itiraz ediyor?|Die Schlagzeile ist falsch.|Kaffee ist zu teuer.;Die Reporterin kam zu spät.
-Çalışma aslında neyi buldu?|Einen Zusammenhang mit Gesellschaft|Einen Wirkstoff im Kaffee;Eine Krankheit durch Tee
+Çalışma aslında neyi buldu?|Einen Zusammenhang mit Gesellschaft|Einen gesunden Wirkstoff im Kaffee;Eine Krankheit durch Tee
 Son cümle neyi gösteriyor?|Er steht zu seiner Unsicherheit.|Er schämt sich für die Studie.;Er möchte berühmt werden.`},
 {t:`Oma f2: In der Gruppe steht, die Bank schließe morgen alle Konten.|Grupta yazıyor, banka yarın bütün hesapları kapatacakmış.
 Enkel m: Wer hat das geschrieben?|Kim yazmış bunu?
@@ -40,10 +40,10 @@ Oma f2: Horst will einen Bekannten bei der Bank haben.|Horst bankada tanıdığ�
 Enkel m: Du sagst „will“. Du glaubst ihm also nicht.|“İddia ediyor” diyorsun. Yani inanmıyorsun ona.
 Oma f2: Horst wollte auch einmal Astronaut gewesen sein.|Horst bir zamanlar astronot olduğunu da iddia etmişti.
 Enkel m: Dann lass dein Geld, wo es ist.|O zaman paranı olduğu yerde bırak.
-Oma f2: Zu spät. Es liegt im Kühlschrank. Hinter der Butter.|Geç kaldın. Buzdolabında. Tereyağının arkasında.`,q:`Haber nereden geliyor?|Aus einer Kette von Bekannten|Von der Bank selbst;Aus dem Radio
-Büyükanne Horst'a nasıl bakıyor?|Sie hält ihn für einen Angeber.|Sie bewundert ihn.;Sie kennt ihn nicht.
+Oma f2: Zu spät. Es liegt im Kühlschrank. Hinter der Butter.|Geç kaldın. Buzdolabında. Tereyağının arkasında.`,q:`Haber nereden geliyor?|Aus einer Kette von Bekannten|Von der Bank selbst, per Brief;Aus dem Radio
+Büyükanne Horst'a nasıl bakıyor?|Sie hält ihn für einen Angeber.|Sie bewundert ihn für sein Wissen.;Sie kennt ihn nicht.
 Torun ne öneriyor?|Nichts zu tun|Zur Polizei zu gehen;Alles abzuheben
-Son cümledeki komiklik ne?|Sie hat trotz ihrer Zweifel gehandelt.|Sie hat keinen Kühlschrank.;Sie hat das Geld verloren.`}],
+Son cümledeki komiklik ne?|Sie hat trotz ihrer Zweifel gehandelt.|Sie hat keinen Kühlschrank.;Sie hat das ganze Geld im Haus verloren.`}],
 y:`Hiçbir şey bilmiyormuş gibi yapıyor. (erkek, als ob)|Er tut so, als ob er nichts wüsste.;Er tut, als ob er nichts wüsste.;Er tut so, als wüsste er nichts.
 Bunu görmüş olmalı. (kadın)|Sie muss es gesehen haben.;Sie muss das gesehen haben.
 Şirket sistemin güvenli olduğunu söylüyor. (sei)|Die Firma sagt, das System sei sicher.;Die Firma sagt, dass das System sicher sei.

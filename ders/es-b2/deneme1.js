@@ -1,6 +1,6 @@
 E({n:1,title:"Söylenenler ve söylenmeyenler",r:[
 {t:["“Me ofrecieron una silla.” Así resume Berta Lluch, de 52 años, los once meses que pasó en una de las empresas mejor valoradas del país. La habían contratado para dirigir un departamento que, según descubrió el primer lunes, no existía. Le pidieron que tuviera paciencia. Tenía despacho, tarjeta y una planta; no tenía tareas.","Los psicólogos lo llaman aburrimiento laboral y calculan que afecta a uno de cada siete empleados. Pocos lo confiesan. “Si dices que estás agotada, te comprenden. Si dices que no haces nada, te envidian”, explica Lluch. Para que no la descubrieran, aprendió a caminar deprisa por los pasillos con una carpeta vacía. Llegó a llevarse trabajo a casa: el de su hija, que estudiaba tercero de primaria.","Cuando por fin dimitió, su jefe se mostró sorprendido. Le aseguró que era una pieza clave. Lluch dirige ahora un quiosco de prensa, gana la mitad y se sienta poco. La planta se la llevó. Dice que era la única que crecía allí."],q:`Berta'nın sorunu neydi?|Un puesto sin contenido|Un jefe demasiado exigente;Una carga de trabajo enorme
-Neden kimseye söyleyemiyordu?|Nadie lo habría visto como un problema.|Estaba prohibido por contrato.;Su hija se lo había pedido.
+Neden kimseye söyleyemiyordu?|Nadie lo habría visto como un problema.|Estaba prohibido por contrato hasta la jubilación.;Su hija se lo había pedido.
 Boş dosya neye yarıyordu?|A fingir que estaba ocupada|A llevar documentos secretos;A ayudar a su hija
 Müdürün “kilit parça” sözü neyi gösteriyor?|Que no sabía lo que pasaba|Que quería subirle el sueldo;Que conocía bien su trabajo`},
 {t:["Carta a la directora. Leo en su edición del domingo que mi pueblo “estaría a punto de desaparecer”. La noticia, ilustrada con la foto de una puerta rota, afirma que “según fuentes cercanas” quedaríamos diecinueve vecinos. Le escribo para tranquilizarla: somos veintitrés, y la puerta es de un corral.","No es que la periodista haya mentido, es que vino un martes. Los martes hay mercado en el pueblo de al lado y aquí no queda nadie, excepto mi suegro, que no abre a desconocidos. De haber llamado antes, le habríamos preparado café y le habríamos presentado a los cuatro niños, cuya existencia, por cierto, no se menciona.","No le pido una rectificación. Le pido algo más útil: que vuelva un sábado. Tráigase la bufanda y, si es posible, un pediatra. Lo que nos falta no es compasión, sino un médico los jueves. Atentamente, Emilia Sanz, vecina número catorce."],q:`Haberdeki dil nasıl bir dildi?|Lleno de suposiciones|Técnico y preciso;Demasiado optimista
@@ -20,10 +20,10 @@ Portavoz m: Tuve que dejarlo. Por la tensión.|Bırakmak zorunda kaldım. Tansiy
 Periodista f: ¿Se arrepiente?|Pişman mısınız?
 Portavoz m: Me habría gustado contestar una sola vez “sí, es cierto, nos equivocamos”. Lo ensayaba en la ducha.|Bir kez olsun “evet, doğru, yanıldık” demeyi isterdim. Duşta prova ederdim.
 Periodista f: ¿Por qué no lo hizo?|Neden yapmadınız?
-Portavoz m: Porque al día siguiente el titular habría sido la palabra “equivocamos”, no la palabra “sí”.|Çünkü ertesi günün manşeti “evet” değil “yanıldık” kelimesi olurdu.`,q:`Sözcü sorudan nasıl kaçıyor?|Distingue entre mentir y no querer saber.|Niega haber sido portavoz.;Culpa a la periodista.
+Portavoz m: Porque al día siguiente el titular habría sido la palabra “equivocamos”, no la palabra “sí”.|Çünkü ertesi günün manşeti “evet” değil “yanıldık” kelimesi olurdu.`,q:`Sözcü sorudan nasıl kaçıyor?|Distingue entre mentir y no querer saber.|Niega haber sido alguna vez el portavoz.;Culpa a la periodista.
 Kırmızı dosya neydi?|Información incómoda|Un regalo del ministro;Una cuenta de cafés
 Neyi yapmak isterdi?|Reconocer un error en público|Escribir un titular;Dimitir el primer año
-Son cevap neyi eleştiriyor?|Cómo tratan los medios la sinceridad|El sueldo de los portavoces;La falta de periodistas`},
+Son cevap neyi eleştiriyor?|Cómo tratan los medios la sinceridad|El sueldo demasiado alto de los portavoces;La falta de periodistas`},
 {t:`Lector m2: Llevo cuarenta años leyendo su periódico y hoy lo dejo.|Kırk yıldır gazetenizi okuyorum, bugün bırakıyorum.
 Redactora f2: Lo lamento. ¿Podría decirme el motivo?|Üzüldüm. Nedenini söyler misiniz?
 Lector m2: Han quitado el crucigrama.|Bulmacayı kaldırmışsınız.
@@ -31,7 +31,7 @@ Redactora f2: Está en la página web, con muchos más niveles.|İnternet sitesi
 Lector m2: No me entiende. El crucigrama lo hacíamos mi mujer y yo. Ella, las horizontales.|Beni anlamıyorsunuz. Bulmacayı karımla ben çözerdik. Yatayları o yapardı.
 Redactora f2: ¿Y ahora ella no puede?|Şimdi yapamıyor mu?
 Lector m2: Ahora hago yo las dos. Pero las horizontales las dejo para el final. Por si acaso.|Şimdi ikisini de ben yapıyorum. Ama yatayları sona bırakıyorum. Ne olur ne olmaz.
-Redactora f2: Deme su dirección. Se lo imprimiré yo cada mañana.|Adresinizi verin. Her sabah ben basarım size.`,q:`Adam neden kızgın görünüyor?|Le han quitado un hábito con sentido.|La página web es muy cara.;No sabe resolver el juego.
+Redactora f2: Deme su dirección. Se lo imprimiré yo cada mañana.|Adresinizi verin. Her sabah ben basarım size.`,q:`Adam neden kızgın görünüyor?|Le han quitado un hábito con sentido.|La página web es muy cara.;No sabe resolver el juego sin ayuda.
 Karısı hakkında ne anlıyoruz?|Probablemente ha muerto.|Prefiere otro periódico.;Trabaja en la redacción.
 Kadın sonunda ne yapıyor?|Ofrece una solución personal.|Le devuelve el dinero.;Le recomienda la aplicación.`},
 {t:`Jefa f: He leído tu informe. Es muy… completo.|Raporunu okudum. Çok… kapsamlı.

@@ -4,11 +4,11 @@ Mektubu imzalayanlar hakkında ne öğreniyoruz?|Some didn't even like the bells
 Fırıncının asıl kaygısı ne?|Losing the town's character|Losing customers;The price of the bells
 Çözüm nasıl?|Both sides give up something.|The new resident wins.;Nothing changes.`},
 {t:["For one year I didn't buy anything new, apart from food, medicine and soap. I wanted to find out whether I would be unhappy. My friends said I would give up by February.","The first weeks were hard, because I hadn't realised how often I went shopping when I was bored. Then I began to look at things differently. I had my old boots repaired twice. I borrowed a drill from a neighbour whom I had never spoken to, and he taught me how to use it. I swapped, I waited, and in most cases I forgot what I had wanted.","At the end of the year I had saved almost four thousand pounds. I also owed a lot of people a dinner. If I had to choose, I would say that the second result was the more valuable one."],q:`Deneyin amacı neydi?|To see if she needed new things|To save for a house;To win against her friends
-İlk haftalarda neyi fark etti?|She shopped out of boredom.|She had no money.;She had no friends.
+İlk haftalarda neyi fark etti?|She shopped out of boredom.|She had no money.;She had no friends in the city.
 Komşusuyla nasıl tanıştı?|She borrowed a tool.|She sold him her boots.;She invited him to dinner.
 Yazara göre en değerli sonuç ne?|New relationships|The money;The boots`},
 {t:["VOLUNTEERS WANTED. The river has gone down, and now the real work begins. On Saturday 8 April we are going to clean the path between the old bridge and the mill. At least two hundred bags of plastic, wood and broken furniture are waiting for us.","You don't need any experience. Gloves and bags will be provided, but wear boots and clothes which you don't mind losing. Children under twelve must be with an adult. Please don't touch any glass or electronic devices; our team will deal with them.","We meet at nine by the bridge and stop when the soup is ready. If it rains hard, we will do it the following Saturday. Unless we finish before 20 April, the birds will not be able to build their nests."],q:`Gönüllüler ne getirmeli?|Boots|Gloves;Bags
-Neye dokunmamalılar?|Old electrical things|Plastic;Wood
+Neye dokunmamalılar?|Old electrical things|Plastic;Wood with nails in it
 Şiddetli yağmur yağarsa ne olur?|It will happen a week later.|It will be cancelled.;It will start later that day.
 Neden acele etmek gerekiyor?|Because of the birds|Because of a new flood;Because of the soup`}],
 l:[{t:`Officer f2: Sir, could you tell me what was in the bag?|Beyefendi, çantada ne olduğunu söyler misiniz?

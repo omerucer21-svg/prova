@@ -1,5 +1,5 @@
 E({n:5,title:"B1 son deneme",r:[
-{t:["Mein Vater hat vierzig Jahre lang Uhren repariert. Als er in Rente ging, schenkte ihm die Firma ausgerechnet eine Uhr. Er legte sie in die Schublade und stellte sie nie. „Jetzt habe ich keine Zeit mehr“, sagte er, „jetzt habe ich Tage.“","Nach seinem Tod fand ich in dieser Schublade 31 Briefe. Sie waren von Kunden, deren Uhren er umsonst repariert hatte. Eine Frau schrieb, dass die Uhr ihres Mannes nun wieder so laut tickt wie früher und dass sie deshalb endlich schlafen kann. Mein Vater hatte zu Hause nie davon erzählt. Er hatte nur manchmal gesagt, dass es im Laden „wieder später geworden“ ist.","Ich selbst kann nicht einmal eine Batterie wechseln. Aber ich habe angefangen, den Leuten zurückzuschreiben. Siebzehn haben geantwortet. Hätte ich ihn doch früher gefragt, warum er immer so spät nach Hause kam!"],q:`Baba emeklilik hediyesini neden kullanmadı?|Er wollte nicht mehr auf die Uhr schauen.|Die Uhr war kaputt.;Er mochte die Farbe nicht.
+{t:["Mein Vater hat vierzig Jahre lang Uhren repariert. Als er in Rente ging, schenkte ihm die Firma ausgerechnet eine Uhr. Er legte sie in die Schublade und stellte sie nie. „Jetzt habe ich keine Zeit mehr“, sagte er, „jetzt habe ich Tage.“","Nach seinem Tod fand ich in dieser Schublade 31 Briefe. Sie waren von Kunden, deren Uhren er umsonst repariert hatte. Eine Frau schrieb, dass die Uhr ihres Mannes nun wieder so laut tickt wie früher und dass sie deshalb endlich schlafen kann. Mein Vater hatte zu Hause nie davon erzählt. Er hatte nur manchmal gesagt, dass es im Laden „wieder später geworden“ ist.","Ich selbst kann nicht einmal eine Batterie wechseln. Aber ich habe angefangen, den Leuten zurückzuschreiben. Siebzehn haben geantwortet. Hätte ich ihn doch früher gefragt, warum er immer so spät nach Hause kam!"],q:`Baba emeklilik hediyesini neden kullanmadı?|Er wollte nicht mehr auf die Uhr schauen.|Die Uhr war schon nach einer Woche kaputt.;Er mochte die Farbe nicht.
 Mektuplar kimden geliyordu?|Von dankbaren Kunden|Von der Firma;Von der Familie
 Baba evde neyi söylemedi?|Dass er oft gratis gearbeitet hat|Dass er krank war;Dass er die Arbeit hasste
 Yazar neye pişman?|Er hat nicht nachgefragt.|Er hat die Uhr verkauft.;Er ist nicht Uhrmacher geworden.`},
@@ -20,14 +20,14 @@ Okafor f2: Er. Aber er hat dafür zwei Semester länger gebraucht.|O. Ama bunun 
 Moderator m: Was würden Sie anders machen?|Neyi farklı yapardınız?
 Okafor f2: Ich hätte zehn Jahre früher anfangen sollen. Ich habe zu lange auf den richtigen Moment gewartet.|On yıl önce başlamalıydım. Doğru anı fazla bekledim.`,q:`İlk derste ne oldu?|Man hielt sie für die Lehrerin.|Sie kam zu spät.;Ihr Sohn saß neben ihr.
 İddiayı kim kazandı?|Ihr Sohn|Sie selbst;Niemand
-Neye pişman?|Dass sie so lange gewartet hat|Dass sie studiert hat;Dass sie gewettet hat`},
+Neye pişman?|Dass sie so lange gewartet hat|Dass sie an der Universität studiert hat;Dass sie gewettet hat`},
 {t:`Kundin f: Guten Tag, ich hatte vor drei Wochen ein Regal bestellt. Es fehlen vier Schrauben und eine Tür.|İyi günler, üç hafta önce bir raf ısmarlamıştım. Dört vida ve bir kapak eksik.
 Service m: Das tut mir leid. Haben Sie die Bestellnummer?|Üzgünüm. Sipariş numaranız var mı?
 Kundin f: Ja, 7714. Ich habe Ihnen deswegen schon zweimal geschrieben.|Evet, 7714. Bunun için size iki kez yazdım.
 Service m: Ich sehe es. Die Schrauben kann ich heute noch schicken. Die Tür ist leider erst im Mai wieder lieferbar.|Görüyorum. Vidaları bugün gönderebilirim. Kapak maalesef ancak mayısta geliyor.
 Kundin f: Im Mai? Dann möchte ich das Regal zurückgeben.|Mayısta mı? O zaman rafı geri vermek istiyorum.
 Service m: Das können Sie natürlich. Ich könnte Ihnen aber auch vierzig Prozent Rabatt anbieten, wenn Sie es ohne Tür behalten.|Elbette verebilirsiniz. Ama kapaksız alıkoyarsanız size yüzde kırk indirim de önerebilirim.
-Kundin f: Hm. Eigentlich gefällt es mir ohne Tür sogar besser. Einverstanden!|Hm. Aslında kapaksız daha bile hoşuma gidiyor. Anlaştık!`,q:`Rafın nesi eksik?|Eine Tür und Schrauben|Die Anleitung;Ein Brett
+Kundin f: Hm. Eigentlich gefällt es mir ohne Tür sogar besser. Einverstanden!|Hm. Aslında kapaksız daha bile hoşuma gidiyor. Anlaştık!`,q:`Rafın nesi eksik?|Eine Tür und Schrauben|Die Anleitung und ein Brett;Ein Brett
 Kapak neden hemen gelmiyor?|Sie ist zurzeit nicht da.|Sie ist zu teuer.;Die Adresse ist falsch.
 Müşteri sonunda ne yapıyor?|Sie behält das Regal.|Sie gibt es zurück.;Sie wartet bis Mai.`},
 {t:`Jan m: Morgen ist mein letzter Tag in dieser Stadt. Komisch, oder?|Yarın bu şehirdeki son günüm. Tuhaf, değil mi?
@@ -38,7 +38,7 @@ Jan m: Die bekommst du. Alle siebzehn. Der Kaktus heißt Günther.|Onları sen a
 Ute f2: Jan, bei mir sterben sogar Plastikblumen!|Jan, bende plastik çiçekler bile ölür!
 Jan m: Dann musst du mich eben jede Woche anrufen und fragen, was sie brauchen.|O zaman beni her hafta arayıp neye ihtiyaçları olduğunu sorman gerekecek.
 Ute f2: Ach so. Darum geht es also.|Ha. Demek mesele buymuş.`,q:`Jan neden gidiyor?|Wegen einer Arbeit|Wegen Ute;Wegen seiner Wohnung
-Ute bitkiler konusunda nasıl?|Sie kann nicht gut mit ihnen umgehen.|Sie liebt sie sehr.;Sie sammelt Kakteen.
+Ute bitkiler konusunda nasıl?|Sie kann nicht gut mit ihnen umgehen.|Sie hat zu Hause sehr viele Pflanzen.;Sie sammelt Kakteen.
 Jan aslında ne istiyor?|Dass sie in Kontakt bleiben|Dass Ute umzieht;Dass die Pflanzen verkauft werden`}],
 y:`Bunu bilseydim gelirdim.|Wenn ich das gewusst hätte, wäre ich gekommen.;Ich wäre gekommen, wenn ich das gewusst hätte.
 Avlunun satılmasına karşıyım.|Ich bin dagegen, dass der Hof verkauft wird.

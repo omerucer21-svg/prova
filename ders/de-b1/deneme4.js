@@ -5,7 +5,7 @@ Emine'nin koşulu ne?|Eine gute Bezahlung|Eine kürzere Zeit;Eine freie Wahl
 Emine babasından neden söz ediyor?|Auch Ältere könnten mitmachen.|Er braucht Hilfe.;Er hat zu wenig Rente.`},
 {t:["Die Bibliothek der Dinge. Eine Bohrmaschine wird in ihrem ganzen Leben durchschnittlich nur dreizehn Minuten benutzt. Den Rest der Zeit liegt sie im Schrank. Das ärgerte Vera Kolb so sehr, dass sie in Leipzig einen besonderen Laden gründete: Dort kann man nichts kaufen, sondern nur leihen.","Für vier Euro im Monat bekommen Mitglieder alles, was sie selten brauchen: Zelte, Nähmaschinen, Schlitten, sogar einen Schokoladenbrunnen. Kaputte Dinge werden an jedem ersten Samstag von Freiwilligen repariert.","Anfangs lachten viele über die Idee, und die Bank lehnte einen Kredit ab. Das Geld kam schließlich von den Nachbarn. Heute hat der Laden 900 Mitglieder und ein Problem: Der Platz reicht nicht mehr. „Am beliebtesten ist übrigens nicht die Bohrmaschine“, verrät Kolb, „sondern das Hochzeitskleid. Es war schon auf vierzehn Hochzeiten.“"],q:`Vera Kolb'u ne kızdırdı?|Viele Geräte liegen nur herum.|Bohrmaschinen sind zu teuer.;Die Leute reparieren nichts.
 Dükkânın özelliği ne?|Man leiht Dinge.|Man verkauft Altes.;Man bekommt alles gratis.
-Başta para nereden geldi?|Von den Leuten im Viertel|Von der Bank;Von der Stadt
+Başta para nereden geldi?|Von den Leuten im Viertel|Von der Bank;Von der Stadt und einer Partei
 Bugünkü sorun ne?|Der Laden ist zu klein.|Es gibt zu wenig Mitglieder.;Das Hochzeitskleid ist kaputt.`},
 {t:["Ihr Vertrag mit Stromwerk Nord: Bitte lesen Sie die folgenden Punkte genau. Der Vertrag läuft zwölf Monate. Wenn Sie nicht spätestens vier Wochen vor dem Ende schriftlich kündigen, läuft er weiter. Danach können Sie jeden Monat kündigen. Eine Kündigung per Telefon ist nicht möglich.","Der Preis bleibt im ersten Jahr gleich. Danach dürfen wir ihn ändern, müssen Sie aber sechs Wochen vorher informieren. In diesem Fall können Sie sofort kündigen, ohne eine Frist zu beachten.","Wenn Sie umziehen, teilen Sie uns bitte die neue Adresse innerhalb von zwei Wochen mit. Der Vertrag zieht mit Ihnen um. Neukunden erhalten nach sechs Monaten 80 Euro zurück, wenn alle Rechnungen pünktlich bezahlt wurden."],q:`Sözleşme nasıl feshedilir?|Schriftlich|Telefonisch;Persönlich
 Fiyat artarsa müşteri ne yapabilir?|Den Vertrag gleich beenden|Weniger bezahlen;Sechs Wochen warten
@@ -30,7 +30,7 @@ Herr Sato m: Hier. Reicht eine Kopie?|Burada. Fotokopi yeterli mi?
 Beamtin f: Bei der Übersetzung leider nicht, da brauche ich das Original. Sie können es bis Ende des Monats nachreichen.|Çeviride maalesef hayır, aslı gerekiyor. Ay sonuna kadar sonradan getirebilirsiniz.
 Herr Sato m: Und bekommen wir einen Platz?|Peki yer alacak mıyız?
 Beamtin f: Das erfahren Sie im Mai per Post. Versprechen kann ich nichts.|Bunu mayısta postayla öğreneceksiniz. Söz veremem.`,q:`Herr Sato neden bizzat geldi?|Um ein Dokument abzugeben|Um den Antrag auszufüllen;Um Geld zu bezahlen
-Ne eksik?|Das Original der Übersetzung|Die Geburtsurkunde;Das Formular
+Ne eksik?|Das Original der Übersetzung|Die Kopie der Geburtsurkunde;Das Formular
 Sonucu ne zaman öğrenecek?|Im Mai|Am Ende des Monats;Sofort`},
 {t:`Leyla f2: Opa, warum gehst du eigentlich immer noch wählen? Es ändert sich doch nichts.|Dede, sen niye hâlâ oy vermeye gidiyorsun? Bir şey değiştiği yok ki.
 Opa m2: Als ich so alt war wie du, durfte ich nicht.|Senin yaşındayken bana yasaktı.
@@ -40,7 +40,7 @@ Leyla f2: Das hast du nie erzählt.|Bunu hiç anlatmadın.
 Opa m2: Du hast nie gefragt. Bei meiner ersten freien Wahl habe ich mir eine Krawatte gekauft.|Hiç sormadın. İlk özgür seçimimde kendime kravat aldım.
 Leyla f2: Die blaue? Die trägst du doch jeden Wahlsonntag!|Mavi olan mı? Her seçim pazarı onu takıyorsun!
 Opa m2: Eben. Und jetzt hol deine Jacke, das Lokal schließt um sechs.|İşte. Şimdi ceketini al, sandık altıda kapanıyor.`,q:`Dede gençken neden gerçekten seçemiyordu?|Es gab nur eine Partei.|Er war zu jung.;Er war im Ausland.
-Mavi kravatın anlamı ne?|Er kaufte sie für seine erste freie Wahl.|Leyla hat sie ihm geschenkt.;Er trug sie auf seiner Hochzeit.
+Mavi kravatın anlamı ne?|Er kaufte sie für seine erste freie Wahl.|Leyla hat sie ihm geschenkt.;Er trug sie auf der Hochzeit seiner Tochter.
 Sonda ne olacak?|Sie gehen zusammen wählen.|Leyla bleibt zu Hause.;Das Lokal ist schon zu.`}],
 y:`Ne vaktim ne param var.|Ich habe weder Zeit noch Geld.;Ich habe weder Geld noch Zeit.
 Bu plana karşıyım.|Ich bin gegen diesen Plan.;Ich bin gegen den Plan.

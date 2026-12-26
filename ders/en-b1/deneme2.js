@@ -2,14 +2,14 @@ E({n:2,title:"Yol ve iş",r:[
 {t:["I had always wanted to cross a continent by train. Last autumn I finally did it: nine days from Istanbul to Lisbon, with one backpack and no plane.","On the third day I missed a connection, because the first train had stopped for two hours in a field. By the time I reached Vienna, the last train to Zurich had left. Despite feeling annoyed, I had the best evening of the whole journey. A railway worker saw me on the platform and invited me to his brother's birthday.","People often ask me whether it was cheaper than flying. It wasn't. It cost three times as much, and I slept badly. But when you fly, you only see a destination. When you go by train, you notice how the bread, the roofs and the jokes slowly change."],q:`Yazar Viyana'da neden kaldı?|He missed the last train.|He wanted to see the city.;He had lost his ticket.
 O akşam ne oldu?|He was invited to a party.|He slept at the station.;He worked on a train.
 Yazar trenin hangi olumsuz yanlarını sayıyor?|The price and the sleep|The food and the noise;The other passengers
-Yazara göre trenin güzelliği ne?|You see the changes on the way.|You arrive relaxed.;You meet famous people.`},
+Yazara göre trenin güzelliği ne?|You see the changes on the way.|You arrive relaxed.;You meet famous people on board.`},
 {t:["Dear Ms Novak, thank you for coming to our head office last Thursday. We were impressed by your knowledge and by your honest answers. As you know, more than ninety people applied for the position of project manager.","I am sorry to tell you that we have decided to offer the job to another candidate, who has more experience of leading a large team. However, my colleagues and I would be delighted to work with you. A similar position in our Prague department will be available from September. It involves less travel, and we would provide three months of training.","If you are interested, please call me by 20 June, so that we can discuss the details. I hope this letter isn't only a disappointment. Yours sincerely, Martin Hale"],q:`Bayan Novak başvurduğu işi aldı mı?|No, someone else got it.|Yes, from September.;They haven't decided yet.
-Neden başkası seçildi?|More experience as a leader|Better answers;Lower wages
+Neden başkası seçildi?|More experience as a leader|Better answers to the questions;Lower wages
 Prag'daki iş nasıl?|It includes training.|It involves more travel.;It starts in June.
 Bayan Novak ne yapmalı?|Phone before 20 June|Come to the head office;Write a new application`},
 {t:["What do successful language learners do differently? Researchers at three universities followed two hundred adults for a year. The results are surprising. Talent was less important than expected, and so was the number of hours.","The learners who improved most had one thing in common: they used the language before they felt ready. They made more mistakes than the others in the first two months, and fewer after six. The group that avoided speaking in order not to make mistakes knew more grammar rules, but they couldn't order a coffee.","There was one more difference. The best learners could say exactly why they were learning. “To understand my grandchildren” worked better than “because it's useful”."],q:`Araştırmada en önemsiz çıkan ne?|Talent|Speaking;A clear reason
 En çok ilerleyenler başta ne yaptı?|They made many mistakes.|They learned all the rules.;They kept quiet.
-Konuşmaktan kaçınan grup için doğru olan ne?|They knew rules but couldn't use them.|They improved quickly.;They left the course.
+Konuşmaktan kaçınan grup için doğru olan ne?|They knew rules but couldn't use them.|They improved quickly.;They left the course before the final test.
 Hangi amaç daha etkili?|A personal one|A general one;No goal at all`}],
 l:[{t:`Clerk f: Good morning. How can I help you?|Günaydın. Nasıl yardımcı olabilirim?
 Sam m: We hired a car from you on Friday, and there's a problem with the bill.|Cuma günü sizden araba kiraladık, faturada bir sorun var.
@@ -36,9 +36,9 @@ Teacher m2: Four minutes. If you speak for more than five, I'll ring a bell.|Dö
 Mei f: Can we use slides?|Slayt kullanabilir miyiz?
 Teacher m2: Three at most, and no texts on them. I want you to look at us, not at the wall.|En çok üç tane, üstünde yazı da olmasın. Duvara değil bize bakmanızı istiyorum.
 Mei f: Do we have to work in pairs?|İkili çalışmak zorunda mıyız?
-Teacher m2: You don't have to, but I recommend it.|Zorunda değilsiniz ama tavsiye ederim.`,q:`Sunumun konusu ne?|Life before an invention|A famous person;The future
+Teacher m2: You don't have to, but I recommend it.|Zorunda değilsiniz ama tavsiye ederim.`,q:`Sunumun konusu ne?|Life before an invention|The life of a famous person;The future
 Slaytlar hakkında kural ne?|Pictures only|No slides;At least five
-İkili çalışmak nasıl?|A good idea, but not necessary|Necessary;Not allowed`}],
+İkili çalışmak nasıl?|A good idea, but not necessary|Necessary for every single exercise;Not allowed`}],
 y:`Oraya vardığımızda film başlamıştı.|When we arrived, the film had started.;When we got there, the film had started.;When we arrived, the film had already started.;When we got there, the film had already started.;The film had started when we arrived.
 Meşgul olduğunu söyledi. (erkek)|He said he was busy.;He said that he was busy.
 Hatalardan kaçınmamalısın.|You shouldn't avoid mistakes.;You should not avoid mistakes.;You shouldn't avoid making mistakes.;You should not avoid making mistakes.

@@ -75,7 +75,7 @@ Leo m2: So what made you call today?|Peki bugün aramana ne sebep oldu?
 Hugo m: My flatmate wrote a story about two old friends. They lost sixty years, Leo. I don't want to lose two.|Ev arkadaşım iki eski dost hakkında bir yazı yazdı. Altmış yıl kaybetmişler Leo. Ben iki yıl bile kaybetmek istemiyorum.
 Leo m2: Well… I still have eleven boxes that I haven't opened.|Şey… Hâlâ açmadığım on bir kutu var.
 Hugo m: I can be there on Saturday at nine.|Cumartesi dokuzda orada olabilirim.
-Leo m2: Make it ten. And bring breakfast.|On olsun. Kahvaltı da getir.`,qs:`Kardeşler en son ne zaman konuştu?|On their mother's birthday|When Leo moved;Two years ago|2
+Leo m2: Make it ten. And bring breakfast.|On olsun. Kahvaltı da getir.`,qs:`Kardeşler en son ne zaman konuştu?|On their mother's birthday|When Leo moved;Two years ago, at a wedding|2
 Hugo ne yapmamış?|He didn't help with the move.|He didn't remember a birthday.;He didn't pay Leo back.|4
 Leo'yu asıl üzen neydi?|He couldn't rely on Hugo.|He had too many boxes.;Hugo shouted at him.|5
 Hugo neden bugün aradı?|He read a story.|His mother asked him.;He needed help.|8

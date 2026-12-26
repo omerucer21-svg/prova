@@ -75,10 +75,10 @@ Jo f2: I've thought about it a lot. If I made it again, I would leave the scene 
 Host m: That's a surprising answer.|Şaşırtıcı bir cevap.
 Jo f2: Well, Defne called me. We argued for an hour, and then she helped me with my next idea.|Defne beni aradı. Bir saat tartıştık, sonra bir sonraki fikrimde bana yardım etti.
 Host m: Which is?|O ne peki?
-Jo f2: A series about a cardboard factory. Six episodes, and no onions.|Bir karton fabrikası hakkında dizi. Altı bölüm ve soğan yok.`,qs:`Jo hikâyeyi nerede buldu?|In a newspaper on a train|On the radio;In the restaurant|3
+Jo f2: A series about a cardboard factory. Six episodes, and no onions.|Bir karton fabrikası hakkında dizi. Altı bölüm ve soğan yok.`,qs:`Jo hikâyeyi nerede buldu?|In a newspaper on a train|On the radio;In the restaurant, from a guest|3
 Eski filmleri nasıldı?|Very bad|Very scary;Very popular|5
 Jo ağlama sahnesi hakkında ne düşünüyor?|She regrets it.|She is proud of it.;She has forgotten it.|7
-Jo ve Defne arasında ne oldu?|They argued, then worked together.|They stopped talking.;They wrote a review.|9
+Jo ve Defne arasında ne oldu?|They argued, then worked together.|They stopped talking to each other.;They wrote a review.|9
 Yeni proje ne?|A series|A horror film;A podcast|11`},
 s:{title:"Film tavsiyesi",scene:"Arkadaşınla akşam ne izleyeceğinize karar veriyorsunuz.",rep:`It's about a cook who loses everything.|Her şeyini kaybeden bir aşçı hakkında.
 It's the funniest series I've ever watched.|İzlediğim en komik dizi.

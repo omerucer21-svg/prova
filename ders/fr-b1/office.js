@@ -69,7 +69,7 @@ Employé m: Je signe. Mais dites-moi… mon grand-père parlait souvent du 17, r
 Ceyda f: Et qu’est-ce qu’il disait ?|Ne derdi peki?
 Employé m: Il disait : “Je vais au 17”, et il prenait un cahier. Numéro 85, s’il vous plaît !|“17'ye gidiyorum” der, yanına bir defter alırdı. 85 numara, lütfen!`,qs:`Bilgisayardaki hata ne?|Le numéro de la rue|La date de naissance;Le nom de famille|2
 Memura göre eksik olan ne?|Un papier original|Une deuxième photo;Une signature de la mairie|4
-Telefonla ilgili sorun ne?|On ne peut pas le donner comme preuve.|On ne peut pas téléphoner ici.;Il n’a plus de batterie.|6
+Telefonla ilgili sorun ne?|On ne peut pas le donner comme preuve.|On ne peut pas téléphoner dans le bureau.;Il n’a plus de batterie.|6
 Memur sonunda ne yapıyor?|Il accepte le dossier.|Il refuse le dossier.;Il appelle son chef.|10
 Büyükbaba 17'ye giderken ne alırmış?|De quoi écrire|De quoi manger;De quoi réparer|12`},
 s:{title:"Gişede",scene:"Belediyede bir belge istiyorsun.",rep:`Quels documents sont nécessaires ?|Hangi belgeler gerekli?

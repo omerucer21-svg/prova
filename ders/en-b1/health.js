@@ -80,9 +80,9 @@ Defne f: Really? I didn't know that. So I don't need a prescription?|Gerçekten 
 Doctor m2: Not today. Drink more water, take real breaks, and come back in two weeks if it doesn't improve.|Bugün değil. Daha çok su için, gerçekten ara verin, düzelmezse iki hafta sonra gelin.
 Defne f: Real breaks. My editor won't like that!|Gerçek aralar. Editörüm buna bayılacak!`,qs:`Baş ağrıları ne zamandır var?|About ten days|Nearly a month;Since September|3
 Defne sorunun nedeni olarak neyi anlatıyor?|A stressful time at work|A problem with her eyes;An infection|5
-Doktor hangi alışkanlığı eleştiriyor?|Taking many painkillers|Drinking coffee;Working at night|8
+Doktor hangi alışkanlığı eleştiriyor?|Taking many painkillers|Drinking coffee;Working at night too often|8
 Doktor reçete yazdı mı?|No|Yes, for tablets;Yes, for her eyes|10
-Defne ne zaman geri gelmeli?|In two weeks, if she isn't better|In ten days;Every week|10`},
+Defne ne zaman geri gelmeli?|In two weeks, if she isn't better|In ten days;Every week until the end of summer|10`},
 s:{title:"Doktora anlat",scene:"Bir haftadır sırtın ağrıyor ve kliniktesin.",rep:`I've been having back pain for a week.|Bir haftadır sırt ağrım var.
 It is worse when I sit down.|Oturunca kötüleşiyor.
 Have you noticed any other symptoms?|Başka belirti fark ettiniz mi?

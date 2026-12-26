@@ -5,7 +5,7 @@ Kondüktör ona nasıl yardım etti?|Mit Papier und einem Rat|Mit trockenen Schu
 Yolculuk nasıl bitti?|Sie hat das Ziel erreicht.|Sie ist nach Hause gefahren.;Sie ist krank geworden.`},
 {t:["Der Wald vor der Haustür. In der Kleinstadt Lindau an der Aue darf seit fünf Jahren eine Wiese einfach wachsen. Früher wurde sie alle zwei Wochen gemäht. Heute kommt die Maschine nur noch einmal im Jahr, und zwar im September.","Am Anfang gab es viele Beschwerden. Die Wiese sieht ungepflegt aus, schrieben Bürger an die Stadt. Dann stellte eine Schulklasse fest, dass dort inzwischen 43 verschiedene Schmetterlingsarten leben. Vorher waren es neun gewesen. Seitdem hängt am Weg ein Schild mit Zeichnungen der Kinder.","Die Stadt spart durch das Projekt 6000 Euro im Jahr. Mit diesem Geld werden nun Bäume gepflanzt, damit es auf dem Schulhof im Sommer mehr Schatten gibt. „Manchmal schützt man die Natur am besten, indem man nichts tut“, meint die Bürgermeisterin."],q:`Çayırda ne değişti?|Sie wird seltener gemäht.|Sie wurde verkauft.;Sie ist jetzt ein Schulhof.
 Vatandaşlar önce neyi eleştirdi?|Das Aussehen|Die Kosten;Die Insekten
-Öğrenciler ne buldu?|Es gibt mehr Schmetterlingsarten.|Es gibt weniger Blumen.;Es gibt neun Baumarten.
+Öğrenciler ne buldu?|Es gibt mehr Schmetterlingsarten.|Es gibt weniger Blumen als im letzten Jahr.;Es gibt neun Baumarten.
 Tasarruf edilen para neye gidiyor?|Für neue Bäume|Für eine neue Maschine;Für das Schild`},
 {t:["Nachtzug nach Rom: die wichtigsten Informationen. Der Zug fährt täglich um 20.10 Uhr in München ab und kommt um 9.22 Uhr an. Bitte seien Sie spätestens 20 Minuten vor der Abfahrt am Bahnsteig, da der Zug nicht auf Reisende mit Verspätung wartet.","Im Schlafwagen ist das Frühstück im Preis enthalten, im Sitzwagen nicht. Fahrräder können zwischen April und Oktober mitgenommen werden, müssen aber extra gebucht werden. Hunde reisen nur in einem eigenen Abteil mit.","Bis sieben Tage vor der Reise können Sie kostenlos stornieren, danach bekommen Sie die Hälfte zurück. Am Reisetag selbst ist eine Stornierung nicht mehr möglich. Sollte der Zug ausfallen, erhalten Sie selbstverständlich den vollen Preis."],q:`Geç kalan yolcu ne yaşar?|Der Zug fährt ohne ihn.|Der Zug wartet 20 Minuten.;Er bekommt sein Geld zurück.
 Kahvaltı kimin fiyatına dahil?|Für Gäste im Schlafwagen|Für alle Reisenden;Für Gäste im Sitzwagen
@@ -26,7 +26,7 @@ Finn m: Bis zum Sturm. Danach haben wir das Zelt auf einem Baum gefunden.|Fırt�
 Nora f: Ihr Armen! Dann seid ihr bestimmt sofort nach Hause gefahren.|Zavallılar! Hemen eve dönmüşsünüzdür.
 Finn m: Im Gegenteil. Eine Familie hat uns in ihren Wohnwagen eingeladen. Nächstes Jahr fahren wir zusammen.|Tam tersine. Bir aile bizi karavanına davet etti. Gelecek yıl birlikte gidiyoruz.`,q:`Çatalları ne için kullandılar?|Um das Zelt festzumachen|Um Fisch zu essen;Um Feuer zu machen
 Fırtınadan sonra ne oldu?|Das Zelt war weggeflogen.|Das Zelt stand noch.;Ben war verschwunden.
-Gelecek yıl kiminle gidecekler?|Mit einer neuen Bekanntschaft|Allein;Mit Nora`},
+Gelecek yıl kiminle gidecekler?|Mit einer neuen Bekanntschaft|Allein;Mit Nora und ihrer ganzen Familie`},
 {t:`Reporter m: Herr Maurer, Sie haben Ihr Auto verkauft. Warum?|Bay Maurer, arabanızı sattınız. Neden?
 Maurer m2: Ich habe einmal ausgerechnet, dass es 23 Stunden am Tag nur herumsteht.|Bir kere hesapladım, günde 23 saat sadece duruyor.
 Reporter m: Ging es Ihnen also gar nicht um die Umwelt?|Yani derdiniz çevre değil miydi?

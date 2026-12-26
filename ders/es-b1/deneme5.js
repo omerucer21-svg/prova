@@ -6,7 +6,7 @@ Son cümleler neyi ima ediyor?|Quizás la tiraron ellos.|No les gustó la ceremo
 {t:["Estimados señores: Me dirijo a ustedes en relación con el libro “Aprenda a esperar en treinta días”, que pedí en su página web el 4 de enero. Hoy es 11 de abril.","En primer lugar, quiero agradecerles la ironía, si es que ha sido voluntaria. En segundo lugar, les ruego que me confirmen si el libro existe. He llamado seis veces y la música de su contestador ya la toca mi hijo a la flauta. Me han dicho que el envío “estaba a punto de salir”, que “acababa de salir” y que “volvería a salir”.","No quiero el reembolso. Después de noventa y siete días, creo que he aprendido más que con el libro. Lo que les pido es que me envíen un certificado. Quedo, como siempre, a la espera de su respuesta. Atentamente, Matías Olmo."],q:`Matías'ın sorunu ne?|El pedido no llega.|El libro está roto.;Le han cobrado dos veces.
 Mektubun tonu nasıl?|Educado e irónico|Furioso y grosero;Triste y tímido
 Telefonda ona ne oldu?|Le dieron excusas distintas.|Nadie contestó nunca.;Le ofrecieron otro libro.
-Neden para istemiyor?|Cree que ya aprendió a esperar.|El libro era gratis.;Prefiere otro título.`},
+Neden para istemiyor?|Cree que ya aprendió a esperar.|El libro era gratis.;Prefiere otro título más moderno.`},
 {t:["¿Es bueno que los niños se aburran? La psicóloga Amalia Ferrán no tiene dudas: “Es imprescindible”. En su consulta ve cada vez más niños con la agenda de un ministro: piscina, inglés, ajedrez, violín. “Cuando les pregunto qué hacen cuando no hacen nada, se quedan callados. No entienden la pregunta.”","No todos están de acuerdo. Para muchas familias, las actividades son la única solución cuando los padres trabajan hasta las siete. “Es fácil criticar si uno tiene una abuela cerca”, responde Rubén, padre de dos hijos. Ferrán lo entiende: “No es culpa de los padres. Es lógico que busquen un lugar seguro. Me preocupa la sociedad, que ha convertido el tiempo libre en otra asignatura”.","Su consejo es modesto: una tarde a la semana sin pantallas y sin plan. “Los primeros veinte minutos se quejan. En el veintiuno, aunque nadie se lo pida, una caja se convierte en barco.”"],q:`Ferrán'a göre sıkılmak nasıl bir şey?|Necesario|Peligroso;Inútil
 Rubén neye dikkat çekiyor?|A la falta de alternativas|Al precio de las clases;A la opinión de las abuelas
 Ferrán kimi suçluyor?|A la sociedad|A los padres;A los profesores
@@ -33,7 +33,7 @@ Amigo m: Bórralo antes de que lo lea.|Okumadan sil.
 Amiga f: Ya lo ha leído. Me ha contestado: “Tienes razón en dos de los cuatro puntos. ¿Un café mañana?”.|Okudu bile. Şöyle cevap verdi: “Dört maddeden ikisinde haklısın. Yarın bir kahve?”
 Amigo m: Me alegro de que te hayas equivocado de persona.|Yanlış kişiye göndermiş olmana sevindim.
 Amiga f: Yo todavía no sé si me alegro.|Ben sevineyim mi hâlâ bilmiyorum.`,q:`Kadının hatası ne?|Mandó el mensaje a quien no debía.|Olvidó una reunión.;Borró un mensaje importante.
-Müdürün tepkisi nasıl?|Acepta parte de la crítica.|La despide.;No contesta.
+Müdürün tepkisi nasıl?|Acepta parte de la crítica.|La despide ese mismo día.;No contesta.
 Arkadaş neden seviniyor?|Puede salir algo bueno.|No le gusta la jefa.;El mensaje no llegó.`},
 {t:`Nieto m: Abuela, he encontrado esta carta en el cajón. No está abierta.|Babaanne, çekmecede bu mektubu buldum. Açılmamış.
 Abuela f2: Ah. Es de tu abuelo. De 1968.|Ha. Dedenden. 1968'den.

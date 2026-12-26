@@ -25,7 +25,7 @@ Hakan m: Ziemlich. Stimmt es, dass die Prüfung jetzt um neun statt um elf begin
 Peters f: Nein, das gilt nur für die schriftliche. Ihre mündliche bleibt um elf, aber in einem anderen Raum: 204.|Hayır, o sadece yazılı için. Sizin sözlünüz on birde kalıyor, ama başka odada: 204.
 Hakan m: Gut. Und darf ich bei der Präsentation meine Notizen benutzen?|Tamam. Sunumda notlarımı kullanabilir miyim?
 Peters f: Stichwörter ja, ganze Sätze nein. Und bringen Sie Ihren Ausweis mit, sonst dürfen Sie nicht hinein.|Anahtar kelimeler evet, tam cümleler hayır. Kimliğinizi de getirin, yoksa giremezsiniz.`,q:`Sözlü sınavda ne değişti?|Der Raum|Die Uhrzeit;Der Tag
-Sunumda neye izin var?|Zu einzelnen Wörtern auf einem Zettel|Zu einem fertigen Text;Zu gar keinen Notizen
+Sunumda neye izin var?|Zu einzelnen Wörtern auf einem Zettel|Zu einem fertigen Text zum Vorlesen;Zu gar keinen Notizen
 Kimliği olmayana ne olur?|Er darf nicht teilnehmen.|Er muss zahlen.;Er bekommt einen neuen Termin.`},
 {t:`Ella f2: Papa, dein Handy klingelt schon wieder. Beim Essen!|Baba, telefonun yine çalıyor. Yemekte!
 Vater m2: Nur ganz kurz, das ist wichtig.|Çok kısa, bu önemli.
@@ -33,7 +33,7 @@ Ella f2: Letzte Woche hast du gesagt, dass Handys beim Essen verboten sind.|Geç
 Vater m2: Das galt für dich.|O senin için geçerliydi.
 Ella f2: Aha! Dann schlage ich einen Kompromiss vor: Beide Telefone kommen in die Schublade. Wer seins zuerst holt, spült eine Woche lang ab.|Öyle mi! O zaman bir uzlaşma öneriyorum: İki telefon da çekmeceye. Kendininkini ilk alan bir hafta bulaşık yıkar.
 Vater m2: Na gut. Aber deins hat eben auch gebrummt.|Peki. Ama seninki de az önce titredi.
-Ella f2: Das war mein Magen. Können wir jetzt essen?|O midemdi. Artık yiyebilir miyiz?`,q:`Ella neye kızıyor?|Die Regel gilt nicht für alle.|Das Essen ist kalt.;Ihr Handy ist weg.
+Ella f2: Das war mein Magen. Können wir jetzt essen?|O midemdi. Artık yiyebilir miyiz?`,q:`Ella neye kızıyor?|Die Regel gilt nicht für alle.|Das Essen in der Kantine ist immer kalt.;Ihr Handy ist weg.
 Kaybeden ne yapacak?|Das Geschirr waschen|Kochen;Sein Handy abgeben
 Son cümlede Ella ne iddia ediyor?|Sie hat Hunger.|Sie hat eine Nachricht bekommen.;Sie möchte telefonieren.`}],
 y:`Sağlıklı kalmak için yüzüyorum.|Ich schwimme, um gesund zu bleiben.;Um gesund zu bleiben, schwimme ich.

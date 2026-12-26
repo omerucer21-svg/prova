@@ -54,7 +54,7 @@ r:{title:"Franco'nun mektubu",scene:"Sekiz başvurudan biri ötekilere hiç benz
 İtfaiyede yemeği neden o yapıyordu?|Gli altri non sapevano cucinare|Era il direttore;Gli altri lavoravano di notte|siccome nessuno sapeva cucinare, ho cominciato io
 “Incendio” ne?|Acı bir sos|Büyük bir yangın;Bir itfaiye aracı|lo chiamavano “Incendio”, perché era molto piccante!
 Franco itfaiyeciliği neden bıraktı?|Sırtını incitti|İşten çıkarıldı;Maaş azdı|L'anno scorso mi sono fatto male alla schiena e ho dovuto smettere.
-Franco'nun neyi yok?|Lokanta deneyimi|Zamanı;Sabrı|Non ho un diploma di cuoco e non ho esperienza in un ristorante.`},
+Franco'nun neyi yok?|Lokanta deneyimi|Boş zamanı ve parası;Sabrı|Non ho un diploma di cuoco e non ho esperienza in un ristorante.`},
 l:{title:"Görüşme",scene:"Derya önlüğünü çıkarmayı unutmuş. Franco takım elbiseyle gelmiş.",lines:`Derya f: Buongiorno, signor Mori. Si sieda! Vuole un caffè?|İyi günler Bay Mori. Oturun! Kahve ister misiniz?
 Franco m: No, grazie. Ne ho già bevuti tre.|Hayır, teşekkürler. Üç tane içtim bile.
 Derya f: Ha mai lavorato in un ristorante?|Hiç lokantada çalıştınız mı?
@@ -68,7 +68,7 @@ Franco m: Anche adesso! Ho visto che in cucina brucia qualcosa.|Hemen şimdi! Mu
 Franco kaç kişiye yemek yapmaya alışık?|Quindici|Ottanta;Trenta|3
 Vardiya kaçta bitiyor?|A mezzanotte|Alle cinque;Alle tre|6
 İzin ne kadar?|Due settimane|Tre settimane;Un mese|8
-Franco neden hemen başlamak istiyor?|Mutfakta bir şey yanıyor|Parası yok;Müşteri geldi|9`},
+Franco neden hemen başlamak istiyor?|Mutfakta bir şey yanıyor|Parası yok;Kapıda çok müşteri var|9`},
 s:{title:"İş görüşmesi",scene:"Bir otelde iş görüşmesindesin.",rep:`Ho letto il vostro annuncio.|İlanınızı okudum.
 Lavoro in un bar da due anni.|İki yıldır bir barda çalışıyorum.
 Prima lavoravo in una libreria.|Önceden bir kitapçıda çalışıyordum.

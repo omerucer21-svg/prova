@@ -68,9 +68,9 @@ Samba m: Donc vous êtes d’accord, madame ?|Yani kabul ediyor musunuz hanımef
 Madame Roche f2: Pas du tout. Je serai au premier rang et je critiquerai tout.|Asla. Ön sırada oturup her şeyi eleştireceğim.
 Ceyda f: Ce qui me fait peur, c’est que vous êtes sincère.|Beni korkutan şey, ciddi olmanız.`,qs:`Ceyda'nın ilk gerekçesi ne?|Son français n’est pas parfait.|Elle n’a pas le temps.;Elle n’aime pas enseigner.|1
 Samba bunu neden avantaj sayıyor?|Elle comprend les difficultés.|Elle parle plusieurs langues.;Elle est très patiente.|2
-Bayan Roche'un koşulu ne?|Que le tableau soit effacé par l’une des siennes|Que le tableau ne soit jamais effacé;Que Samba donne les cours|6
+Bayan Roche'un koşulu ne?|Que le tableau soit effacé par l’une des siennes|Que le tableau ne soit jamais effacé par personne;Que Samba donne les cours|6
 Bayan Roche neden Ceyda'yı öğrencisi sayıyor?|Elle corrigeait ses textes.|Elle lui a appris à lire.;Elle l’a connue enfant.|8
-Bayan Roche derslerde ne yapacak?|Elle sera là pour tout juger.|Elle restera chez elle.;Elle donnera les cours.|10`},
+Bayan Roche derslerde ne yapacak?|Elle sera là pour tout juger.|Elle restera chez elle.;Elle donnera elle-même les cours.|10`},
 s:{title:"Kibarca karşı çık",scene:"İş yerinde açık ofis yapılmak isteniyor. Sen emin değilsin.",rep:`Je comprends votre point de vue, mais …|Bakış açınızı anlıyorum ama …
 Ce qui me gêne, c’est le bruit.|Beni rahatsız eden, gürültü.
 Il est important que chacun puisse travailler.|Herkesin çalışabilmesi önemli.
@@ -84,7 +84,7 @@ y:{title:"Görüş yazısı",scene:"Gazete her hafta bir soru soruyor. Bu haftak
 t:{scene:"30 nisan, 23.40. Kayıt listesinde on isim var. Onuncusu el yazısıyla eklenmiş: “Yvon Le Bihan, 82 ans, débutant.”",r:`Selon le directeur, la nouvelle cantine n’a que des avantages. Il est dommage qu’il ait mangé au restaurant hier, avant-hier et ce midi.|Yazan kişi ne demek istiyor?|Le directeur évite la cantine.|La cantine est fermée.;Le restaurant est trop cher.
 Débat : faut-il travailler quatre jours par semaine ? D’une part, on se repose. D’autre part, on doit faire en quatre jours ce qu’on ne finissait pas en cinq.|İkinci gerekçe hangi sonucu gösteriyor?|Une journée plus chargée|Un salaire plus bas;Un repos plus long
 Ma femme et moi discutons beaucoup. Ce que je propose, elle le critique. Ce qu’elle propose, je l’accepte. C’est un débat très équilibré.|Evde kararı kim veriyor?|La femme|Le mari;Tous les deux`,l:`f: Tu es favorable au projet ? ~m: Ce qui me gêne, ce n’est pas le projet, c’est la date. ~f: Pourquoi ? ~m: C’est le jour de la finale.|Adamı rahatsız eden ne?|Le match|Le prix;Le lieu
-m2: Il est évident que vous avez une preuve. ~f2: Oui. ~m2: Et où est-elle ? ~f2: C’est ce que je cherche.|Kadının sorunu ne?|Elle ne trouve pas sa preuve.|Elle a menti.;Elle a changé d’avis.
+m2: Il est évident que vous avez une preuve. ~f2: Oui. ~m2: Et où est-elle ? ~f2: C’est ce que je cherche.|Kadının sorunu ne?|Elle ne trouve pas sa preuve.|Elle a menti.;Elle a encore changé d’avis.
 f: Je ne crois pas qu’il accepte. ~m: Il a dit oui ? ~f: Il a dit “intéressant”.|Kadına göre “intéressant” ne demek?|Hayır|Evet;Daha sonra`,y:`Beni endişelendiren şey, fiyat.|Ce qui m’inquiète, c’est le prix.
 Bu fikirden yanayım.|Je suis favorable à cette idée.;Je suis pour cette idée.
 Gelmemesi normal. (o, erkek)|Il est normal qu’il ne vienne pas.;C’est normal qu’il ne vienne pas.`,s:`Bakış açısını anladığını söyle. (sen)|Je comprends ton point de vue.

@@ -5,7 +5,7 @@ Ne gerekli?|18 yaşında olmak|Çiftlik deneyimi;Ehliyet
 Neden kedi getirilemez?|Evin kedisi kıskanç|Koyunlar korkuyor;Oda küçük`},
 {t:["Caro diario, oggi mio nipote Teo ha compiuto dieci anni. Gli ho regalato un libro sulle stelle, ma lui voleva un cellulare. È diventato rosso e ha detto “grazie” con una voce piccolissima.","Poi è andata via la luce in tutto il quartiere. Gli altri bambini gridavano, Teo invece ha preso il libro, siamo andati sul tetto e abbiamo cercato la Stella Polare. Siamo restati lì due ore. Quando è tornata la luce, mi ha detto: “Peccato, zio”. Il regalo più bello me l'ha fatto lui."],q:`Teo ne istiyordu?|Un cellulare|Un libro;Una lampada
 Kitap ne hakkında?|Le stelle|Gli animali;I computer
-Elektrik kesilince Teo ne yaptı?|Dayısıyla yıldızlara baktı|Bağırdı;Uyudu
+Elektrik kesilince Teo ne yaptı?|Dayısıyla yıldızlara baktı|Korkup yüksek sesle bağırdı;Uyudu
 Teo neden “Peccato” dedi?|Elektrik geri geldiği için|Hediyeyi sevmediği için;Yağmur başladığı için`},
 {t:["Le previsioni per il fine settimana: sabato mattina nebbia in pianura e sole in montagna, con temperature più alte della settimana scorsa. Nel pomeriggio possibili temporali sulle colline.","Domenica il tempo sarà bello quasi dappertutto, solo sulla costa ci sarà un vento forte: chi va in barca deve fare attenzione. Lunedì tornerà la pioggia e farà più freddo, fino a otto gradi di notte. Quindi, se volete mangiare in giardino, fatelo domenica!"],q:`Cumartesi sabahı güneş nerede?|In montagna|In pianura;Sulla costa
 Cumartesi öğleden sonra tepelerde ne olabilir?|Un temporale|La nebbia;La neve

@@ -58,7 +58,7 @@ r:{title:"Archivio storico: come funziona",scene:"Belediyenin arşivinin kapıs�
 Başvuruya ne eklenir?|La copia di un documento|Una tassa di tre euro;Il certificato di nascita|si allega una fotocopia di un documento valido
 Gino'nun belgesini (1954 doğumlu) kim alabilir?|Solo la sua famiglia|Chiunque ha prenotato;Nessuno|si danno solo ai parenti
 Belgelerin kopyası nasıl alınır?|Con una foto senza flash|Con la fotocopiatrice;Con una richiesta scritta|Le fotografie senza flash sono permesse
-Dott. Neri notunda ne demek istiyor?|Il caffè lo beve volentieri, ma fuori.|Non vuole regali.;Il giovedì l'archivio è chiuso.|non posso accettarlo in sala, ma in corridoio sì`},
+Dott. Neri notunda ne demek istiyor?|Il caffè lo beve volentieri, ma fuori.|Non vuole regali.;Il giovedì l'archivio è chiuso al pubblico.|non posso accettarlo in sala, ma in corridoio sì`},
 l:{title:"Una data che non torna",scene:"Perşembe, arşiv. Derya'nın elinde koridorda içilmiş bir kahvenin boş bardağı.",lines:`Dott. Neri m2: Dunque, Lei cerca la licenza della trattoria Da Gino. Ce l'ho qui.|Evet, siz Da Gino lokantasının ruhsatını arıyorsunuz. Burada bende.
 Derya f: Che bello! Me la può far vedere?|Ne güzel! Bana gösterebilir misiniz?
 Dott. Neri m2: Prima i guanti. Ecco. Marzo 1946, titolare: Nilde Serra, ventidue anni.|Önce eldiven. İşte. Mart 1946, ruhsat sahibi: Nilde Serra, yirmi iki yaşında.

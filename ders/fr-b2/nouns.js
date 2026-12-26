@@ -62,7 +62,7 @@ Idriss m: Non. L’idée que quelqu’un d’autre regarde l’écran, en ce mom
 Ceyda f: Voilà. Elle n’est plus vide.|İşte. Artık boş değil.
 Camille f2: Bon. Dans ce cas, c’est toi qui paies les glaces. Tu viens de refuser quatre cent mille euros.|Peki. O zaman dondurmaları sen ödüyorsun. Az önce dört yüz bin avroyu reddettin.`,qs:`Camille neden “evet” diyor?|Elle connaît le prix du courage.|Elle est employée par Presto.;Elle veut rire.|3
 Ceyda neden görüşünü söylemiyor?|Elle craint d’influencer Idriss.|Elle n’en a pas.;Elle est d’accord avec Camille.|5
-Üçüncü sütun neyi temsil ediyor?|Ce qu’il ressent, lui|L’argent;La justice|6
+Üçüncü sütun neyi temsil ediyor?|Ce qu’il ressent, lui|L’argent;La justice et ses règles|6
 Idriss'i uyandıran ne?|La pensée d’une autre victime|Une douleur ancienne au genou;Le bruit du port|8
 Son şaka ne anlatıyor?|La décision est prise.|Les glaces sont trop chères.;Camille est vexée.|10`},
 s:{title:"İkilem",scene:"Bir arkadaşın çok paralı ama içine sinmeyen bir iş teklifi almış.",rep:`C’est la meilleure offre que tu aies reçue.|Aldığın en iyi teklif bu.
@@ -79,7 +79,7 @@ t:{scene:"Market fişi iadeli taahhütlü gönderiliyor. Pul fişten pahalı. Id
 “C’est le discours le plus honnête que j’aie entendu”, a déclaré la ministre après la panne de micro.|Bakan ne ima ediyor?|Le silence valait mieux que les mots.|Le discours était excellent.;Le micro était de mauvaise qualité.
 L’idée que le client a toujours raison vient d’un homme qui vendait des miroirs.|Bu cümle neyi ima ediyor?|On flatte le client pour vendre.|Les miroirs sont chers.;Le client se trompe rarement.`,l:`f: C’est le pire mensonge que tu aies inventé. ~m: Le pire ? ~f: J’ai mis trois ans à le découvrir. ~m: Alors, c’est le meilleur.|Adam “en kötü” sözünü nasıl çeviriyor?|En compliment|En excuse;En menace
 m2: J’ai l’impression que personne ne m’écoute. ~f2: Pardon ? ~m2: Rien.|Kadının cevabı neyi doğruluyor?|Il a raison.|Elle est sourde.;Il parle trop fort.
-f: Tu crois au hasard ? ~m: Non. J’y ai cru une fois, il est arrivé avec sa sœur.|Adam neyden söz ediyor?|D’une rencontre arrangée|D’un accident;D’un voyage`,y:`Tanıdığım en cesur kadın bu.|C’est la femme la plus courageuse que je connaisse.
+f: Tu crois au hasard ? ~m: Non. J’y ai cru une fois, il est arrivé avec sa sœur.|Adam neyden söz ediyor?|D’une rencontre arrangée|D’un accident de voiture;D’un voyage`,y:`Tanıdığım en cesur kadın bu.|C’est la femme la plus courageuse que je connaisse.
 Yanıldığım izlenimindeyim. (şimdiki)|J’ai l’impression que je me trompe.;J’ai l’impression de me tromper.
 Bunu bilen kimse tanımıyorum. (savoir, le)|Je ne connais personne qui le sache.;Je ne connais personne qui sache ça.;Je ne connais personne qui sache cela.`,s:`Yaptığın en zor seçim olduğunu söyle.|C’est le choix le plus difficile que j’aie fait.;C’est le choix le plus difficile que j’aie jamais fait.
 Sana yardım edebilecek birini aradığını söyle.|Je cherche quelqu’un qui puisse m’aider.

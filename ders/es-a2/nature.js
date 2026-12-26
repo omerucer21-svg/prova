@@ -54,7 +54,7 @@ Yılın en uzun gecesi.|Es la noche más larga del año.;La noche más larga del
 Ağaç çok yaşlıydı.|El árbol era viejísimo.;El árbol era muy viejo.;El árbol era muy antiguo.;El árbol era antiquísimo.|-ísimo
 Kardeşim benim kadar uzun.|Mi hermano es tan alto como yo.;Mi hermana es tan alta como yo.|tan … como`},
 r:{title:"Fırtınadan sonra",scene:"Ertesi günün gazetesi.",intro:"Gazete haberini oku. Fırtına nerede ne yapmış?",gloss:"viento=rüzgâr;daños=hasar;raíces=kökler;vecinos=komşular;caja de metal=metal kutu;contenedores=çöp konteynerleri",text:["La noche más larga de junio","La tormenta de anoche ha sido la más fuerte de los últimos veinte años. A las dos de la mañana el viento llegó a 110 kilómetros por hora, y en una hora cayó tanta agua como en todo el mes de mayo. Por suerte no hay heridos.","En la costa las olas eran más altas que un autobús y se llevaron más de cincuenta sombrillas. En el parque un pato durmió dentro de una cabina de teléfono. Los colegios han abierto hoy, excepto dos con agua en las aulas.","En el Cabanyal el viento tiró un naranjo seco en el patio de una casa vacía. Los vecinos llamaron a los bomberos porque, según ellos, “alguien gritaba allí”. Era un loro.","Entre las raíces apareció una caja de metal. “Es más pequeña que una caja de zapatos, pero pesadísima”, dijo un joven con el brazo todavía débil. No quiso abrirla. “No es mía”, explicó. “Primero tengo que hacer una llamada”."],qs:`Bir saatte ne kadar yağmur yağmış?|Bütün mayıs ayı kadar|Yirmi yıldakinden çok;Bir gün kadar|en una hora cayó tanta agua como en todo el mes de mayo
-Dalgalar ne kadar yüksekti?|Bir otobüsten yüksek|Bir ev kadar;Elli metre|En la costa las olas eran más altas que un autobús
+Dalgalar ne kadar yüksekti?|Bir otobüsten yüksek|Bir ev kadar;Elli metreden biraz alçak|En la costa las olas eran más altas que un autobús
 Okulların durumu ne?|İkisi hariç açık|Hepsi kapalı;Yalnız ikisi açık|Los colegios han abierto hoy, excepto dos con agua en las aulas.
 Ağacın köklerinin arasından ne çıktı?|Una caja|Un pato;Unas tijeras|Entre las raíces apareció una caja de metal.
 Kerem kutuyu neden açmadı?|Onun değil|Kilitli;Çok ağır|No quiso abrirla. “No es mía”, explicó.`},
@@ -68,7 +68,7 @@ Paco m2: Pesa más de cinco kilos. ¿Oro?|Beş kilodan ağır. Altın mı?
 Kerem m: No la abráis. Es de don Vicente.|Açmayın. Don Vicente'nin.
 Lucía f: Tienes razón. ¿A qué hora sale el primer autobús para Morella?|Haklısın. Morella'ya ilk otobüs kaçta?`,qs:`Ağaç nasıldı?|Sokağın en büyüğü|Avlunun en küçüğü;Yeni dikilmiş|0
 Kerem'in omzu nasıl?|Dünden kötü|Dünden iyi;Aynı|1
-Capitán nerede duruyor?|Encima de las raíces|En la jaula;En el tejado|2
+Capitán nerede duruyor?|Encima de las raíces|En la jaula;En el tejado del vecino|2
 Paco kutunun içinde ne olabileceğini düşünüyor?|Oro|Comida;Cartas|6
 Kutuyu ne yapacaklar?|Vicente'ye götürecekler|Hemen açacaklar;Polise verecekler|7`},
 s:{title:"Hava ve yer",scene:"Bir İspanyol sana yaşadığın yeri soruyor.",rep:`Mi ciudad es más grande que Valencia.|Benim şehrim Valencia'dan daha büyük.

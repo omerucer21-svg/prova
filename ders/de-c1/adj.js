@@ -77,7 +77,7 @@ Thalheim m2: Dann zählen Sie mich.|O zaman beni sayın.`,qs:`Thalheim uyanık a
 “Mit Bleistift” ne anlama geliyor?|Er ist sich noch nicht ganz sicher.|Er hatte keinen Kugelschreiber dabei.;Er will die Zahl fälschen.|5
 Melike'nin “nicht ganz unproblematisch” sözü ne?|Eine höflich verpackte Kritik|Ein aufrichtiges Lob;Ein sprachlicher Fehler|6
 “Selten friert” sözü neyi eleştiriyor?|Den Abstand der Gutachter zur Wirklichkeit|Die schlechte Heizung des Krankenhauses;Die niedrigen Gehälter|9
-Son cümle neyi gösteriyor?|Er stellt sich auf die Seite der Betroffenen.|Er ist ernsthaft erkrankt.;Er fordert Bezahlung.|11`},
+Son cümle neyi gösteriyor?|Er stellt sich auf die Seite der Betroffenen.|Er ist ernsthaft erkrankt.;Er fordert für sein Schweigen eine Bezahlung.|11`},
 s:{title:"Dürüst ama kırmadan",scene:"Bir meslektaş sana ilk taslağını veriyor. “Dürüst ol,” diyor. Yüzü öyle demiyor.",rep:`Im Großen und Ganzen finde ich den Entwurf überzeugend.|Taslağı genel olarak ikna edici buluyorum.
 Der dritte Teil ist allerdings alles andere als klar.|Üçüncü bölüm ise hiç de açık değil.
 Ein konkretes Beispiel wäre wünschenswert gewesen.|Somut bir örnek olsa iyi olurdu.

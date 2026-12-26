@@ -8,9 +8,9 @@ Işığın beklenmedik yararı ne?|Les gens se parlent.|Les voitures vont moins 
 Valilik ne istiyor?|L’enlever|Le réparer;En installer un autre
 Postacının oyunda tuhaf olan ne?|Elle n’était pas valable.|Il a voté deux fois.;Il a changé d’avis.`},
 {t:["Pendant un an, notre famille a gardé tous ses déchets dans le garage, afin de voir ce que nous gaspillions vraiment. Bien que ma femme ait trouvé l’idée passionnante en janvier, elle l’a trouvée moins passionnante en juillet.","Résultat : cent quarante kilos d’emballages, dont la moitié en plastique. Quarante et un kilos de papier, surtout de la publicité pour des sacs réutilisables. Et une chaussure. Nous n’avons jamais su à qui elle appartenait.","Nous avons changé trois choses. Nous achetons moins, nous réparons plus et nous regardons les poubelles des voisins avec beaucoup de curiosité. Notre garage est de plus en plus vide. Notre fils, en revanche, est de plus en plus gêné : il a demandé que nous arrêtions d’en parler pendant les repas, surtout quand il y a des invités."],q:`Bu deneyin amacı neydi?|Mesurer leur gaspillage|Gagner de l’argent;Nettoyer le garage
-Reklamlarda ironik olan ne?|Elles vantaient l’écologie sur du papier.|Elles étaient en plastique.;Elles parlaient de chaussures.
+Reklamlarda ironik olan ne?|Elles vantaient l’écologie sur du papier.|Elles étaient en plastique.;Elles parlaient seulement de chaussures.
 Ailede ne değişti?|Ils consomment moins.|Ils ont déménagé.;Ils ont acheté une voiture.
-Oğul neden rahatsız?|Le sujet revient tout le temps.|Il doit trier seul.;Il a perdu sa chaussure.`}],
+Oğul neden rahatsız?|Le sujet revient tout le temps.|Il doit trier les poubelles tout seul.;Il a perdu sa chaussure.`}],
 l:[{t:`Réceptionniste m: Hôtel du Phare, bonsoir.|Hôtel du Phare, iyi akşamlar.
 Cliente f: Bonsoir. J’ai réservé une chambre avec vue sur la mer.|İyi akşamlar. Deniz manzaralı bir oda ayırtmıştım.
 Réceptionniste m: Oui, la 12. Elle vous plaît ?|Evet, 12 numara. Beğendiniz mi?
@@ -18,7 +18,7 @@ Cliente f: Elle est charmante. Mais je vois un parking.|Çok hoş. Ama ben bir o
 Réceptionniste m: Avant le parking, c’était la mer. La photo du site est de 1962.|Otoparktan önce denizdi. Sitedeki fotoğraf 1962'den.
 Cliente f: Et vous ne l’avez pas changée ?|Değiştirmediniz mi?
 Réceptionniste m: Si vous vous penchez à la fenêtre, à gauche, entre deux camions…|Pencereden sola doğru eğilirseniz, iki kamyonun arasında…
-Cliente f: Je préférerais une autre chambre avant de me pencher.|Eğilmeden önce başka bir oda tercih ederim.`,q:`Müşterinin sorunu ne?|La vue n’est pas celle promise.|La chambre est sale.;L’hôtel est complet.
+Cliente f: Je préférerais une autre chambre avant de me pencher.|Eğilmeden önce başka bir oda tercih ederim.`,q:`Müşterinin sorunu ne?|La vue n’est pas celle promise.|La chambre est sale.;L’hôtel est complet cette semaine.
 Sitedeki fotoğraf neden yanıltıcı?|Elle est très ancienne.|Elle montre un autre hôtel.;Elle est fausse.
 Müşteri ne istiyor?|Changer de chambre|Partir tout de suite;Se faire rembourser`},
 {t:`Maire f2: Le nouveau pont sera ouvert en juin.|Yeni köprü haziranda açılacak.
@@ -28,7 +28,7 @@ Habitant m2: Il n’est jamais venu.|Hiç gelmedi.
 Maire f2: Il est de l’autre côté. Il n’a pas pu traverser, le courant est trop fort.|Öbür yakada. Karşıya geçemedi, akıntı çok güçlü.
 Habitant m2: Donc nous attendons un bateau qui attend un pont.|Yani köprü bekleyen bir tekneyi bekliyoruz.
 Maire f2: C’est un résumé un peu dur, monsieur.|Biraz sert bir özet beyefendi.
-Habitant m2: J’ai oublié d’ajouter que ma femme est de l’autre côté aussi.|Karımın da öbür yakada olduğunu eklemeyi unuttum.`,q:`Sorun ne?|On ne peut plus passer la rivière.|Le pont est trop cher.;Le bateau est plein.
+Habitant m2: J’ai oublié d’ajouter que ma femme est de l’autre côté aussi.|Karımın da öbür yakada olduğunu eklemeyi unuttum.`,q:`Sorun ne?|On ne peut plus passer la rivière.|Le pont est trop cher pour le village.;Le bateau est plein.
 Tekne neden gelmedi?|L’eau est trop rapide.|Il est en panne.;Personne ne l’a commandé.
 Adamın özeti neyi gösteriyor?|Une situation absurde|Une bonne solution;Un accident grave
 Adamın kişisel derdi ne?|Il est séparé de sa femme.|Il a perdu son travail.;Il a peur de l’eau.`},
@@ -40,8 +40,8 @@ Animatrice f: Que peuvent faire nos auditeurs ?|Dinleyicilerimiz ne yapabilir?
 Roy m: Rien. Vraiment. Qu’ils ne fassent rien. Qu’ils laissent pousser.|Hiçbir şey. Gerçekten. Hiçbir şey yapmasınlar. Bıraksınlar büyüsün.
 Animatrice f: C’est le conseil le plus facile de l’année.|Yılın en kolay öğüdü bu.
 Roy m: Vous verrez. C’est le plus difficile.|Görürsünüz. En zoru o.`,q:`Bay Roy'un kovanlarına ne oldu?|Il en a perdu beaucoup.|Il les a vendues.;Il en a acheté.
-Ona göre kusursuz çim neden kötü?|Les abeilles n’y trouvent rien.|Il faut trop d’eau.;Elle attire les oiseaux.
-Dinleyicilere öğüdü ne?|Laisser la nature tranquille|Acheter des ruches;Planter une pelouse`}],
+Ona göre kusursuz çim neden kötü?|Les abeilles n’y trouvent rien.|Il faut trop d’eau.;Elle attire les oiseaux et les chats.
+Dinleyicilere öğüdü ne?|Laisser la nature tranquille|Acheter des ruches;Planter une belle pelouse verte`}],
 y:`Kar yüzünden yol kapalı.|La route est fermée à cause de la neige.;À cause de la neige, la route est fermée.
 Çıkmadan önce kahve içeriz. (nous)|Nous buvons un café avant de partir.;Avant de partir, nous buvons un café.;Nous buvons un café avant de sortir.;Avant de sortir, nous buvons un café.
 Köprü 1950'de yapıldı. (être construit)|Le pont a été construit en 1950.

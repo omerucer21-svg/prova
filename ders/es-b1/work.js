@@ -69,7 +69,7 @@ Noa f: Entonces me necesita. ¿Empiezo el jueves?|O zaman bana ihtiyacınız var
 Kerem hangi zorluktan söz ediyor?|Demasiado trabajo|Un sueldo bajo;Clientes maleducados|4
 Boş koltuk hakkında ne diyor?|No quiere explicarlo todavía.|Está rota desde ayer.;Espera a un cliente nuevo.|6
 Noa defterde ne buldu?|Una nota sobre una llamada|El nombre completo de S.;Una foto de 1996|9
-Kerem neden şaşırdı?|No se había fijado en eso.|Noa había mentido.;Conocía la ciudad.|10`},
+Kerem neden şaşırdı?|No se había fijado en eso.|Noa había mentido.;Conocía muy bien esa ciudad.|10`},
 s:{title:"İş görüşmesi",scene:"Bir kitabevinde görüşmedesin.",rep:`¿Podría repetir la pregunta, por favor?|Soruyu tekrarlayabilir misiniz lütfen?
 Me gustaría trabajar a tiempo parcial.|Yarı zamanlı çalışmak isterim.
 Llevo dos años trabajando con clientes.|İki yıldır müşterilerle çalışıyorum.

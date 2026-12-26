@@ -4,13 +4,13 @@ Kurtarıştan sonra ne hissetti?|Only relief|Pride;Anger
 Bugün ne iş yapıyor?|He builds boats.|He is a coach.;He doesn't work.
 Neye pişman?|Not thanking his coach|Leaving football;Not being rich`},
 {t:["My neighbour and I haven't agreed on anything for eleven years. He votes for one party, I vote for another. He thinks that my trees are too high, and I think that his music is too loud. Last month we had an argument about a parking space which lasted longer than most films.","Then my mother fell on the stairs while I was at work. He heard her, called an ambulance and went with her to the hospital. When I arrived, they were playing cards. She was winning.","I would like to write that we are friends now. We aren't. On Sunday he complained about the trees again. But I had them cut a little, and he has moved his speakers to the other wall. You don't have to share somebody's point of view in order to share a wall with him."],q:`Komşular arasındaki ilişki nasıldı?|They disagreed about everything.|They were close friends.;They had never met.
-Komşu ne yaptı?|He helped the writer's mother.|He cut the trees.;He sold his house.
-Şimdi ne değişti?|Both have become more considerate.|They are best friends.;They don't speak.
+Komşu ne yaptı?|He helped the writer's mother.|He cut the trees.;He sold his house and moved away.
+Şimdi ne değişti?|Both have become more considerate.|They are best friends.;They don't speak to each other any more.
 Yazının ana fikri ne?|People can live together without agreeing.|Neighbours should vote for the same party.;Arguments are always bad.`},
 {t:["Ask Vera. Dear Vera, my best friend is getting married in June, and she has asked me to give a speech. The problem is her fiancé. I have known him since school, and he hasn't always been honest. I'd rather not say anything, but I feel ashamed when I practise all those nice words. What would you do? Confused in Cardiff","Dear Confused, I would talk to her once, in private, long before the wedding. Tell her what you know, not what you suspect. Say it calmly, and then let it go. She is an adult, and it is her decision.","If she still wants to marry him, give the best speech you can. You don't need to lie. Talk about her: why you admire her, what you have been through together. In my experience, people regret the things they said in anger, but also the things they kept to themselves for too long."],q:`Yazan kişinin sorunu ne?|She doesn't trust the fiancé.|She is afraid of speaking.;She isn't invited.
 Vera ilk olarak ne öneriyor?|A private conversation|A funny speech;Staying at home
 Konuşma ne hakkında olmalı?|The friend|The fiancé;The school
-Vera'ya göre insanlar neye pişman olur?|Silence as well as angry words|Giving speeches;Getting married`}],
+Vera'ya göre insanlar neye pişman olur?|Silence as well as angry words|Giving speeches;Getting married when they are young`}],
 l:[{t:`Coach f: You could have won that, Theo.|Onu kazanabilirdin Theo.
 Theo m: I know. If I hadn't looked back, he wouldn't have passed me.|Biliyorum. Arkama bakmasaydım beni geçemezdi.
 Coach f: Why did you look?|Neden baktın?

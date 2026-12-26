@@ -56,9 +56,9 @@ Uçağı kaçırdık.|Perdimos el avión.;Hemos perdido el avión.|perder
 Yağmur yağarsa evde kalacağız.|Si llueve, nos quedaremos en casa.;Nos quedaremos en casa si llueve.|si + şimdiki zaman`},
 r:{title:"Iván'ın planı",scene:"Iván gruba bir mesaj göndermiş.",intro:"Iván'ın mesajını oku. Kim ne yapacak?",gloss:"furgoneta=minibüs;aceituna=zeytin;castillo=kale;túnel=tünel;mareo=araç tutması",text:["¡Hola, viajeros!","El sábado os recogeré a las ocho delante de la panadería. Conduciré yo, porque la furgoneta solo me obedece a mí. Iremos por la autopista hasta Castellón y después subiremos por una carretera pequeña. Son dos horas y media, o cuatro si Capitán canta.","Pararemos en la gasolinera de San Mateo para tomar un café y comprar aceitunas. Allí Mei podrá sentarse delante, porque las curvas le dan mareo.","En Morella no se puede aparcar dentro de las murallas. Dejaremos la furgoneta abajo y subiremos a pie. Kerem irá a casa de don Vicente con el loro; Mei y yo haremos una excursión al castillo. La entrada cuesta tres euros y medio.","He reservado una habitación doble y una cama en el albergue. Si nieva, nos quedaremos hasta el lunes. ¡Traed ropa de abrigo! Iván"],qs:`Minibüsü kim sürecek?|Iván|Kerem;Mei|Conduciré yo, porque la furgoneta solo me obedece a mí.
 Yol ne zaman daha uzun sürecek?|Papağan öterse|Kar yağarsa;Otoyol kapalıysa|Son dos horas y media, o cuatro si Capitán canta.
-Mei neden öne oturacak?|Virajlarda midesi bulanıyor|Haritayı o okuyor;Papağandan korkuyor|las curvas le dan mareo
+Mei neden öne oturacak?|Virajlarda midesi bulanıyor|Haritayı o okuyor;Papağandan biraz korkuyor|las curvas le dan mareo
 Minibüs nereye bırakılacak?|Surların dışına|Kalenin önüne;Don Vicente'nin evine|En Morella no se puede aparcar dentro de las murallas.
-Kar yağarsa ne yapacaklar?|Pazartesiye kadar kalacaklar|Hemen dönecekler;Trene binecekler|Si nieva, nos quedaremos hasta el lunes.`},
+Kar yağarsa ne yapacaklar?|Pazartesiye kadar kalacaklar|Hemen dönecekler;Arabayı bırakıp trene binecekler|Si nieva, nos quedaremos hasta el lunes.`},
 l:{title:"Don Vicente hatırlamıyor",scene:"Morella. Taş bir evde soba yanıyor. Capitán Vicente'nin omzuna konuyor.",lines:`Don Vicente m2: ¡Capitán! ¡Mi viejo amigo! ¿Te dan uvas?|Capitán! Eski dostum! Sana üzüm veriyorlar mı?
 Kerem m: Todos los días. Don Vicente, ¿qué hay debajo del naranjo?|Her gün. Don Vicente, portakal ağacının altında ne var?
 Don Vicente m2: ¿Debajo de qué naranjo?|Hangi portakal ağacının altında?
@@ -67,9 +67,9 @@ Don Vicente m2: No sé, hijo. A veces las cosas se van de mi cabeza por la puert
 Nuria f2: Papá pasaba horas en ese patio. Siempre con el loro.|Babam o avluda saatler geçirirdi. Hep papağanla.
 Kerem m: No importa. ¿Quiere un corte de pelo?|Önemli değil. Saçınızı keseyim mi?
 Don Vicente m2: ¡Eso sí! Solo dos centímetros. ¿Vendrás a la boda?|İşte bu olur! Yalnız iki santim. Düğüne gelecek misin?
-Kerem m: Claro. Vendremos todos y Paco hará la paella.|Tabii. Hepimiz geleceğiz, paellayı da Paco yapacak.`,qs:`Don Vicente Capitán'a ne soruyor?|Üzüm verip vermediklerini|Uçup uçmadığını;Uyuyup uyumadığını|0
+Kerem m: Claro. Vendremos todos y Paco hará la paella.|Tabii. Hepimiz geleceğiz, paellayı da Paco yapacak.`,qs:`Don Vicente Capitán'a ne soruyor?|Üzüm verip vermediklerini|Uçup uçmadığını;Geceleri iyi uyuyup uyumadığını|0
 Don Vicente ağaç hakkında ne biliyor?|Hatırlamıyor|Her şeyi anlatıyor;Söylemek istemiyor|4
-Nuria babası için ne diyor?|Avluda çok vakit geçirirdi|Ağacı hiç sevmezdi;Papağanı o almadı|5
+Nuria babası için ne diyor?|Avluda çok vakit geçirirdi|Ağacı hiç sevmezdi;Papağanı kendisi hiç istemedi|5
 Kerem ne öneriyor?|Un corte de pelo|Una excursión;Una paella|6
 Düğünde yemeği kim yapacak?|Paco|Nuria;Kerem|8`},
 s:{title:"Oda ayırt",scene:"Bir dağ otelini arıyorsun.",rep:`Quería reservar una habitación doble.|Çift kişilik bir oda ayırtmak istiyorum.

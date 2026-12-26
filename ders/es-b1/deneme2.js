@@ -1,7 +1,7 @@
 E({n:2,title:"İnsanlar arasında",r:[
 {t:["Querida Consuelo: Mi mejor amiga y yo compartimos todo desde el instituto. Hace un mes conoció a un chico. Quiero que sea feliz, de verdad. El problema es que él no me cae bien: habla sin parar, no pregunta nunca nada y me llama “la amiga”. Ella está tan enamorada que no se da cuenta. ¿Se lo digo o me callo? Me da miedo que se enfade y me da miedo que no se entere. Laura, 27 años.","Querida Laura: Me alegro de que quieras tanto a tu amiga. Fíjate en una cosa: en tu carta no cuentas nada que él haya hecho mal con ella. Cuentas lo que hace contigo. Quizás lo que te duele no es él, sino la silla que ahora ocupa.","Te aconsejo que no critiques: pregunta. “¿Qué es lo que más te gusta de él?” Si ella contesta en seguida, espera. Si tarda mucho en contestar, ya habéis empezado la conversación. Y queda con los dos una tarde para que te vea como persona, no como título. Si después de eso sigue llamándote “la amiga”, escríbeme otra vez. Consuelo."],q:`Laura neyi bilmek istiyor?|Si debe hablar o no|Si debe dejar a su amiga;Si él está enamorado
 Consuelo mektupta neyi fark ediyor?|Laura solo habla de sí misma.|El chico es peligroso.;La amiga miente.
-“Koltuk” sözü neyi anlatıyor?|El lugar de Laura junto a su amiga|Un mueble compartido;El trabajo del chico
+“Koltuk” sözü neyi anlatıyor?|El lugar de Laura junto a su amiga|Un mueble compartido;El trabajo que perdió aquel chico
 Consuelo ne öneriyor?|Hacer preguntas|Decir toda la verdad;Esperar un año`},
 {t:["¿Dormir menos para rendir más? “Es como conducir sin gasolina para ahorrar”, dice el doctor Ibarra, que lleva quince años investigando el sueño. Según su equipo, quien duerme cinco horas durante una semana reacciona tan mal como quien ha pasado una noche entera despierto. Lo peor es que no lo nota.","Entre los consejos habituales, uno sorprende: si no consigue dormir, levántese. Quedarse en la cama enfadado enseña al cuerpo que la cama es un lugar para enfadarse. Vaya a otra habitación, lea algo aburrido y vuelva cuando tenga sueño.","El café, sin embargo, no es el gran enemigo. “Me preocupa más el móvil”, explica. “El café lo dejas en la cocina.” ¿Y él, cuánto duerme? El doctor se ríe. “Tengo gemelos de cuatro meses. No publique mi respuesta.”"],q:`Doktorun benzetmesi neyi anlatıyor?|Que es un falso ahorro|Que conducir cansa;Que dormir es caro
 Az uyuyan kişinin en büyük sorunu ne?|No se da cuenta.|Come demasiado.;No quiere trabajar.
@@ -22,7 +22,7 @@ Paciente m: ¿Un perro para la espalda?|Sırt için köpek mi?
 Doctora f2: Para que salga tres veces al día aunque llueva.|Yağmur yağsa da günde üç kez dışarı çıkasınız diye.
 Paciente m: ¿Me lo receta? Es para que mi mujer me crea.|Reçeteye yazar mısınız? Karım bana inansın diye.`,q:`Adamın ağrısının nedeni ne?|Se mueve muy poco.|Se cayó en casa.;Trabaja demasiado.
 Doktor neden köpek öneriyor?|Le obliga a caminar.|Le hace compañía por la noche.;Le quita el estrés.
-Adam ne istiyor?|Una receta para el perro|Otra pomada;Un especialista
+Adam ne istiyor?|Una receta para el perro|Otra pomada más fuerte;Un especialista
 Reçete kimin için?|Para convencer a su mujer|Para la farmacia;Para el seguro`},
 {t:`Abuela f2: Tu abuelo y yo nos conocimos por un error.|Dedenle bir yanlışlık yüzünden tanıştık.
 Nieta f: ¿Cómo?|Nasıl?
@@ -41,7 +41,7 @@ Locutor m2: ¿Para que él la vea?|O görsün diye mi?
 Inés f: Para que la veamos los dos. Cada Navidad nos reímos un poco más.|İkimiz de görelim diye. Her Noel biraz daha çok gülüyoruz.
 Locutor m2: ¿Le ha comprado otra?|Size yenisini aldı mı?
 Inés f: Tres. Ninguna suena tan bien como la que no suena.|Üç tane. Hiçbiri, çalmayan kadar güzel çalmıyor.`,q:`Inés'e göre affetmek nedir?|Algo distinto de olvidar|Lo mismo que olvidar;Algo imposible
-Gitar neden duvarda?|Es un recuerdo compartido.|Es para vender.;Es un castigo.
+Gitar neden duvarda?|Es un recuerdo compartido.|Es para vender el próximo mes.;Es un castigo.
 Kardeşi ne yaptı?|Le regaló guitarras nuevas.|Nunca pidió perdón.;Reparó la vieja.`}],
 y:`Bana doğruyu söylemeni istiyorum.|Quiero que me digas la verdad.
 Güvendiğim bir insan.|Es una persona en quien confío.;Es una persona en la que confío.

@@ -2,9 +2,9 @@ E({n:1,title:"İnsanlar ve yaşam",r:[
 {t:["When my grandfather turned eighty, he decided to find his best friend from the army. They had lost contact in 1968. “He still owes me a coat,” he said, but I knew that wasn't the real reason. My grandfather used to be the most cheerful person in our family. Since my grandmother's death, he had hardly spoken.","I put a message online with an old photo. Although thousands of people shared it, nobody recognised the man. Then a nurse from a small town on the coast wrote to me. One of her patients had the same photo next to his bed.","We drove there on a Sunday. The two men looked at each other for a long time without saying anything. Then the other man got up slowly, opened his wardrobe and took out a coat."],q:`Büyükbaba neden arkadaşını arıyordu?|He was lonely.|He needed money.;He was cold.
 Arkadaşını nasıl buldular?|A nurse recognised the photo.|Thousands of people knew him.;His family wrote to them.
 Büyükanne öldükten sonra büyükbaba nasıldı?|Quiet|Cheerful;Angry
-Hikâyenin sonunda ne anlıyoruz?|The friend had kept the coat.|The friend was angry.;It was the wrong man.`},
+Hikâyenin sonunda ne anlıyoruz?|The friend had kept the coat.|The friend was angry about money.;It was the wrong man.`},
 {t:["Is it really worth getting up at five? For a month I tried the lifestyle that so many successful people recommend. In the first week I was proud of myself. I worked out, wrote my diary and had a balanced breakfast before my neighbours had opened their eyes.","In the second week I fell asleep in a meeting. By the third, I had stopped seeing my friends, because I had to be in bed by nine. My doctor wasn't impressed. “You haven't gained any time,” she pointed out. “You have only moved it.” According to her, regular sleep is more important than early sleep.","I now get up at seven, like most people. I have kept one habit, though. I don't touch my phone until I have finished breakfast. That has changed my mornings more than any alarm clock."],q:`Yazar ilk hafta ne hissetti?|Proud|Tired;Bored
-Erken kalkmanın olumsuz sonucu ne oldu?|He saw his friends less.|He lost his job.;He ate badly.
+Erken kalkmanın olumsuz sonucu ne oldu?|He saw his friends less.|He lost his job at the bank.;He ate badly.
 Doktorun asıl vurguladığı ne?|Sleep should be regular.|Everyone should get up early.;He should work less.
 Yazar hangi alışkanlığı sürdürüyor?|No phone before breakfast|Getting up at five;Writing a diary`},
 {t:["ROOM IN A SHARED HOUSE FOR THE OVER-FIFTIES. We are three women who got tired of living alone. Eight years ago we bought an old school together and had it turned into four flats, with one big kitchen for everybody.","Now one flat is available. You will have your own bathroom, a small terrace and complete privacy when you want it. We eat together on Wednesdays, but nobody has to come. We share the garden work, so you should be able to hold a spade.","The rent is £620, including heating. We would prefer someone who enjoys company but doesn't need it every minute. Pets are welcome unless they eat chickens. If you are interested, please don't send an email. Come for soup."],q:`Ev eskiden neydi?|A school|A farm;A hotel
@@ -28,7 +28,7 @@ Alma f2: Yes. The soup was so hot that he burned his tongue. He had to give a sp
 Presenter m: Were you sacked?|İşten atıldın mı?
 Alma f2: No. He said it was the first time anyone had made him speak less.|Hayır. İlk kez birinin onu daha az konuşturduğunu söyledi.
 Presenter m: And what do you eat at home?|Peki evde ne yersin?
-Alma f2: Toast. My husband does the cooking.|Tost. Yemeği kocam yapar.`,q:`Alma'nın sırrı ne?|Slowly cooked onions|Hot soup;Fresh herbs
+Alma f2: Toast. My husband does the cooking.|Tost. Yemeği kocam yapar.`,q:`Alma'nın sırrı ne?|Slowly cooked onions|Hot soup from the shop;Fresh herbs
 Cumhurbaşkanına ne oldu?|He burned his tongue.|He became ill.;He lost his voice.
 Alma'nın evinde kim yemek yapıyor?|Her husband|Alma;Nobody`},
 {t:`Agent f: The flat is on the fourth floor. I'm afraid the lift is being repaired.|Daire dördüncü katta. Maalesef asansör onarılıyor.
@@ -40,7 +40,7 @@ Neighbour m2: For thirty years. Lovely neighbours, no heating in October, and th
 Agent f: The rent is very reasonable, sir.|Kira çok makul beyefendi.
 Paul m: I'll take it if the owner puts that in writing. The lift, I mean.|Ev sahibi bunu yazılı verirse tutarım. Asansörü kastediyorum.`,q:`Asansör ne zamandır bozuk?|Since the summer|Since Monday;Since October
 Komşu ev hakkında neyi olumlu buluyor?|The people|The heating;The rent
-Paul ne istiyor?|A promise in writing|A lower rent;Another flat`}],
+Paul ne istiyor?|A promise in writing|A lower rent for the flat;Another flat`}],
 y:`Onu 2010'dan beri tanıyorum. (kadın)|I have known her since 2010.;I've known her since 2010.
 Çorba o kadar sıcaktı ki yiyemedim.|The soup was so hot that I couldn't eat it.;The soup was so hot that I could not eat it.;The soup was so hot I couldn't eat it.
 Eskiden sigara içerdi. (erkek)|He used to smoke.

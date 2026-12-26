@@ -68,11 +68,11 @@ Conseiller m: Attendez… Non. Dernière visite : 1988. C’est incroyable. Norm
 Ceyda f: Et pourquoi vous n’avez pas coupé ?|Neden kesmediniz peki?
 Conseiller m: Il y a une note, écrite par un collègue. “Ne pas couper. J’ai appris à signer mon nom là-bas.”|Bir not var, bir meslektaş yazmış. “Kesmeyin. İmza atmayı ben orada öğrendim.”
 Ceyda f: Ce collègue, il travaille encore chez vous ?|O meslektaş hâlâ sizde mi çalışıyor?
-Conseiller m: S’il travaille encore, il a cent dix ans. Vous voulez une assurance, avec ça ?|Hâlâ çalışıyorsa yüz on yaşında. Yanında bir de sigorta ister misiniz?`,qs:`Ceyda neden arıyor?|La facture est à quelqu’un d’autre.|Sa facture est trop élevée.;Elle veut changer de contrat.|1
+Conseiller m: S’il travaille encore, il a cent dix ans. Vous voulez une assurance, avec ça ?|Hâlâ çalışıyorsa yüz on yaşında. Yanında bir de sigorta ister misiniz?`,qs:`Ceyda neden arıyor?|La facture est à quelqu’un d’autre.|Sa dernière facture est trop élevée.;Elle veut changer de contrat.|1
 Danışman ismi neden vermiyor?|Il n’a pas le droit.|Il ne le trouve pas.;Il est trop pressé.|4
 Danışmana göre adresin var olduğunun kanıtı ne?|Elle règle ses factures.|Elle est sur la carte.;Un client y habite.|6
-Dosyada şaşırtıcı olan ne?|Personne n’est venu depuis longtemps.|Le compteur est cassé.;On a coupé deux fois.|8
-Notu yazan kişi kimdi?|Un employé de l’entreprise|Le facteur;Un locataire du 15|10`},
+Dosyada şaşırtıcı olan ne?|Personne n’est venu depuis longtemps.|Le compteur est cassé.;On a coupé deux fois l’électricité.|8
+Notu yazan kişi kimdi?|Un employé de l’entreprise|Le facteur;Un locataire du numéro 15|10`},
 s:{title:"İade etmek istiyorum",scene:"Spor salonu aboneliğini iptal ettin ama para çekmeye devam ediyorlar.",rep:`Je voudrais résilier mon abonnement.|Aboneliğimi feshetmek istiyorum.
 Je vous l’ai déjà dit deux fois.|Bunu size zaten iki kez söyledim.
 Cette facture n’est pas la mienne.|Bu fatura benimki değil.

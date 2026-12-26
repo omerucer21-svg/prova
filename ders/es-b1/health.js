@@ -50,8 +50,8 @@ Burada olmana sevindim.|Me alegro de que estés aquí.|me alegro de que + subjun
 Dinlenirsen çabuk iyileşirsin.|Si descansas, te recuperarás pronto.;Si descansas, te pondrás bien pronto.;Si descansas, te curarás pronto.;Si descansas, mejorarás pronto.;Te recuperarás pronto si descansas.|si + şimdiki, gelecek
 Hasta olmana üzüldüm.|Siento que estés enfermo.;Siento que estés enferma.;Siento mucho que estés enfermo.;Siento mucho que estés enferma.|siento que + subjuntivo`},
 r:{title:"Informe de alta",scene:"Üç gün sonra. Hemşire bir kâğıt uzatıyor, arkasına biri kurşun kalemle bir şey yazmış.",intro:"Taburcu yazısını ve hemşirenin notunu oku. Don Vicente'nin nesi var, gece ne oldu?",gloss:"alta=taburcu;caída=düşme;ingresar=yatırılmak;sal=tuz;enfermera=hemşire;susurrar=fısıldamak",text:["Hospital de Vinaròs. Paciente: Vicente Soler Martí, 85 años. Ingresó el 9 de diciembre después de una caída en su domicilio. Llegó con la tensión muy alta y no se acordaba del día ni de la dirección. No hay ningún hueso roto. El análisis muestra una infección leve, ya controlada.","Tratamiento: una pastilla por la mañana y otra antes de acostarse. Dieta sin sal. El paciente dice que “sin sal no es comida, es castigo”, pero debe seguirla. Se recomienda un paseo suave cada día y evitar el estrés.","La pérdida de memoria es habitual a su edad y no se puede curar, pero se puede retrasar. Si habla, si ve a personas conocidas, si vuelve a los lugares importantes de su vida, irá más despacio. Próxima consulta con el especialista: 20 de enero.","(Detrás, a mano): Señora Nuria, soy Berta, la enfermera de noche. Me alegro de que su padre vuelva a casa. Quería contarle algo. La primera noche tenía fiebre y creía que yo era otra persona. Me cogió la mano y susurró: “Salva, no aprietes tanto las tijeras”. Luego se rio, como un niño.","No sé quién es Salva. Pero si está vivo, me da miedo que llegue tarde."],qs:`Don Vicente hastaneye neden yattı?|Se había caído en casa.|Se había roto un hueso.;Tenía dolor de pulmón.|Ingresó el 9 de diciembre después de una caída en su domicilio.
-Diyet hakkında ne düşünüyor?|Le parece un castigo.|Le gusta mucho.;No la entiende.|sin sal no es comida, es castigo
-Hafıza kaybını ne yavaşlatır?|El contacto con gente y sitios conocidos|Una operación;Dormir más horas|si ve a personas conocidas, si vuelve a los lugares importantes de su vida
+Diyet hakkında ne düşünüyor?|Le parece un castigo.|Le gusta mucho y la recomienda.;No la entiende.|sin sal no es comida, es castigo
+Hafıza kaybını ne yavaşlatır?|El contacto con gente y sitios conocidos|Una operación en un buen hospital privado;Dormir más horas|si ve a personas conocidas, si vuelve a los lugares importantes de su vida
 Hemşireyi kiminle karıştırdı?|Con su hermano|Con su hija;Con Kerem|Salva, no aprietes tanto las tijeras
 Hemşire neden endişeli?|Queda poco tiempo.|Salva está enfermo.;La dieta no funciona.|me da miedo que llegue tarde`},
 l:{title:"Sin sal y sin prisa",scene:"Hastane koridoru. Lucía doktorla konuşuyor, Kerem elinde üzümle bekliyor.",lines:`Doctora f2: ¿Son ustedes de la familia?|Aileden misiniz?
@@ -69,7 +69,7 @@ Kerem m: Me alegro de que alguien en este país ponga un sello útil.|Bu ülkede
 Pazar günü eve çıkması neye bağlı?|Al tratamiento|A una operación;Al autobús|4
 Doktorun asıl endişesi ne?|Que olvide cada vez más|Que se vuelva a caer;Que no tome sal|4
 Doktor kardeşler hakkında ne öneriyor?|No esperar más|No decir nada;Esperar al verano|8
-Lucía neden yazılı istiyor?|Para convencer a la familia|Para el ayuntamiento;Para la farmacia|9`},
+Lucía neden yazılı istiyor?|Para convencer a la familia|Para el ayuntamiento;Para la farmacia del barrio|9`},
 s:{title:"Doktorda",scene:"Üç gündür kendini iyi hissetmiyorsun.",rep:`Me mareo cuando me levanto.|Kalkınca başım dönüyor.
 Si no mejoro, volveré el viernes.|İyileşmezsem cuma günü yine gelirim.
 Me alegro de que no sea nada grave.|Ciddi bir şey olmamasına sevindim.
