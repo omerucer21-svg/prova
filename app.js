@@ -305,19 +305,22 @@ function route() {
   else if (["ara", "sonuc", "gecmis", "profil", "gizlilik", "hos"].includes(h)) view = h;
   else view = "start";
   const lk = locked();
-  if (lk && !OPEN_VIEWS.includes(view)) view = "hos";
+  if (lk && !guestOk()) view = "hos";
   else if (!lk && view === "hos") view = "start";
   if (view !== "kel" && window.DERS && window.DERS.busy()) window.DERS.exit();
   if (["lvl", "kel", "set"].includes(view) && LREADY(curLang)) setStudy(curLang);
   if (!lk && ((view === "kel" && PL.blocked(PL.deck(DECKS[curDeck]))) || (["set", "ara", "mod"].includes(view) && PL.blocked(PL.set(S()))))) view = "plan";
   document.body.classList.toggle("landing", view === "hos");
+  document.body.classList.toggle("guest", lk && view === "kel");
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
   lmenuClose(); navUi();
   loadVoices(); render(); window.PROVA_GA && window.PROVA_GA();
   if (pendingScroll && view === "start") { const el = document.getElementById(pendingScroll); pendingScroll = null; requestAnimationFrame(() => el && el.scrollIntoView({ block: "start" })); } else window.scrollTo(0, 0);
 }
-/* Hesapsız kullanım kapalı: hesap servisi açıksa, giriş yapmamış biri sadece giriş sayfasını ve gizlilik metnini görür. */
+/* Giriş yapmamış biri giriş sayfasını, gizlilik metnini ve her dilin A1 ilk dersini görür (misafir). Ders bitince hesap istenir (yGate);
+   misafirin ilerlemesi cihazda tutulur, girişte hesaba eklenir (account.js pullAndMerge). */
 const OPEN_VIEWS = ["hos", "gizlilik"];
+const guestOk = () => OPEN_VIEWS.includes(view) || (view === "kel" && !!DECKS[curDeck] && DECKS[curDeck].level === "A1" && !!YNI(DECKS[curDeck]));
 function locked() {
   const A = window.PROVA_ACC;
   if (!A || !A.enabled || !(A.providers || []).length) return false;
@@ -389,6 +392,7 @@ document.addEventListener("click", e => {
 });
 if (window._add) window._add("en", {"Yükleniyor…": "Loading…", "Yeni": "New", "Sen": "You", "Hedef": "Target", "Dil": "Language", "Bölüm": "Sections"});
 function renderHos() {
+  $$(".ldtry a").forEach(x => { const d = DECKS[x.getAttribute("href").slice(3)]; x.hidden = !(d && YNI(d)); }); /* yeni dersi bu arayüz dilinde olmayan diller denenemez */
   const L = window.PROVA_UI !== "tr" ? "en" : "tr";
   $$("[data-ld]").forEach(im => { const f = `img/land/${im.dataset.ld}-desk-${L}.jpg`; if (!im.getAttribute("src")) im.src = f; });
   /* Etiketler gerçek içerikten üretilir: yeni seviye ya da deneme eklenince kendiliğinden güncellenir. */
@@ -805,7 +809,8 @@ const kTekId = (d, k) => Object.fromEntries((d.topics.find(t => t.k === k) || { 
 const yHooks = d => ({
   IC, muted: () => kMute, tone: kTone, pick: g => { loadVoices(); return pickVoice(g); }, top: yTop,
   head: k => { const ti = d.topics.findIndex(t => t.k === k), t = d.topics[ti], L = kLessons(d, t); return kTop(_("Konu {a} / {b}", { a: ti + 1, b: d.topics.length }) + " · " + esc(t.name), Math.round(L.filter((x, i) => kLesDone(d, t, i)).length / L.length * 100)); },
-  open: (k, i) => { const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; return i >= n ? kTestOpen(d, ti) : kLesOpen(d, ti, i); },
+  gate: () => locked() ? yGate(d) : "",
+  open: (k, i) => { if (locked()) return k === d.topics[0].k && i === 0; const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; return i >= n ? kTestOpen(d, ti) : kLesOpen(d, ti, i); },
   at: (k, i) => { const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; KV.sel = { ti, li: i >= n ? -1 : i }; KV.open[ti] = true; ySides(d); },
   goto: (k, i) => { const ti = d.topics.findIndex(t => t.k === k), n = kLessons(d, d.topics[ti]).length; window.DERS.exit(); KV.sel = { ti, li: i >= n ? -1 : i }; KV.open[ti] = true; renderKel(); yView(); },
   ans: (ok, w) => { kLog(); const K = KD(d), id = w && ((kTekId(d, w.t) || {})[w.w] || w.t + "/" + w.w), r = id && K.rev[id]; let xp = ok ? xpAdd(r ? XP.weak : XP.ok) : 0;
@@ -818,7 +823,17 @@ const yHooks = d => ({
 });
 function yView() { const c = $("#kelv .kc"); if (c) { const r = c.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .5) c.scrollIntoView({ block: "start" }); } }
 function ySides(d) { const l = $("#kelv .kl"), r = $("#kelv .kr"); if (l) l.outerHTML = kLeft(d); if (r) r.outerHTML = kRight(d); }
+/* Misafir ilk dersi bitirince: hesap aç, kaldığın yerden sür */
+if (window._add) window._add("en", {"Hesap açmadan hemen dene": "Try it now, no account needed", "İlk dersi bitirdin!": "You finished your first lesson!", "Ücretsiz hesap aç: bu dersin kaydedilsin, sıradaki derse geç.": "Create a free account to save this lesson and go on to the next one.", "Bir de şu dilleri dene:": "Or try another language:"});
+const yTry = no => Object.values(DECKS).filter(x => x.level === "A1" && YNI(x) && x.lang !== no).map(x => `<a class="btn gh" href="#k-${x.id}">${esc(LANGS[x.lang].name)}</a>`).join("");
+const yGate = d => `<p>${_("Ücretsiz hesap aç: bu dersin kaydedilsin, sıradaki derse geç.")}</p><p class="kgo"><button class="btn" type="button" data-lact="login">${_("Google ile devam et")}</button>${window.PROVA_EPOSTA ? `<button class="btn gh" type="button" data-lact="email">${_("E-posta ile devam et")}</button>` : ""}</p><p class="mut gtry">${_("Bir de şu dilleri dene:")}</p><p class="kgo gtry">${yTry(d.lang)}</p>`;
 function yShow(d) {
+  if (locked()) {
+    KV.sel = null; const el = $("#dersm"); if (!el) return;
+    if (kLesDone(d, d.topics[0], 0)) el.innerHTML = `<div class="khome kwin"><span class="kbig ok">${IC.ok}</span><h2>${_("İlk dersi bitirdin!")}</h2>${yGate(d)}</div>`;
+    else window.DERS.show(d.topics[0].k, 0);
+    return;
+  }
   const pos = kPos(d), sel = KV.sel || (pos.done ? null : pos), el = $("#dersm"); if (!el) return;
   if (!sel || KV.cert) { el.innerHTML = kHome(d); if ($("#kcertcv")) window.PROVA_CERT.mount(kCert(d)); return; }
   window.DERS.show(d.topics[sel.ti].k, sel.li < 0 ? kLessons(d, d.topics[sel.ti]).length : sel.li);
@@ -1830,7 +1845,7 @@ function boot(d) {
   addEventListener("hashchange", route);
   route(); caps();
   const A = window.PROVA_ACC;
-  let lastMem; if (A) { A.on(() => { const lk = locked(); if ((lk && !OPEN_VIEWS.includes(view)) || (!lk && view === "hos") || (!PL.open && !lk && A.member !== lastMem)) { lastMem = A.member; route(); } else if (view === "profil" || view === "gecmis" || (view === "gizlilik" && !!$("#hesapsil") !== (A.status === "in"))) render(); else if (view === "start" && window.PROVA_CAL) window.PROVA_CAL.draw(); acctUi(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
+  let lastMem, lastLk = locked(); if (A) { A.on(() => { const lk = locked(), sw = lk !== lastLk; lastLk = lk; if ((lk && !guestOk()) || (sw && view === "kel") || (!lk && view === "hos") || (!PL.open && !lk && A.member !== lastMem)) { lastMem = A.member; route(); } else if (view === "profil" || view === "gecmis" || (view === "gizlilik" && !!$("#hesapsil") !== (A.status === "in"))) render(); else if (view === "start" && window.PROVA_CAL) window.PROVA_CAL.draw(); acctUi(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
   document.addEventListener("click", e => {
     const b = e.target.closest && e.target.closest("[data-lact]"); if (!b || !A) return;
     const h = location.hash, next = h && !["#hos", "#start", "#gizlilik"].includes(h) ? h : "#start", EP = window.PROVA_EPOSTA;

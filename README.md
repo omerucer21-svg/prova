@@ -19,6 +19,7 @@ Instituto Cervantes ya da İtalyan üniversiteleriyle bağlantısı yoktur; soru
 - `plan.js` — ücretsiz / premium ayrımı; anahtarı `config.js` içinde (`acik: true` iken her şey herkese açık), üyelik tablosu `supabase/uyelik.sql`
 - `hesap-sil.html` — hesap silme sayfası (Google Play bu adresi ister)
 - `platform.js` — cihaz uyumu: uygulama içi tarayıcıda giriş yönlendirmesi, Apple sesleri, dinlerken ekranı açık tutma, kurulum sırası
+- Misafir: giriş yapmayan biri her dilin A1 ilk dersini çözebilir (`app.js` `guestOk`, `yGate`); ders bitince hesap istenir, ilerlemesi girişte hesaba eklenir
 - `eposta.js` — e-postaya gelen kodla giriş penceresi; `config.js` içindeki `providers` listesinde `"email"` varsa görünür
 - `feedback.js` — her ekranda duran geri bildirim balonu; ayarı `config.js` içinde
 - `analytics.js` — Google Analytics 4 ziyaret ölçümü; kimliği `config.js` içinde

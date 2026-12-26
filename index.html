@@ -566,6 +566,10 @@ select{min-height:44px;border:1px solid var(--edge);border-radius:999px;padding:
 .hdrlogin{display:none!important}
 body.landing .hdrlogin{display:inline-flex!important;background:var(--ink);color:var(--win)}
 body.landing .tright{margin-inline-start:auto}
+.ldtry{margin-top:26px}.ldtry p{font-weight:600;margin:0 0 10px}.ldtry nav{display:flex;flex-wrap:wrap;gap:8px}.ldtry a[hidden]{display:none}@media(max-width:1020px){.ldtry{text-align:center}.ldtry nav{justify-content:center}}.ldtry .btn{background:var(--hl,#ffe14d);color:#141824;min-height:46px;padding:0 20px}
+body.guest .hdrlogin{display:inline-flex!important;background:var(--ink);color:var(--win)}body.guest .tright{margin-inline-start:auto}
+body.guest .mnav,body.guest nav.main,body.guest #inst,body.guest .tright .cta,body.guest #themebtn,body.guest .kl,body.guest .kr,body.guest #kelv .crumb{display:none!important}
+body.guest .kac{display:block;max-width:820px;margin-inline:auto}.gtry{margin-top:18px}
 body.landing .mnav,body.landing nav.main,body.landing #inst,body.landing .tright .cta,body.landing #themebtn,body.landing .pcredit{display:none!important}
 .ldhero{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(32px,5vw,64px);padding-top:clamp(12px,3vw,40px);padding-bottom:72px}
 .ldcopy{flex:1 1 420px;min-width:0}.ldcopy .eb{color:var(--char)}
@@ -772,6 +776,7 @@ html[dir=rtl] .arr svg,html[dir=rtl] svg:has(path[d^="M9 5l7 7"],path[d^="M15 5l
       <p class="eb">Dil dersleri ve sınav denemeleri</p>
       <h1 class="ldh1">Her gün biraz öğren, sınava <mark>hazır</mark> gir.</h1>
       <p class="ldlead">Almanca, İngilizce, İtalyanca, İspanyolca ve Fransızcayı kelime ve cümle dersleriyle çalış. Hazır olunca Goethe, IELTS, CILS, DELE ve DELF formatında deneme çöz.</p>
+      <div class="ldtry"><p id="ldtryh">Hesap açmadan hemen dene</p><nav aria-labelledby="ldtryh"><a class="btn" href="#k-de-a1">Almanca</a><a class="btn" href="#k-en-a1">İngilizce</a><a class="btn" href="#k-it-a1">İtalyanca</a><a class="btn" href="#k-fr-a1">Fransızca</a><a class="btn" href="#k-es-a1">İspanyolca</a></nav></div>
       <div class="ldacts"><button class="btn ldgo" type="button" data-lact="login">Google ile devam et<span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
       <ul class="ldchk"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ücretsiz</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart gerekmez</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>İlerlemen telefonda ve bilgisayarda</li></ul>
     </div>
