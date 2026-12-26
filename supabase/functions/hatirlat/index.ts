@@ -5,9 +5,23 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SITE = "https://provaday.com/";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-type Due = { endpoint: string; p256dh: string; auth: string; lang: "tr" | "en"; weak: number; streak: number; sent: number };
-/* Kişiye uyan metinlerden biri; her gönderimde sıradaki gelir, aynı cümle üst üste gelmesin */
+type Due = { endpoint: string; p256dh: string; auth: string; lang: "tr" | "en"; weak: number; streak: number; sent: number; idle: number; study: string | null };
+const DIL: Record<string, [string, string]> = { de: ["Almancan", "German"], en: ["İngilizcen", "English"], it: ["İtalyancan", "Italian"], es: ["İspanyolcan", "Spanish"], fr: ["Fransızcan", "French"] };
+/* Siteyi kaç gündür açmadığına göre metin: 1. gün, 2. gün, 3-6. gün, 7. gün ve sonrası */
+function away(s: Due): [string, string] {
+  const tr = s.lang === "tr", n = s.streak, d = DIL[s.study || ""];
+  if (s.idle >= 7) return tr ? ["Seni özledik", "5 dakikalık bir dersle geri dön. Derslerin bıraktığın yerde duruyor."]
+    : ["We've missed you", "Come back with a 5-minute lesson. Everything is where you left it."];
+  if (s.idle >= 3) return tr ? [`${d ? d[0] : "Dil öğrenimin"} yarıda kaldı`, "Kaldığın yerden devam et, kısa bir ders yeter."]
+    : [`Your ${d ? d[1] : "language course"} is only half done`, "Pick up where you left off. One short lesson is enough."];
+  if (s.idle === 2) return tr ? ["Derse geç kaldın", "Dün de gelmedin. Bugün kısa bir dersle devam edelim."]
+    : ["You're late for class", "You missed yesterday too. Let's carry on with a short lesson today."];
+  return tr ? ["Bugün gelmedin, seni bekliyoruz", n > 1 ? `${n} günlük serin bugün bitmesin, kısa bir ders yeter.` : "Bugünkü dersin hazır, birkaç dakika yeter."]
+    : ["You haven't come today, we're waiting", n > 1 ? `Don't let your ${n}-day streak end today. One short lesson is enough.` : "Today's lesson is ready. A few minutes is enough."];
+}
+/* Bugün siteyi açmış ama çalışmamış olana uyan metinlerden biri; her gönderimde sıradaki gelir, aynı cümle üst üste gelmesin */
 function text(s: Due) {
+  if (s.idle >= 1) { const [title, body] = away(s); return { title, body }; }
   const tr = s.lang === "tr", w = s.weak, n = s.streak, o: [string, string][] = [];
   if (w > 0) o.push(tr ? ["Zayıf kelimelerin bekliyor", `Bugün ${w} zayıf kelimen seni bekliyor. Her doğru cevap 2 kat XP.`]
     : ["Your weak words are waiting", `${w} weak ${w === 1 ? "word is" : "words are"} waiting for you today. Each right answer earns double XP.`]);

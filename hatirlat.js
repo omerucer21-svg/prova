@@ -54,13 +54,36 @@
     return h;
   }
   function box() { if (A().status !== "in" || !A().push) return ""; return '<div class="card" id="phat" style="margin-top:14px">' + inner() + '</div>'; }
-  /* Ders bitince hatırlatma kendiliğinden açılır (19:00 ya da seçili saat). Tarayıcının izin penceresi zorunludur,
-     bir kez çıkar; kişi kapattıysa bir daha açılmaz. İzin dokunuşla istenmeli, dokunuş geçtiyse sonraki beklenir. */
+  /* Ders bitince "Yarın sana hatırlatalım mı?" ekranı çıkar; "Evet" dokunuşu tarayıcının izin penceresini açar.
+     "Şimdi değil" denirse 3 gün sonra bir daha sorulur, en fazla 3 kez. Hatırlatmayı kendisi kapatana ve
+     tarayıcıda izni engelleyene sorulmaz. İzin zaten varsa ekran çıkmadan açılır. */
+  var ASKS = 3, GAP = 3 * 864e5, timer = 0;
+  function asked(v) { try { if (v) localStorage.setItem(KEY + ".ask", JSON.stringify(v)); return JSON.parse(localStorage.getItem(KEY + ".ask")) || { n: 0, t: 0 }; } catch (e) { return v || { n: ASKS, t: 0 }; } }
+  function may() { return can && !ST.on && !ST.busy && want() !== "0" && !!A().user && !!A().push; }
   function auto() {
-    if (!can || ST.on || ST.busy || want() || A().status !== "in" || !A().push || Notification.permission !== "default") return;
-    var ua = navigator.userActivation;
-    if (ua && !ua.isActive) { document.removeEventListener("click", auto); document.addEventListener("click", auto, { once: true }); return; }
-    on(saved());
+    if (!may() || timer) return;
+    if (Notification.permission === "granted") { on(saved()); return; }
+    var q = asked(); if (Notification.permission !== "default" || q.n >= ASKS || Date.now() - q.t < GAP) return;
+    timer = setTimeout(function () { timer = 0; if (may() && document.querySelector(".kwin") && !document.querySelector("dialog[open]")) ask(); }, 1200);
+  }
+  function ask() {
+    var d = document.createElement("dialog"); d.className = "prepw"; d.setAttribute("aria-labelledby", "pushh");
+    asked({ n: asked().n + 1, t: Date.now() });
+    d.innerHTML = '<h2 id="pushh">' + _("Yarın sana hatırlatalım mı?") + '</h2><p>' + _("Çalışmadığın günlerde saat {t} olunca kısa bir bildirim göndeririz. Çalıştığın gün göndermeyiz.", { t: saved() }) + '</p>'
+      + '<p class="prepp mut">' + _("Saati değiştirmek ya da kapatmak için: Profil, Profili düzenle.") + '</p><p role="status"></p>'
+      + '<div class="prepb"><button class="btn" type="button" data-pa="1">' + _("Evet, hatırlat") + '</button><button class="btn gh" type="button" data-pa="0">' + _("Şimdi değil") + '</button></div>';
+    d.addEventListener("close", function () { d.remove(); });
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pa]"); if (!b) return;
+      if (b.dataset.pa === "0") { d.close(); return; }
+      b.disabled = true;
+      on(saved()).then(function () {
+        if (ST.on) { d.close(); return; }
+        b.disabled = false; if (Notification.permission === "denied") b.remove();
+        d.querySelector("[role=status]").textContent = ST.err; d.querySelector('[data-pa="0"]').textContent = _("Kapat");
+      });
+    });
+    document.body.appendChild(d); d.showModal();
   }
 
   document.addEventListener("click", function (e) {
@@ -89,6 +112,10 @@
     "Saat": "Time", "Hatırlatmayı aç": "Turn on the reminder", "Hatırlatmayı kapat": "Turn off the reminder", "Açık: saat {t}": "On: at {t}",
     "Bildirim izni verilmedi. Tarayıcı ayarlarından bu siteye izin verip tekrar dene.": "Notifications weren't allowed. Allow them for this site in your browser settings and try again.",
     "Hatırlatma": "Reminder",
+    "Yarın sana hatırlatalım mı?": "Shall we remind you tomorrow?",
+    "Çalışmadığın günlerde saat {t} olunca kısa bir bildirim göndeririz. Çalıştığın gün göndermeyiz.": "On days you haven't studied, we'll send a short notification at {t}. On days you have, we won't.",
+    "Saati değiştirmek ya da kapatmak için: Profil, Profili düzenle.": "To change the time or turn it off: Profile, Edit profile.",
+    "Evet, hatırlat": "Yes, remind me",
     "Bildirime izin verirsen ders bitince günlük hatırlatma açılır. Tarayıcının verdiği bildirim adresi, seçtiğin saat, saat dilimin, dilin ve siteyi son açtığın zaman hesabında saklanır; bunlar ve çalışma kayıtların (çalıştığın günler, zayıf kelime sayın) hatırlatmayı göndermek ve metnini seçmek için kullanılır. Kapatınca ya da hesabını silince silinir.": "If you allow notifications, the daily reminder turns on when you finish a lesson. The notification address given by your browser, the time you pick, your time zone, your language and when you last opened the site are stored in your account; these and your study records (days studied, number of weak words) are used to send the reminder and choose its text. They are deleted when you turn it off or delete your account."
   });
 })();

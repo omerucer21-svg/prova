@@ -85,10 +85,11 @@ $$;
 -- Siteyi açmayana seyrekleşir: ilk 3 gün her gün, 14. güne kadar 3 günde bir, sonra haftada bir.
 -- Gün 04:00'te değişir: gece yarısından sonrasını seçen, akşam çalıştıysa bildirim almaz.
 -- weak: çalıştığı dildeki zayıf kelime sayısı, streak: düne kadar üst üste çalışılan gün.
+-- idle: siteyi son açtığından beri geçen gün, study: çalıştığı dil; metin bunlara göre seçilir.
 -- Seçilenler aynı anda "gönderildi" diye işaretlenir, iki kez gitmez.
 drop function if exists public.prova_push_due();
 create function public.prova_push_due()
-returns table (endpoint text, p256dh text, auth text, lang text, weak integer, streak integer, sent integer)
+returns table (endpoint text, p256dh text, auth text, lang text, weak integer, streak integer, sent integer, idle integer, study text)
 language sql security definer set search_path = '' as $$
   with a as (
     select s.endpoint as ep, s.user_id as uid, s.tz, s.last_sent, u.data,
@@ -110,7 +111,7 @@ language sql security definer set search_path = '' as $$
   )
   update public.push_subs p set last_sent = d.today, sent = p.sent + 1 from d
   where p.endpoint = d.ep
-  returning p.endpoint, p.p256dh, p.auth, p.lang, d.weak, d.streak, p.sent;
+  returning p.endpoint, p.p256dh, p.auth, p.lang, d.weak, d.streak, p.sent, d.idle, d.data->'study'->>'lang';
 $$;
 revoke all on function public.prova_studied(uuid, jsonb, date, text), public.prova_push_time(integer, integer, text), public.prova_push_due() from public, anon, authenticated;
 grant execute on function public.prova_push_due() to service_role;
