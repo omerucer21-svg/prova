@@ -180,6 +180,10 @@
     /* XP: iki kopyadan büyük olan; günlük XP her gün için büyük olan */
     if (local.xp || remote.xp) out.xp = mergeXp(local.xp, remote.xp);
     if (local.ders || remote.ders) out.ders = mergeDers(local.ders, remote.ders);
+    /* Günün ders listesi (calisma.js): yeni gün kalır; aynı günse önce kurulan liste geçerlidir */
+    var lg = local.gun, rg = remote.gun;
+    if (lg && rg && lg.day === rg.day) { var f = lg.t <= rg.t ? lg : rg, o = f === lg ? rg : lg; out.gun = copy({ day: f.day, t: f.t, d: Object.assign({}, o.d, f.d) }); }
+    else if (lg || rg) out.gun = copy(!rg || (lg && lg.day > rg.day) ? lg : rg);
     return out;
   };
 
@@ -292,6 +296,11 @@
   ACC.board = function (act, nm) {
     if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
     return sb.rpc("prova_board" + (act || ""), act === "_nick" ? { nm: nm } : undefined).then(function (r) { if (r.error) throw r.error; return r.data; });
+  };
+  /* Arkadaşlar (arkadas.js, supabase/arkadas.sql): f "s" (liste) | "_act" | "_find" | "_invite" */
+  ACC.friend = function (f, args) {
+    if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
+    return sb.rpc("prova_friend" + f, args).then(function (r) { if (r.error) throw r.error; return r.data; });
   };
   /* Günlük hatırlatma (hatirlat.js): act "key" | "save" | "off" */
   ACC.push = function (act, args) {

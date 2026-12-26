@@ -170,6 +170,9 @@ alter table public.board_members drop column if exists hidden;
 -- Kişinin kendi yazdığı ad; nick_key aynı adın büyük/küçük harf ya da noktalamayla ikinci kez alınmasını engeller
 alter table public.board_members add column if not exists nick text check (char_length(nick) between 3 and 20);
 alter table public.board_members add column if not exists nick_key text unique;
+-- h: listede kişiyi hesap kimliği yerine gösteren numara. inv: kişinin davet linki, sadece kendisine verilir (arkadas.sql)
+alter table public.board_members add column if not exists h uuid not null default gen_random_uuid() unique;
+alter table public.board_members add column if not exists inv uuid not null default gen_random_uuid() unique;
 
 -- Bir haftanın XP'si: günde en fazla 2000 sayılır, gelecekteki günler sayılmaz
 create or replace function public.prova_week_xp(d jsonb, wk date)
@@ -215,7 +218,7 @@ begin
     'xp', (select m.xp from m where m.user_id = me),
     'rank', (select r.rk from r where r.user_id = me),
     'count', (select count(*) from r),
-    'top', coalesce((select jsonb_agg(jsonb_build_object('r', r.rk, 'nick', coalesce(to_jsonb(r.nick), jsonb_build_array(r.a, r.b, r.n)), 'xp', r.xp, 'me', r.user_id = me) order by r.pos) from r where r.pos <= 10), '[]'::jsonb),
+    'top', coalesce((select jsonb_agg(jsonb_build_object('r', r.rk, 'nick', coalesce(to_jsonb(r.nick), jsonb_build_array(r.a, r.b, r.n)), 'xp', r.xp, 'me', r.user_id = me, 'h', r.h) order by r.pos) from r where r.pos <= 10), '[]'::jsonb),
     'champ', (select jsonb_build_object('nick', coalesce(to_jsonb(m.nick), jsonb_build_array(m.a, m.b, m.n)), 'xp', m.prev, 'me', m.user_id = me) from m
               where m.prev > 0 and (m.joined_at at time zone 'Europe/Istanbul')::date < wk order by m.prev desc, m.joined_at limit 1)
   ) into res;
@@ -251,7 +254,11 @@ returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := auth.uid();
   v text := regexp_replace(btrim(normalize(coalesce(nm, ''), NFC)), '\s+', ' ', 'g');
-  f text; k text; w text;
+  f text; k text; w text; ia int; ib int; nn text;
+  tra text[] := '{mavi,sari,yesil,turuncu,mor,gumus,altin,hizli,sakin,cesur,neseli,merakli,caliskan,akilli,sabirli,parlak,guclu,uykusuz,gezgin,kararli}';
+  trb text[] := '{baykus,tilki,yunus,kartal,panda,kaplan,serce,penguen,kirpi,sincap,leylek,balina,kurt,geyik,tavsan,vasak,marti,sahin,aslan,kedi}';
+  ena text[] := '{blue,yellow,green,orange,purple,silver,golden,swift,calm,brave,cheerful,curious,diligent,clever,patient,bright,strong,sleepless,wandering,steady}';
+  enb text[] := '{owl,fox,dolphin,eagle,panda,tiger,sparrow,penguin,hedgehog,squirrel,stork,whale,wolf,deer,rabbit,lynx,seagull,falcon,lion,cat}';
   bad text := 'sik|sikis|amk|aq|got|pic|oc|ibne|pust|yavsak|shit|dick|cock|pussy|sex|porn|nazi|rape|admin|moderator|prova|destek|support';
 begin
   if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
@@ -266,12 +273,14 @@ begin
     or translate(k, '013457', 'oieast') ~ 'orospu|amcik|yarrak|siktir|sikeyim|sikerim|gotveren|pezevenk|kahpe|kaltak|fuck|bitch|nigger|nigga|faggot|whore|hitler|porno' then
     raise exception 'nick_blocked';
   end if;
-  -- Sitenin verdiği adların biçimi (renk/sıfat + hayvan + iki rakam) taklit edilemesin
-  if k ~ '^(mavi|sari|yesil|turuncu|mor|gumus|altin|hizli|sakin|cesur|neseli|merakli|caliskan|akilli|sabirli|parlak|guclu|uykusuz|gezgin|kararli)(baykus|tilki|yunus|kartal|panda|kaplan|serce|penguen|kirpi|sincap|leylek|balina|kurt|geyik|tavsan|vasak|marti|sahin|aslan|kedi)[0-9]{2}$'
+  perform public.prova_board_add(me);
+  -- Sitenin verdiği adların biçimi (renk/sıfat + hayvan + iki rakam) taklit edilemesin; kişi kendisine önerilen adı alabilir
+  select t.a + 1, t.b + 1, t.n into ia, ib, nn from public.board_members t where t.user_id = me;
+  if k in (tra[ia] || trb[ib] || nn, ena[ia] || enb[ib] || nn) then null;
+  elsif k ~ '^(mavi|sari|yesil|turuncu|mor|gumus|altin|hizli|sakin|cesur|neseli|merakli|caliskan|akilli|sabirli|parlak|guclu|uykusuz|gezgin|kararli)(baykus|tilki|yunus|kartal|panda|kaplan|serce|penguen|kirpi|sincap|leylek|balina|kurt|geyik|tavsan|vasak|marti|sahin|aslan|kedi)[0-9]{2}$'
     or k ~ '^(blue|yellow|green|orange|purple|silver|golden|swift|calm|brave|cheerful|curious|diligent|clever|patient|bright|strong|sleepless|wandering|steady)(owl|fox|dolphin|eagle|panda|tiger|sparrow|penguin|hedgehog|squirrel|stork|whale|wolf|deer|rabbit|lynx|seagull|falcon|lion|cat)[0-9]{2}$' then
     raise exception 'nick_taken';
   end if;
-  perform public.prova_board_add(me);
   begin
     update public.board_members set nick = v, nick_key = k where user_id = me;
   exception when unique_violation then raise exception 'nick_taken';

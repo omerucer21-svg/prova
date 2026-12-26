@@ -457,7 +457,7 @@ function renderHos() {
 }
 function render() {
   if (view === "hos") renderHos();
-  else if (view === "start") { deckCards(); adminFeed(); }
+  else if (view === "start") { window.PROVA_CAL && window.PROVA_CAL.draw(); deckCards(); adminFeed(); }
   else if (view === "lvl") renderLvl();
   else if (view === "kel") renderKel();
   else if (view === "plan") { const f = Object.values(DECKS).find(d => d.lang === curLang && !PL.deck(d)); $("#planv").innerHTML = PL.wall(f ? "#k-" + f.id : "#start"); }
@@ -614,6 +614,18 @@ function wordSummary(lang) {
   return { decks, weak, xp: { total: xpRoot().total || 0, today: xpToday(), goal: XP.day, week: xpWeek(), rules: XP } };
 }
 let pendingRev = null; /* profilden "zayıf kelimeleri çalış": desteyi açınca tekrar testi hemen başlar */
+/* Çalışma planı (calisma.js): destenin kalan dersleri ve testleri sırayla, dakikalarıyla */
+function planSteps(d) {
+  const out = []; d.topics.forEach(t => { if (kPassed(d, t)) return; kLessons(d, t).forEach((x, li) => { if (!kLesDone(d, t, li)) out.push({ k: t.k, li, m: x.yeni ? x.yeni[2] : x.sent ? 8 : 6 }); }); out.push({ k: t.k, li: -1, m: 8 }); });
+  return out;
+}
+function planItem(d, k, li) {
+  const t = d.topics.find(x => x.k === k); if (!t || (li >= 0 && !kLessons(d, t)[li])) return { name: "", topic: "", done: true };
+  const y = li >= 0 && kLessons(d, t)[li].yeni; return { name: li < 0 ? _("Konu sonu testi") : kLesName(d, t, li), topic: (y ? window.DERS_TUR[y[0]] + " · " : "") + t.name, done: li < 0 ? kPassed(d, t) : kLesDone(d, t, li) };
+}
+const planDue = d => YNI(d) ? window.DERS.due(d.id) : 0;
+let pendingDue = false; /* planın "Tekrar" adımı: desteyi açınca günlük tekrar başlar */
+function planReview(id) { pendingDue = true; startReview(id); }
 function startReview(id) { if (!DECKS[id]) return; pendingRev = id; if (location.hash === "#k-" + id) route(); else location.hash = "#k-" + id; }
 
 /* Kelime dersi önce kartlarla başlar (kelime, anlam, örnek), son karttan sonra aynı kelimelerin soruları gelir. Kartlar ilerlemeyi ve XP'yi değiştirmez. */
@@ -876,12 +888,12 @@ function yMove(d) { /* eski düzenden gelenler: yanlış kelimeler ve geçilmiş
 /* yanlış yapılan kelimeleri dersin içinde sor */
 const yWeak = d => window.DERS.weak(kRevIds(d).map(id => { const c = id.indexOf("/"); return id.slice(0, c + 1) + kTek(id.slice(c + 1)); }));
 function renderYeni(d, host) {
-  const L = LANGS[d.lang], pr = pendingRev === d.id; pendingRev = null; yMove(d);
-  if (host.dataset.y === d.id && $("#dersm")) { if (pr && host.dataset.ok) { window.DERS.exit(); yWeak(d); } ySides(d); if (host.dataset.ok && !window.DERS.busy()) yShow(d); return; }
+  const L = LANGS[d.lang], pr = pendingRev === d.id, yRev = pendingDue ? () => window.DERS.review() : yWeak; pendingRev = null; pendingDue = false; yMove(d);
+  if (host.dataset.y === d.id && $("#dersm")) { if (pr && host.dataset.ok) { window.DERS.exit(); yRev(d); } ySides(d); if (host.dataset.ok && !window.DERS.busy()) yShow(d); return; }
   host.dataset.y = d.id; delete host.dataset.ok;
   host.innerHTML = crumb([[L.name, "#" + d.lang], [_("{l} dersleri", { l: d.level })]]) + `<h1 class="sr">${_("Akademi")} · ${esc(L.name)} ${esc(d.level)}</h1>
     <div class="kac">${kLeft(d)}<section class="kc" aria-label="${_("Ders alanı")}"><div class="ders" id="dersm"></div></section>${kRight(d)}</div>`;
-  const el = $("#dersm"); window.DERS.mount(el, d.id, yHooks(d)).then(() => { if (el.isConnected) { host.dataset.ok = "1"; if (pr) yWeak(d); if (!window.DERS.busy()) yShow(d); ySides(d); } }, () => { if (el.isConnected) { delete host.dataset.y; el.innerHTML = `<div class="khome"><h2>${_("Dersler yüklenemedi")}</h2><p class="mut">${_("İnternet bağlantını kontrol edip sayfayı yenile.")}</p></div>`; } });
+  const el = $("#dersm"); window.DERS.mount(el, d.id, yHooks(d)).then(() => { if (el.isConnected) { host.dataset.ok = "1"; if (pr) yRev(d); if (!window.DERS.busy()) yShow(d); ySides(d); } }, () => { if (el.isConnected) { delete host.dataset.y; el.innerHTML = `<div class="khome"><h2>${_("Dersler yüklenemedi")}</h2><p class="mut">${_("İnternet bağlantını kontrol edip sayfayı yenile.")}</p></div>`; } });
 }
 function kFocus() { const el = $("#kelv #knext") || $("#kelv .stb .stw") || $("#kelv .kopt:not([disabled])") || $("#kelv .kc .btn"); if (el) el.focus({ preventScroll: true }); }
 
@@ -1864,11 +1876,11 @@ function boot(d) {
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (view === "mod" && st.curMod === "hoeren") render(); }; }
   window.claude?.hot?.snapshot?.(() => st);
   langCards(); heroPanels(); themeUi();
-  window.PROVA = { getState: () => st, setState: n => { const old = st; st = migrate(n) || st; if (window.PROVA_ACC && window.PROVA_ACC.guard) window.PROVA_ACC.guard(st, old); save(); render(); navUi(); }, save, rerender: () => render(), esc, IC, LANGS, SETS, TAGS, pillFor, DECKS, studyLang, deckFor, wordSummary, startReview, kelDays: () => Object.keys((st.kel && st.kel.days) || {}) };
+  window.PROVA = { getState: () => st, setState: n => { const old = st; st = migrate(n) || st; if (window.PROVA_ACC && window.PROVA_ACC.guard) window.PROVA_ACC.guard(st, old); save(); render(); navUi(); }, save, rerender: () => { render(); navUi(); }, esc, goLesson, planSteps, planItem, planDue, planReview, studyDays: () => [...new Set(Object.keys((st.kel && st.kel.days) || {}).concat(Object.keys((st.xp && st.xp.days) || {}).filter(k => st.xp.days[k] > 0), (st.hist || []).map(h => kDay(h.ts))))], IC, LANGS, SETS, TAGS, pillFor, DECKS, studyLang, deckFor, wordSummary, startReview, kelDays: () => Object.keys((st.kel && st.kel.days) || {}) };
   addEventListener("hashchange", route);
   route(); caps();
   const A = window.PROVA_ACC;
-  let lastMem; if (A) { A.on(() => { const lk = locked(); if ((lk && !OPEN_VIEWS.includes(view)) || (!lk && view === "hos") || (!PL.open && !lk && A.member !== lastMem)) { lastMem = A.member; route(); } else if (view === "profil" || view === "gecmis" || (view === "gizlilik" && !!$("#hesapsil") !== (A.status === "in"))) render(); acctUi(); adminFeed(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
+  let lastMem; if (A) { A.on(() => { const lk = locked(); if ((lk && !OPEN_VIEWS.includes(view)) || (!lk && view === "hos") || (!PL.open && !lk && A.member !== lastMem)) { lastMem = A.member; route(); } else if (view === "profil" || view === "gecmis" || (view === "gizlilik" && !!$("#hesapsil") !== (A.status === "in"))) render(); else if (view === "start" && window.PROVA_CAL) window.PROVA_CAL.draw(); acctUi(); adminFeed(); }); window.PROVA_ACC_RETRY = () => A.init(); A.init(); }
   document.addEventListener("click", e => {
     const b = e.target.closest && e.target.closest("[data-lact]"); if (!b || !A) return;
     const h = location.hash, next = h && !["#hos", "#start", "#gizlilik"].includes(h) ? h : "#start", EP = window.PROVA_EPOSTA;
