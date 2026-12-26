@@ -302,7 +302,7 @@
     if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
     return sb.rpc("prova_friend" + f, args).then(function (r) { if (r.error) throw r.error; return r.data; });
   };
-  /* Profil fotoğrafı (foto.js, supabase/foto.sql): f "_save" | "_mine" | "s" (üyelerinki) */
+  /* Profil fotoğrafı (foto.js, supabase/foto.sql): f "_save" | "_mine" | "_report" | "s" (üyelerinki) */
   ACC.photo = function (f, args) {
     if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
     return sb.rpc("prova_photo" + f, args).then(function (r) { if (r.error) throw r.error; return r.data; });

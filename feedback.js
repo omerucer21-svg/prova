@@ -14,7 +14,7 @@
     "Mesaj gönderilemedi, yazdığın metin duruyor. İnternetini kontrol edip tekrar gönder.": "The message wasn't sent, but your text is still here. Check your connection and send it again.",
     "Mesaj gönderilemedi, yazdığın metin duruyor. Kendi e-postandan gönderebilirsin.": "The message wasn't sent, but your text is still here. You can send it from your own email.",
     "E-posta ile gönder": "Send by email",
-    "Geri bildirim": "Feedback", "Geri bildirim balonundan yazdığın mesaj, eklediysen e-posta adresin, bulunduğun sayfa ve sınav bilgisi, bize e-posta olarak ulaşması için Web3Forms hizmetine gönderilir. Bu sadece sen gönder düğmesine basınca olur.": "A message you write in the feedback bubble, your email address if you add it, and the page and exam you are on are sent to the Web3Forms service so they reach us by email. This only happens when you press send."
+    "Geri bildirim": "Feedback", "Geri bildirim balonundan yazdığın mesaj, eklediysen e-posta adresin, bulunduğun sayfa ve sınav bilgisi, bize e-posta olarak ulaşması için Web3Forms hizmetine gönderilir. Bu sadece sen gönder düğmesine basınca olur. Bir üyenin fotoğrafını bildirirsen bildirimin kaydedilir ve o üyenin kullanıcı adı aynı yolla bize ulaşır; üyeye kimin bildirdiği söylenmez.": "A message you write in the feedback bubble, your email address if you add it, and the page and exam you are on are sent to the Web3Forms service so they reach us by email. This only happens when you press send. If you report a member's photo, your report is recorded and that member's username reaches us the same way; the member is not told who reported it."
   });
   if (!CFG.key) return;
 

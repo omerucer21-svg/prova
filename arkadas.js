@@ -122,7 +122,7 @@
     var sub = [x.rank ? _("Bu hafta {n}. sırada", { n: num(x.rank) }) : _("Bu hafta henüz XP kazanmadı"), f ? (f.today ? _("bugün çalıştı") : _("bugün henüz çalışmadı")) : ""].filter(Boolean).join(" · ");
     return window.PROVA_PROFILE.face(nick(x.nick), x.av, x.h, x.ph).replace('class="pbav"', 'class="pav"') + '<div class="frh"><h2 id="uadh">' + nm(x.nick) + '</h2><p>' + sub + '</p></div><div class="fract"></div><p class="frer" role="alert"></p>' + (x.prog ? window.PROVA_PROFILE.gauge(x.prog) : L[x.lang] ? '<p class="pchips"><span class="pill">' + esc(L[x.lang].name) + '</span></p>' : '')
       + '<div class="fra"><h3>' + _("Başarıları") + '</h3>' + (ct.length ? '<ul class="frct">' + ct.map(function (c) { return '<li>' + ICE + _("{l} {v} sertifikası", { l: esc(L[c.l].name), v: esc(c.v) }) + '</li>'; }).join("") + '</ul>' : '')
-      + (st.length ? '<dl class="frst">' + st.map(function (y) { return '<div><dt>' + y[1] + '</dt><dd>' + num(y[0]) + '</dd></div>'; }).join("") + '</dl>' : ct.length ? '' : '<p>' + _("İlk başarısı yolda.") + '</p>') + '</div>';
+      + (st.length ? '<dl class="frst">' + st.map(function (y) { return '<div><dt>' + y[1] + '</dt><dd>' + num(y[0]) + '</dd></div>'; }).join("") + '</dl>' : ct.length ? '' : '<p>' + _("İlk başarısı yolda.") + '</p>') + '</div>' + (window.PROVA_PH ? window.PROVA_PH.report(x.h, x.ph) : '');
   }
   function prof(h, from) {
     if (dlg) return;
