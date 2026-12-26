@@ -326,9 +326,9 @@ function locked() {
   if (/[?&]code=/.test(location.search)) return false; /* Google'dan dönülüyor, oturum birazdan açılır */
   try { return !localStorage.getItem("prova.auth"); } catch (e) { return true; }
 }
-if (window._add) window._add("en", {"Çalıştığın dil: {l}. Değiştir": "Language you're studying: {l}. Change", "Hangi dili çalışıyorsun?": "Which language are you studying?", "Önce dilini seç. Denemeler ve Akademi seçtiğin dile göre açılır.": "Choose your language first. Mock exams and the Academy open for the language you pick.", "Denemeler ve Akademi seçtiğin dile göre açılır.": "Mock exams and the Academy open for the language you pick.", "Bugün kazandığın XP · günlük hedef {g} XP": "XP earned today · daily goal {g} XP", "{n} XP": "{n} XP", "zayıf kelime 2×": "weak word 2×", "+{n} XP kazandın": "You earned +{n} XP", "Bugün {a} / {g} XP": "Today {a} / {g} XP", "{n} zayıf kelimen var": "You have {n} weak words", "Yeni derse geçmeden önce onları tekrar et. Zayıf kelimelerde her doğru cevap 2 kat XP getirir.": "Review them before you start a new lesson. Every correct answer on a weak word earns double XP.", "Şimdi tekrar et": "Review now", "Bir kelime üst üste 2 kez doğru bilinince listeden çıkar. Her doğru cevap 2 kat XP getirir.": "A word leaves the list after 2 correct answers in a row. Each correct answer earns double XP.", "Kelime ve XP": "Words and XP", "Akademi'ye git": "Go to the Academy", "Önce çalışacağın dili seç. Kelime ilerlemen, XP'n ve zayıf kelimelerin burada görünür.": "Choose the language you're studying first. Your word progress, XP and weak words will show up here.", "Bu hafta günlük XP: {v}": "Daily XP this week: {v}", "Toplam XP": "Total XP", "Bu hafta +{n} XP": "+{n} XP this week", "Bugün": "Today", "Günlük hedefe {n} XP kaldı": "{n} XP to your daily goal", "Günlük hedef tamam": "Daily goal reached", "Öğrenilen kelime": "Words learned", "{l}, bütün seviyeler": "{l}, all levels", "Çalıştığın bütün desteler": "All decks you've studied", "Zayıf kelimelerin": "Your weak words", "Derslerde ve testlerde yanlış cevapladığın kelimeler. Her doğru cevap 2 kat XP getirir; üst üste 2 kez doğru bilince listeden çıkar.": "Words you got wrong in lessons and tests. Each correct answer earns double XP; a word leaves the list after 2 correct answers in a row.", "{n} kez yanlış": "wrong {n}×", "+{n} kelime daha": "+{n} more words", "{l} · {n} kelime": "{l} · {n} words", "{l} zayıf kelimelerini çalış ({n})": "Study {l} weak words ({n})", "Zayıf kelimeleri çalış ({n})": "Study weak words ({n})", "Zayıf kelimen yok": "No weak words", "Derslerde ve testlerde yanlış yaptığın kelimeler burada toplanır. Onları çalışmak 2 kat XP getirir.": "Words you get wrong in lessons and tests collect here. Studying them earns double XP.", "%{p} · {k} / {a} kelime · {l} / {la} ders · {t} / {ta} konu": "{p}% · {k} / {a} words · {l} / {la} lessons · {t} / {ta} topics", "{n} zayıf": "{n} weak", "Başla": "Start", "XP: doğru cevap {a} · zayıf kelimede {b} · ilk kez biten ders {c} · ilk kez geçilen konu {d}": "XP: correct answer {a} · weak word {b} · first lesson completed {c} · first topic passed {d}"});
-/* ---------- üst menü: çalışılan dil ----------
-   Kullanıcı önce dilini seçer; "Denemeler" o dilin sayfasına, "Akademi" o dilin destesine gider.
+if (window._add) window._add("en", {"Hangi dili öğrenmek istiyorsun?": "Which language do you want to learn?", "Önce dilini seç. Denemeler ve Akademi seçtiğin dile göre açılır.": "Choose your language first. Mock exams and the Academy open for the language you pick.", "Denemeler ve Akademi seçtiğin dile göre açılır. Diğer dildeki ilerlemen silinmez.": "Mock exams and the Academy open for the language you pick. Your progress in the other language is kept.", "Bugün kazandığın XP · günlük hedef {g} XP": "XP earned today · daily goal {g} XP", "{n} XP": "{n} XP", "zayıf kelime 2×": "weak word 2×", "+{n} XP kazandın": "You earned +{n} XP", "Bugün {a} / {g} XP": "Today {a} / {g} XP", "{n} zayıf kelimen var": "You have {n} weak words", "Yeni derse geçmeden önce onları tekrar et. Zayıf kelimelerde her doğru cevap 2 kat XP getirir.": "Review them before you start a new lesson. Every correct answer on a weak word earns double XP.", "Şimdi tekrar et": "Review now", "Bir kelime üst üste 2 kez doğru bilinince listeden çıkar. Her doğru cevap 2 kat XP getirir.": "A word leaves the list after 2 correct answers in a row. Each correct answer earns double XP.", "Kelime ve XP": "Words and XP", "Akademi'ye git": "Go to the Academy", "Önce çalışacağın dili seç. Kelime ilerlemen, XP'n ve zayıf kelimelerin burada görünür.": "Choose the language you're studying first. Your word progress, XP and weak words will show up here.", "Bu hafta günlük XP: {v}": "Daily XP this week: {v}", "Toplam XP": "Total XP", "Bu hafta +{n} XP": "+{n} XP this week", "Bugün": "Today", "Günlük hedefe {n} XP kaldı": "{n} XP to your daily goal", "Günlük hedef tamam": "Daily goal reached", "Öğrenilen kelime": "Words learned", "{l}, bütün seviyeler": "{l}, all levels", "Çalıştığın bütün desteler": "All decks you've studied", "Zayıf kelimelerin": "Your weak words", "Derslerde ve testlerde yanlış cevapladığın kelimeler. Her doğru cevap 2 kat XP getirir; üst üste 2 kez doğru bilince listeden çıkar.": "Words you got wrong in lessons and tests. Each correct answer earns double XP; a word leaves the list after 2 correct answers in a row.", "{n} kez yanlış": "wrong {n}×", "+{n} kelime daha": "+{n} more words", "{l} · {n} kelime": "{l} · {n} words", "{l} zayıf kelimelerini çalış ({n})": "Study {l} weak words ({n})", "Zayıf kelimeleri çalış ({n})": "Study weak words ({n})", "Zayıf kelimen yok": "No weak words", "Derslerde ve testlerde yanlış yaptığın kelimeler burada toplanır. Onları çalışmak 2 kat XP getirir.": "Words you get wrong in lessons and tests collect here. Studying them earns double XP.", "%{p} · {k} / {a} kelime · {l} / {la} ders · {t} / {ta} konu": "{p}% · {k} / {a} words · {l} / {la} lessons · {t} / {ta} topics", "{n} zayıf": "{n} weak", "Başla": "Start", "XP: doğru cevap {a} · zayıf kelimede {b} · ilk kez biten ders {c} · ilk kez geçilen konu {d}": "XP: correct answer {a} · weak word {b} · first lesson completed {c} · first topic passed {d}"});
+/* ---------- öğrenilen dil ----------
+   Dil girişten sonra bir kez sorulur (arkadas.js), sonra profilden değiştirilir; "Denemeler" o dilin sayfasına, "Akademi" o dilin destesine gider.
    Seçim st.study'de tutulur ve hesaba yazılır. Bir dilin sayfasına girmek de seçimi o dile çevirir. */
 const LREADY = k => setsFor(k).length > 0 || Object.values(DECKS).some(d => d.lang === k);
 function studyLang() {
@@ -352,50 +352,41 @@ function goLesson(k) {
   const to = "#k-" + d.id; if (location.hash === to) route(); else location.hash = to;
 }
 function navUi() {
-  const lg = studyLang(), L = lg && LANGS[lg], b = $("#lpick"), dk = lg && deckFor(lg);
-  if (b) {
-    b.classList.toggle("need", !lg);
-    const c = b.querySelector(".lcode"), n = b.querySelector(".lnm"); if (c) c.textContent = lg ? lg.toUpperCase() : "?"; if (n) n.textContent = lg ? L.name : _("Dil seç");
-    b.setAttribute("aria-label", lg ? _("Çalıştığın dil: {l}. Değiştir", { l: L.name }) : _("Dil seç"));
-  }
+  const lg = studyLang(), dk = lg && deckFor(lg);
   $$("nav.main a[data-nav]").forEach(a => { a.classList.toggle("need", !lg); a.setAttribute("href", !lg ? "#start" : a.dataset.nav === "exam" ? "#" + lg : dk ? "#k-" + dk.id : "#" + lg); });
   $$("nav.main a").forEach(a => { const k = a.dataset.nav, cur = k === "exam" ? ["lvl", "set", "ara", "mod", "sonuc", "gecmis"].includes(view) : k === "kel" ? view === "kel" : a.getAttribute("href").slice(1) === view; cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   const nav = $("nav.main"), c = nav && nav.querySelector("[aria-current]"); if (nav && nav.scrollWidth > nav.clientWidth) { const l = c ? c.offsetLeft - nav.offsetLeft : 0, r = c ? l + c.offsetWidth : 0; nav.scrollLeft = !c || r <= nav.clientWidth ? 0 : r - nav.clientWidth + 8; }
 }
-let lmNeed = null; /* dil seçmeden "Denemeler" ya da "Akademi"ye tıklandıysa, seçimden sonra oraya gidilir */
-function lmenuOpen(need) {
-  const m = $("#lmenu"), b = $("#lpick"); if (!m || !b) return;
-  lmNeed = need || null; const lg = studyLang();
-  m.innerHTML = `<p class="lmh">${_("Hangi dili çalışıyorsun?")}</p>` + (need || !lg ? `<p class="lmp need">${_("Önce dilini seç. Denemeler ve Akademi seçtiğin dile göre açılır.")}</p>` : `<p class="lmp">${_("Denemeler ve Akademi seçtiğin dile göre açılır.")}</p>`)
-    + Object.entries(LANGS).map(([k, L]) => { const ok = LREADY(k), on = k === lg;
-      return `<button type="button" class="lmi" data-lang="${k}" aria-pressed="${on}"${ok ? "" : " disabled"}><span class="lcode" aria-hidden="true">${k.toUpperCase()}</span><span class="lx"><b lang="${k}">${esc(L.native)}</b><span>${esc(L.name)} · ${esc(L.exam)}</span></span>${on ? IC.ok.replace("<svg", '<svg class="lok"') : ok ? "" : `<span class="pill">${_("Yakında")}</span>`}</button>`; }).join("");
-  m.hidden = false; b.setAttribute("aria-expanded", "true");
-  const f = m.querySelector('.lmi[aria-pressed="true"]') || m.querySelector(".lmi:not(:disabled)"); if (f) f.focus({ preventScroll: true });
+/* Dil listesi: hem girişten sonraki adımda (arkadas.js) hem profildeki "dilini değiştir" penceresinde kullanılır */
+function langList() {
+  const lg = studyLang();
+  return `<div class="lmlist">` + Object.entries(LANGS).map(([k, L]) => { const ok = LREADY(k), on = k === lg;
+    return `<button type="button" class="lmi" data-lang="${k}" aria-pressed="${on}"${ok ? "" : " disabled"}><span class="lcode" aria-hidden="true">${k.toUpperCase()}</span><span class="lx"><b lang="${k}">${esc(L.native)}</b><span>${esc(L.name)} · ${esc(L.exam)}</span></span>${on ? IC.ok.replace("<svg", '<svg class="lok"') : ok ? "" : `<span class="pill">${_("Yakında")}</span>`}</button>`; }).join("") + `</div>`;
 }
-function lmenuClose(focus) { const m = $("#lmenu"), b = $("#lpick"); if (!m || m.hidden) return; m.hidden = true; if (b) b.setAttribute("aria-expanded", "false"); lmNeed = null; if (focus && b) b.focus(); }
-function lmenuPick(k) {
-  if (!LANGS[k] || !LREADY(k)) return;
-  const need = lmNeed, was = view; st.study = { lang: k, t: Date.now() }; save(); lmenuClose();
-  const dk = deckFor(k), to = (need === "kel" || (!need && was === "kel")) && dk ? "#k-" + dk.id : !need && ["profil", "gecmis", "sonuc"].includes(was) ? null : "#" + k;
-  if (!to) { navUi(); render(); $("#lpick") && $("#lpick").focus(); return; }
+function pickStudy(k) { if (!LANGS[k] || !LREADY(k)) return false; setStudy(k); render(); navUi(); return true; }
+let lmDlg = null; /* need: dil seçmeden "Denemeler" ya da "Akademi"ye tıklandıysa, seçimden sonra oraya gidilir */
+function lmenuOpen(need) {
+  if (lmDlg || document.querySelector("dialog[open]")) return;
+  const d = lmDlg = document.createElement("dialog"), lg = studyLang(); d.className = "prepw"; d.id = "lmenu"; d.setAttribute("aria-labelledby", "lmh");
+  d.innerHTML = `<h2 id="lmh">${_("Hangi dili öğrenmek istiyorsun?")}</h2><p class="mut">${need || !lg ? _("Önce dilini seç. Denemeler ve Akademi seçtiğin dile göre açılır.") : _("Denemeler ve Akademi seçtiğin dile göre açılır. Diğer dildeki ilerlemen silinmez.")}</p>${langList()}<div class="prepb"><button class="btn gh" type="button" data-lmx>${_("Vazgeç")}</button></div>`;
+  d.addEventListener("close", () => { if (lmDlg === d) lmDlg = null; d.remove(); });
+  d.addEventListener("click", e => {
+    const it = e.target.closest(".lmi");
+    if (e.target === d || e.target.closest("[data-lmx]")) d.close(); else if (it && !it.disabled) { d.close(); lmenuPick(it.dataset.lang, need); }
+  });
+  document.body.appendChild(d); d.showModal();
+  const f = d.querySelector('.lmi[aria-pressed="true"]') || d.querySelector(".lmi:not(:disabled)"); if (f) f.focus({ preventScroll: true });
+}
+function lmenuClose() { if (lmDlg) lmDlg.close(); }
+function lmenuPick(k, need) {
+  if (!pickStudy(k)) return;
+  const dk = deckFor(k), to = need === "kel" && dk ? "#k-" + dk.id : need ? "#" + k : null;
+  if (!to) { const b = $("#lpick"); if (b) b.focus({ preventScroll: true }); return; }
   if (location.hash === to) route(); else location.hash = to;
 }
 document.addEventListener("click", e => {
-  const t = e.target; if (!t || !t.closest) return;
-  if (t.closest("#lpick")) { const m = $("#lmenu"); m && m.hidden ? lmenuOpen() : lmenuClose(); return; }
-  const it = t.closest("#lmenu .lmi"); if (it) { if (!it.disabled) lmenuPick(it.dataset.lang); return; }
-  const nv = t.closest("nav.main a[data-nav]"); if (nv && !studyLang()) { e.preventDefault(); lmenuOpen(nv.dataset.nav); return; }
-  if (!t.closest("#lmenu")) lmenuClose();
+  const nv = e.target.closest && e.target.closest("nav.main a[data-nav]"); if (nv && !studyLang()) { e.preventDefault(); lmenuOpen(nv.dataset.nav); }
 });
-document.addEventListener("keydown", e => {
-  const m = $("#lmenu"); if (!m || m.hidden) return;
-  if (e.key === "Escape") { e.preventDefault(); lmenuClose(true); return; }
-  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
-  const its = [...m.querySelectorAll(".lmi:not(:disabled)")]; if (!its.length) return; e.preventDefault();
-  const i = its.indexOf(document.activeElement), n = e.key === "Home" ? 0 : e.key === "End" ? its.length - 1 : e.key === "ArrowDown" ? (i + 1) % its.length : (i - 1 + its.length) % its.length;
-  its[n].focus();
-});
-document.addEventListener("focusin", e => { const m = $("#lmenu"); if (m && !m.hidden && !e.target.closest(".mnav")) lmenuClose(); });
 /* ---------- Gelenler: sadece site sahibi görür (ana sayfanın altında) ----------
    Liste veritabanındaki prova_new_users fonksiyonundan gelir; fonksiyon site sahibi dışındaki herkese hata döner.
    Sayfa açıkken 30 saniyede bir yenilenir. Son ziyaretten beri gelenler "Yeni" olarak işaretlenir. */
@@ -499,7 +490,7 @@ const deckProg = d => {
   d.topics.forEach(t => ((K.les || {})[t.k] || []).forEach(i => (kLessons(d, t)[i] || []).forEach(id => les.add(id))));
   return { all: all.length, known: all.filter(x => !rev[x.id] && (les.has(x.id) || (b[x.id] || 0) >= 3)).length, k3: all.filter(x => (b[x.id] || 0) >= 3).length, seen: all.filter(x => x.id in b).length };
 };
-/* Ana sayfadaki kelime bölümü: her dil tek kart (bütün seviyelerin toplam ilerlemesiyle). Kart, üst menüdeki gibi deckFor'un seçtiği desteyi açar; seviye orada değiştirilir. */
+/* Ana sayfadaki kelime bölümü: her dil tek kart (bütün seviyelerin toplam ilerlemesiyle). Kart, menüdeki gibi deckFor'un seçtiği desteyi açar; seviye orada değiştirilir. */
 function langDeckCard(k) {
   const ds = Object.values(DECKS).filter(d => d.lang === k).sort(lvOrd), ps = ds.map(deckProg), sum = f => ps.reduce((n, p) => n + p[f], 0);
   const all = sum("all"), known = sum("known"), lv = ds.length > 1 ? ds[0].level + "–" + ds[ds.length - 1].level : ds[0].level;
@@ -1805,7 +1796,7 @@ document.addEventListener("click", e => {
   const a = b.dataset.act, m = b.dataset.m;
   if (a === "theme") { const d = document.documentElement, dark = d.dataset.theme !== "dark"; d.dataset.theme = dark ? "dark" : "light"; try { localStorage.setItem("prova.theme", d.dataset.theme); } catch (err) {} themeUi(); return; }
   if (a === "startexam") { const lg = studyLang(); if (lg) goLesson(lg); else lmenuOpen("kel"); return; }
-  if (a === "lpickopen") { window.scrollTo(0, 0); lmenuOpen(b.dataset.need || null); return; }
+  if (a === "lpickopen") { lmenuOpen(b.dataset.need || null); return; }
   if (a === "goto") { const id = b.dataset.to; if (view !== "start") { pendingScroll = id; location.hash = "#start"; } else { const el = document.getElementById(id); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
   if (a === "feat") { featIdx += +b.dataset.d; heroPanels(); return; }
   if (a === "lastres") { st.cur = b.dataset.set; save(); location.hash = "#sonuc"; return; }
@@ -1881,7 +1872,7 @@ function boot(d) {
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (view === "mod" && st.curMod === "hoeren") render(); }; }
   window.claude?.hot?.snapshot?.(() => st);
   langCards(); heroPanels(); themeUi();
-  window.PROVA = { getState: () => st, setState: n => { const old = st; st = migrate(n) || st; if (window.PROVA_ACC && window.PROVA_ACC.guard) window.PROVA_ACC.guard(st, old); save(); render(); navUi(); }, save, rerender: () => { render(); navUi(); }, esc, goLesson, planSteps, planItem, planDue, planReview, studyDays: () => [...new Set(Object.keys((st.kel && st.kel.days) || {}).concat(Object.keys((st.xp && st.xp.days) || {}).filter(k => st.xp.days[k] > 0), (st.hist || []).map(h => kDay(h.ts))))], IC, LANGS, SETS, TAGS, pillFor, DECKS, studyLang, deckFor, wordSummary, progNow, startReview, kelDays: () => Object.keys((st.kel && st.kel.days) || {}) };
+  window.PROVA = { getState: () => st, setState: n => { const old = st; st = migrate(n) || st; if (window.PROVA_ACC && window.PROVA_ACC.guard) window.PROVA_ACC.guard(st, old); save(); render(); navUi(); }, save, rerender: () => { render(); navUi(); }, esc, goLesson, planSteps, planItem, planDue, planReview, studyDays: () => [...new Set(Object.keys((st.kel && st.kel.days) || {}).concat(Object.keys((st.xp && st.xp.days) || {}).filter(k => st.xp.days[k] > 0), (st.hist || []).map(h => kDay(h.ts))))], IC, LANGS, SETS, TAGS, pillFor, DECKS, studyLang, langList, pickStudy, deckFor, wordSummary, progNow, startReview, kelDays: () => Object.keys((st.kel && st.kel.days) || {}) };
   addEventListener("hashchange", route);
   route(); caps();
   const A = window.PROVA_ACC;

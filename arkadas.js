@@ -1,5 +1,5 @@
-/* Prova · kullanıcı adı ekranı ve arkadaşlar.
-   Giriş yapan herkes önce kendi kullanıcı adını seçer (site hazır bir ad önerir), sonra bir kez çalışma planı sorulur (calisma.js).
+/* Prova · girişten sonraki kayıt adımları ve arkadaşlar.
+   Giriş yapan kişi sırayla profil resmini, kullanıcı adını (adına göre öneri gelir ya da kendi yazar) ve öğreneceği dili seçer; tamamlanan adım bir daha sorulmaz. Sonra bir kez çalışma planı sorulur (calisma.js).
    Arkadaş; listeden, ad aramasından ya da davet linkinden (?ark=…) eklenir, karşı taraf kabul edince olur.
    Listede, aramada ya da arkadaşlarda bir ada basınca o kişinin profil bandı ve başarıları açılır (prova_friend_profile); bugün çalışıp çalışmadığını sadece arkadaş görür. Sunucu tarafı: supabase/arkadas.sql. Dışarıya açılan nesne: window.PROVA_FR */
 (function () {
@@ -7,8 +7,10 @@
   if (!A || !A.enabled) return;
   if (window._add) window._add("en", {
     "Kullanıcı adını seç": "Choose your username", "Kullanıcı adın": "Your username",
-    "Haftalık listede ve arkadaşlarında bu ad görünür. Gerçek adını yazmak zorunda değilsin.": "This name appears on the weekly list and to your friends. You don't have to use your real name.",
     "3-20 karakter: harf, rakam, boşluk, nokta, tire.": "3-20 characters: letters, numbers, spaces, dots, hyphens.",
+    "Adım {n} / {a}": "Step {n} of {a}", "Profil resmini seç": "Choose your profile picture", "Bir karakter seç ya da kendi fotoğrafını yükle. Sonra profilinden değiştirebilirsin.": "Pick a character or upload your own photo. You can change it later in your profile.", "Google fotoğrafını sadece sen görürsün; diğer üyeler baş harfini görür.": "Only you see your Google photo; other members see your initial.", "Bir resim seç ya da fotoğraf yükle.": "Choose a picture or upload a photo.",
+    "Hangi dili öğrenmek istiyorsun?": "Which language do you want to learn?", "Dersler ve denemeler bu dile göre açılır. İstediğin zaman profilinden değiştirebilirsin.": "Lessons and mock exams open for this language. You can change it any time in your profile.",
+    "Sana bir ad önerdik, istersen kendin yaz. Haftalık listede ve arkadaşlarında bu ad görünür; gerçek adını kullanmak zorunda değilsin.": "We suggested a name; write your own if you like. It appears on the weekly list and to your friends, and it doesn't have to be your real name.",
     "Devam et": "Continue", "Başka ad öner": "Suggest another", "Şimdilik geç": "Skip for now",
     "Bu ad kullanılıyor, başka bir ad yaz.": "That name is taken. Try another one.", "Bu ad kullanılamaz, başka bir ad yaz.": "That name isn't allowed. Try another one.",
     "Ad 3-20 karakter olmalı; sadece harf, rakam, boşluk, nokta ve tire kullan.": "Use 3-20 characters: only letters, numbers, spaces, dots and hyphens.",
@@ -32,7 +34,7 @@
   var css = document.createElement("style");
   css.textContent = ".uad form{display:grid;gap:8px;margin-top:18px}.uad label{font-weight:600;font-size:15px}.uad input,.frs input{width:100%;box-sizing:border-box;min-height:54px;padding:0 18px;border:0;border-radius:16px;background:var(--fill);color:var(--ink);font:inherit;font-size:18px}"
     + ".uad input{font-size:22px;font-weight:600}.uad input:focus-visible,.frs input:focus-visible{outline:3px solid var(--char);outline-offset:2px}.uad .err,.frb .err{color:var(--no);font-weight:600;margin:0}.uad .err:empty,.frb .err:empty,.frb .frok:empty{display:none}"
-    + ".uad .prepb{margin-top:14px}.uad h2,.frb b,.pbl li>span{overflow-wrap:anywhere}"
+    + ".uad .prepb{margin-top:14px}.uad .stp{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--mut)}.uad .pavf{border:0;margin:0;padding:0;min-width:0}.uad .pavf legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.uad .avgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.uad h2,.frb b,.pbl li>span{overflow-wrap:anywhere}"
     + ".frb{display:grid;gap:14px}.frb .row{display:flex;gap:8px;flex-wrap:wrap}.frs{display:flex;gap:8px;flex-wrap:wrap;align-items:end;max-width:560px}.frs label{flex:1 1 220px;display:grid;gap:6px;font-weight:600;font-size:15px}.frs .btn{min-height:54px}"
     + ".frb .pbl li{flex-wrap:wrap}.frb .pbl small{display:block;color:var(--mut);font-size:14px;line-height:1.4}.frb .pbl li.me small{color:#141824}.frb .pbl li>span{min-width:min(150px,100%)}.frb .frm{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap}"
     + ".frn{border:0;background:none;padding:6px 0;margin:-6px 0;font:inherit;font-weight:700;color:var(--char);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:start;overflow-wrap:anywhere}.frp{padding:0;background:var(--band);color:#fff;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}.frp .pband{position:relative;margin:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px;text-align:center;padding:36px clamp(18px,5vw,36px) 30px}.frp .pav{cursor:default;box-shadow:0 0 0 5px rgba(255,255,255,.16)}.frp h2{margin:0;color:#fff;font-size:clamp(34px,8vw,46px);line-height:1;overflow-wrap:anywhere}.frp .frh{display:grid;justify-items:center;gap:8px}.frp .frh p{color:rgba(255,255,255,.86);font-size:17px}.frp .frx{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer}.frp .frx:hover{background:rgba(255,255,255,.28)}.frp .frx svg{width:20px;height:20px}.frst{width:100%;margin:0;display:flex;flex-wrap:wrap;gap:8px}.frst div{flex:1 1 128px;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:14px 10px;border-radius:18px;background:rgba(255,255,255,.12)}.frst dd{margin:0;font:700 34px/1 var(--fh);font-variant-numeric:tabular-nums}.frst dt{font-size:14.5px;color:rgba(255,255,255,.86)}.frp .fra{width:100%;display:grid;gap:10px}.frp .fra h3{margin:0;font-size:24px;color:#fff}.frct{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.frct li{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--hl);color:#141824;font-weight:700}.frct svg{width:20px;height:20px}.frp .fract{display:flex;justify-content:center}.frp .fract:empty,.frp .frer:empty{display:none}.frp .btn{background:var(--hl);color:#141824}.frp .fract .pill{background:rgba(255,255,255,.16);color:#fff}.frp .frer{font-weight:600}"
@@ -59,7 +61,7 @@
   function code(del) { try { if (del) localStorage.removeItem(KEY); return localStorage.getItem(KEY); } catch (e) { return null; } }
 
   function set(d) { F.d = d; F.at = Date.now(); F.err = false; badge(); draw(); act(); if (window.PROVA_CAL) window.PROVA_CAL.draw(); }
-  function reset() { var u = (A.user && A.user.id) || null; if (F.uid !== u) { F.uid = u; F.d = null; F.at = 0; F.q = ""; F.res = null; F.msg = F.ok = ""; F.open = null; F.err = false; F.named = false; badge(); } }
+  function reset() { var u = (A.user && A.user.id) || null; if (F.uid !== u) { F.uid = u; F.d = null; F.at = 0; F.q = ""; F.res = null; F.msg = F.ok = ""; F.open = null; F.err = false; F.named = false; F.all = 0; badge(); } }
   function load(force) {
     reset(); if (!on() || F.busy || (!force && F.at && Date.now() - F.at < 60000)) return Promise.resolve();
     var u = F.uid; F.busy = true; F.at = Date.now();
@@ -160,7 +162,7 @@
     A.friend("_find", { q: v }).then(function (r) { F.res = r; draw(); }, function (er) { F.msg = why(er); draw(); });
   });
 
-  /* ---------- giriş sonrası sıra: kullanıcı adı, çalışma planı, davet ---------- */
+  /* ---------- giriş sonrası sıra: profil resmi, kullanıcı adı, dil, çalışma planı, davet ---------- */
   function calm() { /* ders ya da sınavın ortasında pencere açılmaz */
     var v = document.querySelector(".view.on"), k = v && v.dataset.view;
     return k && k !== "mod" && k !== "hos" && k !== "gizlilik" && !(window.DERS && window.DERS.busy()) && !(k === "kel" && document.querySelector("#kelv .kq")) && !document.querySelector("dialog[open]");
@@ -173,14 +175,49 @@
     running = true;
     (F.d ? Promise.resolve() : load(true)).then(function () {
       running = false; if (!F.d || dlg || !calm()) return;
-      if (typeof F.d.me.nick !== "string" && !F.named) return askName();
+      var q = todo(); if (!F.all) F.all = q.length;
+      if (q.length) return ({ pic: askPic, name: askName, lang: askLang })[q[0]](F.all > 1 ? '<p class="stp">' + _("Adım {n} / {a}", { n: F.all - q.length + 1, a: F.all }) + '</p>' : '');
       if (window.PROVA_CAL && window.PROVA_CAL.need()) return window.PROVA_CAL.setup(flow);
       if (code()) askInvite();
     });
   }
-  function askName() {
-    var d = show("uad", '<h2 id="uadh">' + _("Kullanıcı adını seç") + '</h2><p>' + _("Haftalık listede ve arkadaşlarında bu ad görünür. Gerçek adını yazmak zorunda değilsin.") + '</p>'
-      + '<form novalidate><label for="uadi">' + _("Kullanıcı adın") + '</label><input id="uadi" class="notranslate" translate="no" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="uadn uade" value="' + esc(nick(F.d.me.nick)) + '">'
+  /* Eksik kayıt adımları; adını önceden seçmiş üyeye resim yeniden sorulmaz */
+  function todo() {
+    var p = window.PROVA.getState().profile || {}, n = typeof F.d.me.nick !== "string" && !F.named, q = [];
+    if (n && !p.avatar && !p.avAsk) q.push("pic"); if (n) q.push("name"); if (!window.PROVA.studyLang()) q.push("lang"); return q;
+  }
+  function hold(d) { d.addEventListener("cancel", function (e) { e.preventDefault(); }); d.addEventListener("close", function () { if (dlg === d) d.showModal(); }); } /* Chrome ikinci Esc'te yine de kapatır */
+  function askPic(stp) {
+    var d = show("uad", stp + '<h2 id="uadh">' + _("Profil resmini seç") + '</h2><p>' + _("Bir karakter seç ya da kendi fotoğrafını yükle. Sonra profilinden değiştirebilirsin.") + '</p><form novalidate>' + window.PROVA_PROFILE.avAsk()
+      + (window.PROVA_PROFILE.hasGoogle() ? '<p class="mut" style="font-size:15px">' + _("Google fotoğrafını sadece sen görürsün; diğer üyeler baş harfini görür.") + '</p>' : '') + '<p class="err" role="alert"></p><div class="prepb"><button class="btn" type="submit">' + _("Devam et") + '</button></div></form>');
+    var er = d.querySelector(".err"), sb = d.querySelector("[type=submit]"); hold(d);
+    d.addEventListener("click", function (e) { if (e.target.closest(".avopt, [data-ph-act=pick]")) er.textContent = ""; });
+    d.querySelector("form").onsubmit = function (e) {
+      e.preventDefault(); var v = d.querySelector("input[name=avatar]").value, S = window.PROVA; if (sb.disabled) return;
+      if (v === "?") { er.textContent = _("Bir resim seç ya da fotoğraf yükle."); return; }
+      sb.disabled = true;
+      (window.PROVA_PH ? window.PROVA_PH.commit(v, (S.getState().profile || {}).avatar) : Promise.resolve()).then(function () {
+        if (dlg !== d) return; var st = S.getState(); st.profile = Object.assign({}, st.profile || {}, { avatar: v || null, avAsk: 1, updatedAt: Date.now() }); S.save(); S.rerender(); shut(); flow();
+      }, function () { sb.disabled = false; er.textContent = _("İşlem yapılamadı, tekrar dene."); });
+    };
+    d.querySelector(".avopt").focus();
+  }
+  function askLang(stp) {
+    var d = show("uad", stp + '<h2 id="uadh">' + _("Hangi dili öğrenmek istiyorsun?") + '</h2><p>' + _("Dersler ve denemeler bu dile göre açılır. İstediğin zaman profilinden değiştirebilirsin.") + '</p>' + window.PROVA.langList()); hold(d);
+    d.addEventListener("click", function (e) { var b = e.target.closest(".lmi"); if (b && !b.disabled && window.PROVA.pickStudy(b.dataset.lang)) { shut(); flow(); } });
+    d.querySelector(".lmi:not(:disabled)").focus();
+  }
+  /* Adına göre öneri: ilk ad + sayı ya da hayvan. Soyadı kullanılmaz; adı bilinmeyen kişiye (e-postayla giren) site rastgele ad verir */
+  function byName() {
+    var m = (A.user && A.user.user_metadata) || {}, p = window.PROVA.getState().profile || {}, f = "";
+    try { f = String(p.name || m.full_name || m.name || "").normalize("NFC").trim().split(/\s+/)[0]; if (/\p{M}/u.test(f)) return ""; /* sunucu birleşik işaretli harfleri (Hintçe vb.) kabul etmez */
+      f = f.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 12); } catch (e) {}
+    if (f.length < 2) return ""; var r = function (n) { return Math.floor(Math.random() * n); }, a = f + " " + nick([0, r(20), 10]).split(" ")[1];
+    return r(2) && a.length <= 20 ? a : f + (10 + r(90));
+  }
+  function askName(stp) {
+    var d = show("uad", stp + '<h2 id="uadh">' + _("Kullanıcı adını seç") + '</h2><p>' + _("Sana bir ad önerdik, istersen kendin yaz. Haftalık listede ve arkadaşlarında bu ad görünür; gerçek adını kullanmak zorunda değilsin.") + '</p>'
+      + '<form novalidate><label for="uadi">' + _("Kullanıcı adın") + '</label><input id="uadi" class="notranslate" translate="no" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="uadn uade" value="' + esc(byName() || nick(F.d.me.nick)) + '">'
       + '<p class="mut" id="uadn">' + _("3-20 karakter: harf, rakam, boşluk, nokta, tire.") + '</p><p class="err" id="uade" role="alert"></p>'
       + '<div class="prepb"><button class="btn" type="submit">' + _("Devam et") + '</button><button class="btn gh" type="button" data-u="new">' + _("Başka ad öner") + '</button></div></form>');
     var i = d.querySelector("input"), er = d.querySelector(".err"), bs = d.querySelectorAll("button"), u = F.uid;
@@ -193,9 +230,8 @@
       else if (!d.querySelector("[data-u=skip]")) { /* sunucuya ulaşılamıyorsa kişi siteden mahrum kalmasın; ad bir sonraki açılışta sorulur */
         var s = document.createElement("button"); s.type = "button"; s.className = "btn gh"; s.dataset.u = "skip"; s.textContent = _("Şimdilik geç"); s.onclick = function () { F.named = true; shut(); flow(); }; d.querySelector(".prepb").appendChild(s); }
     };
-    d.addEventListener("cancel", function (e) { e.preventDefault(); });
-    d.addEventListener("close", function () { if (dlg === d) d.showModal(); }); /* Chrome ikinci Esc'te yine de kapatır */
-    d.querySelector("[data-u=new]").onclick = function () { wait(true); er.textContent = ""; A.board("_join").then(function (b) { if (stop()) return; wait(false); F.d.me.nick = b.nick; i.value = nick(b.nick); i.removeAttribute("aria-invalid"); }, fail); };
+    hold(d);
+    d.querySelector("[data-u=new]").onclick = function () { er.textContent = ""; var s = byName(), k = 0; while (s && s === i.value && k++ < 9) s = byName(); if (s) { i.value = s; i.removeAttribute("aria-invalid"); return; } wait(true); A.board("_join").then(function (b) { if (stop()) return; wait(false); F.d.me.nick = b.nick; i.value = nick(b.nick); i.removeAttribute("aria-invalid"); }, fail); };
     d.querySelector("form").onsubmit = function (e) {
       e.preventDefault(); if (bs[0].disabled) return; wait(true); er.textContent = "";
       A.board("_nick", i.value).then(function (b) { if (stop()) return; F.d.me.nick = b.nick; window.PROVA_PROFILE.boardSet(b); shut(); draw(); flow(); }, fail);

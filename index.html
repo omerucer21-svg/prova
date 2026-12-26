@@ -98,19 +98,14 @@ header.top{display:flex;align-items:center;gap:14px;padding:18px clamp(16px,2.6v
 nav.main{display:flex;gap:2px;background:var(--fill);border-radius:999px;padding:5px}
 nav.main a{color:var(--ink);text-decoration:none;padding:0 16px;min-height:40px;display:flex;align-items:center;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap}
 nav.main a.need{color:var(--mut)}
-/* çalışılan dil: üst menüde, denemeler ve Akademi bu dile göre açılır */
+/* öğrenilen dil: profil bandındaki düğmeden değiştirilir, denemeler ve Akademi bu dile göre açılır */
 .mnav{display:flex;align-items:center;gap:8px;margin-inline:auto;position:relative}
 .lpick{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:5px 14px 5px 5px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap}
 .lpick:hover{background:var(--fill2)}
 .lcode{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--char);color:var(--win);font-family:var(--fh);font-weight:700;font-size:16px;letter-spacing:.03em}
-.lpick .cv{width:16px;height:16px;color:var(--mut);transition:transform .15s}
-.lpick[aria-expanded=true] .cv{transform:rotate(180deg)}
+.lpick .cv{width:16px;height:16px;color:var(--mut)}
 .lpick.need{background:var(--hl);color:#141824}.lpick.need:hover{background:#ffd60a}.lpick.need .lcode{background:#141824;color:var(--hl)}.lpick.need .cv{color:#141824}
-.lmenu{position:absolute;top:calc(100% + 10px);inset-inline-start:0;z-index:60;width:min(400px,calc(100vw - 32px));background:var(--win);border-radius:26px;padding:10px;box-shadow:0 28px 70px -24px rgba(20,30,80,.42),0 0 0 1px var(--line)}
-.lmenu[hidden]{display:none}
-.lmh{padding:12px 12px 2px;font-family:var(--fh);font-size:24px;font-weight:700;line-height:1.1}
-.lmp{padding:4px 12px 12px;color:var(--mut);font-size:15px;line-height:1.4}
-.lmp.need{margin:6px 4px 10px;padding:10px 14px;border-radius:16px;background:var(--acct);color:var(--accd);font-weight:600}
+.lmlist{display:grid;gap:2px;margin:14px -8px 0}
 .lmi{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 14px 8px 8px;border:0;border-radius:18px;background:none;text-align:start;cursor:pointer;color:var(--ink)}
 .lmi:hover:not(:disabled){background:var(--fill)}
 .lmi .lcode{width:44px;height:44px;background:var(--fill2);color:var(--ink)}
@@ -124,7 +119,7 @@ nav.main a[aria-current=page]{background:var(--char);color:var(--win)}
 .tright{display:flex;gap:8px;align-items:center}
 @media(max-width:1320px){header.top #inst{display:none}}
 @media(max-width:1180px){.mnav{order:3;width:100%;justify-content:center}.tright{margin-inline-start:auto}}
-@media(max-width:760px){.mnav{justify-content:flex-start}nav.main{flex:1;overflow-x:auto;scrollbar-width:none}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:1 0 auto;justify-content:center;padding:0 12px;font-size:15px}.lpick{padding-inline-end:10px;gap:6px}.lpick .lnm{display:none}.lmenu{inset-inline-start:0}.tright{margin-inline-start:auto}.cta .lbl{display:none}.cta{padding:0 18px}#inst{display:none}}
+@media(max-width:760px){.mnav{justify-content:flex-start}nav.main{flex:1;overflow-x:auto;scrollbar-width:none}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:1 0 auto;justify-content:center;padding:0 12px;font-size:15px}.tright{margin-inline-start:auto}.cta .lbl{display:none}.cta{padding:0 18px}#inst{display:none}}
 
 /* açılış */
 .view{display:none}.view.on{display:block}
@@ -616,6 +611,7 @@ body.landing .mnav,body.landing nav.main,body.landing #inst,body.landing .tright
 .pchips{display:flex;gap:8px;flex-wrap:wrap}.pchips .pill{background:rgba(255,255,255,.16);color:#fff}
 .plogin{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}.plogin .btn{background:var(--hl);color:#141824;min-height:50px;font-size:17px}.plogin .btn:hover{background:#fff}.plogin span{color:rgba(255,255,255,.82);font-size:15px}
 .pname{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pname h1{min-width:0;overflow-wrap:anywhere}.pband .pedbtn{background:rgba(255,255,255,.16);color:#fff;width:46px;height:46px}.pband .pedbtn:hover{background:rgba(255,255,255,.28)}.pedbtn svg{width:20px;height:20px}.pband .pedbtn[aria-expanded=true]{background:var(--hl);color:#141824}
+.plang{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0}.plang span.pll{color:rgba(255,255,255,.86);font-size:16px}
 .psaved{margin:0;min-height:0;color:var(--hl);font-weight:600}.psaved:empty{display:none}
 .pedit{margin-top:14px;display:grid;gap:18px;padding:clamp(20px,3vw,32px)}.pedit h2{font-size:clamp(28px,3vw,36px);margin:0}.pavf{border:0;margin:0;padding:0;min-width:0}.pavf legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}.pfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.pedit .row{display:flex;gap:10px;flex-wrap:wrap}.plogin .btn.pout{background:rgba(255,255,255,.16);color:#fff;min-height:44px;font-size:15px}.plogin .btn.pout:hover{background:rgba(255,255,255,.26)}
 .pgauge{flex:0 1 250px;min-width:210px;display:grid;justify-items:center;gap:2px;text-align:center}.pgauge svg{display:block;width:100%;max-width:270px;height:auto}.pgauge p{margin:0;font-size:17px;color:rgba(255,255,255,.9)}.pgauge b{color:#fff}.pgauge .eb{color:var(--hl)}.pgauge .btn{background:var(--hl);color:#141824;margin-top:8px}
@@ -773,9 +769,7 @@ html[dir=rtl] .arr svg,html[dir=rtl] svg:has(path[d^="M9 5l7 7"],path[d^="M15 5l
 <header class="top">
   <a class="brand" href="#start" aria-label="Prova, ana sayfa">Prova<span class="ac">.</span></a>
   <div class="mnav">
-    <button class="lpick need" id="lpick" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lmenu"><span class="lcode" aria-hidden="true">?</span><span class="lnm">Dil seç</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <nav class="main" aria-label="Ana menü"><a href="#start" data-nav="exam">Denemeler</a><a href="#start" data-nav="kel">Akademi</a><a href="#profil">Profil</a></nav>
-    <div class="lmenu" id="lmenu" role="menu" aria-labelledby="lpick" hidden></div>
+    <nav class="main" aria-label="Ana menü"><a href="#start" data-nav="kel">Akademi</a><a href="#start" data-nav="exam">Denemeler</a><a href="#profil">Profil</a></nav>
   </div>
   <div class="tright">
     <button class="rnd" id="themebtn" type="button" data-act="theme" aria-label="Koyu temaya geç" title="Koyu temaya geç"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>

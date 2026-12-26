@@ -25,7 +25,7 @@ Instituto Cervantes ya da İtalyan üniversiteleriyle bağlantısı yoktur; soru
 - `hatirlat.js` — günlük hatırlatma (bildirim); sunucu tarafı `supabase/hatirlatma.sql` ve `supabase/functions/hatirlat`
 - `calisma.js` — kişisel çalışma planı ve ana sayfadaki "Bugünün dersleri" kutusu; ders sırası `app.js` `planSteps`
 - `foto.js` — telefondan ya da bilgisayardan yüklenen profil fotoğrafı; sunucu tarafı `supabase/foto.sql`
-- `arkadas.js` — girişten sonraki kullanıcı adı ekranı ve arkadaşlar; sunucu tarafı `supabase/arkadas.sql`
+- `arkadas.js` — girişten sonraki kayıt adımları (profil resmi, kullanıcı adı, öğrenilen dil) ve arkadaşlar; sunucu tarafı `supabase/arkadas.sql`
 - `bayram.js` — Ramazan ve Kurban Bayramı süsü; bayramdan bir hafta önce açılır, son gün kapanır. Tarih listesi dosyanın başında (2027–2040); yılbaşı ve paskalyayla çakışırsa öncelik bayramda, bu yüzden onlardan önce yüklenir
 - `yilbasi.js` — yılbaşı süsü; 15 Aralık – 7 Ocak arası kendiliğinden görünür, ders ve sınav ekranlarında kapalıdır
 - `paskalya.js` — paskalya süsü; her yıl paskalyadan iki hafta önce açılır, paskalya pazartesisinden sonra kapanır

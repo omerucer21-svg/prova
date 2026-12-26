@@ -4,7 +4,7 @@
 (function () {
   var DAY = 86400000, trendMod = null, flash = "", editing = false, focusOn = null;
   var P = function () { return window.PROVA; }, A = function () { return window.PROVA_ACC || { enabled: false, status: "off" }; };
-  if (window._add) window._add("en", {"İlk dersini bitirince kelime ilerlemen ve XP'n burada görünür.": "Finish your first lesson and your word progress and XP will show up here.", "%{p}": "{p}%", "{l} ilerlemesi: {v} seviyesinin yüzde {p} kadarı tamam": "{l} progress: {p} percent of level {v} done", "{v} seviyesi": "Level {v}", "İlerleme": "Progress", "{n} / {a} kelime": "{n} / {a} words", "{n} / {a} ders": "{n} / {a} lessons", "{n} / {a} konu": "{n} / {a} topics"});
+  if (window._add) window._add("en", {"Öğrendiğin dil": "You're learning", "Öğrendiğin dil: {l}. Değiştir": "You're learning {l}. Change", "İlk dersini bitirince kelime ilerlemen ve XP'n burada görünür.": "Finish your first lesson and your word progress and XP will show up here.", "%{p}": "{p}%", "{l} ilerlemesi: {v} seviyesinin yüzde {p} kadarı tamam": "{l} progress: {p} percent of level {v} done", "{v} seviyesi": "Level {v}", "İlerleme": "Progress", "{n} / {a} kelime": "{n} / {a} words", "{n} / {a} ders": "{n} / {a} lessons", "{n} / {a} konu": "{n} / {a} topics"});
   function esc(s) { return P().esc(s); }
   function dayKey(ts) { var d = new Date(ts); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
   /* Seri: deneme çözülen ya da kelime çalışılan günler */
@@ -203,6 +203,14 @@
       + '<div class="row"><button class="btn" type="submit">' + _("Kaydet") + '</button><button class="btn gh" type="button" data-pact="canceledit">' + _("Vazgeç") + '</button></div></form>' + (window.PROVA_PUSH ? window.PROVA_PUSH.box() : "") + '</div>';
   }
 
+  /* Öğrenilen dil: girişte seçilir, buradan değiştirilir (app.js lmenuOpen) */
+  function langRow() {
+    var k = P().studyLang(), L = k && P().LANGS[k];
+    return '<p class="plang"><span class="pll">' + _("Öğrendiğin dil") + '</span><button class="lpick' + (k ? '' : ' need') + '" id="lpick" type="button" data-act="lpickopen" aria-haspopup="dialog" aria-label="' + esc(k ? _("Öğrendiğin dil: {l}. Değiştir", { l: L.name }) : _("Dil seç")) + '"><span class="lcode" aria-hidden="true">' + (k ? k.toUpperCase() : "?") + '</span><span class="lnm">' + (k ? esc(L.name) : _("Dil seç")) + '</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>';
+  }
+  /* Girişten sonraki resim adımı (arkadas.js): aynı ızgara, hiçbiri seçili gelmez */
+  function avAsk() { var p = P().getState().profile || {}, m = (A().user && A().user.user_metadata) || {}; return avatarField({}, p.name || m.full_name || m.name || (A().user && A().user.email) || "").replace(/aria-pressed="true"/g, 'aria-pressed="false"').replace('name="avatar" value=""', 'name="avatar" value="?"'); }
+
   function render() {
     var host = document.getElementById("profilv"); if (!host) return;
     if (window.PROVA_PUSH) window.PROVA_PUSH.check();
@@ -218,6 +226,7 @@
       + '<p class="eb">' + (acc.status === "in" ? _("Hesabına kayıtlı") : _("Bu cihazda")) + '</p>'
       + '<div class="pname"><h1>' + esc(name || _("Profilin")) + '</h1><button type="button" class="rnd pedbtn" data-pact="edit" aria-expanded="' + editing + '" aria-controls="pform" aria-label="' + esc(_("Profili düzenle")) + '" title="' + esc(_("Profili düzenle")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'
       + '<p class="sub">' + (acc.status === "in" ? esc(acc.user.email || "") : _("Giriş yapmadın · ilerlemen sadece bu cihazda")) + '</p>'
+      + langRow()
       + '<p class="pchips">' + (tg ? '<span class="pill">' + _("Hedef: {e}", { e: (L[tg.lang] ? L[tg.lang].name : tg.lang) + " " + tg.level + (L[tg.lang] && L[tg.lang].levels[tg.level] ? " · " + L[tg.lang].levels[tg.level] : "") }) + '</span>' : '<span class="pill">' + _("Hedef seçilmedi") + '</span>') + '' + (window.PROVA_PLAN ? window.PROVA_PLAN.chip() : '') + '</p>'
       + (acc.enabled && acc.status === "out" && (acc.providers || []).length ? '<p class="plogin"><button class="btn" type="button" data-pact="signin">' + _("Google ile giriş yap") + '</button><span>' + _("Ücretsiz · ilerlemen telefonda ve bilgisayarda aynı yerden devam eder") + '</span></p>' : '')
       + (acc.status === "in" ? '<p class="plogin"><button class="btn pout" type="button" data-pact="signout">' + _("Çıkış yap") + '</button></p>' : '')
@@ -368,7 +377,7 @@
   }
 
   if (window._add) window._add("en", {"Hesabını sil": "Delete your account", "Hesabımı sil": "Delete my account", "Hesabın, ilerlemen, puanların ve sertifikaların kalıcı olarak silinir. Geri alınamaz.": "Your account, progress, scores and certificates are permanently deleted. This can't be undone.", "Emin misin? Her şey kalıcı olarak silinir": "Are you sure? Everything will be permanently deleted", "Hesap silinemedi, tekrar dene.": "The account couldn't be deleted. Try again."});
-  window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy, nick: nick, gauge: gauge, face: face, boardDraw: boardDraw, boardSet: boardSet, photoSet: photoSet, boardReload: function () { boardLoad(""); } };
+  window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy, nick: nick, gauge: gauge, face: face, boardDraw: boardDraw, boardSet: boardSet, photoSet: photoSet, avAsk: avAsk, hasGoogle: function () { return !!googlePhoto(A()); }, boardReload: function () { boardLoad(""); } };
 
   if (window._add) window._add("en", {
     "Pazartesi sıfırlanır": "Resets on Monday", "Haftalık XP listesi": "Weekly XP list", "Liste şu an açılamadı.": "The list couldn't be loaded.", "Liste yükleniyor…": "Loading the list…", "{n} üye · profilini görmek için birine dokun": "{n} members · tap anyone to see their profile", "Sen": "You",
