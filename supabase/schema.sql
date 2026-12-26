@@ -183,6 +183,13 @@ returns integer language sql stable set search_path = '' as $$
         where wk + i <= (now() at time zone 'Europe/Istanbul')::date + 1) k;
 $$;
 
+-- Sitenin hazır karakterlerinden biri seçiliyse o; Google fotoğrafı seçiliyse boş döner, dışarı verilmez
+create or replace function public.prova_av(d jsonb)
+returns text language sql immutable set search_path = '' as $$
+  select case when d #>> '{profile,avatar}' ~ '^a[1-5]$' then d #>> '{profile,avatar}' end;
+$$;
+revoke all on function public.prova_av(jsonb) from public, anon, authenticated;
+
 -- Kişiyi listeye ekler ve boş bir takma ad verir; zaten listedeyse dokunmaz
 create or replace function public.prova_board_add(u uuid)
 returns void language plpgsql security definer set search_path = '' as $$
@@ -207,18 +214,19 @@ begin
   if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
   perform public.prova_board_add(me);
   with m as (
-    select b.*, public.prova_week_xp(s.data, wk) as xp, public.prova_week_xp(s.data, wk - 7) as prev
+    select b.*, public.prova_week_xp(s.data, wk) as xp, public.prova_week_xp(s.data, wk - 7) as prev, public.prova_av(s.data) as av
     from public.board_members b left join public.user_state s on s.user_id = b.user_id
   ), r as (
-    select m.*, rank() over (order by m.xp desc) as rk, row_number() over (order by m.xp desc, m.joined_at) as pos from m where m.xp > 0
+    select m.*, case when m.xp > 0 then rank() over (order by m.xp desc) end as rk, row_number() over (order by m.xp desc, m.joined_at) as pos from m
   )
   select jsonb_build_object(
     'joined', exists (select 1 from m where m.user_id = me),
     'nick', (select coalesce(to_jsonb(m.nick), jsonb_build_array(m.a, m.b, m.n)) from m where m.user_id = me),
     'xp', (select m.xp from m where m.user_id = me),
     'rank', (select r.rk from r where r.user_id = me),
-    'count', (select count(*) from r),
-    'top', coalesce((select jsonb_agg(jsonb_build_object('r', r.rk, 'nick', coalesce(to_jsonb(r.nick), jsonb_build_array(r.a, r.b, r.n)), 'xp', r.xp, 'me', r.user_id = me, 'h', r.h) order by r.pos) from r where r.pos <= 10), '[]'::jsonb),
+    'count', (select count(*) from r where r.xp > 0),
+    'all', (select count(*) from r),
+    'top', coalesce((select jsonb_agg(jsonb_build_object('r', r.rk, 'nick', coalesce(to_jsonb(r.nick), jsonb_build_array(r.a, r.b, r.n)), 'xp', r.xp, 'me', r.user_id = me, 'h', r.h, 'av', r.av) order by r.pos) from r where r.pos <= 1000), '[]'::jsonb),
     'champ', (select jsonb_build_object('nick', coalesce(to_jsonb(m.nick), jsonb_build_array(m.a, m.b, m.n)), 'xp', m.prev, 'me', m.user_id = me) from m
               where m.prev > 0 and (m.joined_at at time zone 'Europe/Istanbul')::date < wk order by m.prev desc, m.joined_at limit 1)
   ) into res;

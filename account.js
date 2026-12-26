@@ -297,7 +297,7 @@
     if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
     return sb.rpc("prova_board" + (act || ""), act === "_nick" ? { nm: nm } : undefined).then(function (r) { if (r.error) throw r.error; return r.data; });
   };
-  /* Arkadaşlar (arkadas.js, supabase/arkadas.sql): f "s" (liste) | "_act" | "_find" | "_invite" */
+  /* Arkadaşlar (arkadas.js, supabase/arkadas.sql): f "s" (liste) | "_act" | "_find" | "_invite" | "_profile" */
   ACC.friend = function (f, args) {
     if (!sb || !ACC.user || !sb.rpc) return Promise.reject(new Error("signed out"));
     return sb.rpc("prova_friend" + f, args).then(function (r) { if (r.error) throw r.error; return r.data; });

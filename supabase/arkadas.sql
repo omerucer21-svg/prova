@@ -1,5 +1,5 @@
 -- Prova · arkadaşlar (arkadas.js). schema.sql ve hatirlatma.sql'den sonra çalıştırılır; tekrar çalıştırmak güvenlidir.
--- Arkadaş sadece kullanıcı adını, gün serisini, haftalık XP'yi ve çalışılan dil/seviye/yüzdeyi görür. Tablolara doğrudan erişim yoktur, hesap kimliği dışarı verilmez.
+-- Üyeler birbirinin kullanıcı adını, karakterini, dil/seviye/yüzdesini, serisini ve başarılarını görür; bugün çalışıp çalışmadığını sadece arkadaş görür. Tablolara doğrudan erişim yoktur, hesap kimliği dışarı verilmez.
 create table if not exists public.friendships (
   a uuid not null references auth.users (id) on delete cascade,
   b uuid not null references auth.users (id) on delete cascade,
@@ -165,3 +165,35 @@ $$;
 revoke all on function public.prova_days(uuid), public.prova_run(date[]), public.prova_rel(uuid, uuid), public.prova_friend_link(uuid, uuid, boolean) from public, anon, authenticated;
 revoke all on function public.prova_friends(), public.prova_friend_act(text, uuid), public.prova_friend_find(text), public.prova_friend_invite(uuid, boolean) from public, anon;
 grant execute on function public.prova_friends(), public.prova_friend_act(text, uuid), public.prova_friend_find(text), public.prova_friend_invite(uuid, boolean) to authenticated;
+
+-- Listeden, aramadan ya da arkadaşlardan açılan profil: üst bant ve başarılar. Gerçek ad, e-posta, Google fotoğrafı ve sınav tarihi verilmez; engel varsa açılmaz.
+create or replace function public.prova_friend_profile(p_h uuid)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare
+  me uuid := auth.uid(); m public.board_members; d jsonb; k jsonb; w integer;
+  wk date := date_trunc('week', now() at time zone 'Europe/Istanbul')::date;
+begin
+  if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  select x.* into m from public.board_members x where x.h = p_h;
+  if m.user_id is null or exists (select 1 from public.friend_blocks b where (b.user_id = me and b.blocked = m.user_id) or (b.user_id = m.user_id and b.blocked = me)) then
+    raise exception 'friend_none';
+  end if;
+  select s.data into d from public.user_state s where s.user_id = m.user_id;
+  k := case when jsonb_typeof(d #> '{kel,decks}') = 'object' then d #> '{kel,decks}' else '{}'::jsonb end;
+  w := public.prova_week_xp(d, wk);
+  return jsonb_build_object('h', m.h, 'nick', coalesce(to_jsonb(m.nick), jsonb_build_array(m.a, m.b, m.n)), 'av', public.prova_av(d),
+    'prog', public.prova_prog(d), 'lang', case when d #>> '{study,lang}' ~ '^[a-z]{2}$' then d #>> '{study,lang}' end, 'xp', w, 'run', public.prova_run(public.prova_days(m.user_id)),
+    'rank', case when w > 0 then 1 + (select count(*) from public.board_members b join public.user_state s on s.user_id = b.user_id where public.prova_week_xp(s.data, wk) > w) end,
+    'total', case when jsonb_typeof(d #> '{xp,total}') = 'number' then least(greatest((d #>> '{xp,total}')::numeric, 0), 99999999)::integer else 0 end,
+    -- biten dersler: eski kelime dersleri (kel.decks.*.les) ve dört beceri dersleri (ders.t.*.done)
+    'les', (select count(*) from jsonb_each(k) x cross join lateral jsonb_each(case when jsonb_typeof(x.value->'les') = 'object' then x.value->'les' else '{}'::jsonb end) l
+        cross join lateral jsonb_array_elements(case when jsonb_typeof(l.value) = 'array' then l.value else '[]'::jsonb end))
+      + (select count(*) from jsonb_each(case when jsonb_typeof(d #> '{ders,t}') = 'object' then d #> '{ders,t}' else '{}'::jsonb end) t
+        cross join lateral jsonb_each(case when jsonb_typeof(t.value->'done') = 'object' then t.value->'done' else '{}'::jsonb end)),
+    'top', (select count(*) from jsonb_each(k) x cross join lateral jsonb_each(case when jsonb_typeof(x.value->'tst') = 'object' then x.value->'tst' else '{}'::jsonb end) t where t.value->>'pass' = 'true'),
+    'cert', coalesce((select jsonb_agg(jsonb_build_object('l', split_part(x.key, '-', 1), 'v', upper(split_part(x.key, '-', 2))) order by x.key) from jsonb_each(k) x
+      where x.key ~ '^[a-z]{2}-[abc][12]$' and x.value #>> '{cert,no}' is not null), '[]'::jsonb));
+end
+$$;
+revoke all on function public.prova_friend_profile(uuid) from public, anon;
+grant execute on function public.prova_friend_profile(uuid) to authenticated;

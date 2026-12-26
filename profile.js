@@ -120,20 +120,27 @@
     return h + '</section>';
   }
 
-  /* Haftalık XP listesi: giriş yapan herkes otomatik girer; takma ad hazır listeden gelir ya da kişi kendi yazar, kimsenin profili açılmaz */
+  /* Haftalık XP listesi: giriş yapan herkes otomatik girer; bütün üyeler listelenir, kutu kendi içinde kayar. Satıra basınca kişinin profil penceresi açılır (arkadas.js) */
   var NA = [["Mavi", "Blue"], ["Sarı", "Yellow"], ["Yeşil", "Green"], ["Turuncu", "Orange"], ["Mor", "Purple"], ["Gümüş", "Silver"], ["Altın", "Golden"], ["Hızlı", "Swift"], ["Sakin", "Calm"], ["Cesur", "Brave"], ["Neşeli", "Cheerful"], ["Meraklı", "Curious"], ["Çalışkan", "Diligent"], ["Akıllı", "Clever"], ["Sabırlı", "Patient"], ["Parlak", "Bright"], ["Güçlü", "Strong"], ["Uykusuz", "Sleepless"], ["Gezgin", "Wandering"], ["Kararlı", "Steady"]];
   var NB = [["Baykuş", "Owl"], ["Tilki", "Fox"], ["Yunus", "Dolphin"], ["Kartal", "Eagle"], ["Panda", "Panda"], ["Kaplan", "Tiger"], ["Serçe", "Sparrow"], ["Penguen", "Penguin"], ["Kirpi", "Hedgehog"], ["Sincap", "Squirrel"], ["Leylek", "Stork"], ["Balina", "Whale"], ["Kurt", "Wolf"], ["Geyik", "Deer"], ["Tavşan", "Rabbit"], ["Vaşak", "Lynx"], ["Martı", "Seagull"], ["Şahin", "Falcon"], ["Aslan", "Lion"], ["Kedi", "Cat"]];
   var BD = { uid: null, data: null, err: false, busy: false, at: 0, sync: null, edit: false, msg: "" };
   function nick(x) { if (typeof x === "string") return x; var i = window.PROVA_UI === "tr" ? 0 : 1; return x ? (NA[x[0]] || NA[0])[i] + " " + (NB[x[1]] || NB[0])[i] + " " + x[2] : ""; }
+  function face(n, av) { return '<span class="pbav" aria-hidden="true">' + (AVATARS.indexOf(av) >= 0 ? avatarImg("img/av/" + av + ".jpg") : esc(n.trim().charAt(0).toUpperCase())) + '</span>'; }
+  var IGO = '<svg class="pbgo" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function boardInner() {
     var d = BD.data, h = '<div><p class="eb">' + _("Pazartesi sıfırlanır") + '</p><h2 id="pbh" style="font-size:clamp(32px,3.6vw,44px)">' + _("Haftalık XP listesi") + '</h2></div>';
     if (!d) return h + '<p class="mut" role="status">' + (BD.err ? _("Liste şu an açılamadı.") + ' <button class="btn gh" type="button" data-pact="board" data-b="">' + _("Tekrar dene") + '</button>' : _("Liste yükleniyor…")) + '</p>';
-    var row = function (r, n, xp, me, h, nk) { return '<li' + (me ? ' class="me"' : '') + '><b class="pbr">' + r + '</b><span><span class="notranslate" translate="no">' + esc(n) + '</span>' + (me ? ' <em>' + _("Sen") + '</em>' : '') + '</span><b>' + num(xp) + ' XP</b>' + (me || !h || !window.PROVA_FR ? '' : window.PROVA_FR.btn(h, nk)) + '</li>'; };
+    /* Kendi satırın kutunun kenarına yapışır, liste kayarken de görünür */
+    var row = function (x) {
+      var n = nick(x.nick), s = '<b class="pbr' + (x.r && x.r < 4 ? ' m' + x.r : '') + '">' + (x.r || "–") + '</b>' + face(n, x.av) + '<span><span class="notranslate" translate="no">' + esc(n) + '</span>' + (x.me ? ' <em>' + _("Sen") + '</em>' : '') + '</span><b>' + num(x.xp) + ' XP</b>';
+      return x.me || !x.h || !window.PROVA_FR ? '<li' + (x.me ? ' class="me"' : '') + '><div class="pbo">' + s + '</div></li>' : '<li><button class="pbo" type="button" data-fr="prof" data-h="' + x.h + '" aria-haspopup="dialog">' + s + IGO + '</button></li>';
+    };
     if (d.champ) h += '<p class="pbc">' + IB + '<span>' + _("Geçen haftanın şampiyonu") + '</span><b>' + esc(nick(d.champ.nick)) + (d.champ.me ? ' (' + _("Sen") + ')' : '') + ' · ' + num(d.champ.xp) + ' XP</b></p>';
-    h += d.top.length ? '<ol class="pbl">' + d.top.map(function (x) { return row(x.r, nick(x.nick), x.xp, x.me, x.h, x.nick); }).join("")
-      + (d.rank && !d.top.some(function (x) { return x.me; }) ? row(d.rank, nick(d.nick), d.xp, true) : '') + '</ol>' : '<p class="lead">' + _("Bu hafta listede henüz kimse yok.") + '</p>';
+    if (d.all) h += '<p class="mut">' + _("{n} üye · profilini görmek için birine dokun", { n: num(d.all) }) + '</p>';
+    h += d.top.length ? '<div class="pbs" id="pbs" tabindex="0" role="region" aria-labelledby="pbh"><ol class="pbl">' + d.top.map(row).join("")
+      + (d.top.some(function (x) { return x.me; }) ? '' : row({ r: d.rank, nick: d.nick, xp: d.xp, me: true })) + '</ol></div>' : '<p class="lead">' + _("Bu hafta listede henüz kimse yok.") + '</p>';
     h += (d.rank ? '' : '<p>' + _("Listedesin. Bu hafta ilk XP'ni kazanınca sıran görünür.") + '</p>')
-      + '<p class="mut">' + _("Kullanıcı adın: {n}. Başkaları sadece bu adı ve haftalık XP'ni görür.", { n: '<b class="notranslate" translate="no">' + esc(nick(d.nick)) + '</b>' }) + '</p>';
+      + '<p class="mut">' + _("Kullanıcı adın: {n}. Diğer üyeler bu adı, seçtiğin karakteri, dilini, seviyeni ve başarılarını görür; gerçek adını, e-postanı ve fotoğrafını görmez.", { n: '<b class="notranslate" translate="no">' + esc(nick(d.nick)) + '</b>' }) + '</p>';
     if (BD.edit) {
       var el = document.getElementById("pbnick"), v = el ? el.value : typeof d.nick === "string" ? d.nick : "";
       h += '<form id="pbform" class="pbf"><label class="phl">' + _("Yeni kullanıcı adın") + '<input id="pbnick" name="nick" required minlength="3" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="pbhint' + (BD.msg ? ' pbmsg' : '') + '"' + (BD.msg ? ' aria-invalid="true"' : '') + ' value="' + esc(v) + '"></label>'
@@ -143,7 +150,13 @@
     if (BD.err) h += '<p class="alert no" role="alert">' + _("İşlem yapılamadı, tekrar dene.") + '</p>';
     return h + '<p class="mut" style="font-size:14px">' + _("Günde en fazla {n} XP sayılır.", { n: num(2000) }) + '</p>';
   }
-  function boardDraw() { var el = document.getElementById("pboard"); if (el) el.innerHTML = boardInner(); }
+  /* Yeniden çizimde listenin kaydığı yer ve odaktaki satır korunur */
+  function keepScroll(fn) {
+    var a = document.getElementById("pbs"), y = a ? a.scrollTop : 0, f = a && a.contains(document.activeElement) ? document.activeElement.dataset.h || "" : null;
+    fn(); if (!a) return; var b = document.getElementById("pbs"); if (!b) return; b.scrollTop = y;
+    if (f != null) { var x = f ? b.querySelector('[data-h="' + f + '"]') : b; if (x) x.focus({ preventScroll: true }); }
+  }
+  function boardDraw() { var el = document.getElementById("pboard"); if (el) keepScroll(function () { el.innerHTML = boardInner(); }); }
   function boardLoad(act, nm) {
     var acc = A(), uid = acc.user && acc.user.id; if (!uid || BD.busy) return;
     BD.busy = true; BD.err = false;
@@ -264,7 +277,7 @@
         return '<tr><td data-l="' + _("Tarih") + '">' + esc(fmtDate(x.ts)) + '</td><td data-l="' + _("Deneme") + '">' + esc(((L[x.lang] || {}).name || "") + " " + (x.level || "") + (s ? " · " + s.title : "")) + '</td><td data-l="' + _("Bölüm") + '">' + esc(mod) + '</td><td data-l="' + _("Mod") + '">' + (x.mode === "practice" ? _("Pratik") : _("Sınav")) + '</td><td data-l="' + _("Puan") + '"><b>' + esc(sc) + '</b></td></tr>';
       }).join("") + '</tbody></table></div></section>';
     h += accountAlert() + '<p class="mut" style="font-size:15px"><a href="#gizlilik">' + _("Gizlilik: hangi verileri saklıyoruz?") + '</a>' + (acc.status === "in" ? ' · <a href="#gizlilik">' + _("Hesabını sil") + '</a>' : '') + '</p></div></div></div>';
-    host.innerHTML = h;
+    keepScroll(function () { host.innerHTML = h; });
   }
 
   function afterRender() {
@@ -325,8 +338,8 @@
       + sec(_("Bu cihazda"), [_("İlerlemen hızlı açılsın ve internetsiz de çalışsın diye bir kopyası bu cihazın tarayıcısında da tutulur.")])
       + sec(_("Hesabında"), [_("Saklananlar: e-posta adresin ve Google ile girdiysen Google hesabındaki adın; profil ayarların (hedef sınav, sınav tarihi, çalışma planın, site dili); denemelerdeki cevapların, yazdığın metinler, puanların ve geçmişin."), _("Neden: Telefonda ve bilgisayarda aynı yerden devam edebilmen ve ilerlemeni profilinde görebilmen için. Hesabındaki bu verileri satmıyoruz, reklam için kullanmıyoruz, başkasıyla paylaşmıyoruz.")])
       + sec(_("Nerede"), [_("Veriler Supabase'in Frankfurt (Almanya) sunucularında tutulur. Her kullanıcı sadece kendi verisine erişebilir; bu, veritabanı kurallarıyla sağlanır.")])
-      + sec(_("Haftalık XP listesi"), [_("Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar kullanıcı adını, sıranı ve haftalık XP'ni görür; gerçek adın, e-postan, resmin ve profilin görünmez. Kullanıcı adını girişte sen seçersin, profilinden değiştirebilirsin.")])
-      + sec(_("Arkadaşlar"), [_("Diğer kullanıcılar seni kullanıcı adınla arayıp ya da listeden seçip arkadaşlık isteği gönderebilir; davet linkini verdiğin kişi de seni ekleyebilir. Arkadaşların sadece kullanıcı adını, gün serini, bugün çalışıp çalışmadığını, haftalık XP'ni, çalıştığın dili, seviyeni ve ilerleme yüzdeni görür. İstekler, arkadaşlıklar ve engellediklerin hesabında saklanır; istediğin an arkadaşlıktan çıkarabilir ya da engelleyebilirsin.")])
+      + sec(_("Haftalık XP listesi"), [_("Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar listede kullanıcı adını, seçtiğin karakteri, sıranı ve haftalık XP'ni görür; adına basınca çalıştığın dili, seviyeni, ilerleme yüzdeni, gün serini, toplam XP'ni, bitirdiğin ders ve test sayısını ve aldığın sertifikaların dilini ve seviyesini de görür. Gerçek adın, e-postan, fotoğrafın ve sınav tarihin görünmez. Kullanıcı adını girişte sen seçersin, profilinden değiştirebilirsin.")])
+      + sec(_("Arkadaşlar"), [_("Diğer kullanıcılar seni kullanıcı adınla arayıp ya da listeden seçip arkadaşlık isteği gönderebilir; davet linkini verdiğin kişi de seni ekleyebilir. Arkadaşların diğer üyelerden farklı olarak bugün çalışıp çalışmadığını ve birlikte serinizi de görür. İstekler, arkadaşlıklar ve engellediklerin hesabında saklanır; istediğin an arkadaşlıktan çıkarabilir ya da engelleyebilirsin.")])
       + sec(_("Hatırlatma"), [_("Bildirime izin verirsen ders bitince günlük hatırlatma açılır. Tarayıcının verdiği bildirim adresi, seçtiğin saat, saat dilimin, dilin ve siteyi son açtığın zaman hesabında saklanır; bunlar ve çalışma kayıtların (çalıştığın günler, zayıf kelime sayın) hatırlatmayı göndermek ve metnini seçmek için kullanılır. Kapatınca ya da hesabını silince silinir.")])
       + sec(_("Senin hakların"), [_("Verilerinin bir kopyasını almak ya da hesabını sildirmek için info@provaday.com adresine yaz. Hesabın silinince hesaptaki bütün verilerin kalıcı olarak silinir.")])
       + (A().status === "in" ? '<section class="sec" id="hesapsil"><h2>' + _("Hesabını sil") + '</h2><p class="lead">' + _("Hesabın, ilerlemen, puanların ve sertifikaların kalıcı olarak silinir. Geri alınamaz.") + '</p><p style="margin-top:14px"><button class="btn gh" type="button" data-pact="delacc">' + _("Hesabımı sil") + '</button></p><p class="mut" id="delmsg" role="alert"></p></section>' : "")
@@ -338,17 +351,17 @@
   }
 
   if (window._add) window._add("en", {"Hesabını sil": "Delete your account", "Hesabımı sil": "Delete my account", "Hesabın, ilerlemen, puanların ve sertifikaların kalıcı olarak silinir. Geri alınamaz.": "Your account, progress, scores and certificates are permanently deleted. This can't be undone.", "Emin misin? Her şey kalıcı olarak silinir": "Are you sure? Everything will be permanently deleted", "Hesap silinemedi, tekrar dene.": "The account couldn't be deleted. Try again."});
-  window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy, nick: nick, gauge: gauge, boardDraw: boardDraw, boardSet: boardSet };
+  window.PROVA_PROFILE = { render: render, renderPrivacy: renderPrivacy, nick: nick, gauge: gauge, face: face, boardDraw: boardDraw, boardSet: boardSet };
 
   if (window._add) window._add("en", {
-    "Pazartesi sıfırlanır": "Resets on Monday", "Haftalık XP listesi": "Weekly XP list", "Liste şu an açılamadı.": "The list couldn't be loaded.", "Liste yükleniyor…": "Loading the list…", "Sen": "You",
+    "Pazartesi sıfırlanır": "Resets on Monday", "Haftalık XP listesi": "Weekly XP list", "Liste şu an açılamadı.": "The list couldn't be loaded.", "Liste yükleniyor…": "Loading the list…", "{n} üye · profilini görmek için birine dokun": "{n} members · tap anyone to see their profile", "Sen": "You",
     "Geçen haftanın şampiyonu": "Last week's champion", "Bu hafta listede henüz kimse yok.": "No one is on this week's list yet.", "Listedesin. Bu hafta ilk XP'ni kazanınca sıran görünür.": "You're in. Your rank appears once you earn your first XP this week.",
-    "Kullanıcı adın: {n}. Başkaları sadece bu adı ve haftalık XP'ni görür.": "Your username: {n}. Others see only this name and your weekly XP.", "Rastgele ad ver": "Get a random name",
+    "Kullanıcı adın: {n}. Diğer üyeler bu adı, seçtiğin karakteri, dilini, seviyeni ve başarılarını görür; gerçek adını, e-postanı ve fotoğrafını görmez.": "Your username: {n}. Other members see this name, the character you picked, your language, level and achievements; not your real name, email or photo.", "Rastgele ad ver": "Get a random name",
     "Kullanıcı adımı değiştir": "Change my username", "Yeni kullanıcı adın": "Your new username", "3-20 karakter: harf, rakam, boşluk, nokta, tire. Bu adı herkes görür; gerçek adını yazmak zorunda değilsin.": "3-20 characters: letters, numbers, spaces, dots, hyphens. Everyone sees this name; you don't have to use your real one.",
     "Bu ad kullanılıyor, başka bir ad yaz.": "That nickname is taken. Try another one.", "Bu ad kullanılamaz, başka bir ad yaz.": "That name isn't allowed. Try another one.", "Ad 3-20 karakter olmalı; sadece harf, rakam, boşluk, nokta ve tire kullan.": "Use 3-20 characters: only letters, numbers, spaces, dots and hyphens.",
     "İşlem yapılamadı, tekrar dene.": "That didn't work. Try again.", "Günde en fazla {n} XP sayılır.": "Up to {n} XP counts per day.",
-    "Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar kullanıcı adını, sıranı ve haftalık XP'ni görür; gerçek adın, e-postan, resmin ve profilin görünmez. Kullanıcı adını girişte sen seçersin, profilinden değiştirebilirsin.": "Everyone who signs in is added to this list automatically. Other users see your username, your rank and your weekly XP; your real name, email, picture and profile stay hidden. You choose the username when you sign in and can change it in your profile.",
-    "Arkadaşlar": "Friends", "Diğer kullanıcılar seni kullanıcı adınla arayıp ya da listeden seçip arkadaşlık isteği gönderebilir; davet linkini verdiğin kişi de seni ekleyebilir. Arkadaşların sadece kullanıcı adını, gün serini, bugün çalışıp çalışmadığını, haftalık XP'ni, çalıştığın dili, seviyeni ve ilerleme yüzdeni görür. İstekler, arkadaşlıklar ve engellediklerin hesabında saklanır; istediğin an arkadaşlıktan çıkarabilir ya da engelleyebilirsin.": "Other users can search for your username or pick you from the list and send a friend request; anyone you give your invite link to can also add you. Your friends see only your username, your streak, whether you studied today, your weekly XP, the language you study, your level and your progress. Requests, friendships and blocks are stored in your account; you can remove or block someone at any time.",
+    "Giriş yapan herkes bu listeye otomatik girer. Diğer kullanıcılar listede kullanıcı adını, seçtiğin karakteri, sıranı ve haftalık XP'ni görür; adına basınca çalıştığın dili, seviyeni, ilerleme yüzdeni, gün serini, toplam XP'ni, bitirdiğin ders ve test sayısını ve aldığın sertifikaların dilini ve seviyesini de görür. Gerçek adın, e-postan, fotoğrafın ve sınav tarihin görünmez. Kullanıcı adını girişte sen seçersin, profilinden değiştirebilirsin.": "Everyone who signs in is added to this list automatically. On the list, other users see your username, the character you picked, your rank and your weekly XP; when they tap your name they also see the language you study, your level, your progress, your streak, your total XP, how many lessons and tests you have finished, and the language and level of your certificates. Your real name, email, photo and exam date stay hidden. You choose the username when you sign in and can change it in your profile.",
+    "Arkadaşlar": "Friends", "Diğer kullanıcılar seni kullanıcı adınla arayıp ya da listeden seçip arkadaşlık isteği gönderebilir; davet linkini verdiğin kişi de seni ekleyebilir. Arkadaşların diğer üyelerden farklı olarak bugün çalışıp çalışmadığını ve birlikte serinizi de görür. İstekler, arkadaşlıklar ve engellediklerin hesabında saklanır; istediğin an arkadaşlıktan çıkarabilir ya da engelleyebilirsin.": "Other users can search for your username or pick you from the list and send a friend request; anyone you give your invite link to can also add you. Unlike other members, your friends also see whether you studied today and your shared streak. Requests, friendships and blocks are stored in your account; you can remove or block someone at any time.",
     "Hesap": "Account", "Hesap açma çok yakında: giriş yapınca ilerlemen hesabına kaydedilecek ve telefonda, bilgisayarda aynı yerden devam edeceksin.": "Accounts are coming very soon: once you sign in, your progress will be saved to your account so you can continue on your phone or computer.", "Şimdilik ilerlemen bu cihazda saklanıyor.": "For now your progress is stored on this device.", "Hesaplar şu an kapalı. İlerlemen bu cihazda saklanıyor.": "Accounts are off right now. Your progress is stored on this device.",
     "Hesabına bağlanılıyor…": "Connecting to your account…", "Hesap servisine şu an ulaşılamıyor. İlerlemen bu cihazda saklanmaya devam ediyor.": "The account service can't be reached right now. Your progress is still stored on this device.",
     "Tekrar dene": "Try again", "Giriş yapıldı:": "Signed in:", "Son eşitleme başarısız oldu, bağlantı gelince tekrar denenecek.": "The last sync failed; it will retry when you're back online.",
