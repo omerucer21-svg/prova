@@ -44,6 +44,14 @@ function item(i, p, s, l) {
   return `<li>${by}${i.pre || i.text ? `<p class="txt" lang="${l}">${nl(i.pre || i.text)}</p>` : ""}${i.q && !(i.who) ? `<p class="q" lang="${l}">${nl(i.q)}</p>` : ""}${i.o ? `<ul class="o" lang="${l}">${Object.entries(i.o).map(([k, v]) => `<li><b>${k})</b> ${nl(v)}</li>`).join("")}</ul>` : ""}
 <details><summary>Cevabı göster</summary><p><b lang="${l}">${e(ans)}</b></p><p>${e(i.why)}</p></details></li>`;
 }
+/* Yapılandırılmış veri: sayfada görünen bilgilerin aynısı (Google için) */
+function ld(c, url) {
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [
+    { "@type": "LearningResource", name: c.h1, url, inLanguage: "tr", learningResourceType: "Deneme sınavı", isAccessibleForFree: true, teaches: c.nm, provider: { "@type": "Organization", name: "Prova", url: SITE } },
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Prova", item: SITE }, { "@type": "ListItem", position: 2, name: c.h1, item: url }] },
+    { "@type": "FAQPage", mainEntity: c.faq.map(f => ({ "@type": "Question", name: f[0], acceptedAnswer: { "@type": "Answer", text: f[1] } })) }
+  ] }).replace(/</g, "\\u003c");
+}
 function page(c) {
   const s = PROVA_SETS.find(x => x.id === c.set), p = s.lesen.parts.find(x => x.n === c.part), url = SITE + c.slug + "/";
   let it = p.items; if (c.items) it = it.filter(i => i.n >= c.items[0] && i.n <= c.items[1]); if (c.take) it = it.slice(0, c.take);
@@ -63,6 +71,7 @@ function page(c) {
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
 <link rel="stylesheet" href="../sinav.css">
+<script type="application/ld+json">${ld(c, url)}</script>
 </head>
 <body>
 <header><a class="brand" href="../">Prova<span>.</span></a><a class="btn sm" href="../">Siteye git</a></header>
