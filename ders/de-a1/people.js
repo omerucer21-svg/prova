@@ -70,7 +70,7 @@ Bu benim ailem.|Das ist meine Familie.|die Familie: meine`},
 r:{title:"Jonas'ın mesajı",scene:"Taşınmadan önce Jonas Melike'ye yazmıştı.",intro:"Bir mesaj okuyorsun. Önce bir kez baştan sona oku.",gloss:"wohne=oturuyorum;Büro=ofis;auch=de, da;Bis bald=yakında görüşürüz;Hund=köpek",text:["Hallo Melike,","mein Name ist Jonas. Ich bin 28 und komme aus Hamburg. Ich bin ledig und wohne in Frankfurt.","Meine Eltern sind in Hamburg. Mein Vater ist Lehrer, meine Mutter ist Ärztin. Ich habe eine Schwester. Sie heißt Lena und wohnt auch in Frankfurt. Lena ist verheiratet und hat zwei Kinder.","Und du? Hast du Geschwister?","Bis bald! Jonas"],qs:`Jonas nereli?|Aus Hamburg|Aus Frankfurt;Aus Izmir|Ich bin 28 und komme aus Hamburg.
 Jonas'ın babası ne iş yapıyor?|Er ist Lehrer.|Er ist Arzt.;Er ist im Büro.|Mein Vater ist Lehrer, meine Mutter ist Ärztin.
 Lena kim?|Die Schwester von Jonas|Die Mutter von Jonas;Die Frau von Jonas|Sie heißt Lena und wohnt auch in Frankfurt.
-“Jonas ist verheiratet.” Doğru mu, yanlış mı?|Falsch (yanlış)|Richtig (doğru)|Ich bin ledig und wohne in Frankfurt.
+Bekâr olan kim?|Jonas|Lena;Der Vater von Jonas|Ich bin ledig und wohne in Frankfurt.
 Lena'nın kaç çocuğu var?|Zwei|Eins;Drei|Lena ist verheiratet und hat zwei Kinder.`},
 l:{title:"Kapıda tanışma",scene:"Melike bavuluyla kapının önünde.",lines:`Jonas m: Hallo! Bist du Melike?|Merhaba! Sen Melike misin?
 Melike f: Ja, ich bin Melike. Guten Tag!|Evet, ben Melike. İyi günler!

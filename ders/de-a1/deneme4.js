@@ -6,7 +6,7 @@ Trende ne var?|Ein Restaurant|Eine Bank;Ein Geschäft`},
 {t:["Pension Alpenblick: Wir haben acht Zimmer, alle mit Balkon. Das Einzelzimmer kostet 55 Euro, das Doppelzimmer 80 Euro. Das Frühstück kostet 9 Euro extra.","Im November sind wir geschlossen. Hunde sind bei uns willkommen! Der Bus zum See hält vor dem Haus."],q:`Çift kişilik oda ne kadar?|80 Euro|55 Euro;89 Euro
 Kahvaltı için ne ödeniyor?|9 Euro|Nichts;8 Euro
 Pansiyon ne zaman kapalı?|Im November|Im Sommer;Am Sonntag
-“Hunde dürfen nicht ins Haus.” Doğru mu, yanlış mı?|Falsch (yanlış)|Richtig (doğru)`},
+Köpekler için kural ne?|Sie dürfen ins Haus.|Sie müssen zu Hause bleiben.;Sie kosten 9 Euro extra.`},
 {t:["Hallo Emre, Wien ist super! Gestern haben wir den Zoo besucht, das war sehr schön. Die Kinder haben viel gelacht.","Heute regnet es, wir sitzen in einem Café und essen Kuchen. Am Abend gehen wir ins Konzert, aber die Kinder bleiben bei meiner Freundin Eva. Am Sonntag sind wir wieder da. Kannst du uns am Bahnhof abholen? Ayla"],q:`Dün ne yaptılar?|Sie waren im Zoo.|Sie waren im Konzert.;Sie waren im Café.
 Bugün hava nasıl?|Es regnet.|Es ist sonnig.;Es schneit.
 Akşam çocuklar nerede?|Bei Eva|Im Konzert;Im Hotel
