@@ -30,6 +30,7 @@ under|altında|My shoes are under the bed.|Ayakkabılarım yatağın altında.
 
 Kapı, pencere, banyo|Ev sahibi Mert'e evi gösteriyor.
 door|kapı|Close the door, please.|Kapıyı kapat lütfen.
+close|kapatmak|Close the window, please.|Pencereyi kapat lütfen.
 window|pencere|The window is open.|Pencere açık.
 wall|duvar|The walls are white.|Duvarlar beyaz.
 floor|zemin, kat|My room is on the first floor.|Odam birinci katta.
@@ -69,7 +70,7 @@ Buzdolabı var mı?|Is there a fridge?|Soru: Is there…?
 Lamba masanın üstünde.|The lamp is on the table.|üstünde = on`},
 r:{title:"Kiralık oda",scene:"Mert internette bir oda ilanı buldu.",intro:"Bir ilan okuyorsun. Önce bir kez baştan sona oku.",gloss:"near=yakın;the bus stop=otobüs durağı;Two students=İki öğrenci;a week=haftada;Call=Ara;free=boş",text:["Room in a quiet flat","There is a free room in our flat. It is not big, but it is clean and warm. There is a new bed, a table and a cupboard. There is one big window.","The flat has a kitchen, a bathroom and a small living room. There is a fridge and a shower. There isn't a garden, but there is a park near the house.","Two students live here: Sam and Lucy. The flat is on the second floor. It is near the bus stop.","The room is 150 pounds a week. Call Lucy."],qs:`Boş oda nasıl?|Clean and warm|Big and old;Dirty and noisy|It is not big, but it is clean and warm.
 Odada ne var?|A bed, a table and a cupboard|A sofa and a lamp;A fridge and a shower|There is a new bed, a table and a cupboard.
-“There is a garden.” Doğru mu, yanlış mı?|False (yanlış)|True (doğru)|There isn't a garden, but there is a park near the house.
+Evin yakınında ne var?|A park|A garden;A school|There isn't a garden, but there is a park near the house.
 Evde kaç kişi yaşıyor?|Two|One;Three|Two students live here: Sam and Lucy.
 Daire kaçıncı katta?|On the second floor|On the first floor;On the third floor|The flat is on the second floor.`},
 l:{title:"Odayı gezerken",scene:"Mert, Lucy'nin evinde. Oda gerçekten ilandaki gibi mi?",lines:`Lucy f: Hello, Mert. This is the flat.|Merhaba Mert. Daire bu.

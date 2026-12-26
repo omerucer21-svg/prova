@@ -45,8 +45,7 @@ arrive|varmak|We are arriving at midnight.|Gece yarısı varıyoruz.
 check|kontrol etmek|Check your passport.|Pasaportunu kontrol et.
 move|taşımak, hareket etmek|Can you move your bag?|Çantanı çeker misin?
 excellent|çok iyi|The hotel was excellent.|Otel çok iyiydi.
-impossible|imkânsız|It is impossible to sleep in this tent!|Bu çadırda uyumak imkânsız!
-together|birlikte|We travelled together.|Birlikte seyahat ettik.`,
+impossible|imkânsız|It is impossible to sleep in this tent!|Bu çadırda uyumak imkânsız!`,
 g:{title:"I'm flying on Friday ve Have you ever…?",scene:"Biletler alındı, planlar kesin. Yolda herkes eski gezilerini anlatıyor.",rules:[
 {h:"Ayarlanmış plan: I'm flying on Friday",p:"Bileti alınmış, saati belli planlar için am/is/are + -ing kullanılır ve zamanı söylenir: We are leaving on Friday. Bu cümle şimdiyi değil geleceği anlatır.",t:[["We're leaving at six.","","Altıda yola çıkıyoruz."],["She isn't coming.","","O gelmiyor."],["When are you arriving?","","Ne zaman varıyorsun?"]],ex:[["I am meeting Anna at the airport tomorrow.","Yarın Anna'yla havalimanında buluşuyorum."],["We are staying in a small hotel.","Küçük bir otelde kalıyoruz."]],
 gaps:[["We ___ leaving on Friday morning.","are",["is","do"],"Cuma sabahı yola çıkıyoruz.","We ile are."],["Sam is ___ his guitar on the trip.","bringing",["bring","brings"],"Sam geziye gitarını getiriyor.","is + -ing."],["What time ___ you arriving?","are",["do","will be"],"Kaçta varıyorsunuz?","Planı sorarken: are you arriving."],["Lucy ___ coming. She has to work.","isn't",["doesn't","aren't"],"Lucy gelmiyor. Çalışmak zorunda.","She ile isn't."],["I am meeting them ___ Tuesday at six.","on",["in","at"],"Onlarla salı altıda buluşuyorum.","Günlerde on."]]},

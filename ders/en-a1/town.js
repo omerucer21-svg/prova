@@ -38,6 +38,7 @@ near|yakın|Is it near?|Yakın mı?
 far|uzak|The museum is far.|Müze uzak.
 where|nerede|Where is the library?|Kütüphane nerede?
 from|-den, -dan|It is far from here.|Buradan uzak.
+to|-e, -a (bir yere)|We go to the park.|Parka gideriz.
 
 Yol tarifi|Yaşlı bir kadın Mert'e yolu anlatıyor.
 left|sol|Turn left at the bank.|Bankadan sola dön.
@@ -68,7 +69,7 @@ r:{title:"Benim sokağım",scene:"Mert annesine oturduğu yeri anlatıyor.",intr
 Evin karşısında ne var?|A park|A library;A supermarket|Opposite my house there is a park.
 Mert nerede ders çalışıyor?|In the library|In the café;In the park|There is a library behind the park and I often study there.
 Pazar ne zaman kuruluyor?|On Saturday|On Sunday;On Friday|Every Saturday there is a market in the square.
-“The post office is near.” Doğru mu, yanlış mı?|False (yanlış)|True (doğru)|The post office is far, but I have your box.`},
+Evine uzak olan neresi?|The post office|The pharmacy;The supermarket|The post office is far, but I have your box.`},
 l:{title:"Postane nerede?",scene:"Mert elinde ağır bir kutuyla sokakta bir kadına soruyor.",lines:`Mert m: Excuse me, where is the post office?|Affedersiniz, postane nerede?
 Woman f2: The post office? Go straight on.|Postane mi? Dümdüz gidin.
 Mert m: Straight on, OK.|Dümdüz, tamam.
@@ -92,7 +93,7 @@ Go straight on and turn right.|Is it far?|Uzak olup olmadığını sor.
 No, it is near. It is next to the park.|Is there a café near here?|Yakında kafe olup olmadığını sor.
 Yes, there is. It is opposite the museum.|Thank you very much.|Çok teşekkür et.
 Oh! And where is the library?|It is behind the church.|Kilisenin arkasında olduğunu söyle.`,own:["Mahalleni ya da sokağını anlat. Yaklaşık 40 saniye:",["Nerede oturduğun","Evinin yanında ne olduğu","Karşısında ne olduğu","Yakında ve uzakta ne olduğu"],["I live in …","My house is next to …","Opposite my house there is …","There is a … near here.","The … is far."],"I live in a small street in Izmir. My house is next to a pharmacy. Opposite my house there is a school. There is a market near here on Friday. The sea is not far. The museum is far."]},
-y:{title:"Mahalleni anlat",scene:"Lucy tatilde sana gelecek. Ona mahalleni yaz.",order:["Hello Mert,","My house is next to a big park.","Opposite the park there is a café.","Go straight on from the café and turn left.","Is it far from your class?","Anna"],task:"Şimdi kendi mahalleni anlat. En az 5 cümle, 35 kelime civarı.",points:["Selam ver","Nerede oturduğunu yaz","Evinin yanında ve karşısında ne olduğunu yaz","Yakındaki bir yere yol tarif et","Bir soru sor"],starts:["Hello Lucy,","My house is …","Next to … there is …","Opposite … there is …","Go straight on and …","Is there a … near you?"],must:[["\\b(next to|opposite|between|behind|in front of|near)\\b","Yer tarif ettin"],["\\b(turn|go)\\b","Yol tarif ettin"]],sample:"Hello Lucy,\n\nMy house is in a quiet street near the sea. It is between a bank and a small shop. Opposite my house there is a school. There is a nice café near here. Go straight on and turn right at the corner. It is next to the mosque.\n\nIs there a café in your street?\n\nDeniz"},
+y:{min_w:35,title:"Mahalleni anlat",scene:"Lucy tatilde sana gelecek. Ona mahalleni yaz.",order:["Hello Mert,","My house is next to a big park.","Opposite the park there is a café.","Go straight on from the café and turn left.","Is it far from your class?","Anna"],task:"Şimdi kendi mahalleni anlat. En az 5 cümle, 35 kelime civarı.",points:["Selam ver","Nerede oturduğunu yaz","Evinin yanında ve karşısında ne olduğunu yaz","Yakındaki bir yere yol tarif et","Bir soru sor"],starts:["Hello Lucy,","My house is …","Next to … there is …","Opposite … there is …","Go straight on and …","Is there a … near you?"],must:[["\\b(next to|opposite|between|behind|in front of|near)\\b","Yer tarif ettin"],["\\b(turn|go)\\b","Yol tarif ettin"]],sample:"Hello Lucy,\n\nMy house is in a quiet street near the sea. It is between a bank and a small shop. Opposite my house there is a school. There is a nice café near here. Go straight on and turn right at the corner. It is next to the mosque.\n\nIs there a café in your street?\n\nDeniz"},
 t:{scene:"Bu kez turistler Mert'e yol soruyor.",r:`The cinema is between the hotel and the bank.|Sinema nerede?|Between the hotel and the bank|Behind the hotel;Opposite the bank
 Go straight on and turn right at the park.|Parktan ne yöne dönüyorsun?|Right|Left;Straight on
 The library is near, but the museum is far.|Yakın olan ne?|The library|The museum;The market`,l:`m: Excuse me, where is the pharmacy? ~f: It is opposite the church.|Eczane nerede?|Kilisenin karşısında|Kilisenin yanında;Parkın arkasında

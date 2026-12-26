@@ -10,7 +10,6 @@ freezing|dondurucu, buz gibi|It is freezing in here!|Burası buz gibi!
 wet|ıslak|My shoes are wet.|Ayakkabılarım ıslak.
 dry|kuru|The summer was very dry.|Yaz çok kuru geçti.
 season|mevsim|Autumn is my favourite season.|En sevdiğim mevsim sonbahar.
-hard|şiddetli|It is raining hard.|Şiddetli yağmur yağıyor.
 
 Çiftlikte|Mert ilk kez bir koyunla göz göze geliyor.
 countryside|kırsal bölge, kır|I love the English countryside.|İngiliz kırsalını seviyorum.

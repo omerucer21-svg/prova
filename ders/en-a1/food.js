@@ -33,7 +33,7 @@ potato|patates|One potato, please.|Bir patates lütfen.
 tomato|domates|This tomato is red.|Bu domates kırmızı.
 onion|soğan|I don't like onion soup.|Soğan çorbası sevmem.
 salad|salata|The salad is good.|Salata güzel.
-fruit|meyve|Fruit is healthy.|Meyve sağlıklıdır.
+fruit|meyve|I like fruit.|Meyve severim.
 apple|elma|I want a green apple.|Yeşil bir elma istiyorum.
 banana|muz|Luna eats a banana.|Luna bir muz yiyor.
 orange|portakal|This orange is sweet.|Bu portakal tatlı.
