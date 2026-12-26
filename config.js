@@ -6,7 +6,7 @@
 window.PROVA_SUPABASE = window.PROVA_SUPABASE || {
   url: "https://genxykymagiytlnckppg.supabase.co",
   anonKey: "sb_publishable__bwJW-tFT092L9Fa0nqYjg_O4Do31u-",
-  providers: ["google"]
+  providers: ["google", "email"]
 };
 
 /* Geri bildirim balonu (feedback.js). key: web3forms.com'dan alınan "Access Key"; sayfada görünmesi normaldir, sadece sana mail attırır.
