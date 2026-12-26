@@ -21,7 +21,7 @@ const PAGES = [
     q: "Kurs ilanları (Reading Section 1)", ask: "Beş kurs ilanını oku. Her cümle hangi kursa (A–E) uyuyor? Aynı harfi birden çok kez kullanabilirsin.", deck: "en-b1",
     faq: [["IELTS'te geçme puanı var mı?", "Yok. Gereken bandı başvurduğun kurum belirler. Genel band, dört bölümün ortalamasıdır."], ["Listening kaydı kaç kez çalınır?", "Bir kez. Bu yüzden soruları kayıt başlamadan okumak önemlidir."], ["Writing'de ne yazılır?", "Task 1'de en az 150 kelimelik bir mektup, Task 2'de en az 250 kelimelik bir deneme. Task 2 iki kat ağırlıklıdır."]] },
   { slug: "cils-a1-deneme", set: "it-a1-1", nm: "CILS A1", l: "it", part: 2, h1: "CILS A1 deneme sınavı", title: "CILS A1 deneme sınavı: örnek sorular, süre ve puanlama | Prova",
-    desc: "İtalyanca CILS A1 sınavının beş bölümü, süreleri ve geçme puanı. Çözümlü örnek Lettura soruları ve ücretsiz tam deneme.",
+    desc: "İtalyanca CILS A1 sınavının beş bölümü, süreleri ve geçme puanı. Çözümlü örnek Lettura soruları ve ücretsiz üç tam deneme.",
     lead: "CILS A1 beş beceriyi ayrı ayrı ölçer: dinleme, okuma, dil yapıları, yazma ve konuşma. Aşağıda yapıyı, geçme kuralını ve açıklamalı dört örnek soruyu bulursun.",
     q: "Kısa ilanlar (Lettura, 2. bölüm)", ask: "İlanı oku ve doğru bilgiyi seç. Sonra cevabı aç.", deck: "it-a1",
     faq: [["CILS A1'i geçmek için kaç puan gerekir?", "Beş becerinin her birinde 12 üzerinden en az 7. Toplam puanın yüksek olması tek başına yetmez."], ["CILS'i kim verir?", "Siena Yabancılar Üniversitesi (Università per Stranieri di Siena)."], ["Entegrasyon sınavıyla aynı mı?", "Hayır. Bu sayfa standart CILS A1 içindir. \"Integrazione in Italia\" modülünün bölüm yapısı farklıdır, kaydolurken hangisini istediğini kontrol et."]] },
