@@ -3,6 +3,7 @@
   "short_name": "Prova",
   "description": "Almanca, İngilizce, İtalyanca, Fransızca ve İspanyolca için A1–C1 dersleri, gerçek süreli deneme sınavları ve analiz.",
   "lang": "tr",
+  "id": "/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -25,6 +26,40 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education"
+  ],
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "img/ekran-telefon-1.jpg",
+      "sizes": "1080x2160",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Prova ana ekranı"
+    },
+    {
+      "src": "img/ekran-telefon-2.jpg",
+      "sizes": "1080x2160",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Akademi: Almanca A1 dersleri"
+    },
+    {
+      "src": "img/ekran-genis-1.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Prova ana ekranı"
+    },
+    {
+      "src": "img/ekran-genis-2.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Akademi: Almanca A1 dersleri"
     }
   ]
 }

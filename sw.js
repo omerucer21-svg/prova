@@ -1,6 +1,6 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v133";
+const CACHE = "prova-v134";
 const SHELL = [
   "./",
   "./index.html",
@@ -72,6 +72,7 @@ const SHELL = [
   "./config.js",
   "./analytics.js",
   "./plan.js",
+  "./platform.js",
   "./account.js",
   "./profile.js",
   "./feedback.js",
@@ -132,13 +133,16 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin) return; /* yazı tipleri, hesap servisi vb. tarayıcıya kalsın */
   if (url.search) return; /* giriş dönüşündeki ?code= gibi adresler önbelleğe girmesin */
   if (url.pathname.includes("/audio/")) return; /* ses dosyaları parça parça (206) gelir, önbelleğe alınamaz */
+  const net = fetch(req, { cache: "no-cache" }) /* tarayıcının eski kopyasını değil, sunucudaki son sürümü al */
+    .then(res => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    });
+  /* Bağlantı var ama çok yavaşsa (telefonda sık olur) 6 saniye sonra kayıtlı kopya açılır; kopya yoksa ağ beklenir */
+  const slow = new Promise(r => setTimeout(r, 6000)).then(() => caches.match(req)).then(hit => hit || net);
   e.respondWith(
-    fetch(req, { cache: "no-cache" }) /* tarayıcının eski kopyasını değil, sunucudaki son sürümü al */
-      .then(res => {
-        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-        return res;
-      })
-      .catch(() => caches.match(req).then(hit => hit || caches.match("./index.html")))
+    Promise.race([net, slow])
+      .catch(() => caches.match(req).then(hit => hit || (req.mode === "navigate" ? caches.match("./index.html") : Response.error())))
   );
 });
 

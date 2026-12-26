@@ -319,6 +319,7 @@
   addEventListener("online", function () { if (ACC.dirty) ACC.schedule(); });
 
   ACC.signIn = function (provider, next) {
+    if (window.PROVA_PLT && window.PROVA_PLT.inapp) { window.PROVA_PLT.openOut(); return Promise.resolve(); }
     if (!sb) return ACC.enabled ? ACC.init().then(function () { return sb ? ACC.signIn(provider, next) : null; }) : Promise.resolve();
     try { sessionStorage.setItem("prova.afterLogin", next || "#profil"); } catch (e) {}
     return sb.auth.signInWithOAuth({ provider: provider || "google", options: { redirectTo: location.origin + location.pathname } })

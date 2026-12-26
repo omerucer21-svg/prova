@@ -69,6 +69,8 @@ const UI = window.PROVA_UI === "tr" ? "tr" : "en", EN = {"İngilizcesi hangisi?"
   "Seviye denemesi":"Mock exam",
   "Mikrofona izin verilmedi. Adres çubuğundan izin ver ya da bu adımı geç.":"The microphone is blocked. Allow it in the address bar or skip this step.",
   "Bu tarayıcı konuşma tanımaya izin vermiyor. Chrome'da dene ya da geç.":"This browser doesn't allow speech recognition. Try Chrome or skip.",
+  "Konuşma tanıma için Apple cihazında Dikte açık olmalı: Ayarlar'da Klavye bölümünden aç.":"Speech recognition needs Dictation on Apple devices: turn it on under Keyboard in Settings.",
+  "Mikrofona izin verilmedi. Cihazının ayarlarından Prova'ya ya da tarayıcına mikrofon izni ver, ya da bu adımı geç.":"The microphone is blocked. Allow it for Prova or your browser in your device settings, or skip this step.",
   "Konuşma tanıma için internet gerekiyor.":"Speech recognition needs an internet connection.",
   "Mikrofon bulunamadı.":"No microphone found.",
   "Ses duyulmadı. Düğmeye basıp biraz daha yüksek sesle söyle.":"I didn't hear anything. Press the button and speak a little louder.",
@@ -240,8 +242,9 @@ const TN = window.DERS_TUR = { kelime: tx("Kelime"), gramer: tx("Gramer"), cumle
 const SK = ["okuma", "dinleme", "konusma", "yazma"];
 
 /* ---------- ses ---------- */
+const PLT = window.PROVA_PLT || { voices: l => l, wake() {} };
 let voices = [], tok = 0;
-const lv_ = () => { try { voices = speechSynthesis.getVoices().filter(v => v.lang.slice(0, 2).toLowerCase() === LG).sort((a, b) => X().gb.test(b.lang.replace('_', '-')) - X().gb.test(a.lang.replace('_', '-'))); } catch (e) {} };
+const lv_ = () => { try { voices = PLT.voices(speechSynthesis.getVoices().filter(v => v.lang.slice(0, 2).toLowerCase() === LG)).sort((a, b) => X().gb.test(b.lang.replace('_', '-')) - X().gb.test(a.lang.replace('_', '-'))); } catch (e) {} };
 if ("speechSynthesis" in window) { lv_(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", lv_); }
 /* Edge internet seslerini geç yükler: liste her okumadan önce tazelenir, o dilin sesi yoksa kısa süre beklenir */
 const ready = async () => { lv_(); for (let k = 0; !voices.length && k < 10; k++) { await new Promise(r => setTimeout(r, 150)); lv_(); } };
@@ -250,7 +253,7 @@ const pick = g => { const m = voices.filter(v => MAL.test(v.name) && !FEM.test(v
   if (g[0] === "m") return two ? (m[1] ? [m[1], 1] : [m[0] || voices[0], m[0] ? .82 : .62]) : m[0] ? [m[0], 1] : [voices[0], .74];
   return two ? (f[1] ? [f[1], 1] : [f[0] || voices[0], 1.3]) : f[0] ? [f[0], 1.02] : [voices[0], 1.15]; };
 /* İngilizce dışında eski derslerin (B1 ve üstü) sesi kullanılır. Bilgisayarda hiç başlamayan ses BAD'e yazılır, sıradaki denenir. */
-const BAD = new Set(), MOB = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+const BAD = new Set(), MOB = !!PLT.ios || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 const choose = g => { const x = LG !== "en" && H && H.pick ? H.pick(g) : null, a = x && x.v ? [x.v, x.pitch] : pick(g);
   if (!a[0] || !BAD.has(a[0].name)) return a; const o = voices.find(v => !BAD.has(v.name)); return o ? [o, a[1]] : a; };
 const hush = () => { tok++; try { speechSynthesis.cancel(); } catch (e) {} };
@@ -258,7 +261,8 @@ const hush = () => { tok++; try { speechSynthesis.cancel(); } catch (e) {} };
 const chop = t => { if (t.length <= 170) return [t]; const S = []; let c = "";
   t.split(/\s+/).forEach(w => { c += (c ? " " : "") + w; if (/[.?!…:][“”"»)]*$/.test(w) && !/^[„“(]*(Dr|Mr|Mrs|Ms|St|[A-Za-z]|\d+)\.$/.test(w)) { S.push(c); c = ""; } }); if (c) S.push(c);
   return S.reduce((a, x) => { const l = a.length - 1; if (l >= 0 && a[l].length + x.length < 170) a[l] += " " + x; else a.push(x); return a; }, []); };
-function say(src, rate = 1, on) { /* src: [[g, metin]] */
+function say(src, rate = 1, on) { PLT.wake(true); return say_(src, rate, on).then(x => { PLT.wake(false); return x; }, x => { PLT.wake(false); throw x; }); }
+function say_(src, rate, on) { /* src: [[g, metin]] */
   hush(); const my = tok, lines = src.flatMap(([g, t], n) => chop(t).map((x, j) => [g, x, n, j]));
   return new Promise(res => {
     if (!("speechSynthesis" in window)) return res(false);
@@ -310,7 +314,7 @@ function hear(targets) {
     r.onerror = e => end({ err: e.error }); r.onend = () => end({ err: "no-speech" }); try { r.start(); } catch (e) { end({ err: "start" }); }
   });
 }
-const ERR = { "not-allowed": tx("Mikrofona izin verilmedi. Adres çubuğundan izin ver ya da bu adımı geç."), "service-not-allowed": tx("Bu tarayıcı konuşma tanımaya izin vermiyor. Chrome'da dene ya da geç."), network: tx("Konuşma tanıma için internet gerekiyor."), "audio-capture": tx("Mikrofon bulunamadı."), "no-speech": tx("Ses duyulmadı. Düğmeye basıp biraz daha yüksek sesle söyle.") };
+const ERR = { "not-allowed": PLT.installed || PLT.ios ? tx("Mikrofona izin verilmedi. Cihazının ayarlarından Prova'ya ya da tarayıcına mikrofon izni ver, ya da bu adımı geç.") : tx("Mikrofona izin verilmedi. Adres çubuğundan izin ver ya da bu adımı geç."), "service-not-allowed": PLT.ios || PLT.mac ? tx("Konuşma tanıma için Apple cihazında Dikte açık olmalı: Ayarlar'da Klavye bölümünden aç.") : tx("Bu tarayıcı konuşma tanımaya izin vermiyor. Chrome'da dene ya da geç."), network: tx("Konuşma tanıma için internet gerekiyor."), "audio-capture": tx("Mikrofon bulunamadı."), "no-speech": tx("Ses duyulmadı. Düğmeye basıp biraz daha yüksek sesle söyle.") };
 
 /* ---------- ders kurulumu ---------- */
 let S = null;
@@ -327,8 +331,8 @@ function build(i) {
   if (L.type === "kelime") {
     if (L.review) L.review.forEach((k, n) => a.push(Object.assign(wq(k, D.lessons.slice(0, i).flatMap(l => l.w || []), n % 2 ? "t" : "e"), { k: tx("Tekrar: önceki kelimeler") })));
     for (let n = 0; n < L.w.length; n += 4) { const part = L.w.slice(n, n + 4); part.forEach(k => a.push({ t: "card", w: k })); shuf(part).forEach((k, m) => a.push(wq(k, L.w, ["e", "l", "t"][m % 3]))); }
-    shuf(L.w).slice(0, 5).forEach(k => { const s = W[k][2], e = bare(W[k][0]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), re = LG !== "en" ? new RegExp(`(?<![${LT}])${e}(?![${LT}])`, AR.test(k) ? "" : "i") : new RegExp("\\b" + e + "\\b", "i"), m = s.match(re), same = o => AR.test(o) === AR.test(k); if (!m) return;
-      const x = shuf(L.w.filter(o => o !== k && !near(o, k))).sort((p, q) => same(q) - same(p)).slice(0, 2).map(o => bare(W[o][0])); a.push({ t: "gap", k: tx("Cümlede kullan"), s: s.replace(re, "___"), o: m[0], x: m.index === 0 && LG !== "en" ? x.map(z => z[0].toUpperCase() + z.slice(1)) : LG !== "en" && LG !== "de" && m[0][0] === m[0][0].toLowerCase() ? x.map(z => z[0].toLowerCase() + z.slice(1)) : x, tr: W[k][3], key: k }); });
+    shuf(L.w).slice(0, 5).forEach(k => { const s = W[k][2], e = bare(W[k][0]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), re = LG !== "en" ? new RegExp(`(^|[^${LT}])(${e})(?![${LT}])`, AR.test(k) ? "" : "i") : new RegExp("(^|\\b)(" + e + ")\\b", "i"), m0 = s.match(re), m = m0 && { 0: m0[2], index: m0.index + m0[1].length }, same = o => AR.test(o) === AR.test(k); if (!m) return;
+      const x = shuf(L.w.filter(o => o !== k && !near(o, k))).sort((p, q) => same(q) - same(p)).slice(0, 2).map(o => bare(W[o][0])); a.push({ t: "gap", k: tx("Cümlede kullan"), s: s.slice(0, m.index) + "___" + s.slice(m.index + m[0].length), o: m[0], x: m.index === 0 && LG !== "en" ? x.map(z => z[0].toUpperCase() + z.slice(1)) : LG !== "en" && LG !== "de" && m[0][0] === m[0][0].toLowerCase() ? x.map(z => z[0].toLowerCase() + z.slice(1)) : x, tr: W[k][3], key: k }); });
     if (ART[LG]) shuf(L.w.filter(k => AR.test(k) && ART[LG].some(g => g.includes(artOf(k))) && (LG !== "de" || !/çoğul|plural/.test(W[k][1])))).slice(0, 4).forEach(k => { const o = artOf(k), g = ART[LG].find(z => z.includes(o)), f = g.filter(z => g.length < 4 || z !== (o === "l'" ? "lo" : "l'")); a.push({ t: "mc", k: tx("Artikeli hangisi?"), q: bare(k), tq: 1, to: 1, o, x: f.filter(z => z !== o), key: k, big: 1, sayo: k, fix: f }); });
   } else if (L.type === "gramer") { L.rules.forEach(r => { a.push({ t: "rule", r }); r.gaps.forEach(g => a.push(gapStep(g))); }); }
   else if (L.type === "cumle") { L.build.forEach(b => a.push({ t: "build", s: b[0], tr: b[1] })); L.write.forEach(b => a.push({ t: "type", tr: b[0], ok: b[1], hint: b[2] })); }
@@ -478,14 +482,17 @@ function recorder(btn, st, out, msg) {
       mr.onstop = () => { str.getTracks().forEach(t => t.stop()); if (rec === mr) rec = null; if (!btn.isConnected) return; btn.className = "btn gh"; btn.textContent = tx("Yeniden kaydet"); out.innerHTML = `<audio controls src="${URL.createObjectURL(new Blob(ch, { type: mr.mimeType }))}"></audio>`; st.textContent = msg; };
       mr.start(); btn.className = "btn drec"; btn.textContent = tx("Kaydı bitir"); st.textContent = tx("Kayıt sürüyor. Kayıt yalnızca bu cihazda kalır, sayfayı kapatınca silinir."); } catch (e) { st.textContent = ERR["not-allowed"]; } };
 }
+let srOff = false; /* tarayıcıda konuşma tanıma var görünüp çalışmıyorsa (ana ekrana eklenen iPhone uygulaması) kaydetmeye geçilir */
 function speakStep(s, html) {
+  const SR_ = SR && !srOff;
   let tries = 0; const scored = x => { const v = x ? (s.half ? .5 : 1) : 0; S.r.push({ ok: v, sk: s.sk, t: s.t }); H.tone(!!x); return gain(!!x); };
-  shell(`${html}<div id="out" class="dfb" aria-live="polite"></div><p class="kgo" id="ac"></p>${SR ? `<p class="mut ksm">${tx("Konuşma tanımayı tarayıcın yapar, sesin onun hizmetine gönderilebilir.")}</p>` : ""}`);
+  shell(`${html}<div id="out" class="dfb" aria-live="polite"></div><p class="kgo" id="ac"></p>${SR_ ? `<p class="mut ksm">${tx("Konuşma tanımayı tarayıcın yapar, sesin onun hizmetine gönderilebilir.")}</p>` : ""}`);
   const ac = $("#ac"), out = $("#out"), skip = `<button class="btn gh" type="button" id="sk">${s.test ? tx("Mikrofonsuz geç") : tx("Geç")}</button>`, nx = `<button class="btn" id="knext" type="button" data-next>${tx("Devam et")}${H.IC.right}</button>`;
-  if (!SR) { ac.innerHTML = `<button class="btn gh" type="button" id="rc">${tx("Kaydet")}</button>${nx}`; out.innerHTML = `<p id="rs" class="mut">${tx("Bu tarayıcıda konuşma tanıma yok. Kendini kaydet ve asıl cümleyle karşılaştır. Puan verilmez.")}</p><div id="ra"></div>`; recorder($("#rc"), $("#rs"), $("#ra"), `${tx("Asıl cümle: {s}", { s: s.s })}`); return; }
+  if (!SR_) { ac.innerHTML = `<button class="btn gh" type="button" id="rc">${tx("Kaydet")}</button>${nx}`; out.innerHTML = `<p id="rs" class="mut">${tx("Bu tarayıcıda konuşma tanıma yok. Kendini kaydet ve asıl cümleyle karşılaştır. Puan verilmez.")}</p><div id="ra"></div>`; recorder($("#rc"), $("#rs"), $("#ra"), `${tx("Asıl cümle: {s}", { s: s.s })}`); return; }
   const idle = () => { ac.innerHTML = `${skip}<button class="btn" type="button" id="mc">${tries ? tx("Yeniden söyle") : tx("Konuş")}</button>`; $("#mc").onclick = go; $("#sk").onclick = next; };
   const box = (ok, t, h) => `<div class="kfb ${ok ? "ok" : "bad"}" role="status"><span class="kfi">${ok ? H.IC.ok : H.IC.no}</span><div><span class="kfbh"><b>${t}</b></span>${h}</div></div>`;
   const go = async () => { ac.innerHTML = `<button class="btn drec" type="button" disabled>${tx("Dinliyorum…")}</button>`; const r = await hear(s.alt || [s.s]); if (!ac.isConnected) return;
+    if (r.err === "service-not-allowed") { srOff = true; speakStep(s, html); $("#out").insertAdjacentHTML("beforeend", `<p class="mut ksm">${ERR[r.err]}</p>`); return; }
     if (r.err) { out.innerHTML = box(false, tx("Duyamadım"), `<p>${ERR[r.err] || tx("Konuşma tanıma çalışmadı. Yeniden dene ya da geç.")}</p>`); return idle(); }
     tries++; const ok = r.pct >= .7, wd = `<p class="dwd" lang="${LG}">${r.w.map(([w, h]) => `<span class="${h ? "y" : "n"}">${esc(w === "i" ? "I" : w)}</span>`).join(" ")}</p><p class="ksm">${tx("Duyulan:")} <span lang="${LG}">${esc(r.heard)}</span></p>`, end = ok || tries >= (s.test ? 2 : 3);
     const x = end ? scored(ok) : 0; out.innerHTML = box(ok, (ok ? tx("Anlaşıldı") : tx("Tam anlaşılmadı")) + (x ? ` <em class="kxpg">+${x} XP</em>` : ""), wd + (end && !ok ? `<p>${tx("Doğrusu:")} <strong lang="${LG}">${esc(s.s)}</strong></p>` : ""));

@@ -206,11 +206,12 @@ function elapsed(m, id = st.cur) { const r = runOf(m, id); if (!r || !r.start) r
 const mmss = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
 
 /* ---------- audio ---------- */
+const PLT = window.PROVA_PLT || { voices: l => l, wake() {} };
 const AU = { tts: null, voices: [], all: [], src: "auto", playing: null, stop: false, rate: 1 };
 const lang = () => (view === "kel" && DECKS[curDeck]) ? DECKS[curDeck].lang : (S() && S().lang) || "de";
-function loadVoices() { try { AU.all = speechSynthesis.getVoices(); } catch (e) { AU.all = []; } AU.voices = AU.all.filter(v => v.lang.toLowerCase().startsWith(lang())); if (lang() === "en") AU.voices.sort((a, b) => /gb/i.test(b.lang) - /gb/i.test(a.lang)); if (lang() === "fr") AU.voices.sort((a, b) => /fr.fr/i.test(b.lang) - /fr.fr/i.test(a.lang)); }
-const FEM = /anna|katja|hedda|marlene|vicki|petra|helena|amala|elke|klarissa|louisa|maja|tanja|gisela|ingrid|seraphina|female|frau|elsa|isabella|alice|federica|paola|denise|julie|amelie|hortense|marie|elvira|helena|laura|lucia|monica|paulina|google/i,
-  MAL = /stefan|conrad|killian|hans|markus|yannick|bernd|christoph|florian|kasper|ralf|jonas|male|mann|diego|cosimo|giuseppe|luca|henri|paul|claude|thomas|alvaro|jorge|pablo|raul/i;
+function loadVoices() { try { AU.all = speechSynthesis.getVoices(); } catch (e) { AU.all = []; } AU.voices = PLT.voices(AU.all.filter(v => v.lang.toLowerCase().startsWith(lang()))); if (lang() === "en") AU.voices.sort((a, b) => /gb/i.test(b.lang) - /gb/i.test(a.lang)); if (lang() === "fr") AU.voices.sort((a, b) => /fr.fr/i.test(b.lang) - /fr.fr/i.test(a.lang)); }
+const FEM = /anna|katja|hedda|marlene|vicki|petra|helena|amala|elke|klarissa|louisa|maja|tanja|gisela|ingrid|seraphina|female|frau|elsa|isabella|alice|federica|paola|denise|julie|amelie|hortense|marie|elvira|helena|laura|lucia|monica|paulina|google|samantha|karen|moira|tessa|serena|kate|martha|stephanie|allison|\bava\b|susan|zoe|nicky|catherine|amélie|audrey|aurélie|mónica|marisol|soledad|angélica|emma/i,
+  MAL = /stefan|conrad|killian|hans|markus|yannick|bernd|christoph|florian|kasper|ralf|jonas|male|mann|diego|cosimo|giuseppe|luca|henri|paul|claude|thomas|alvaro|jorge|pablo|raul|daniel|arthur|oliver|jamie|\balex\b|aaron|evan|nathan|\btom\b|gordon|rishi|martin|viktor|jacques|nicolas|juan|carlos|álvaro/i;
 function pickVoice(g) {
   const vs = AU.voices; if (!vs.length) return { v: null, pitch: g === "m" ? .8 : g === "m2" ? .7 : g === "f2" ? 1.2 : 1.05 };
   const F = vs.filter(v => FEM.test(v.name)), M = vs.filter(v => MAL.test(v.name) && !FEM.test(v.name));
@@ -1289,7 +1290,7 @@ function audioBox(test) {
   const both = AU.tts ? `<div class="seg" role="group" aria-label="${_("Ses kaynağı")}"><button type="button" data-act="src" data-v="claude" aria-pressed="${AU.src !== "browser"}">${_("Claude sesi")}</button><button type="button" data-act="src" data-v="browser" aria-pressed="${AU.src === "browser"}">${_("Tarayıcı sesi")}</button></div>` : "";
   return `<div class="aud"><div class="row">${ico("spk")}<b>${_("Ses")}</b> <span class="mut">${src ? esc(src) : _("Bu cihazda ") + esc(LANGS[lang()].name) + _(" ses bulunamadı.")}</span></div>
     <div class="row">${both}${test ? `<button class="btn gh" type="button" data-act="testvoice">${_("Sesi dene")}</button>` : ""}</div>
-    ${!src ? `<p class="alert">${_("Cihazına")} ${esc(LANGS[lang()].name)} ${_("ses ekleyebilirsin: Windows'ta Ayarlar › Saat ve dil › Konuşma bölümünden, Android'de Google Konuşma Hizmetleri'nden. Chrome ve Edge'de çoğu dil hazır gelir.")}</p>` : ""}
+    ${!src ? `<p class="alert">${_("Cihazına")} ${esc(LANGS[lang()].name)} ${PLT.ios || PLT.mac ? _("ses ekleyebilirsin: Ayarlar › Erişilebilirlik bölümündeki konuşma seslerinden bu dilin sesini indir, sonra Prova'yı yeniden aç.") : _("ses ekleyebilirsin: Windows'ta Ayarlar › Saat ve dil › Konuşma bölümünden, Android'de Google Konuşma Hizmetleri'nden. Chrome ve Edge'de çoğu dil hazır gelir.")}</p>` : ""}
     ${hasRec() ? `<p class="mut" style="margin-top:8px">${_("Bu setin dinleme kayıtları ElevenLabs ile üretildi")} (<a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>).${S().hoeren.parts.some(p => (p.clips || []).some(c => !c.audio)) ? " " + _("Kaydı olmayan bölümler yukarıdaki sesle okunur.") : ""}</p>` : ""}
     <p class="alert" id="flash" hidden></p></div>`;
 }
@@ -1381,14 +1382,14 @@ async function playClip(pn, ci) {
   const r = R("hoeren"), p = partsOf("hoeren").find(x => x.n === pn), clip = p.clips[ci], key = pn + "-" + ci;
   if (AU.playing) return;
   r.plays[key] = (r.plays[key] || 0) + 1; save();
-  AU.playing = key; renderObj("hoeren");
+  AU.playing = key; PLT.wake(true); renderObj("hoeren");
   const rate = r.mode === "exam" ? (S().ttsRate || 1) : AU.rate;
   try {
     if (clip.audio) { try { await playFile(clip.audio, r.mode === "exam" ? 1 : AU.rate); } catch (e) { if (e && e.code === "viewer_stopped") throw e; await speak(linesOf(clip), rate); } }
     else await speak(linesOf(clip), rate);
   }
   catch (e) { if (e && e.code === "rate_limited") flash(_("Ses servisi yoğun, birkaç saniye sonra tekrar dene.")); }
-  AU.playing = null; if (view === "mod" && st.curMod === "hoeren") renderObj("hoeren");
+  PLT.wake(false); AU.playing = null; if (view === "mod" && st.curMod === "hoeren") renderObj("hoeren");
 }
 function refreshProg(m) {
   const r = R(m), pr = $(".bar .pr b"); if (pr) pr.textContent = Object.keys(r.ans).length;
