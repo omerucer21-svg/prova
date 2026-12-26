@@ -1,0 +1,55 @@
+E({n:3,title:"Haber ve iç ses",r:[
+{t:["Le quotidien L’Écho des Marches a présenté hier ses excuses pour avoir annoncé, en 1994, la mort de l’accordéoniste Lucien Barraud. L’intéressé, âgé de quatre-vingt-onze ans, prétend n’en avoir jamais voulu au journal. Il laisse même entendre que l’erreur lui aurait rendu service : on ne l’invitait plus à jouer dans les mariages.","D’après nos informations, la rédaction savait. Un ancien secrétaire admet avoir reçu, dès le lendemain, une carte postale : “Bel article. Une faute à ‘accordéon’. Amitiés, L. B.” Il nie toutefois avoir étouffé l’affaire. “Nous pensions qu’il finirait par avoir raison”, déclare-t-il.","On ignorait encore, ce jour-là, que Barraud relirait sa nécrologie tous les ans, à la même date, devant un petit cercle d’amis, et qu’il en corrigerait le texte. La version de l’an dernier compte onze pages. Le journal s’est engagé à la publier, le moment venu. “Rien ne presse, a précisé l’auteur. Je bute sur la fin.”"],q:`Hata Barraud'ya ne kazandırmış?|Une tranquillité inattendue|Une somme versée par le journal;Une gloire internationale
+“Haklı çıkar diye düşündük” sözü neyi ele veriyor?|Une désinvolture teintée d’humour noir|Un profond respect pour l’artiste;Une erreur de traduction
+“Prétend / nie / admet” fiilleri neye yarıyor?|À garder ses distances avec les propos|À prouver que tout est exact;À rendre le texte plus court
+“Sonunda takılıyorum” cümlesinin iki anlamı ne?|La fin du texte et celle de sa vie|La fin du concert et celle du bal;La fin du mois et celle du contrat`},
+{t:["Rassurée par l’horoscope, inquiète par tempérament, ma mère vivait dans un équilibre parfait. Elle ne croyait guère aux médecins, encore moins aux miracles, et n’avait que trop raison sur le reste. Elle téléphonait chaque soir à dix-neuf heures. Je décrochais en soupirant, sans que le soupir l’ait jamais découragée.","Elle ne disait ni “je t’aime” ni “tu me manques”. Elle disait : “Tu as mangé ?” Vexé d’être traité en enfant, je répondais oui, même le ventre vide. Il m’a fallu un fils pour traduire. Parti à l’autre bout du pays, le mien m’a envoyé un message pour ses vingt ans. J’avais préparé des phrases. J’ai écrit : “Tu dors assez ?”","Depuis sa mort, il m’arrive, à dix-neuf heures, de regarder l’appareil avec irritation. La semaine dernière, il a sonné. C’était un démarcheur, une voix très jeune, mal payée. Il voulait savoir si j’étais satisfait de ma mutuelle. Je lui ai demandé s’il avait mangé. Il y a eu un silence. Puis il a dit : “Non, madame. Pas encore.” Je ne l’ai pas corrigé."],q:`Annenin “Yedin mi?” sorusu ne anlama geliyor?|Une déclaration d’amour déguisée|Un reproche sur sa façon de cuisiner;Une habitude vide de sens
+Anlatıcı bunu ne zaman anlıyor?|En devenant père à son tour|En consultant un psychologue;En relisant de vieilles lettres
+Telefona bakarken duyduğu “sinirlilik” neyi gizliyor?|Le manque|La peur des factures;La haine de la technique
+Gencin “madame” demesini neden düzeltmiyor?|Il parlait avec la voix de sa mère.|Il ne voulait pas perdre son temps.;Il se moquait du jeune homme.`},
+{t:["Après la fermeture du théâtre, on retrouva dans la fosse un souffleur. Personne ne l’avait licencié, car personne ne se souvenait de l’avoir embauché. Il s’appelait Anselme et connaissait par cœur trois cent douze pièces, dont quarante que l’on n’avait jamais jouées.","Un vieil acteur, qui avait été un grand acteur, voulut vérifier. Il monta sur la scène vide et commença une tirade. Arrivé au cinquième vers, il s’arrêta, comme autrefois, au même endroit. Du trou monta le mot juste, à peine un souffle. L’acteur ne bougea pas. “C’était vous, dit-il enfin. Pendant trente ans, j’ai cru que c’était la mémoire.”","On fit d’Anselme un article, puis un gardien, puis une légende. Dès qu’il eut pris sa retraite, le théâtre rouvrit, équipé d’écrans. Les comédiens n’oublient plus rien. Certains soirs, pourtant, l’un d’eux laisse exprès un blanc au milieu d’une phrase, et la salle entière, sans le savoir, se penche."],q:`Anselme neden orada kalmış?|On l’avait tout simplement oublié.|Il refusait de quitter son logement.;Il attendait un salaire en retard.
+“Eski büyük oyuncu” ile “yaşlı oyuncu” ayrımı ne söylüyor?|Sa gloire appartient au passé.|Il est de très grande taille.;Il n’a jamais eu de talent.
+Oyuncu ne keşfediyor?|Sa mémoire était un autre.|Son texte comportait une erreur.;Son rival se cachait dans la fosse.
+Son paragraftaki kasıtlı boşluk ne işe yarıyor?|Il réveille l’attention du public.|Il masque un problème d’écran.;Il permet aux acteurs de boire.`}],
+l:[{t:`Rédactrice f: Votre source affirme que le maire aurait dansé sur la table.|Kaynağınız başkanın masada dans ettiğini ileri sürüyor.
+Stagiaire m: Oui. J’ai mis “aurait”.|Evet. “Aurait” yazdım.
+Rédactrice f: Le conditionnel n’est pas une assurance. Qui est la source ?|Koşul kipi sigorta değil. Kaynak kim?
+Stagiaire m: Quelqu’un de très proche de la table.|Masaya çok yakın biri.
+Rédactrice f: À quel point ?|Ne kadar yakın?
+Stagiaire m: … C’est moi. J’étais dessous. J’avais perdu une lentille.|… Benim. Altındaydım. Lensimi düşürmüştüm.
+Rédactrice f: Donc vous n’avez rien vu.|O zaman bir şey görmediniz.
+Stagiaire m: J’ai entendu. Il a le sens du rythme, madame.|Duydum. Ritim duygusu var hanımefendi.`,q:`Müdürün “sigorta değil” sözü neyi eleştiriyor?|Un usage paresseux du conditionnel|Une faute de conjugaison;Une assurance trop coûteuse
+Kaynak kim çıkıyor?|Le stagiaire lui-même|Le maire en personne;Une serveuse du restaurant
+Tanığın zayıf yanı ne?|Il n’a fait qu’entendre.|Il déteste le maire.;Il a changé de version.`},
+{t:`Thérapeute f2: Vous ne m’avez guère parlé de votre frère.|Bana kardeşinizden pek söz etmediniz.
+Patient m2: Il n’y a rien à en dire. Nous ne sommes ni fâchés ni proches.|Söylenecek bir şey yok. Ne küsüz ne yakınız.
+Thérapeute f2: Vous avez regardé l’heure en le disant.|Bunu söylerken saate baktınız.
+Patient m2: C’est sa montre.|Onun saati.
+Thérapeute f2: Il vous l’a donnée ?|Size mi verdi?
+Patient m2: Je l’ai prise. En 1998. Je lui ai dit que je l’avais perdue pour lui. Depuis, il me demande l’heure chaque fois qu’il me voit.|Ben aldım. 1998'de. Onun yerine kaybettiğimi söyledim. O gün bugün beni her gördüğünde saati soruyor.
+Thérapeute f2: Et vous la lui donnez ?|Söylüyor musunuz peki?
+Patient m2: À la minute près.|Dakikası dakikasına.`,q:`Terapist hangi işareti yakalıyor?|Un geste qui contredit les mots|Un retard répété aux séances;Une voix soudain plus forte
+Kardeş durumu biliyor mu?|Il semble le savoir et s’en amuser.|Il croit la montre encore perdue.;Il a porté plainte contre son frère.
+Son cevap ilişkiyi nasıl gösteriyor?|Complice malgré le non-dit|Rompue de façon définitive;Dominée par la jalousie`},
+{t:`Romancière f: On me reproche de ne pas finir mes livres.|Kitaplarımı bitirmemekle suçlanıyorum.
+Libraire m: Un lecteur a rapporté le dernier. Il disait qu’il manquait un chapitre.|Bir okur sonuncusunu geri getirdi. Bir bölüm eksik diyordu.
+Romancière f: Que lui avez-vous répondu ?|Ne cevap verdiniz?
+Libraire m: Je lui ai donné un cahier blanc.|Boş bir defter verdim.
+Romancière f: Et alors ?|Eee?
+Libraire m: Il est revenu avec quarante pages. C’est mieux que la vôtre, si je puis me permettre.|Kırk sayfayla döndü. İzninizle, sizinkinden iyi.
+Romancière f: … Il cherche un éditeur ?|… Yayıncı arıyor mu?`,q:`Kitapçı eksik bölüm şikâyetini nasıl çözüyor?|Il invite le lecteur à l’écrire.|Il rembourse aussitôt le livre.;Il appelle la maison d’édition.
+Okurun yazdığı nasılmış?|Supérieur à l’original|Trop long pour être lu;Copié sur un autre roman
+Yazarın tepkisi ne?|Vexée, puis intéressée|Furieuse, puis menaçante;Indifférente du début à la fin
+Konuşmanın altında hangi fikir var?|Une fin ouverte appelle un auteur.|Un bon libraire doit savoir mentir.;Un roman doit tout expliquer.`}],
+y:`Yalan söylediğini inkâr ediyor. (o, erkek, nier + mastar)|Il nie avoir menti.
+Döneceğini biliyordu. (o, kadın; o, erkek dönecek)|Elle savait qu’il reviendrait.
+Şaşırmış, kadın hiç cevap vermedi. (surprise; p.c.)|Surprise, elle n’a pas répondu.;Surprise, elle n’a rien répondu.
+Ne aç ne susuzum. (avoir)|Je n’ai ni faim ni soif.
+Kimse fark etmeden çıktı. (o, erkek, sans que, s’en apercevoir, p.c.)|Il est sorti sans que personne s’en aperçoive.;Il est sorti sans que personne ne s’en aperçoive.`,
+m:{task:"Bir edebiyat dergisi: “Söylenmeyen cümle.” Birinin hiç söylemediği bir şeyi anlat. En az 10 cümle, 160 kelime civarı.",points:["Kişi ve alışkanlığı","Sözün yerine geçen bir hareket","Sıfat ya da ortaçla başlayan bir cümle","İnce olumsuzluk (ne … guère / ni … ni / sans que)","Geçmişten bakınca gelecek (je ne savais pas que … -rait)","Kapanış ve bir soru"],must:[["guère|(?:^|[^a-zà-ÿ])ni [^.;]{1,40} ni |sans qu|ne [^.;]{1,20} que trop","İnce olumsuzluk kullandın"],["(savais|savait|ignorais|ignorait|croyais|croyait|pensais|pensait|disais|disait|promis|espérais|espérait|savions)[^.;]{0,50}(que|qu’)[^.;]{1,60}(rais|rait|rions|raient)(?![a-zà-ÿ])","Geçmişten bakan gelecek kurdun"],["silence|taire|tai(s|t|sait|sais)|tu(e|t)?(?![a-zà-ÿ])|mot|phrase|dire|dit","Söylenmeyeni anlattın"]],sample:"Mon grand-père ne disait guère de mal de personne, et de bien encore moins. Quand on lui demandait son avis, il allait vérifier les volets.\n\nIl ne m’a jamais félicité, ni pour l’école, ni pour le permis, ni pour ma fille. En revanche, à chacune de mes visites, il lavait ma voiture. Il attendait que nous soyons à table, disparaissait sans que personne le remarque et revenait les manches mouillées. “Elle était sale”, disait-il.\n\nAgacé, je lui ai répondu un jour qu’il existait des machines pour cela. Il a posé l’éponge avec beaucoup de soin. Je ne savais pas que je reverrais ce geste si souvent.\n\nAprès l’enterrement, je suis allé au garage chercher une chaise. Sur l’étagère, il y avait un carnet : “Mars : pneu avant gauche usé. Le lui dire.” “Juin : pneu toujours usé. L’ai changé.” Il y en avait onze pages. J’avais roulé dix ans en pensant avoir de la chance.\n\nDébordé, je lave rarement ma voiture. Mais la semaine dernière, ma fille est passée avec la sienne. Pendant qu’elle téléphonait, j’ai sorti le seau. Elle m’a demandé ce que je faisais là. J’ai dit qu’elle était sale.\n\nQuel carnet tiendra-t-elle, un jour, sur moi ?\n\nDeniz"},
+s:`Kaynağın bunu ima ettiğini söyle. (la source, laisser entendre, şimdiki, le)|La source le laisse entendre.
+Pek vaktin olmadığını söyle. (ne … guère)|Je n’ai guère de temps.;Je n’ai guère le temps.
+Arayacağına söz verdiğini söyle. (o, erkek; il a promis que, appeler)|Il a promis qu’il appellerait.
+Yorgun, kadının erken yattığını söyle. (sıfatla başla, p.c.)|Fatiguée, elle s’est couchée tôt.;Épuisée, elle s’est couchée tôt.
+Hata yaptığını kabul ettiğini söyle. (o, kadın, admettre + mastar, se tromper)|Elle admet s’être trompée.;Elle a admis s’être trompée.
+Bunun eski bir öğrencim olduğunu söyle. (artık öğrencim değil)|C’est un ancien élève.;C’est un de mes anciens élèves.;C’est une ancienne élève.;C’est une de mes anciennes élèves.`});
