@@ -741,6 +741,9 @@ footer p{font-size:15px}
 .phl{display:grid;gap:6px;font-weight:600}.phl input{font:inherit;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--edge);background:var(--field);color:var(--ink)}
 footer .fex{display:grid;justify-items:start}footer .fex a{display:inline-flex;align-items:center;min-height:36px;font-size:16px;font-weight:600;color:var(--ink);text-decoration:none}footer .fex a:hover{text-decoration:underline}
 footer .soc{display:grid;justify-items:start}footer .ig{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:600;color:var(--ink);text-decoration:none}footer .ig:hover{text-decoration:underline}footer .ig svg{width:22px;height:22px;flex:none}
+footer .isb{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap;margin-bottom:28px;justify-content:flex-start}
+footer .isb img{display:block;width:180px;height:auto;border-radius:18px;background:#000}footer .isb div{display:grid;gap:4px;justify-items:start;flex:1 1 240px}
+footer .isb h2{font-size:28px;line-height:1.15;margin:0}footer .isb div a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
 /* Arapça (sağdan sola): öğretilen dildeki metin soldan sağa kalır */
 @font-face{font-family:"Plex Arabic";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:"Plex Arabic";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
@@ -864,7 +867,10 @@ html[dir=rtl] .arr svg,html[dir=rtl] svg:has(path[d^="M9 5l7 7"],path[d^="M15 5l
 <section class="view" data-view="gizlilik"><div class="w page" id="gizliv"></div></section>
 </main>
 
-<footer><div class="w">
+<footer><section class="w isb" aria-labelledby="isbh">
+  <a href="https://www.metaalmanya.com/" target="_blank" rel="noopener" aria-label="MetaAlmanya"><img src="img/metaalmanya.jpg" width="600" height="560" loading="lazy" alt="By Kazım Aslan Danışmanlık, MetaAlmanya"></a>
+  <div><p class="mut">İş birliği</p><h2 id="isbh" class="notranslate" translate="no">MetaAlmanya</h2><p>Almanya için eğitim ve kariyer danışmanlığı.</p><a class="notranslate" translate="no" href="https://www.metaalmanya.com/" target="_blank" rel="noopener">www.metaalmanya.com</a></div>
+</section><div class="w">
   <a class="brand" href="#start" style="font-size:22px">Prova<span class="ac">.</span></a>
   <div class="soc"><p class="mut">Sosyal medya</p><a class="ig notranslate" translate="no" href="https://www.instagram.com/prova.dil/" target="_blank" rel="noopener" aria-label="Instagram: @prova.dil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>@prova.dil</a><a class="ig notranslate" translate="no" href="https://www.linkedin.com/company/prova-dil/" target="_blank" rel="noopener" aria-label="LinkedIn: Prova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M12 16v-5M12 13.2c0-1.4 1-2.2 2.2-2.2S16.3 11.8 16.3 13.2V16"/><circle cx="8" cy="7.9" r=".6" fill="currentColor"/></svg>LinkedIn</a></div>
   <nav class="fex" aria-labelledby="fdrh"><p class="mut" id="fdrh">Dersler</p><a href="almanca-dersleri/">Almanca</a><a href="ingilizce-dersleri/">İngilizce</a><a href="italyanca-dersleri/">İtalyanca</a><a href="fransizca-dersleri/">Fransızca</a><a href="ispanyolca-dersleri/">İspanyolca</a></nav>
