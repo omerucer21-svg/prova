@@ -1421,10 +1421,35 @@ function formTask(k, r) {
     <div class="form"><p class="ft">${esc(k.formTitle || "")}</p>${k.fixed ? k.fixed.map(([a, b]) => `<div class="fr"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("") : ""}
     ${k.fields.map((f, i) => { const v = r.text[k.n + "-" + i] || "", ok = r.done ? formOk(f, v) : null; return `<label class="fr"><span>${i + 1}. ${esc(f.label)}</span><input type="text" id="f${k.n}-${i}" data-act="form" data-k="${k.n}-${i}" value="${esc(v)}" ${r.done ? "readonly" : ""} autocomplete="off" spellcheck="false" class="${ok === true ? "fok" : ok === false ? "fno" : ""}">${r.done && !ok ? `<small>${f.re ? _("Örnek:") : _("Doğrusu:")} ${esc(f.accept[0])}${f.why ? " · " + esc(f.why) : ""}</small>` : ""}</label>`; }).join("")}</div></section>`;
 }
+/* IELTS Academic Task 1 görselleri (tasks[].fig): line (çizgi grafik), steps (süreç), mix (tablo + pasta), maps (planlar). tasks[].data aynı bilginin yapay zekâya giden metnidir. */
+const FIG_IC = {
+  bin: "M12 16h24l-3 26H15zM8 16h32M19 10h10v6", hand: "M10 30h28M14 30V18l6-6 4 5 4-5 6 6v12M10 38h28", cut: "M12 12l24 24M36 12L12 36M12 40a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM36 40a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+  shred: "M8 10h32v12H8zM12 22v16M20 22v10M28 22v18M36 22v12", mix: "M10 14h28l-4 26H14zM24 6v22M18 28h12", heat: "M8 8h32v32H8zM16 32c-3-5 3-7 0-12M24 32c-3-5 3-7 0-12M32 32c-3-5 3-7 0-12",
+  press: "M24 20a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM24 42a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM4 24h40", panel: "M8 14h28v24H8zM36 14l5-4v24l-5 4M8 14l5-4h28", house: "M6 24L24 8l18 16M11 20v20h26V20M20 40V28h8v12" };
+function figHtml(f, data) {
+  const T = (x, y, t, c, a) => `<text x="${x}" y="${y}" class="${c || ""}" text-anchor="${a || "middle"}">${esc(t)}</text>`;
+  const cap = t => t ? `<figcaption>${esc(t)}</figcaption>` : "", wrap = h => `<div class="fig" lang="en" translate="no" role="group" aria-label="${esc(data || "")}">${h}</div>`;
+  if (f.kind === "line") {
+    const X = i => 48 + i * 540 / (f.x.length - 1), Y = v => 290 - v / f.max * 260, D = ["", "9 5", "2 5", "12 4 2 4"];
+    const mk = (k, x, y) => [`<circle cx="${x}" cy="${y}" r="5"/>`, `<rect x="${x - 5}" y="${y - 5}" width="10" height="10"/>`, `<path d="M${x} ${y - 7}l7 12h-14z"/>`, `<path d="M${x} ${y - 7}l7 7-7 7-7-7z"/>`][k];
+    let g = ""; for (let v = 0; v <= f.max; v += f.step) g += `<path class="gl" d="M48 ${Y(v)}H588"/>` + T(40, Y(v) + 5, v, "", "end");
+    const key = f.series.map((s, k) => `<li class="c${k}"><svg viewBox="0 0 48 16" aria-hidden="true"><path class="ln" stroke-dasharray="${D[k]}" d="M2 8H46"/>${mk(k, 24, 8)}</svg>${esc(s[0])}</li>`).join("");
+    return wrap(`<figure>${cap(f.title)}<p class="mut">${esc(f.unit)}</p><svg class="fline" viewBox="0 0 612 334" aria-hidden="true">${g}${f.x.map((t, i) => T(X(i), 320, t)).join("")}${f.series.map((s, k) => `<g class="c${k}"><path class="ln" stroke-dasharray="${D[k]}" d="${s[1].map((v, i) => (i ? "L" : "M") + X(i) + " " + Y(v)).join("")}"/>${s[1].map((v, i) => mk(k, X(i), Y(v))).join("")}</g>`).join("")}</svg><ul class="key">${key}</ul></figure>`);
+  }
+  if (f.kind === "steps") return wrap(`<figure>${cap(f.title)}<ol class="fsteps">${f.steps.map(([ic, h, t], i) => `<li><span class="no">${i + 1}</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${FIG_IC[ic]}"/></svg><b>${esc(h)}</b><span>${esc(t)}</span></li>`).join("")}</ol></figure>`);
+  if (f.kind === "mix") {
+    let a = -Math.PI / 2; const pt = (r, x) => (120 + r * Math.cos(x)).toFixed(1) + " " + (120 + r * Math.sin(x)).toFixed(1);
+    const pie = f.pie.parts.map(([, v], k) => { const b = a + v / 100 * 2 * Math.PI, m = (a + b) / 2, big = v > 50 ? 1 : 0, d = `<path class="sl c${k}" d="M120 120L${pt(100, a)}A100 100 0 ${big} 1 ${pt(100, b)}Z"/>`; const [x, y] = pt(v < 10 ? 76 : 62, m).split(" "); a = b; return d + `<text class="pv" x="${x}" y="${+y + 5}" text-anchor="middle">${v}%</text>`; }).join("");
+    return wrap(`<figure>${cap(f.table.title)}<div class="scroll"><table><thead><tr>${f.table.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></figure>
+      <figure>${cap(f.pie.title)}<div class="fpie"><svg viewBox="0 0 240 240" aria-hidden="true">${pie}</svg><ul class="key">${f.pie.parts.map(([n], k) => `<li class="c${k}"><i></i>${esc(n)}</li>`).join("")}</ul></div></figure>`);
+  }
+  if (f.kind === "maps") return wrap(`<div class="fmaps">${f.maps.map(m => `<figure>${cap(m.title)}<svg viewBox="0 0 320 222" aria-hidden="true"><path class="sea" d="M0 0H320V222H0Z"/><path class="land" d="${m.land}"/>${m.items.map(([k, x, y, w, h, t]) => (k === "text" ? "" : `<rect class="${k}" x="${x}" y="${y}" width="${w}" height="${h}"/>`) + (t ? T(x + w / 2, y + h / 2 + 4, t) : "")).join("")}<path class="nor" d="M302 134v-12m-4 5l4-5 4 5"/>${T(302, 146, "N")}</svg></figure>`).join("")}</div>`);
+  return "";
+}
 function textTask(k, r) {
   const n = words(r.text[k.n] || "");
   return `<section class="task"><div class="ph"><h2>${esc(S().ui.part)} ${k.n}</h2><p class="mut">${k.minutes ? `${_("yaklaşık")} ${k.minutes} ${_("dakika ·")} ` : ""}${k.range ? k.range.join("–") : _("yaklaşık") + " " + k.words} ${_("kelime")}</p></div>
-    <p class="instr">${esc(k.situation)}</p>${k.quote ? `<div class="quote"><b>${esc(k.quote.who)}</b><br>${esc(k.quote.text)}</div>` : ""}<p class="instr" style="margin-top:8px">${esc(k.prompt)}</p>
+    <p class="instr">${esc(k.situation)}</p>${k.quote ? `<div class="quote"><b>${esc(k.quote.who)}</b><br>${esc(k.quote.text)}</div>` : ""}<p class="instr" style="margin-top:8px">${esc(k.prompt)}</p>${k.fig ? figHtml(k.fig, k.data) : ""}
     ${k.points_list && k.points_list.length ? `<ul>${k.points_list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${k.hint ? `<p class="mut" translate="no">${esc(k.hint)}</p>` : ""}
     <div class="grid2" style="margin-top:10px"><label class="sr" for="sch${k.n}">Metin ${k.n}</label><textarea id="sch${k.n}" data-act="text" data-k="${k.n}" ${r.done ? "readonly" : ""} spellcheck="false" autocomplete="off">${esc(r.text[k.n] || "")}</textarea>${r.done ? "" : micBtn("sch" + k.n)}</div>
     <p class="wc"><span><b id="wc${k.n}">${n}</b> ${k.range ? _("kelime · hedef {r}", { r: k.range.join("–") }) : _("kelime · hedef yaklaşık") + " " + k.words}</span><span>${wcHint(n, k.words, k.range)}</span></p></section>`;
@@ -1459,7 +1484,7 @@ const rubricText = rb => rb.map(c => `${c.k} (${c.name}; allowed values: ${c.ste
 function writePrompt() {
   const s = S(), r = R("schreiben");
   return `You are an experienced, strict examiner for the ${s.exam} exam ${lvlNote(s)}, writing section. Score each candidate text realistically by the official criteria. ${s.schreiben.examinerNote || "Be strict, not generous: errors in word order, endings and articles lower the language criteria."} For each criterion choose exactly one of the allowed values.
-${s.schreiben.tasks.filter(k => k.kind !== "form").map(k => `\nTask ${k.n} (${k.range ? k.range.join("–") : "about " + k.words} words): ${k.situation} ${k.quote ? "Opinion by " + k.quote.who + ": " + k.quote.text + " " : ""}${k.prompt} ${(k.points_list || []).join(" ")}\nCriteria: ${rubricText(k.rubric)}\nCandidate text:\n«${(r.text[k.n] || "").trim() || "(empty)"}»`).join("\n")}
+${s.schreiben.tasks.filter(k => k.kind !== "form").map(k => `\nTask ${k.n} (${k.range ? k.range.join("–") : "about " + k.words} words): ${k.situation} ${k.quote ? "Opinion by " + k.quote.who + ": " + k.quote.text + " " : ""}${k.prompt} ${k.data ? "Data shown to the candidate: " + k.data + " " : ""}${(k.points_list || []).join(" ")}\nCriteria: ${rubricText(k.rubric)}\nCandidate text:\n«${(r.text[k.n] || "").trim() || "(empty)"}»`).join("\n")}
 
 Answer only with JSON: {"tasks":[{"n":<task number>,"points":{"<criterion key>":<value>},"kommentar_tr":"2–3 sentences in ${window.PROVA_UI_NAME || "Turkish"}, honest and direct","fehler":[{"falsch":"…","richtig":"…","grund_tr":"short explanation in ${window.PROVA_UI_NAME || "Turkish"}"}]}],"gesamt_tr":"2 sentences in ${window.PROVA_UI_NAME || "Turkish"} on what costs the most points"}. At most 4 most important errors per text.`;
 }
@@ -1517,7 +1542,7 @@ RULES
 ${ts.map(k => `
 === ${s.ui.part} ${k.n} ===
 Task: ${k.situation}${k.quote ? `\n${k.quote.who}: "${k.quote.text}"` : ""}
-${k.prompt}${(k.points_list || []).map(x => "\n- " + x).join("")}
+${k.prompt}${k.data ? "\nData shown to the candidate: " + k.data : ""}${(k.points_list || []).map(x => "\n- " + x).join("")}
 Expected length: ${k.range ? k.range.join("–") : (isBand(s) ? "at least " : "about ") + k.words} words. The student wrote ${words(r.text[k.n] || "")} words.
 Criteria and allowed values:${k.rubric.map(c => `\n- ${c.name}: ${c.steps.join(" / ")}`).join("")}${k.zeroIf ? `\nIf ${(k.rubric.find(c => c.k === k.zeroIf) || {}).name} is 0, every criterion of this task is 0.` : ""}
 Student's text:
