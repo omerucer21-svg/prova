@@ -455,7 +455,7 @@ const deckProg = d => {
 function langDeckCard(k) {
   const ds = Object.values(DECKS).filter(d => d.lang === k).sort(lvOrd), ps = ds.map(deckProg), sum = f => ps.reduce((n, p) => n + p[f], 0);
   const all = sum("all"), known = sum("known"), lv = ds.length > 1 ? ds[0].level + "–" + ds[ds.length - 1].level : ds[0].level;
-  return `<div class="lvc lgc"><b>${esc(LANGS[k].name)}</b><span>${esc(lv)}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(known / all * 100)}%"></i></div><div><a class="btn" href="#k-${deckFor(k).id}" aria-label="${esc(LANGS[k].name)}: ${sum("seen") ? _("Devam et") : _("Çalışmaya başla")}">${sum("seen") ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`;
+  return `<div class="lvc lgc"><b>${esc(LANGS[k].name)}</b><span>${esc(lv)}</span><span class="mut">${known} ${_("kelime öğrenildi")}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(known / all * 100)}%"></i></div><div><a class="btn" href="#k-${deckFor(k).id}" aria-label="${esc(LANGS[k].name)}: ${sum("seen") ? _("Devam et") : _("Çalışmaya başla")}">${sum("seen") ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`;
 }
 function deckCards() {
   const host = $("#deckcards"), sec = $("#kelimeler"); if (!host) return;
