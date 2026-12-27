@@ -26,7 +26,7 @@ const PAGES = [
     q: "Kısa ilanlar (Lettura, 2. bölüm)", ask: "İlanı oku ve doğru bilgiyi seç. Sonra cevabı aç.", deck: "it-a1",
     faq: [["CILS A1'i geçmek için kaç puan gerekir?", "Beş becerinin her birinde 12 üzerinden en az 7. Toplam puanın yüksek olması tek başına yetmez."], ["CILS'i kim verir?", "Siena Yabancılar Üniversitesi (Università per Stranieri di Siena)."], ["Entegrasyon sınavıyla aynı mı?", "Hayır. Bu sayfa standart CILS A1 içindir. \"Integrazione in Italia\" modülünün bölüm yapısı farklıdır, kaydolurken hangisini istediğini kontrol et."]] },
   { slug: "dele-a1-deneme", set: "es-a1-1", nm: "DELE A1", l: "es", part: 4, take: 5, text: true, h1: "DELE A1 deneme sınavı", title: "DELE A1 deneme sınavı: örnek sorular, süre ve puanlama | Prova",
-    desc: "İspanyolca DELE A1 sınavının dört bölümü, süreleri ve geçme puanı. Çözümlü örnek okuma soruları ve ücretsiz tam deneme.",
+    desc: "İspanyolca DELE A1 sınavının dört bölümü, süreleri ve geçme puanı. Çözümlü örnek okuma soruları ve ücretsiz üç tam deneme.",
     lead: "DELE A1 dört bölümden oluşur: okuma, dinleme, yazma ve konuşma. Aşağıda yapıyı, geçme kuralını ve açıklamalı beş örnek soruyu bulursun.",
     q: "Bir fırının hikâyesi (Comprensión de lectura, Tarea 4)", ask: "Metni oku, doğru şıkkı seç. Sonra cevabı aç.", deck: "es-a1",
     faq: [["DELE A1'i geçmek için kaç puan gerekir?", "İki grupta da 50 üzerinden en az 30: okuma + yazma ve dinleme + konuşma. Bir grubun yüksek puanı diğerini kurtarmaz."], ["Dinleme kayıtları kaç kez çalınır?", "Her kayıt iki kez çalınır. Bölüm 25 dakika sürer ve 25 soru vardır."], ["Konuşma sınavında hazırlık süresi var mı?", "Evet, 10 dakika. Kendini tanıtmayı ve seçtiğin konuyu bu sürede hazırlarsın, not alabilirsin."]] },

@@ -2,6 +2,7 @@
    Kanıt metinde birebir mi, numara ve anahtarlar, İngilizce karşılıklar, kelime sayıları, eski setlerle özel ad çakışması. */
 const fs=require('fs'),ID=process.argv[2]||'es-a1-1';global.window=global;global.EN={};global._add=(l,o)=>Object.assign(EN,o);const u=new Set();global._=x=>{u.add(x);return x};
 const R=require('path').join(__dirname,'..')+'/';const i18=fs.readFileSync(R+'i18n.js','utf8')+fs.readFileSync(R+'app.js','utf8');
+if(ID!='es-a1-1'){(0,eval)(fs.readFileSync(R+'sets/es-a1-1.js','utf8'));PROVA_SETS.length=0;u.clear()} /* ortak metinlerin İngilizcesi */
 (0,eval)(fs.readFileSync(R+'sets/'+ID+'.js','utf8'));const s=PROVA_SETS[0];const W=t=>t.trim().split(/\s+/).filter(x=>/[\wáéíóúñ¿]/i.test(x)).length;let bad=0;const E=x=>{bad++;console.log('HATA',x)};
 for(const x of u)if(!(x in EN)&&!i18.includes(JSON.stringify(x)))E('EN yok: '+x);
 for(const m of['lesen','hoeren']){let n=0,pts=0,k='';for(const p of s[m].parts){const its=p.layout=='clips'?p.clips.flatMap(c=>c.items.map(i=>[i,c])):p.items.map(i=>[i,p.clips&&p.clips[0]]);
