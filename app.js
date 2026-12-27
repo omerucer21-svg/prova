@@ -565,10 +565,19 @@ function wordSummary(lang) {
     .sort((a, b) => b.n - a.n || b.ts - a.ts);
   return { decks, weak, xp: { total: xpRoot().total || 0, today: xpToday(), goal: XP.day, week: xpWeek(), rules: XP } };
 }
-/* Profildeki gösterge: çalışılan dil, şu anki seviye ve o seviyenin yüzdesi. save() bunu st.prog'a da yazar; arkadaşlar oradan görür (supabase/arkadas.sql) */
+/* Bir dilin bütün kursu (A1–C1): her seviyenin adım sayısı (ders + konu testi) ve bitenler. Dokunulmamış desteye kayıt açılmaz. */
+function kCourse(l) {
+  const kd = (st.kel && st.kel.decks) || {};
+  const lv = Object.values(DECKS).filter(d => d.lang === l).sort(lvOrd).map(d => { const S2 = kd[d.id] ? kStats(d) : null;
+    return { v: d.level, all: d.topics.reduce((n, t) => n + kLessons(d, t).length + 1, 0), done: S2 ? S2.les + S2.top : 0 }; });
+  const all = lv.reduce((n, x) => n + x.all, 0), done = lv.reduce((n, x) => n + x.done, 0);
+  /* başlayan 0, bitirmeyen 100 görmez */
+  return { lv, pct: !done || !all ? 0 : done >= all ? 100 : Math.min(99, Math.max(1, Math.round(done / all * 100))) };
+}
+/* Profildeki gösterge: çalışılan dil, şu anki seviye ve bütün kursun yüzdesi (seviye değişince sıfırlanmaz). save() bunu st.prog'a da yazar; arkadaşlar oradan görür (supabase/arkadas.sql) */
 function progNow() {
   const l = studyLang(), d = l && deckFor(l); if (!d) return null;
-  return { l, v: d.level, p: st.kel && st.kel.decks && st.kel.decks[d.id] ? Math.min(100, kStats(d).pct) : 0 };
+  return { l, v: d.level, p: kCourse(l).pct };
 }
 let pendingRev = null; /* profilden "zayıf kelimeleri çalış": desteyi açınca tekrar testi hemen başlar */
 /* Çalışma planı (calisma.js): destenin kalan dersleri ve testleri sırayla, dakikalarıyla */
@@ -1869,7 +1878,7 @@ function boot(d) {
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (view === "mod" && st.curMod === "hoeren") render(); }; }
   window.claude?.hot?.snapshot?.(() => st);
   langCards(); heroPanels(); themeUi();
-  window.PROVA = { getState: () => st, setState: n => { const old = st; st = migrate(n) || st; if (window.PROVA_ACC && window.PROVA_ACC.guard) window.PROVA_ACC.guard(st, old); save(); render(); navUi(); }, save, rerender: () => { render(); navUi(); }, esc, goLesson, planSteps, planItem, planDue, planReview, studyDays: () => [...new Set(Object.keys((st.kel && st.kel.days) || {}).concat(Object.keys((st.xp && st.xp.days) || {}).filter(k => st.xp.days[k] > 0), (st.hist || []).map(h => kDay(h.ts))))], IC, LANGS, SETS, TAGS, pillFor, DECKS, studyLang, langList, pickStudy, deckFor, wordSummary, progNow, startReview, kelDays: () => Object.keys((st.kel && st.kel.days) || {}) };
+  window.PROVA = { getState: () => st, setState: n => { const old = st; st = migrate(n) || st; if (window.PROVA_ACC && window.PROVA_ACC.guard) window.PROVA_ACC.guard(st, old); save(); render(); navUi(); }, save, rerender: () => { render(); navUi(); }, esc, goLesson, kCourse, planSteps, planItem, planDue, planReview, studyDays: () => [...new Set(Object.keys((st.kel && st.kel.days) || {}).concat(Object.keys((st.xp && st.xp.days) || {}).filter(k => st.xp.days[k] > 0), (st.hist || []).map(h => kDay(h.ts))))], IC, LANGS, SETS, TAGS, pillFor, DECKS, studyLang, langList, pickStudy, deckFor, wordSummary, progNow, startReview, kelDays: () => Object.keys((st.kel && st.kel.days) || {}) };
   addEventListener("hashchange", route);
   route(); caps();
   const A = window.PROVA_ACC;

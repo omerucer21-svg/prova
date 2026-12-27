@@ -4,7 +4,7 @@
 (function () {
   var DAY = 86400000, trendMod = null, flash = "", editing = false, focusOn = null;
   var P = function () { return window.PROVA; }, A = function () { return window.PROVA_ACC || { enabled: false, status: "off" }; };
-  if (window._add) window._add("en", {"Öğrendiğin dil": "You're learning", "Öğrendiğin dil: {l}. Değiştir": "You're learning {l}. Change", "İlk dersini bitirince kelime ilerlemen ve XP'n burada görünür.": "Finish your first lesson and your word progress and XP will show up here.", "%{p}": "{p}%", "{l} ilerlemesi: {v} seviyesinin yüzde {p} kadarı tamam": "{l} progress: {p} percent of level {v} done", "{v} seviyesi": "Level {v}", "İlerleme": "Progress", "{n} / {a} kelime": "{n} / {a} words", "{n} / {a} ders": "{n} / {a} lessons", "{n} / {a} konu": "{n} / {a} topics"});
+  if (window._add) window._add("en", {"Öğrendiğin dil": "You're learning", "Öğrendiğin dil: {l}. Değiştir": "You're learning {l}. Change", "İlk dersini bitirince kelime ilerlemen ve XP'n burada görünür.": "Finish your first lesson and your word progress and XP will show up here.", "%{p}": "{p}%", "{l} ilerlemesi: bütün kursun yüzde {p} kadarı tamam, şu an {v} seviyesi": "{l} progress: {p} percent of the whole course done, currently level {v}", "{v} seviyesi": "Level {v}", "İlerleme": "Progress", "{n} / {a} kelime": "{n} / {a} words", "{n} / {a} ders": "{n} / {a} lessons", "{n} / {a} konu": "{n} / {a} topics"});
   function esc(s) { return P().esc(s); }
   function dayKey(ts) { var d = new Date(ts); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
   /* Seri: deneme çözülen ya da kelime çalışılan günler */
@@ -52,15 +52,15 @@
   }
   function color(k) { return k === "ok" ? "var(--ok)" : k === "warn" ? "#a07a1c" : "var(--no)"; }
 
-  /* Hız göstergesi: kadran o dilin seviyeleri (A1–C1), ibre şu anki seviyenin içindeki yer, sayı o seviyenin yüzdesi. g = { l, v, p } */
+  /* Hız göstergesi: kadran o dilin bütün kursu (A1–C1, her seviye ders sayısı kadar yer kaplar), ibre ve sayı bütün kursun yüzdesi, parlak yazı şu anki seviye. g = { l, v, p } */
   function gauge(g) {
     var X = P(), L = g && X.LANGS[g.l]; if (!L) return "";
-    var lv = Object.keys(X.DECKS).map(function (k) { return X.DECKS[k]; }).filter(function (d) { return d.lang === g.l; }).map(function (d) { return d.level; }).sort(), i = lv.indexOf(g.v); if (i < 0) return "";
-    var p = Math.max(0, Math.min(100, Math.round(+g.p || 0))), one = 240 / lv.length, at = -120 + one * (i + p / 100);
+    var C = X.kCourse(g.l).lv, lv = C.map(function (x) { return x.v; }), i = lv.indexOf(g.v); if (i < 0) return "";
+    var p = Math.max(0, Math.min(100, Math.round(+g.p || 0))), all = C.reduce(function (n, x) { return n + x.all; }, 0), at = -120 + 2.4 * p, pos = -120;
     var pt = function (a, r) { a = a * Math.PI / 180; return (140 + r * Math.sin(a)).toFixed(1) + " " + (130 - r * Math.cos(a)).toFixed(1); };
     var arc = function (a, b, c) { return b - a < .5 ? "" : '<path class="' + c + '" d="M' + pt(a, 92) + ' A92 92 0 0 1 ' + pt(b, 92) + '"/>'; };
-    var s = lv.map(function (v, k) { var a = -120 + one * k + 1.5, b = a + one - 3, m = pt((a + b) / 2, 118).split(" "); return arc(a, b, "gt") + arc(a, Math.min(b, at), "gf") + '<text class="gl' + (k === i ? " on" : "") + '" x="' + m[0] + '" y="' + (+m[1] + 6) + '">' + esc(v) + '</text>'; }).join("");
-    return '<div class="pgauge" role="img" aria-label="' + esc(_("{l} ilerlemesi: {v} seviyesinin yüzde {p} kadarı tamam", { l: L.name, v: g.v, p: p })) + '"><svg viewBox="0 0 280 208" aria-hidden="true">' + s
+    var s = lv.map(function (v, k) { var one = 240 * C[k].all / all, a = pos + 1.5, b = a + one - 3; pos += one; var m = pt((a + b) / 2, 118).split(" "); return arc(a, b, "gt") + arc(a, Math.min(b, at), "gf") + '<text class="gl' + (k === i ? " on" : "") + '" x="' + m[0] + '" y="' + (+m[1] + 6) + '">' + esc(v) + '</text>'; }).join("");
+    return '<div class="pgauge" role="img" aria-label="' + esc(_("{l} ilerlemesi: bütün kursun yüzde {p} kadarı tamam, şu an {v} seviyesi", { l: L.name, v: g.v, p: p })) + '"><svg viewBox="0 0 280 208" aria-hidden="true">' + s
       + '<path class="gn" transform="rotate(' + at.toFixed(1) + ' 140 130)" d="M135 130 L138.6 56 H141.4 L145 130Z"/><circle class="gn" cx="140" cy="130" r="10"/><text class="gp" x="140" y="196">' + esc(_("%{p}", { p: p })) + '</text></svg><p aria-hidden="true"><b>' + esc(L.name) + '</b> · ' + esc(_("{v} seviyesi", { v: g.v })) + '</p></div>';
   }
   function gaugeMine() {
