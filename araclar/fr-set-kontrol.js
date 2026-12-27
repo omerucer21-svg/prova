@@ -2,7 +2,8 @@
    Kanıt metinde birebir mi, numara, anahtar ve puanlar, İngilizce karşılıklar, kelime sayıları, form alanları, yazım, eski setlerle özel ad çakışması. */
 const fs = require("fs"), ID = process.argv[2] || "fr-a1-1", R = require("path").join(__dirname, "..") + "/";
 global.window = global; const EN = {}, u = new Set(); global._add = (l, o) => Object.assign(EN, o); global._ = x => { u.add(x); return x; };
-const i18 = fs.readFileSync(R + "i18n.js", "utf8") + fs.readFileSync(R + "app.js", "utf8"), src = fs.readFileSync(R + "sets/" + ID + ".js", "utf8"); (0, eval)(src);
+const i18 = fs.readFileSync(R + "i18n.js", "utf8") + fs.readFileSync(R + "app.js", "utf8"), rd = f => fs.readFileSync(R + "sets/" + f + ".js", "utf8"); if (ID !== "fr-a1-1") { (0, eval)(rd("fr-a1-1")); PROVA_SETS.length = 0; u.clear(); } /* ortak metinlerin İngilizcesi */
+const src = fs.readFileSync(R + "sets/" + ID + ".js", "utf8"); (0, eval)(src);
 const s = PROVA_SETS[0], W = t => (t.match(/[\p{L}\p{N}’'-]+/gu) || []).length; let bad = 0; const E = x => { bad++; console.log("HATA", x); };
 for (const m of ["hoeren", "lesen"]) {
   let n = 0, pts = 0, k = "";
