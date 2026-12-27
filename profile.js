@@ -93,7 +93,7 @@
         + '<span class="mut">' + _("Bu hafta +{n} XP", { n: num(wsum) }) + '</span>' : '') + '</div>');
     if (xp.today) xt.push('<div class="tile"><b>' + _("Bugün") + '</b><span class="n">' + num(xp.today) + '<small>/' + xp.goal + ' XP</small></span><div class="meter"><i class="' + (left ? "" : "ok") + '" style="width:' + Math.min(100, Math.round(xp.today / xp.goal * 100)) + '%"></i></div>'
         + '<span class="mut">' + (left ? _("Günlük hedefe {n} XP kaldı", { n: left }) : _("Günlük hedef tamam")) + '</span></div>');
-    if (known) xt.push('<div class="tile"><b>' + _("Öğrenilen kelime") + '</b><span class="n">' + num(known) + (all ? '<small>/' + num(all) + '</small>' : '') + '</span>' + (all && Math.round(known / all * 100) ? '<div class="meter"><i style="width:' + Math.round(known / all * 100) + '%"></i></div>' : '')
+    if (known) xt.push('<div class="tile"><b>' + _("Öğrenilen kelime") + '</b><span class="n">' + num(known) + '</span>' + (all && Math.round(known / all * 100) ? '<div class="meter"><i style="width:' + Math.round(known / all * 100) + '%"></i></div>' : '')
         + '<span class="mut">' + (lg ? _("{l}, bütün seviyeler", { l: esc(L[lg].name) }) : _("Çalıştığın bütün desteler")) + '</span></div>');
     if (xt.length) h += '<div class="pxp' + (xt.length < 3 ? ' few' : '') + '">' + xt.join("") + '</div>';
     /* zayıf kelimeler */
@@ -113,7 +113,7 @@
     var ds = W.decks.filter(function (d) { return d.known > 0 || d.les > 0 || d.top > 0; });
     if (ds.length) h += '<ul class="pdecks">' + ds.map(function (d) {
       return '<li><span class="pdl">' + esc(d.level) + '</span><div class="pdx"><b>' + (lg ? '' : esc(L[d.lang].name) + ' ') + esc(d.title) + '</b>' + (d.pct ? '<div class="meter"><i style="width:' + d.pct + '%"></i></div>' : '')
-        + '<span class="mut">' + [d.pct ? _("%{p}", { p: d.pct }) : "", d.known ? _("{n} / {a} kelime", { n: d.known, a: d.all }) : "", d.les ? _("{n} / {a} ders", { n: d.les, a: d.lesAll }) : "", d.top ? _("{n} / {a} konu", { n: d.top, a: d.topAll }) : ""].filter(Boolean).join(" · ") + '</span></div>'
+        + '<span class="mut">' + [d.pct ? _("%{p}", { p: d.pct }) : "", d.known ? num(d.known) + " " + _("kelime öğrenildi") : "", d.les ? _("{n} / {a} ders", { n: d.les, a: d.lesAll }) : "", d.top ? _("{n} / {a} konu", { n: d.top, a: d.topAll }) : ""].filter(Boolean).join(" · ") + '</span></div>'
         + (d.rev ? '<button class="pdw" type="button" data-pact="weak" data-deck="' + esc(d.id) + '">' + _("{n} zayıf", { n: d.rev }) + '</button>' : '')
         + '<a class="btn gh" href="#k-' + esc(d.id) + '">' + _("Devam et") + '</a></li>';
     }).join("") + '</ul>';

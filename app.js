@@ -436,7 +436,7 @@ function renderLvl() {
   $("#lvlv").innerHTML = crumb([[L.name]]) + `<h1>${esc(L.native)} <span class="mut" style="font-size:.55em">${esc(L.name)}</span></h1>
     <p class="lead">${any ? _("Seviyeni seç. Hazır olan seviyelerde tek modül ya da tam sınav çözebilirsin.") : LREADY(curLang) ? _("Akademi hazır: kelimelerle ve cümle dersleriyle başla. Denemeler hazırlanıyor.") : _("Bu dil hazırlanıyor. Seviyeler ve sınav formatı aşağıda, denemeler eklendikçe açılacak.")}</p>${any ? examLinks(curLang) : ""}
     <div class="lvls">${Object.entries(L.levels).map(([lv, ex]) => { const ss = setsFor(curLang, lv); return ss.length
-      ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill ok">${IC.ok}${_("{n} deneme hazır", { n: ss.length })}</span>${PL.tag(ss.every(PL.set))}<div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
+      ? `<div class="lvc"><b>${lv}</b><span>${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill ok">${IC.ok}${_("Hazır")}</span>${PL.tag(ss.every(PL.set))}<div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${ss.map(x => `<a class="btn" href="#s-${x.id}">${esc(x.title)}</a>`).join("")}</div></div>`
       : `<div class="lvc off" aria-disabled="true"><b>${lv}</b><span class="mut">${LVL_TR[lv]} · ${esc(ex)}</span>${L.lvlInfo && L.lvlInfo[lv] ? `<span class="mut">${esc(L.lvlInfo[lv])}</span>` : ""}<span class="pill">${_("Yakında")}</span></div>`; }).join("")}</div>
     <div class="fmt"><div class="card"><h3>${_("Sınavın bölümleri")}</h3><div class="chips">${L.mods.map(m => `<span>${esc(m)}</span>`).join("")}</div>${L.modsNote ? `<p class="mut" style="margin-top:12px">${esc(L.modsNote)}</p>` : ""}</div>
     <div class="card"><h3>${esc(L.ruleTitle || _("Geçme kuralı"))}</h3><p>${esc(L.rule)}</p><p class="mut">${_("Sınavı yapan kurum:")} ${esc(L.org)}</p></div></div>`;
@@ -455,7 +455,7 @@ const deckProg = d => {
 function langDeckCard(k) {
   const ds = Object.values(DECKS).filter(d => d.lang === k).sort(lvOrd), ps = ds.map(deckProg), sum = f => ps.reduce((n, p) => n + p[f], 0);
   const all = sum("all"), known = sum("known"), lv = ds.length > 1 ? ds[0].level + "–" + ds[ds.length - 1].level : ds[0].level;
-  return `<div class="lvc lgc"><b>${esc(LANGS[k].name)}</b><span>${esc(lv)} · ${_("{n} kelime", { n: all })}</span><span class="mut">${_("{k} öğrenildi", { k: known })}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(known / all * 100)}%"></i></div><div><a class="btn" href="#k-${deckFor(k).id}" aria-label="${esc(LANGS[k].name)}: ${sum("seen") ? _("Devam et") : _("Çalışmaya başla")}">${sum("seen") ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`;
+  return `<div class="lvc lgc"><b>${esc(LANGS[k].name)}</b><span>${esc(lv)}</span><span class="mut">${known} ${_("kelime öğrenildi")}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(known / all * 100)}%"></i></div><div><a class="btn" href="#k-${deckFor(k).id}" aria-label="${esc(LANGS[k].name)}: ${sum("seen") ? _("Devam et") : _("Çalışmaya başla")}">${sum("seen") ? _("Devam et") : _("Çalışmaya başla")}</a></div></div>`;
 }
 function deckCards() {
   const host = $("#deckcards"), sec = $("#kelimeler"); if (!host) return;
@@ -998,7 +998,7 @@ function kelSession(topic) {
 function kCards(d) {
   if (!KS) kelSession("all");
   const words = kWords(d), p = deckProg(d), tr = kTr();
-  const head = kTop(_("Kartlarla serbest çalış"), Math.round(p.known / p.all * 100), _("{k} / {n} öğrenildi", { k: p.known, n: p.all }), true)
+  const head = kTop(_("Kartlarla serbest çalış"), Math.round(p.known / p.all * 100), _("{k} öğrenildi", { k: p.known }), true)
     + `<p class="mut kcm">${_("Açık konuların kelimeleri. Kartı çevir, bilip bilmediğini işaretle. Bilmediklerin tekrar listene eklenir.")}</p>
     <div class="kchips" role="group" aria-label="${_("Konu")}">${[["all", _("Tümü")], ...kOpenTopics(d).map(t => [t.k, t.name])].map(([k, n]) => `<button type="button" class="kchip" data-kact="topic" data-k="${k}" aria-pressed="${KS.topic === k}">${esc(n)}</button>`).join("")}</div>`;
   if (KS.i >= KS.q.length) return head + `<div class="fcard done"><p class="fw" style="font-size:clamp(30px,6vw,44px)">${_("Tur bitti")}</p><p>${_("{y} biliyorum · {n} bilmiyorum", { y: KS.yes, n: KS.no })}</p><button class="btn" type="button" data-kact="again">${_("Yeni tur")}</button></div>`;
@@ -1118,13 +1118,11 @@ function langCards() {
   host.innerHTML = Object.entries(LANGS).map(([k, L]) => { const lv = new Set(setsFor(k).map(s => s.level)), n = setsFor(k).length;
     return `<a class="lang${lv.size ? "" : " soon"}" role="listitem" href="#${k}"><span class="nm">${esc(L.native)}</span><span class="ex">${esc(L.name)} · ${esc(L.exam)}</span>
       <span class="lv" aria-label="Seviyeler">${Object.keys(L.levels).map(x => `<i class="${lv.has(x) ? "on" : ""}" title="${lv.has(x) ? x + _(" hazır") : x + _(" yakında")}">${x}</i>`).join("")}</span>
-      <span class="bt"><span>${n ? _("{n} deneme hazır", { n }) : _("Yakında")}</span><span class="rnd ${n ? "dk" : "lt"}" aria-hidden="true">${IC.ne}</span></span></a>`; }).join("");
+      <span class="bt"><span>${n ? _("Hazır") : _("Yakında")}</span><span class="rnd ${n ? "dk" : "lt"}" aria-hidden="true">${IC.ne}</span></span></a>`; }).join("");
 }
 let featIdx = 0;
 function heroPanels() {
-  const all = Object.values(SETS), f = $("#feat"), st2 = $("#stats"); if (!all.length) return;
-  const items = all.reduce((t, x) => t + x.order.filter(m => x.mods[m].kind === "obj").reduce((u, m) => u + allItems(m, x).length, 0), 0);
-  if (st2) st2.innerHTML = `<div><b>${all.length}</b><span>${_("hazır deneme sayısı")}</span></div><div><b>${items}</b><span>${_("okuma ve dinleme sorusu")}</span></div><div><b>4</b><span>${_("modül, gerçek sürelerle")}</span></div>`;
+  const all = Object.values(SETS), f = $("#feat"); if (!all.length) return;
   if (!f) return;
   const s = all[(featIdx % all.length + all.length) % all.length], two = n => String(n).padStart(2, "0");
   f.innerHTML = `<div class="th"><img src="img/set-${esc(s.id)}.jpg" alt="" onerror="this.parentElement.style.visibility='hidden'"></div>
