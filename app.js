@@ -59,7 +59,7 @@ const LVL_TR = { A1: _("Başlangıç"), A2: _("Temel"), B1: _("Orta"), B2: _("İ
 const LANGS = {
   de: { name: _("Almanca"), native: "Deutsch", exam: "Goethe-Zertifikat", org: _("Goethe-Institut (B1 ve üstünde ÖSD ile ortak)"), tts: "de",
     levels: { A1: "Start Deutsch 1", A2: "Goethe-Zertifikat A2", B1: "Goethe-Zertifikat B1", B2: "Goethe-Zertifikat B2", C1: "Goethe-Zertifikat C1", C2: "Goethe-Zertifikat C2" },
-    mods: [_("Hören · dinleme"), _("Lesen · okuma"), _("Schreiben · yazma"), _("Sprechen · konuşma")], rule: _("A1'de toplam en az 60/100. B1 ve üstünde her modülde en az 60/100, modüller ayrı belgelenir.") },
+    mods: [_("Hören · dinleme"), _("Lesen · okuma"), _("Schreiben · yazma"), _("Sprechen · konuşma")], rule: _("A1 ve A2'de toplam en az 60/100. B1 ve üstünde her modülde en az 60/100, modüller ayrı belgelenir.") },
   en: { name: _("İngilizce"), native: "English", exam: "IELTS", org: _("British Council, IDP ve Cambridge University Press & Assessment"), tts: "en",
     levels: { GT: "IELTS General Training", AC: "IELTS Academic" },
     lvlInfo: { GT: _("İş, göç ve yurt dışında üniversite dışı eğitim için"), AC: _("Üniversite ve meslek kaydı için") },
@@ -108,20 +108,21 @@ function itemsOfPart(m, p) {
   return p.items.map(i => ({ ...i, part: p.n, ptype: i.type || p.type }));
 }
 const allItems = (m, s = S()) => partsOf(m, s).flatMap(p => itemsOfPart(m, p));
+const zeroKey = p => p.zero === true ? "0" : p.zero; /* uyan ilan yok: B1'de 0, A2'de X (zero: "X") */
 function optsOf(it, p, s = S()) {
   const t = it.ptype;
   if (t === "rf") return s.ui.rf;
   if (t === "jn") return s.ui.jn;
   if (t === "tfng") return s.ui.tfng;
   if (t === "yng") return s.ui.yng;
-  if (t === "match") return p.ads.map(a => [a.k, ""]).concat(p.zero ? [["0", ""]] : []);
+  if (t === "match") return p.ads.map(a => [a.k, ""]).concat(p.zero ? [[zeroKey(p), ""]] : []);
   if (t === "who") return Object.entries(p.who);
   if (t === "list") return p.list.items.map(([k]) => [k, ""]);
   return Object.entries(it.o);
 }
 const label = (it, p, v) => { if (v == null || v === "") return _("boş"); if (isGap(it)) return v; if (it.ptype === "list") { const o = p.list.items.find(x => x[0] === v); return o ? v + ") " + o[1] : v; } const o = optsOf(it, p).find(x => x[0] === v); return o && o[1] ? v + ") " + o[1] : v; };
 /* ---------- IELTS: typed answers and band scores ---------- */
-/* scoring.type "groups" (DELE): bölümler ikili gruplarda toplanır, her grupta en az groupPass puan gerekir. */
+/* scoring.type "groups" (DELE): bölümler ikili gruplarda toplanır, her grupta en az groupPass puan gerekir. groupPass dizi olabilir (Goethe A2: yazılı 45/75, konuşma 15/25). */
 /* scoring.dec: puanlar bir ondalıkla tutulur (CILS: 12 üzerinden, geçme 7). parts[].pts: bölümdeki bir doğru cevabın puanı; items[].pts varsa o soruda onun yerine geçer (DELF: 1, 1.5, 2). */
 /* scoring.minPer (DELF): "total" sınavda her bölümde ayrıca gereken en az puan. */
 const rnd = (x, s) => s.scoring.dec ? Math.round(x * 10 + 1e-6) / 10 : Math.round(x);
@@ -1563,6 +1564,7 @@ function teilHtml(t, r) {
   let h = `<section class="task"><div class="ph"><h2>${esc(s.ui.part)} ${t.n} · ${esc(t.title)}</h2>${t.minutes ? `<p class="mut">${_("yaklaşık")} ${t.minutes} ${_("dakika")}</p>` : ""}</div>
     ${t.situation ? `<p class="instr">${esc(t.situation)}</p>` : ""}${t.task ? `<p translate="no" style="margin-top:8px">${esc(t.task)}</p>` : ""}
     ${t.list ? `<ul>${t.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${t.cal ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px;margin:12px 0">${t.cal.map(paperHtml).join("")}</div>` : ""}
     ${t.slides ? `<div class="slides">${t.slides.map((x, i) => `<div class="slide"><b>${i + 1}. ${esc(x.h)}</b>${esc(x.d)}</div>`).join("")}</div>` : ""}
     ${t.cards ? `<p class="ctx">${esc(t.cardsTitle || "")}</p><div class="chips cards">${t.cards.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}`;
   if (t.mode === "chat") {
@@ -1651,7 +1653,8 @@ function patterns(m) {
   partsOf(m).forEach(p => {
     const its = itemsOfPart(m, p);
     if (p.type === "jn" && p.question) { const inv = its.filter(i => r.ans[i.n] && r.ans[i.n] !== i.a).length; if (inv >= Math.ceil(its.length * .7)) out.push([_("{p} {n}'te soruyu ters okumuş olabilirsin", { p: s.ui.part, n: p.n }), _("{t} yorumdan {i} tanesini tam tersi işaretledin. Bu genelde metni değil, soruyu yanlış okumaktan olur. Soru: „{q}“. Önce örneğin cevabına bak, sonra soruyu Türkçeye çevirip kâğıdın üstüne yaz.", { t: its.length, i: inv, q: p.question }), true]); }
-    if (p.zero) { const z = its.filter(i => r.ans[i.n] === "0").length, needs = its.filter(i => i.a === "0").length; if (needs && !z) out.push([_("{p} {n}'te 0'ı hiç kullanmadın", { p: s.ui.part, n: p.n }), _("Bir kişiye uyan ilan yoktur, onun cevabı 0'dır. Her kişiye zorla bir ilan bulmaya çalışma."), true]); else if (z > needs) out.push([_("{p} {n}'te 0'ı fazla kullandın", { p: s.ui.part, n: p.n }), _("{z} kişiye 0 verdin, oysa {k} kişinin cevabı 0.", { z, k: needs }), true]); }
+    if (p.zero && p.zero !== true) { const x = zeroKey(p), z = its.filter(i => r.ans[i.n] === x).length; if (!z) out.push([_("{p} {n}'te {x} seçeneğini hiç kullanmadın", { p: s.ui.part, n: p.n, x }), _("Bir kişiye uyan ilan yoktur, onun cevabı {x} olur. Her kişiye zorla bir ilan bulmaya çalışma.", { x }), true]); else if (z > 1) out.push([_("{p} {n}'te {x} seçeneğini fazla kullandın", { p: s.ui.part, n: p.n, x }), _("{z} kişiye {x} verdin, oysa sadece bir kişinin cevabı {x}.", { z, x }), true]); }
+    else if (p.zero) { const z = its.filter(i => r.ans[i.n] === "0").length, needs = its.filter(i => i.a === "0").length; if (needs && !z) out.push([_("{p} {n}'te 0'ı hiç kullanmadın", { p: s.ui.part, n: p.n }), _("Bir kişiye uyan ilan yoktur, onun cevabı 0'dır. Her kişiye zorla bir ilan bulmaya çalışma."), true]); else if (z > needs) out.push([_("{p} {n}'te 0'ı fazla kullandın", { p: s.ui.part, n: p.n }), _("{z} kişiye 0 verdin, oysa {k} kişinin cevabı 0.", { z, k: needs }), true]); }
   });
   const rf = s.ui.rf ? allItems(m).filter(i => i.ptype === "rf") : [], R1 = s.ui.rf ? s.ui.rf[0][0] : "", F1 = s.ui.rf ? s.ui.rf[1][0] : "";
   const saidR = rf.filter(i => r.ans[i.n] === R1 && i.a === F1).length, saidF = rf.filter(i => r.ans[i.n] === F1 && i.a === R1).length;
@@ -1705,9 +1708,9 @@ function verdict(s) {
     return [sum >= s.scoring.pass ? `${_("Toplam")} ${sum}${_("/100: geçme sınırının üstündesin.")}` : `${_("Toplam")} ${sum}${_("/100: geçmek için")} ${rnd(s.scoring.pass - sum, s)} ${_("puan eksik.")}`, `${_("Bu sınavda dört bölümün toplamına bakılır, en az")} ${s.scoring.pass}${_(" gerekir.")}`];
   }
   if (s.scoring.type === "groups") {
-    const gs = s.scoring.groups.map(g => ({ nm: g.map(m => s.mods[m].tr).join(" + "), max: g.reduce((a, m) => a + s.mods[m].max, 0), full: g.every(m => pts[m] != null), sum: rnd(g.reduce((a, m) => a + (pts[m] || 0), 0), s) })), need = s.scoring.groupPass;
-    const line = gs.map(g => g.full ? `${g.nm}: ${g.sum}/${g.max}` : _("{g}: bölüm eksik", { g: g.nm })).join(" · "), low = gs.filter(g => g.full && g.sum < need), all = gs.every(g => g.full);
-    const why = low.length ? low.map(g => _("{g} için {k} puan daha lazım", { g: g.nm, k: rnd(need - g.sum, s) })).join(". ") : _("Her grupta en az {n} puan gerekir", { n: need });
+    const gs = s.scoring.groups.map((g, i) => ({ i, nm: g.map(m => s.mods[m].tr).join(" + "), max: g.reduce((a, m) => a + s.mods[m].max, 0), full: g.every(m => pts[m] != null), sum: rnd(g.reduce((a, m) => a + (pts[m] || 0), 0), s) })), gp = s.scoring.groupPass, need = i => Array.isArray(gp) ? gp[i] : gp;
+    const line = gs.map(g => g.full ? `${g.nm}: ${g.sum}/${g.max}` : _("{g}: bölüm eksik", { g: g.nm })).join(" · "), low = gs.filter(g => g.full && g.sum < need(g.i)), all = gs.every(g => g.full);
+    const why = low.length ? low.map(g => _("{g} için {k} puan daha lazım", { g: g.nm, k: rnd(need(g.i) - g.sum, s) })).join(". ") : Array.isArray(gp) ? gs.map(g => _("{g} için en az {n}/{m} puan gerekir", { g: g.nm, n: need(g.i), m: g.max })).join(". ") : _("Her grupta en az {n} puan gerekir", { n: gp });
     return [low.length ? _("Geçmek için puan eksik.") : all ? _("İki grupta da geçme sınırının üstündesin.") : _("Şimdiye kadar: {l}", { l: measured.map(m => MOD(m).name + " " + pts[m]).join(" · ") }), line + ". " + why];
   }
   const passed = measured.filter(m => modStatus(m) === "ok");
