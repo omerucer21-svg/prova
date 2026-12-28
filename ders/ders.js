@@ -256,12 +256,32 @@ const pick = g => { const m = voices.filter(v => MAL.test(v.name) && !FEM.test(v
 const BAD = new Set(), MOB = !!PLT.ios || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 const choose = g => { const x = LG !== "en" && H && H.pick ? H.pick(g) : null, a = x && x.v ? [x.v, x.pitch] : pick(g);
   if (!a[0] || !BAD.has(a[0].name)) return a; const o = voices.find(v => !BAD.has(v.name)); return o ? [o, a[1]] : a; };
-const hush = () => { tok++; try { speechSynthesis.cancel(); } catch (e) {} };
+/* Hazır ses dosyaları: audio/ders/<seviye>/<özet>.mp3 (araclar/ders-ses). Dosya yoksa ya da çalmazsa cihazın sesi okur. */
+const SESLI = { "en-a1": 1, "en-a2": 1, "en-b1": 1, "en-b2": 1, "en-c1": 1 };
+let AUD = null, cut = null;
+const ozet = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+const sesYol = ([g, t]) => `audio/ders/${VK}/${ozet(g + "|" + t)}.mp3`;
+const hush = () => { tok++; try { speechSynthesis.cancel(); } catch (e) {} if (AUD) { AUD.onended = AUD.onerror = null; AUD.pause(); } if (cut) { const c = cut; cut = null; c(); } };
+function sesli(src, rate, on) {
+  hush(); const my = tok;
+  return new Promise(res => {
+    let i = 0; cut = () => res(false);
+    const next = () => {
+      if (my !== tok) return res(false); if (i >= src.length) { cut = null; on && on(-1); return res(true); }
+      const n = i++, a = AUD || (AUD = new Audio()); let fin = false; on && on(n);
+      const bad = () => { if (fin) return; fin = true; if (my !== tok) return res(false); cut = null; say_(src.slice(n), rate, on && (k => on(k < 0 ? k : k + n))).then(res); };
+      a.onended = () => { if (!fin) { fin = true; setTimeout(next, 320); } }; a.onerror = bad;
+      a.src = sesYol(src[n]); a.preservesPitch = true; a.defaultPlaybackRate = a.playbackRate = rate;
+      const p = a.play(); if (p) p.catch(e => { if (e.name !== "AbortError") bad(); });
+      if (src[i]) { const y = new Audio(); y.preload = "auto"; y.src = sesYol(src[i]); }
+    }; next();
+  });
+}
 /* Chrome uzun parçayı 15 saniye civarında keser: paragraf cümle sınırından en çok 170 harflik parçalara bölünür (Dr. ve 20. Mai bölünmez) */
 const chop = t => { if (t.length <= 170) return [t]; const S = []; let c = "";
   t.split(/\s+/).forEach(w => { c += (c ? " " : "") + w; if (/[.?!…:][“”"»)]*$/.test(w) && !/^[„“(]*(Dr|Mr|Mrs|Ms|St|[A-Za-z]|\d+)\.$/.test(w)) { S.push(c); c = ""; } }); if (c) S.push(c);
   return S.reduce((a, x) => { const l = a.length - 1; if (l >= 0 && a[l].length + x.length < 170) a[l] += " " + x; else a.push(x); return a; }, []); };
-function say(src, rate = 1, on) { PLT.wake(true); return say_(src, rate, on).then(x => { PLT.wake(false); return x; }, x => { PLT.wake(false); throw x; }); }
+function say(src, rate = 1, on) { PLT.wake(true); return (SESLI[VK] ? sesli : say_)(src, rate, on).then(x => { PLT.wake(false); return x; }, x => { PLT.wake(false); throw x; }); }
 function say_(src, rate, on) { /* src: [[g, metin]] */
   hush(); const my = tok, lines = src.flatMap(([g, t], n) => chop(t).map((x, j) => [g, x, n, j]));
   return new Promise(res => {
