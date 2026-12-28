@@ -232,7 +232,7 @@ function expand(x) { /* kısa biçim -> dersler */
   return { id: VK + "-" + x.k, k: x.k, name: x.name, story: x.story, can: { okuma: x.can[0], dinleme: x.can[1], konusma: x.can[2], yazma: x.can[3] }, words, lessons: les };
 }
 window.K = x => { TOP[x.k] = toEn(expand(x), x.k); };
-window.KX = x => { const g = x.lessons.find(l => l.type === "gramer"); if (g.gaps) { g.rules[0].gaps = g.gaps.slice(0, 6); g.rules[1].gaps = g.gaps.slice(6); } x.lessons.forEach(l => { if (l.type === "yazma") l.must = [["\\bmy name\\b", "Kendini tanıttın"], ["\\b(mother|father|parents|brother|sister|husband|wife|son|daughter|children|uncle|aunt|cousin|grandmother|grandfather)\\b", "Ailenden söz ettin"]]; }); TOP[x.k] = x; };
+window.KX = x => { const g = x.lessons.find(l => l.type === "gramer"); if (g.gaps) { g.rules[0].gaps = g.gaps.slice(0, 6); g.rules[1].gaps = g.gaps.slice(6); } x.lessons.forEach(l => { if (l.type === "yazma") l.must = [["\\bmy name\\b", "Kendini tanıttın"], ["\\b(mother|father|parents|brother|sister|husband|wife|son|daughter|children|uncle|aunt|cousin|grandmother|grandfather)\\b", "Ailenden söz ettin"]]; }); TOP[x.k] = toEn(x, x.k); };
 window.E = x => { EXM[x.n] = toEn(Object.assign(x, { r: x.r.map(z => ({ t: z.t, q: qrows(z.q) })), l: x.l.map(z => ({ t: lineRows(z.t), q: qrows(z.q) })), y: rows(x.y).map(q => [q[0], q[1].split(";").map(z => z.trim())]), s: rows(x.s) }), "deneme" + x.n); };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 /* Tarayıcı çevirisi: öğretilen dildeki her parça kapalı, anlatım açık. tg: metnin içindeki ⟦işaretli⟧ parçalar; tl: sözlükte karşılığı olmayan metin tümüyle öğretilen dildedir */

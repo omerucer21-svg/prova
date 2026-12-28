@@ -3,7 +3,7 @@
    Çıktı: ders/<seviye>/ar.js (KT çağrısı). Çalıştır: node araclar/ders-ar.js, sonra node araclar/ders-dizin.js */
 const fs = require("fs"), path = require("path"), R = path.join(__dirname, "..");
 const kTek = w => /…/.test(w) ? w.replace(/ \([^)]*, [^)]*\)$/, "") : w.replace(/ \([^)]*\)$/, "").replace(/, .*$/, "");
-const H = "A-Za-zÀ-ÖØ-öø-ÿŒœ", W = `-?[${H}](?:[${H}'’…]|-(?=[${H}]))*-?`, RUN = new RegExp(`${W}(?:(?: → | / |: |, |[.?!] |/| \\+ | \\d+ | )${W})*[?!]?`, "g");
+const H = "A-Za-zÀ-ÖØ-öø-ÿŒœ", W = `(?:-|'(?=s))?[${H}](?:[${H}'’…]|-(?=[${H}]))*-?`, RUN = new RegExp(`${W}(?:(?: → | / |: |, |[.?!] |/| \\+ | \\d+ | )${W})*[?!]?`, "g");
 const isaret = s => s.replace(RUN, m => /^[ABC]$/.test(m) ? m : `⟦${m}⟧`);
 const arKelime = () => { const w = {}; new Function("window", fs.readFileSync(R + "/dil/ar-kelime.js", "utf8"))(w); return w.PROVA_AR; };
 if (require.main === module) {

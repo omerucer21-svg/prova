@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path"), R = path.join(__dirname, ".."), lv = process.argv[2], dil = process.argv[3] || "ar";
 const T = JSON.parse(fs.readFileSync(`${R}/ders/${lv}/${dil}.json`)), en = `${R}/ders/${lv}/en.json`, E = fs.existsSync(en) ? JSON.parse(fs.readFileSync(en)) : null; let hata = 0; const H = m => { hata++; console.log("HATA", m); };
 if (E) for (const k in E) for (const s in E[k]) if (!(T[k] || {})[s]) H(`${k}: eksik: ${s}`);
-for (const k in T) for (const s in T[k]) { const a = T[k][s]; if (dil === "ar" && !/[\u0600-\u06FF]/.test(a)) H(`${k}: Arapça yok: ${s} → ${a}`); if (/[ğışİĞŞ]/.test(a)) H(`${k}: Türkçe harf: ${a}`); }
+for (const k in T) for (const s in T[k]) { const a = T[k][s]; if (dil === "ar" && a !== s && !/[\u0600-\u06FF]/.test(a)) H(`${k}: Arapça yok: ${s} → ${a}`); if (/[ğışİĞŞ]/.test(a)) H(`${k}: Türkçe harf: ${a}`); }
 /* şıklar: konu dosyasındaki ; ile ayrılmış listeler ve dizi şıklar */
 const w = {}; new Function("window", fs.readFileSync(R + "/ders/seviyeler.js", "utf8"))(w); const L = w.SEVIYE[lv];
 for (const f of L.topics.concat(Array.from({ length: L.exams }, (_, i) => "deneme" + (i + 1)))) {
