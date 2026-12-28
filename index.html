@@ -760,6 +760,7 @@ html[dir=rtl] *{letter-spacing:0!important}
 html[dir=rtl] :is(h1,h2,h3,.ldh1,.hh1){line-height:1.35}html[dir=rtl] .ldh1{font-size:clamp(38px,5vw,70px)}
 html[dir=rtl] body [lang]:not([lang=ar]),html[dir=rtl] :is(.paper,.msg,.stg,.form,.brand){direction:ltr}
 html[dir=rtl] body :is(p,b,span,li,h2,h3)[lang]:not([lang=ar]){unicode-bidi:isolate}
+html[dir=rtl] body [lang] [lang=ar]{direction:rtl;unicode-bidi:isolate}html[dir=rtl] .dl .btn{flex:1 0 auto;padding-inline:12px}
 html[dir=rtl] .arr svg,html[dir=rtl] svg:has(path[d^="M9 5l7 7"],path[d^="M15 5l-7 7"]){transform:scaleX(-1)}
 </style>
 </head>

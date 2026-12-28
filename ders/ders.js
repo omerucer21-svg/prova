@@ -7,7 +7,7 @@ const LV = window.SEVIYE; let app = null, H = null; const live = { set textConte
 const KEY = "prova.ders", OPEN = /[?&]acik=1/.test(location.search);
 /* dile bağlı her şey burada: ses, konuşma tanıma, yazılar, cevap karşılaştırma */
 /* Ders ekranının yazıları: kaynak Türkçe, İngilizce arayüzde EN sözlüğü (ders içeriğinin İngilizcesi ders/<seviye>/en.js) */
-const UI = window.PROVA_UI === "tr" ? "tr" : "en", EN = {"İngilizcesi hangisi?":"Which is the English?",
+const UI = ["tr", "ar"].includes(window.PROVA_UI) ? window.PROVA_UI : "en", EN = {"İngilizcesi hangisi?":"Which is the English?",
   "Bu cümleyi İngilizce kur":"Build this sentence in English",
   "İngilizcesini kendin yaz":"Write it in English yourself",
   "Cümleyi İngilizce yaz · Yazma":"Write the sentence in English · Writing",
@@ -185,7 +185,14 @@ const UI = window.PROVA_UI === "tr" ? "tr" : "en", EN = {"İngilizcesi hangisi?"
   "Konuşma adımları puanlanmadı.":"The speaking steps were not scored.",
   "Konu sonu testine geç":"Go to the topic test",
   "Dersler yükleniyor…":"Loading lessons…"};
-const tx = (s, v) => { let t = UI === "en" ? (window._ && _(s) !== s ? _(s) : EN[s] || s) : s; if (v) t = t.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); return t; }, yz = p => UI === "en" ? p + "%" : "%" + p;
+/* Arapçada dil/ar.js'te bulunmayan ders yazıları */
+const AR_ = {"İtalyancası hangisi?":"ما مقابلها بالإيطالية؟","Bu cümleyi İtalyanca kur":"كوّن هذه الجملة بالإيطالية","İtalyancasını kendin yaz":"اكتبها بنفسك بالإيطالية","Cümleyi İtalyanca yaz · Yazma":"اكتب الجملة بالإيطالية · الكتابة",
+  "İspanyolcası hangisi?":"ما مقابلها بالإسبانية؟","Bu cümleyi İspanyolca kur":"كوّن هذه الجملة بالإسبانية","İspanyolcasını kendin yaz":"اكتبها بنفسك بالإسبانية","Cümleyi İspanyolca yaz · Yazma":"اكتب الجملة بالإسبانية · الكتابة",
+  "Fransızcası hangisi?":"ما مقابلها بالفرنسية؟","Bu cümleyi Fransızca kur":"كوّن هذه الجملة بالفرنسية","Fransızcasını kendin yaz":"اكتبها بنفسك بالفرنسية","Cümleyi Fransızca yaz · Yazma":"اكتب الجملة بالفرنسية · الكتابة",
+  "İspanyolcada soru ve ünlem işareti cümlenin başına ters de konur: ¿…?, ¡…!":"في الإسبانية توضع علامة الاستفهام أو التعجّب مقلوبة في أول الجملة أيضًا: ¿…? و¡…!",
+  "Özel harfler":"الحروف الخاصة","Kaldığın yerden devam et":"تابع من حيث توقّفت","Baştan başla":"ابدأ من جديد","Zayıf kelimeler":"الكلمات الضعيفة",
+  "{n} kelimenin {k} tanesini bildin. Üst üste 2 kez bildiğin kelime listeden çıkar.":"عرفت {k} من {n} كلمة. تخرج الكلمة من القائمة عندما تعرفها مرتين متتاليتين."};
+const tx = (s, v) => { let t = UI !== "tr" ? (window._ && _(s) !== s ? _(s) : (UI === "ar" && AR_[s]) || EN[s] || s) : s; if (v) t = t.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); return t; }, yz = p => UI !== "tr" ? p + "%" : "%" + p;
 /* İçerik çevirisi: konu dosyası Türkçe kurulur, sonra bütün Türkçe metinler sözlükten değişir; kelime anlamı desteden gelir */
 let TRM = null; const swap = (o, m) => typeof o === "string" ? (Object.prototype.hasOwnProperty.call(m, o) ? m[o] : o) : Array.isArray(o) ? o.map(x => swap(x, m)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, x]) => [k, swap(x, m)])) : o;
 const toEn = (o, k) => { if (!TRM) return o; const r = swap(o, TRM.t[k] || {}); if (r.words) Object.keys(r.words).forEach(w => { if (TRM.w[w]) r.words[w][1] = TRM.w[w]; }); return r; };
@@ -553,7 +560,7 @@ addEventListener("keydown", keys);
 const LOADED = {};
 function load(lv) {
   const get = () => LOADED[lv] || (LOADED[lv] = (async () => { VK = lv; LG = lv.slice(0, 2); lv_(); V0 = LV[lv]; TOP = {}; EXM = {}; const v = window.DERS_V || "";
-    TRM = null; const en = UI === "en" && window.DIZIN_EN && window.DIZIN_EN[lv] ? ["en"] : [];
+    TRM = null; const DZ = { en: window.DIZIN_EN, ar: window.DIZIN_AR }[UI], en = DZ && DZ[lv] ? [UI] : [];
     for (const f of en.concat(V0.topics, Array.from({ length: V0.exams }, (_, i) => "deneme" + (i + 1)))) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "ders/" + lv + "/" + f + ".js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); return { TOP, EXM, TRM }; })());
   return (load.q = (load.q || Promise.resolve()).catch(() => {}).then(get)).then(x => { VK = lv; LG = lv.slice(0, 2); lv_(); V0 = LV[lv]; TOP = x.TOP; EXM = x.EXM; TRM = x.TRM; }, e => { delete LOADED[lv]; throw e; });
 }
