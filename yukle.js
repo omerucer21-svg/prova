@@ -21,7 +21,10 @@
     try {
       if (localStorage.getItem("prova.auth")) return true;
       var s = JSON.parse(localStorage.getItem("b1prova.v1") || "null"); if (!s) return false;
-      return !!(s.v !== 2 || (s.hist || []).length || s.profile || Object.keys(s.words || {}).length || Object.keys(s.sets || {}).length);
+      /* profile girişte yazılır, yani hesabı olmuş her cihazda vardır. Misafirin tek ilerlemesi A1'in ilk dersidir (words["de-a1"] gibi). */
+      var w = Object.keys(s.words || {});
+      return !!(s.v !== 2 || s.profile || (s.hist || []).length || (w.length && !s.xp) || w.some(function (k) { return !/-a1$/.test(k); })
+        || Object.keys(s.sets || {}).some(function (k) { var x = s.sets[k] || {}; return x.full || Object.keys(x.run || {}).length; }));
     } catch (e) { return true; }
   }
   var full = member(), lang = full ? null : langOf(location.hash);
