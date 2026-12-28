@@ -1,11 +1,12 @@
 /* Prova service worker: sayfayı çevrimdışı da açılabilir yapar.
    Sayfa ve deneme dosyaları önce ağdan alınır (güncel kalsın), ağ yoksa önbellekten gelir. */
-const CACHE = "prova-v172";
+const CACHE = "prova-v173";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./app.js",
+  "./yukle.js",
   "./cert.js",
   "./ders/seviyeler.js",
   "./ders/dizin.js",
@@ -143,7 +144,15 @@ const SHELL = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
+  /* Deneme ve kelime dosyaları ilk ziyarette inmez (yukle.js gerekince ister, o zaman kaydedilir). Bu cihazda zaten kayıtlı olanlar yenilenir ki çevrimdışı kullanım bozulmasın. */
+  const agir = u => /^\.\/(sets|words|dil)\//.test(u);
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE), add = l => c.addAll(l.map(u => new Request(u, { cache: "reload" }))), eski = [];
+    await add(SHELL.filter(u => !agir(u)));
+    for (const u of SHELL.filter(agir)) if (await caches.match(u)) eski.push(u);
+    if (eski.length) await add(eski);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", e => {

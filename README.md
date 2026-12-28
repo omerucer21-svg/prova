@@ -32,5 +32,7 @@ Instituto Cervantes ya da İtalyan üniversiteleriyle bağlantısı yoktur; soru
 - `paskalya.js` — paskalya süsü; her yıl paskalyadan iki hafta önce açılır, paskalya pazartesisinden sonra kapanır
 - `araclar/sinav-sayfalari.js` — girişsiz sınav sayfalarını (`goethe-a1-deneme/` vb.) ve `sitemap.xml`'i üretir; görünüm `sinav.css`
 - `araclar/seo-uygula.js` — Prova Panel'de kaydedilen başlık, açıklama ve ek metni sayfalara işler (`.github/workflows/seo.yml`, 15 dakikada bir); tablolar `supabase/seo.sql`. `sinav-sayfalari.js` ya da `ders-sayfalari.js` çalıştırıldıktan sonra bu da çalıştırılır
+- `yukle.js` — deneme ve kelime dosyalarını seçerek yükler: üyeye hepsi, hesapsız ziyaretçiye giriş sayfasında hiçbiri, bir dilin adresinde yalnızca o dil. Yeni dosya `index.html` içindeki `<template id="setler">` listesine ve `sw.js`'e eklenir
+- `araclar/dil-sayfalari.js` — İngilizce ve Arapça tanıtım sayfalarını (`en/`, `ar/`) üretir
 - `sets/` — deneme setleri; her set kendi sınavının formatını (bölümler, süreler, puanlama) taşır
 - `manifest.webmanifest`, `sw.js`, `icons/` — uygulama olarak kurulum ve çevrimdışı çalışma

@@ -4,11 +4,11 @@ const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".
 const SITE = "https://provaday.com/", LV = ["a1", "a2", "b1", "b2", "c1"];
 const w = { PROVA_DECKS: [] }; new Function("window", rd("ders/dizin.js"))(w);
 const PAGES = [
-  { l: "de", slug: "almanca-dersleri", nm: "Almanca", acc: "Almancayı", ex: ["goethe-a1-deneme", "Goethe A1 denemesi", "goethe-b1-deneme", "Goethe B1 denemesi"] },
-  { l: "en", slug: "ingilizce-dersleri", nm: "İngilizce", acc: "İngilizceyi", ex: ["ielts-general-training-deneme", "IELTS General Training denemesi"] },
-  { l: "it", slug: "italyanca-dersleri", nm: "İtalyanca", acc: "İtalyancayı", ex: ["cils-a1-deneme", "CILS A1 denemesi"] },
-  { l: "fr", slug: "fransizca-dersleri", nm: "Fransızca", acc: "Fransızcayı", ex: ["delf-a1-deneme", "DELF A1 denemesi"] },
-  { l: "es", slug: "ispanyolca-dersleri", nm: "İspanyolca", acc: "İspanyolcayı", ex: ["dele-a1-deneme", "DELE A1 denemesi"] }
+  { l: "de", slug: "almanca-dersleri", nm: "Almanca", acc: "Almancayı", ex: ["goethe-a1-deneme", "Goethe A1 denemesi", "goethe-a2-deneme", "Goethe A2 denemesi", "goethe-b1-deneme", "Goethe B1 denemesi"] },
+  { l: "en", slug: "ingilizce-dersleri", nm: "İngilizce", acc: "İngilizceyi", ex: ["ielts-general-training-deneme", "IELTS General Training denemesi", "ielts-academic-deneme", "IELTS Academic denemesi"] },
+  { l: "it", slug: "italyanca-dersleri", nm: "İtalyanca", acc: "İtalyancayı", ex: ["cils-a1-deneme", "CILS A1 denemesi", "cils-a2-deneme", "CILS A2 denemesi"] },
+  { l: "fr", slug: "fransizca-dersleri", nm: "Fransızca", acc: "Fransızcayı", ex: ["delf-a1-deneme", "DELF A1 denemesi", "delf-a2-deneme", "DELF A2 denemesi"] },
+  { l: "es", slug: "ispanyolca-dersleri", nm: "İspanyolca", acc: "İspanyolcayı", ex: ["dele-a1-deneme", "DELE A1 denemesi", "dele-a2-deneme", "DELE A2 denemesi"] }
 ];
 module.exports = PAGES;
 const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -61,8 +61,8 @@ function page(c) {
 <ol class="qs">${s.gaps.map((g, i) => { const o = [g[1], ...g[2]]; for (let k = 0; k < i % 3; k++) o.push(o.shift()); return `<li><p class="q" lang="${c.l}">${e(g[0].replace("___", "_____"))}</p><p class="mut">${e(g[3])}</p><ul class="o" lang="${c.l}">${o.map((x, j) => `<li><b>${"abc"[j]})</b> ${e(x)}</li>`).join("")}</ul>
 <details><summary>Cevabı göster</summary><p><b lang="${c.l}">${e(g[1])}</b></p><p>${e(g[4])}</p></details></li>`; }).join("\n")}</ol></section>
 <section><h2>İlk kelimeler</h2><dl class="voc">${s.words.map(v => `<div><dt lang="${c.l}">${e(v[0])}</dt><dd>${e(v[1])}</dd></div>`).join("")}</dl></section>
-<section><h2>Sık sorulanlar</h2><h3>Dersler ücretsiz mi?</h3><p>Evet, şu an bütün seviyeler ücretsiz. Google hesabınla giriş yaparsın, kart gerekmez.</p><h3>Hiç ${c.nm} bilmiyorum, nereden başlamalıyım?</h3><p>A1'in ilk konusundan. Açıklamalar Türkçedir ve her ders bir öncekinin üstüne kurulur.</p><h3>Sertifika veriliyor mu?</h3><p>Bir seviyenin bütün derslerini bitirip konu testlerini geçince adına sertifika alırsın. Bu, resmî bir dil sınavı sertifikası değildir.</p>
-<h3>Sınava hazırlananlar için</h3><ul>${[0, 2].filter(i => c.ex[i]).map(i => `<li><a href="../${c.ex[i]}/">${c.ex[i + 1]}</a></li>`).join("")}</ul></section>
+<section><h2>Sık sorulanlar</h2><h3>Dersler ücretsiz mi?</h3><p>Evet, şu an bütün seviyeler ücretsiz. A1'in ilk dersini hesap açmadan denersin; devam etmek için Google hesabınla ya da e-postana gelen kodla giriş yaparsın. Kart gerekmez.</p><h3>Hiç ${c.nm} bilmiyorum, nereden başlamalıyım?</h3><p>A1'in ilk konusundan. Açıklamalar Türkçedir ve her ders bir öncekinin üstüne kurulur.</p><h3>Sertifika veriliyor mu?</h3><p>Bir seviyenin bütün derslerini bitirip konu testlerini geçince adına sertifika alırsın. Bu, resmî bir dil sınavı sertifikası değildir.</p>
+<h3>Sınava hazırlananlar için</h3><ul>${[0, 2, 4].filter(i => c.ex[i]).map(i => `<li><a href="../${c.ex[i]}/">${c.ex[i + 1]}</a></li>`).join("")}</ul></section>
 <section class="end"><h2>İlk dersine bugün başla</h2><p>Kaldığın yerden telefonda ve bilgisayarda devam edersin.</p><p class="acts">${cta}</p></section>
 </main>
 <footer><nav aria-label="Diğer diller">${PAGES.filter(x => x !== c).map(x => `<a href="../${x.slug}/">${x.nm} dersleri</a>`).join("")}</nav>

@@ -1,5 +1,11 @@
 /* Prova · Arapça arayüz sözlüğü (i18n.js yalnızca site Arapçayken yükler). Burada olmayan metin İngilizce görünür. Denetim: node araclar/dil-ar.js */
-PROVA_DIL("ar", {"Sertifika":"الشهادة",
+PROVA_DIL("ar", {"Denemen <mark>hazır</mark>.":"اختبارك التجريبي <mark>جاهز</mark>.",
+"Derslerin <mark>hazır</mark>.":"دروسك <mark>جاهزة</mark>.",
+"Ücretsiz hesabını aç, sınav hemen açılsın. Puanın ve yanlışların kaydedilir.":"أنشئ حسابك المجاني ليُفتح الاختبار مباشرة. تُحفظ نتيجتك وأخطاؤك.",
+"Ücretsiz hesabını aç, dersler hemen açılsın. Kaldığın yerden devam edersin.":"أنشئ حسابك المجاني لتُفتح الدروس مباشرة، وتابع من حيث توقفت.",
+"Hesap açmadan önce {l} A1'in ilk dersini dene":"جرّب الدرس الأول من {l} A1 قبل إنشاء حساب",
+"{l} {v} dersleri":"دروس {l} {v}",
+"Sertifika":"الشهادة",
 "Seviyeni bitir, sertifikanı al.":"أكمل مستواك واحصل على شهادتك.",
 "Akademi'de bir seviyenin bütün derslerini bitirip konu testlerini geçince adına sertifika veriyoruz. İndirebilir, LinkedIn profiline ekleyebilirsin.":"عندما تنهي كل دروس المستوى في الأكاديمية وتجتاز اختبارات المواضيع، نمنحك شهادة باسمك. يمكنك تنزيلها وإضافتها إلى ملفك على LinkedIn.",
 "Ücretsizdir. Resmî dil sınavı sertifikası değildir.":"مجانية، وليست شهادة رسمية لامتحان لغة.",

@@ -16,7 +16,7 @@ body:not(.yb-on) .yb{display:none!important}
 body.yb-on .win{isolation:isolate}
 #yb-kar{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .yb-karh{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.yb-kizak{position:fixed;left:0;top:0;width:clamp(300px,42vw,600px);z-index:41;visibility:hidden;will-change:transform}
+.yb-kizak{position:fixed;left:0;top:0;width:clamp(300px,42vw,600px);z-index:-1;visibility:hidden;will-change:transform}
 .ustbar{position:relative}.ustbar .dilsec{z-index:1}
 .yb-ip{position:absolute;inset-inline:0;top:0;height:74px;overflow:hidden}
 .yb-ip svg{position:absolute;top:0;left:0;width:1380px;height:74px}
@@ -156,7 +156,7 @@ ${lamp(152, 88)}${lamp(142, 146)}${lamp(182, 146)}${lamp(112, 212)}${lamp(154, 2
   const loop = t => { draw(Math.min(.05, (t - last) / 1000)); last = t; raf = requestAnimationFrame(loop); };
 
   /* ---------- kızak: açılışta bir kez, sonra 40 saniyede bir geçer ---------- */
-  const kz = mk("yb-kizak", sleigh); document.body.append(kz); let tm = 0, an = null;
+  const kz = mk("yb-kizak", sleigh); put(".win", kz); let tm = 0, an = null;
   function fly() {
     if (!on || document.hidden || still) return;
     const w = kz.offsetWidth, y = HT * (WD < 700 ? .1 : .07), P = (x, dy, r) => ({ transform: `translate(${x}px,${y + dy}px) rotate(${r}deg)` });

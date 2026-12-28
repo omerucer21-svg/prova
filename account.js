@@ -48,6 +48,8 @@
     if (same && ACC.status !== "loading") return Promise.resolve();
     ACC.user = u; stamp = null; ACC.member = undefined;
     if (!u) { ACC.status = "out"; lastProfile = ""; cleanUrl(); emit(); return Promise.resolve(); }
+    /* Giriş hesapsız sayfada yapıldı (e-posta kodu ya da başka sekme): bütün dosyalar yüklü değil. XP ve ilerleme eksik hesaplanmasın diye eşitlemeden önce sayfa yeniden açılır. */
+    if (window.PROVA_YUK && window.PROVA_YUK.partial) { location.reload(); return new Promise(function () {}); }
     ACC.status = "syncing"; emit();
     return pullAndMerge().then(function () {
       ACC.status = "in"; ACC.error = null;

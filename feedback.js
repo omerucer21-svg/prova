@@ -26,7 +26,7 @@
   css.textContent = `
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .pfb{position:fixed;z-index:50;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:16px;line-height:1.45;color:var(--ink);text-align:start;pointer-events:none}
-.pfb>*{pointer-events:auto}.pfb [hidden]{display:none!important}.pfb button{border:0;cursor:pointer}
+.pfb>*{pointer-events:auto;transition:opacity .18s}.pfb.pfb-cek>*{opacity:0;visibility:hidden;pointer-events:none}.pfb [hidden]{display:none!important}.pfb button{border:0;cursor:pointer}
 [dir=rtl] .pfb{right:auto;left:calc(16px + env(safe-area-inset-left))}
 [dir=rtl] .pfb-note{border-radius:18px 18px 18px 4px!important}[dir=rtl] .pfb-note>:first-child{padding:12px 16px 12px 0}
 .pfb-fab{display:grid;place-items:center;width:58px;height:58px;padding:0;border-radius:50%;background:var(--hl);color:#141824;box-shadow:0 8px 24px -6px rgba(20,30,80,.55)}
@@ -174,5 +174,15 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   });
   /* Telefonda yazı düğmelerin üstünü örtmesin: 5 saniye görünür, sonra sadece simge kalır */
   if (matchMedia("(max-width:760px)").matches) setTimeout(() => { if (!note.contains(document.activeElement)) noteOff = note.hidden = true; }, 5000);
+  /* Giriş sayfasında balon, "Google ile devam et" gibi bir düğmenin üstüne denk gelirse o an geri çekilir; kaydırınca geri gelir */
+  let ck = 0;
+  function cekil() {
+    ck = 0; const f = fab.getBoundingClientRect(), hit = panel.hidden && document.body.classList.contains("landing") && [...document.querySelectorAll('[data-view="hos"] .btn')].some(b => { const r = b.getBoundingClientRect(); return r.width && r.left < f.right + 4 && r.right > f.left - 4 && r.top < f.bottom + 4 && r.bottom > f.top - 4; });
+    root.classList.toggle("pfb-cek", hit);
+  }
+  const cekIste = () => { if (!ck) ck = requestAnimationFrame(cekil); };
+  addEventListener("scroll", cekIste, { passive: true }); addEventListener("resize", cekIste); addEventListener("hashchange", () => setTimeout(cekIste, 60));
+  new MutationObserver(cekIste).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(cekIste); addEventListener("load", cekIste); cekIste();
   window.openFeedbackModal = open;
 })();

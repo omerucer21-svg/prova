@@ -16,6 +16,9 @@ if (window.DERS && window.SEVIYE && window.DIZIN) Object.keys(window.SEVIYE).for
   d.topics = window.SEVIYE[id].topics.map(k => { const old = d.topics.find(t => t.k === k) || {}, names = z.t[k].l.flatMap(l => l[3] || []);
     return Object.assign({}, old, { k, name: z.t[k].n, w: names.map(n => { const c = all[n]; if (!c) return null; const [ok, w] = c.find(x => x[0] === k) || c[0]; return Object.assign(w.slice(0, 4), { old: ok === k ? null : ok }); }).filter(Boolean) }); });
   d.yeni = z; d.title = "dersler"; });
+/* Hesapsız ziyaretçide bütün dosyalar yüklü değildir (yukle.js); neyin var olduğu oradaki listeden okunur */
+const YUK = window.PROVA_YUK || {};
+const yHas = id => !!(window.SEVIYE && window.SEVIYE[id] && ({ tr: window.DIZIN, en: window.DIZIN_EN, ar: window.DIZIN_AR }[window.PROVA_UI] || {})[id]);
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -297,8 +300,10 @@ const micBtn = id => DICT ? `<button class="mic" type="button" data-act="mic" da
 /* ---------- routing ---------- */
 const PL = window.PROVA_PLAN;
 const MODVIEW = /^m-(lesen|hoeren|strutture|schreiben|sprechen)$/;
+let gate = null;
 function route() {
   const h = location.hash.slice(1);
+  if (YUK.need && YUK.need(h)) { location.reload(); return; } /* hesapsız ziyaretçi başka bir dile geçti: o dilin dosyalarıyla açılır */
   if (LANGS[h]) { curLang = h; view = "lvl"; }
   else if (h === "b1") { st.cur = "de-b1-1"; view = "set"; }
   else if (h.startsWith("s-") && SETS[h.slice(2)]) { st.cur = h.slice(2); curLang = SETS[st.cur].lang; view = "set"; save(); }
@@ -308,12 +313,13 @@ function route() {
   else if (["ara", "sonuc", "gecmis", "profil", "gizlilik", "hos"].includes(h)) view = h;
   else view = "start";
   const lk = locked();
+  gate = lk && !guestOk() ? (view === "set" && S() ? { s: S() } : view === "kel" && DECKS[curDeck] ? { d: DECKS[curDeck] } : null) : null;
   if (lk && !guestOk()) view = "hos";
   else if (!lk && view === "hos") view = "start";
   if (view !== "kel" && window.DERS && window.DERS.busy()) window.DERS.exit();
   if (["lvl", "kel", "set"].includes(view) && LREADY(curLang)) setStudy(curLang);
   if (!lk && ((view === "kel" && PL.blocked(PL.deck(DECKS[curDeck]))) || (["set", "ara", "mod"].includes(view) && PL.blocked(PL.set(S()))))) view = "plan";
-  document.body.classList.toggle("landing", view === "hos");
+  document.body.classList.toggle("landing", view === "hos"); document.body.classList.toggle("gate", view === "hos" && !!gate);
   document.body.classList.toggle("guest", lk && view === "kel");
   $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === view));
   lmenuClose(); navUi();
@@ -394,14 +400,26 @@ document.addEventListener("click", e => {
   const nv = e.target.closest && e.target.closest("nav.main a[data-nav]"); if (nv && !studyLang()) { e.preventDefault(); lmenuOpen(nv.dataset.nav); }
 });
 if (window._add) window._add("en", {"Yükleniyor…": "Loading…", "Yeni": "New", "Sen": "You", "Hedef": "Target", "Dil": "Language", "Bölüm": "Sections"});
+/* Hesapsız biri bir denemenin ya da A1 dışı bir seviyenin adresiyle geldiyse giriş sayfası neyin hazır olduğunu söyler; girişten sonra aynı adrese dönülür. */
+if (window._add) window._add("en", {"Denemen <mark>hazır</mark>.": "Your mock exam is <mark>ready</mark>.", "Derslerin <mark>hazır</mark>.": "Your lessons are <mark>ready</mark>.", "Ücretsiz hesabını aç, sınav hemen açılsın. Puanın ve yanlışların kaydedilir.": "Create your free account and the exam opens right away. Your score and mistakes are saved.", "Ücretsiz hesabını aç, dersler hemen açılsın. Kaldığın yerden devam edersin.": "Create your free account and the lessons open right away. You can pick up where you left off.", "Hesap açmadan önce {l} A1'in ilk dersini dene": "Try the first {l} A1 lesson before creating an account", "{l} {v} dersleri": "{l} {v} lessons"});
+function renderGate() {
+  const el = $("#ldgate"); if (!el) return; el.hidden = !gate; if (!gate) { el.innerHTML = ""; return; }
+  const s = gate.s, d = gate.d, l = (s || d).lang, L = LANGS[l];
+  el.innerHTML = `<p class="eb">${s ? `<span class="notranslate" translate="no" lang="${l}">${esc(s.exam)}</span> · ${esc(s.title)}` : _("{l} {v} dersleri", { l: esc(L.name), v: d.level })}</p>
+    <h1 class="ldh1">${s ? _("Denemen <mark>hazır</mark>.") : _("Derslerin <mark>hazır</mark>.")}</h1>
+    <p class="ldlead">${s ? _("Ücretsiz hesabını aç, sınav hemen açılsın. Puanın ve yanlışların kaydedilir.") : _("Ücretsiz hesabını aç, dersler hemen açılsın. Kaldığın yerden devam edersin.")}</p>
+    ${s ? `<p class="ldlead notranslate" translate="no" lang="${l}">${s.order.map(m => esc(s.mods[m].name)).join(" · ")}</p>` : ""}
+    ${yHas(l + "-a1") ? `<p class="ldlead"><a href="#k-${l}-a1">${_("Hesap açmadan önce {l} A1'in ilk dersini dene", { l: esc(L.name) })}</a></p>` : ""}`;
+}
 function renderHos() {
-  $$(".ldtry a").forEach(x => { const d = DECKS[x.getAttribute("href").slice(3)]; x.hidden = !(d && YNI(d)); }); /* yeni dersi bu arayüz dilinde olmayan diller denenemez */
+  renderGate();
+  $$(".ldtry a").forEach(x => { x.hidden = !yHas(x.getAttribute("href").slice(3)); }); /* yeni dersi bu arayüz dilinde olmayan diller denenemez */
   const L = window.PROVA_UI !== "tr" ? "en" : "tr";
   $$("[data-ld]").forEach(im => { const f = `img/land/${im.dataset.ld}-desk-${L}.jpg`; if (!im.getAttribute("src")) im.src = f; });
   /* Etiketler gerçek içerikten üretilir: yeni seviye ya da deneme eklenince kendiliğinden güncellenir. */
   const EX = { de: "Goethe", en: "IELTS", it: "CILS", fr: "DELF", es: "DELE" }, uniq = a => [...new Set(a)].sort();
   $$(".ldchip[data-lang]").forEach(c => {
-    const l = c.dataset.lang, dk = uniq(Object.values(DECKS).filter(x => x.lang === l).map(x => x.level)), ex = uniq(Object.values(SETS).filter(x => x.lang === l).map(x => x.level)), b = c.querySelector("b"), p = [];
+    const l = c.dataset.lang, dk = uniq(YUK.words ? YUK.words[l] || [] : Object.values(DECKS).filter(x => x.lang === l).map(x => x.level)), ex = uniq(YUK.sets ? YUK.sets[l] || [] : Object.values(SETS).filter(x => x.lang === l).map(x => x.level)), b = c.querySelector("b"), p = [];
     if (dk.length) p.push(_("{a} dersler", { a: dk.length > 1 ? dk[0] + "–" + dk[dk.length - 1] : dk[0] }));
     if (ex.length) p.push(EX[l] + " " + ex.map(v => v === "GT" ? "General Training" : v).join(", ") + `<i> ${_("denemesi")}</i>`);
     c.classList.toggle("on", !!p.length); if (b) b.innerHTML = p.length ? p.join(" · ") : _("Yakında");
@@ -837,7 +855,7 @@ function yView() { const c = $("#kelv .kc"); if (c) { const r = c.getBoundingCli
 function ySides(d) { const l = $("#kelv .kl"), r = $("#kelv .kr"); if (l) l.outerHTML = kLeft(d); if (r) r.outerHTML = kRight(d); }
 /* Misafir ilk dersi bitirince: hesap aç, kaldığın yerden sür */
 if (window._add) window._add("en", {"Hesap açmadan hemen dene": "Try it now, no account needed", "İlk dersi bitirdin!": "You finished your first lesson!", "Ücretsiz hesap aç: bu dersin kaydedilsin, sıradaki derse geç.": "Create a free account to save this lesson and go on to the next one.", "Bir de şu dilleri dene:": "Or try another language:"});
-const yTry = no => Object.values(DECKS).filter(x => x.level === "A1" && YNI(x) && x.lang !== no).map(x => `<a class="btn gh" href="#k-${x.id}">${esc(LANGS[x.lang].name)}</a>`).join("");
+const yTry = no => Object.keys(LANGS).filter(l => l !== no && yHas(l + "-a1")).map(l => `<a class="btn gh" href="#k-${l}-a1">${esc(LANGS[l].name)}</a>`).join("");
 const yGate = d => `<p>${_("Ücretsiz hesap aç: bu dersin kaydedilsin, sıradaki derse geç.")}</p><p class="kgo"><button class="btn" type="button" data-lact="login">${_("Google ile devam et")}</button>${window.PROVA_EPOSTA ? `<button class="btn gh" type="button" data-lact="email">${_("E-posta ile devam et")}</button>` : ""}</p><p class="mut gtry">${_("Bir de şu dilleri dene:")}</p><p class="kgo gtry">${yTry(d.lang)}</p>`;
 function yShow(d) {
   if (locked()) {
